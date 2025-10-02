@@ -19,7 +19,8 @@ const Auth = () => {
   const [activeTab, setActiveTab] = useState<"signin" | "signup">("signup");
 
   const plan = searchParams.get("plan") || "professional";
-  const returnTo = searchParams.get("returnTo") || `/checkout?plan=${plan}`;
+  const skipSelection = searchParams.get("skipSelection") === "true";
+  const returnTo = searchParams.get("returnTo") || `/checkout?plan=${plan}${skipSelection ? '&skipSelection=true' : ''}`;
 
   useEffect(() => {
     // Check if user is already logged in

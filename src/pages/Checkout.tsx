@@ -62,8 +62,19 @@ const Checkout = () => {
 
   useEffect(() => {
     const planParam = searchParams.get("plan") as PlanKey;
+    const skipSelection = searchParams.get("skipSelection") === "true";
+    
     if (planParam && PLANS[planParam]) {
       setSelectedPlan(planParam);
+      
+      // If coming from pricing cards and user is authenticated, go directly to checkout
+      if (skipSelection) {
+        supabase.auth.getSession().then(({ data: { session } }) => {
+          if (session) {
+            handleCheckout();
+          }
+        });
+      }
     }
   }, [searchParams]);
 
@@ -74,7 +85,8 @@ const Checkout = () => {
       
       // If no session, redirect to auth with return URL
       if (!session) {
-        navigate(`/auth?plan=${selectedPlan}&returnTo=/checkout`);
+        const skipSelection = searchParams.get("skipSelection") === "true";
+        navigate(`/auth?plan=${selectedPlan}${skipSelection ? '&skipSelection=true' : ''}&returnTo=/checkout`);
         return;
       }
 
@@ -103,6 +115,20 @@ const Checkout = () => {
       setLoading(false);
     }
   };
+
+  const skipSelection = searchParams.get("skipSelection") === "true";
+
+  // Show loading state when auto-triggering checkout
+  if (loading && skipSelection) {
+    return (
+      <div className="flex min-h-screen items-center justify-center bg-background">
+        <div className="text-center">
+          <Loader2 className="mx-auto h-12 w-12 animate-spin text-primary" />
+          <p className="mt-4 text-lg text-muted-foreground">Redirecting to checkout...</p>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-background py-12">
