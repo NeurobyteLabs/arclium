@@ -69,14 +69,40 @@ const Checkout = () => {
       
       // If coming from pricing cards and user is authenticated, go directly to checkout
       if (skipSelection) {
-        supabase.auth.getSession().then(({ data: { session } }) => {
+        setLoading(true);
+        supabase.auth.getSession().then(async ({ data: { session } }) => {
           if (session) {
-            handleCheckout();
+            try {
+              const { data, error } = await supabase.functions.invoke("create-checkout-session", {
+                body: {
+                  priceId: PLANS[planParam].priceId,
+                  planId: PLANS[planParam].id,
+                },
+              });
+
+              if (error) throw error;
+
+              if (data?.url) {
+                window.location.href = data.url;
+              } else {
+                throw new Error("No checkout URL returned");
+              }
+            } catch (error: any) {
+              console.error("Checkout error:", error);
+              toast({
+                title: "Checkout Error",
+                description: error.message || "Failed to create checkout session",
+                variant: "destructive",
+              });
+              setLoading(false);
+            }
+          } else {
+            setLoading(false);
           }
         });
       }
     }
-  }, [searchParams]);
+  }, [searchParams, toast]);
 
   const handleCheckout = async () => {
     setLoading(true);
