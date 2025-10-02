@@ -1,0 +1,626 @@
+import { useState } from "react";
+import {
+  BookOpen,
+  MessageSquare,
+  TrendingUp,
+  Upload,
+  Star,
+  Eye,
+  BarChart3,
+  Users,
+  Calendar,
+  CheckCircle,
+  Plus,
+  Send,
+  Clock,
+  Target,
+  AlertCircle,
+  Activity,
+  FileText,
+  Settings,
+  Filter,
+  Download,
+} from "lucide-react";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { Progress } from "@/components/ui/progress";
+import { Input } from "@/components/ui/input";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+
+const Dashboard = () => {
+  const [activeTab, setActiveTab] = useState("overview");
+
+  const stats = [
+    {
+      label: "ARCs Distributed",
+      value: "1,247",
+      icon: BookOpen,
+      change: "+12%",
+      changeType: "positive",
+    },
+    {
+      label: "Reviews Generated",
+      value: "834",
+      icon: Star,
+      change: "+24%",
+      changeType: "positive",
+    },
+    { label: "Active Campaigns", value: "8", icon: Activity, change: "+2", changeType: "neutral" },
+    { label: "Response Rate", value: "67%", icon: Target, change: "+5%", changeType: "positive" },
+  ];
+
+  const recentActivity = [
+    {
+      type: "review",
+      book: "The Digital Dawn",
+      platform: "Amazon",
+      rating: 5,
+      time: "2 hours ago",
+    },
+    { type: "arc", book: "Mystery Harbor", count: 12, time: "5 hours ago" },
+    { type: "campaign", book: "Romance Series #3", status: "started", time: "1 day ago" },
+    {
+      type: "review",
+      book: "Sci-Fi Adventure",
+      platform: "Goodreads",
+      rating: 4,
+      time: "2 days ago",
+    },
+  ];
+
+  return (
+    <div className="flex-1 space-y-6 p-6">
+      {/* Header */}
+      <div className="flex items-center justify-between">
+        <div>
+          <h1 className="text-3xl font-bold">Dashboard</h1>
+          <p className="text-muted-foreground">Manage your ARC distribution and review campaigns</p>
+        </div>
+        <div className="flex gap-3">
+          <Button variant="outline">
+            <Download className="mr-2 h-4 w-4" />
+            Export Data
+          </Button>
+          <Button>
+            <Plus className="mr-2 h-4 w-4" />
+            New Campaign
+          </Button>
+        </div>
+      </div>
+
+      {/* Stats Overview */}
+      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+        {stats.map((stat) => (
+          <Card key={stat.label} className="transition-shadow hover:shadow-md">
+            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+              <CardTitle className="text-sm font-medium text-muted-foreground">
+                {stat.label}
+              </CardTitle>
+              <stat.icon className="h-4 w-4 text-primary" />
+            </CardHeader>
+            <CardContent>
+              <div className="text-2xl font-bold">{stat.value}</div>
+              <p
+                className={`text-xs ${stat.changeType === "positive" ? "text-green-600" : stat.changeType === "negative" ? "text-red-600" : "text-muted-foreground"}`}
+              >
+                {stat.change} from last month
+              </p>
+            </CardContent>
+          </Card>
+        ))}
+      </div>
+
+      {/* Main Dashboard Tabs */}
+      <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-6">
+        <TabsList className="grid w-full max-w-md grid-cols-3 bg-secondary">
+          <TabsTrigger value="overview">
+            <BarChart3 className="mr-2 h-4 w-4" />
+            Overview
+          </TabsTrigger>
+          <TabsTrigger value="arc-distribution">
+            <BookOpen className="mr-2 h-4 w-4" />
+            ARC Distribution
+          </TabsTrigger>
+          <TabsTrigger value="review-management">
+            <MessageSquare className="mr-2 h-4 w-4" />
+            Review Management
+          </TabsTrigger>
+        </TabsList>
+
+        {/* Overview Tab */}
+        <TabsContent value="overview" className="space-y-6">
+          <div className="grid gap-6 lg:grid-cols-3">
+            {/* Recent Activity */}
+            <Card className="lg:col-span-2">
+              <CardHeader>
+                <div className="flex items-center justify-between">
+                  <CardTitle>Recent Activity</CardTitle>
+                  <Button variant="outline" size="sm">
+                    <Filter className="mr-2 h-4 w-4" />
+                    Filter
+                  </Button>
+                </div>
+              </CardHeader>
+              <CardContent>
+                <div className="space-y-4">
+                  {recentActivity.map((activity, index) => (
+                    <div
+                      key={index}
+                      className="flex items-center gap-4 rounded-lg border bg-secondary/20 p-3"
+                    >
+                      {activity.type === "review" && (
+                        <>
+                          <div className="flex h-8 w-8 items-center justify-center rounded-full bg-green-100">
+                            <Star className="h-4 w-4 text-green-600" />
+                          </div>
+                          <div className="flex-1">
+                            <p className="font-medium">
+                              New {activity.rating}-star review for "{activity.book}"
+                            </p>
+                            <p className="text-sm text-muted-foreground">
+                              {activity.platform} • {activity.time}
+                            </p>
+                          </div>
+                        </>
+                      )}
+                      {activity.type === "arc" && (
+                        <>
+                          <div className="flex h-8 w-8 items-center justify-center rounded-full bg-blue-100">
+                            <Send className="h-4 w-4 text-blue-600" />
+                          </div>
+                          <div className="flex-1">
+                            <p className="font-medium">
+                              {activity.count} ARCs distributed for "{activity.book}"
+                            </p>
+                            <p className="text-sm text-muted-foreground">{activity.time}</p>
+                          </div>
+                        </>
+                      )}
+                      {activity.type === "campaign" && (
+                        <>
+                          <div className="flex h-8 w-8 items-center justify-center rounded-full bg-purple-100">
+                            <Activity className="h-4 w-4 text-purple-600" />
+                          </div>
+                          <div className="flex-1">
+                            <p className="font-medium">
+                              Campaign {activity.status} for "{activity.book}"
+                            </p>
+                            <p className="text-sm text-muted-foreground">{activity.time}</p>
+                          </div>
+                        </>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* Quick Actions */}
+            <Card>
+              <CardHeader>
+                <CardTitle>Quick Actions</CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-3">
+                <Button className="w-full justify-start" variant="outline">
+                  <Upload className="mr-2 h-4 w-4" />
+                  Upload New Book
+                </Button>
+                <Button className="w-full justify-start" variant="outline">
+                  <Send className="mr-2 h-4 w-4" />
+                  Start ARC Campaign
+                </Button>
+                <Button className="w-full justify-start" variant="outline">
+                  <MessageSquare className="mr-2 h-4 w-4" />
+                  Create Review Campaign
+                </Button>
+                <Button className="w-full justify-start" variant="outline">
+                  <BarChart3 className="mr-2 h-4 w-4" />
+                  View Analytics
+                </Button>
+              </CardContent>
+            </Card>
+          </div>
+
+          {/* Performance Overview */}
+          <div className="grid gap-6 md:grid-cols-2">
+            <Card>
+              <CardHeader>
+                <CardTitle>Campaign Performance</CardTitle>
+                <CardDescription>Last 30 days overview</CardDescription>
+              </CardHeader>
+              <CardContent>
+                <div className="space-y-4">
+                  <div className="flex items-center justify-between">
+                    <span className="text-sm">ARC Response Rate</span>
+                    <span className="font-medium">67%</span>
+                  </div>
+                  <Progress value={67} />
+                  <div className="flex items-center justify-between">
+                    <span className="text-sm">Review Conversion</span>
+                    <span className="font-medium">34%</span>
+                  </div>
+                  <Progress value={34} />
+                  <div className="flex items-center justify-between">
+                    <span className="text-sm">Average Rating</span>
+                    <span className="font-medium">4.6★</span>
+                  </div>
+                  <Progress value={92} />
+                </div>
+              </CardContent>
+            </Card>
+
+            <Card>
+              <CardHeader>
+                <CardTitle>Platform Distribution</CardTitle>
+                <CardDescription>Where your reviews are coming from</CardDescription>
+              </CardHeader>
+              <CardContent>
+                <div className="space-y-3">
+                  <div className="flex items-center justify-between">
+                    <span className="text-sm">Amazon</span>
+                    <div className="flex items-center gap-2">
+                      <Progress value={65} className="w-20" />
+                      <span className="text-sm font-medium">65%</span>
+                    </div>
+                  </div>
+                  <div className="flex items-center justify-between">
+                    <span className="text-sm">Goodreads</span>
+                    <div className="flex items-center gap-2">
+                      <Progress value={25} className="w-20" />
+                      <span className="text-sm font-medium">25%</span>
+                    </div>
+                  </div>
+                  <div className="flex items-center justify-between">
+                    <span className="text-sm">BookBub</span>
+                    <div className="flex items-center gap-2">
+                      <Progress value={10} className="w-20" />
+                      <span className="text-sm font-medium">10%</span>
+                    </div>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+        </TabsContent>
+
+        {/* ARC Distribution Tab */}
+        <TabsContent value="arc-distribution" className="space-y-6">
+          <div className="flex items-center justify-between">
+            <div>
+              <h2 className="text-2xl font-bold">ARC Distribution</h2>
+              <p className="text-muted-foreground">Manage your Advanced Reader Copy campaigns</p>
+            </div>
+            <Button>
+              <Plus className="mr-2 h-4 w-4" />
+              New ARC Campaign
+            </Button>
+          </div>
+
+          {/* Active Campaigns */}
+          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            <Card>
+              <CardHeader>
+                <div className="flex items-center justify-between">
+                  <Badge className="bg-blue-100 text-blue-800">Pre-Launch</Badge>
+                  <Button variant="ghost" size="sm">
+                    <Settings className="h-4 w-4" />
+                  </Button>
+                </div>
+                <CardTitle className="text-lg">The Digital Dawn</CardTitle>
+                <CardDescription>Sci-Fi Romance • Release: March 15</CardDescription>
+              </CardHeader>
+              <CardContent>
+                <div className="space-y-4">
+                  <div className="flex items-center justify-between text-sm">
+                    <span>Progress</span>
+                    <span className="font-medium">47/60 sent</span>
+                  </div>
+                  <Progress value={78} />
+                  <div className="grid grid-cols-3 gap-3 text-center">
+                    <div>
+                      <div className="text-lg font-bold text-blue-600">47</div>
+                      <div className="text-xs text-muted-foreground">Sent</div>
+                    </div>
+                    <div>
+                      <div className="text-lg font-bold text-green-600">32</div>
+                      <div className="text-xs text-muted-foreground">Opened</div>
+                    </div>
+                    <div>
+                      <div className="text-lg font-bold text-purple-600">12</div>
+                      <div className="text-xs text-muted-foreground">Reviews</div>
+                    </div>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+
+            <Card>
+              <CardHeader>
+                <div className="flex items-center justify-between">
+                  <Badge className="bg-green-100 text-green-800">Post-Launch</Badge>
+                  <Button variant="ghost" size="sm">
+                    <Settings className="h-4 w-4" />
+                  </Button>
+                </div>
+                <CardTitle className="text-lg">Mystery Harbor</CardTitle>
+                <CardDescription>Cozy Mystery • Released: Feb 28</CardDescription>
+              </CardHeader>
+              <CardContent>
+                <div className="space-y-4">
+                  <div className="flex items-center justify-between text-sm">
+                    <span>Progress</span>
+                    <span className="font-medium">Complete</span>
+                  </div>
+                  <Progress value={100} />
+                  <div className="grid grid-cols-3 gap-3 text-center">
+                    <div>
+                      <div className="text-lg font-bold text-blue-600">85</div>
+                      <div className="text-xs text-muted-foreground">Sent</div>
+                    </div>
+                    <div>
+                      <div className="text-lg font-bold text-green-600">67</div>
+                      <div className="text-xs text-muted-foreground">Opened</div>
+                    </div>
+                    <div>
+                      <div className="text-lg font-bold text-purple-600">34</div>
+                      <div className="text-xs text-muted-foreground">Reviews</div>
+                    </div>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+
+            <Card className="border-2 border-dashed border-muted">
+              <CardContent className="flex h-full flex-col items-center justify-center p-6">
+                <Upload className="mb-4 h-12 w-12 text-muted-foreground" />
+                <p className="mb-2 font-medium">Upload New Book</p>
+                <p className="mb-4 text-center text-sm text-muted-foreground">
+                  Start a new ARC distribution campaign
+                </p>
+                <Button>
+                  <Plus className="mr-2 h-4 w-4" />
+                  Upload Book
+                </Button>
+              </CardContent>
+            </Card>
+          </div>
+
+          {/* Campaign Analytics */}
+          <Card>
+            <CardHeader>
+              <CardTitle>Campaign Analytics</CardTitle>
+              <CardDescription>Performance metrics across all ARC campaigns</CardDescription>
+            </CardHeader>
+            <CardContent>
+              <div className="grid gap-6 md:grid-cols-4">
+                <div className="text-center">
+                  <div className="mb-2 text-3xl font-bold text-primary">89%</div>
+                  <p className="text-sm text-muted-foreground">Email Open Rate</p>
+                  <p className="text-xs text-green-600">+12% vs last month</p>
+                </div>
+                <div className="text-center">
+                  <div className="mb-2 text-3xl font-bold text-blue-600">67%</div>
+                  <p className="text-sm text-muted-foreground">Response Rate</p>
+                  <p className="text-xs text-green-600">+8% vs industry avg</p>
+                </div>
+                <div className="text-center">
+                  <div className="mb-2 text-3xl font-bold text-green-600">34%</div>
+                  <p className="text-sm text-muted-foreground">Review Conversion</p>
+                  <p className="text-xs text-green-600">+5% vs last month</p>
+                </div>
+                <div className="text-center">
+                  <div className="mb-2 text-3xl font-bold text-purple-600">4.6★</div>
+                  <p className="text-sm text-muted-foreground">Average Rating</p>
+                  <p className="text-xs text-green-600">Quality reviewers</p>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+        </TabsContent>
+
+        {/* Review Management Tab */}
+        <TabsContent value="review-management" className="space-y-6">
+          <div className="flex items-center justify-between">
+            <div>
+              <h2 className="text-2xl font-bold">Review Management</h2>
+              <p className="text-muted-foreground">
+                Manage pre-launch and post-launch review campaigns
+              </p>
+            </div>
+            <div className="flex gap-3">
+              <Select defaultValue="all">
+                <SelectTrigger className="w-32">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="all">All Campaigns</SelectItem>
+                  <SelectItem value="pre-launch">Pre-Launch</SelectItem>
+                  <SelectItem value="post-launch">Post-Launch</SelectItem>
+                </SelectContent>
+              </Select>
+              <Button>
+                <Plus className="mr-2 h-4 w-4" />
+                New Campaign
+              </Button>
+            </div>
+          </div>
+
+          {/* Campaign Types */}
+          <div className="grid gap-6 md:grid-cols-2">
+            <Card className="border-l-4 border-l-blue-500">
+              <CardHeader>
+                <div className="flex items-center justify-between">
+                  <Badge className="bg-blue-100 text-blue-800">Pre-Launch</Badge>
+                  <Clock className="h-5 w-5 text-blue-600" />
+                </div>
+                <CardTitle>Pre-Launch Campaigns</CardTitle>
+                <CardDescription>Build review momentum before your book releases</CardDescription>
+              </CardHeader>
+              <CardContent>
+                <div className="space-y-4">
+                  <div className="flex items-center justify-between rounded-lg bg-blue-50 p-3">
+                    <div>
+                      <p className="font-medium">The Digital Dawn - ARC Reviews</p>
+                      <p className="text-sm text-muted-foreground">
+                        47 ARCs sent • 12 reviews received
+                      </p>
+                    </div>
+                    <Badge className="bg-blue-100 text-blue-800">Active</Badge>
+                  </div>
+                  <div className="flex items-center justify-between rounded-lg bg-gray-50 p-3">
+                    <div>
+                      <p className="font-medium">Mystery Harbor - Pre-Orders</p>
+                      <p className="text-sm text-muted-foreground">Launching March 20</p>
+                    </div>
+                    <Badge variant="secondary">Scheduled</Badge>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+
+            <Card className="border-l-4 border-l-green-500">
+              <CardHeader>
+                <div className="flex items-center justify-between">
+                  <Badge className="bg-green-100 text-green-800">Post-Launch</Badge>
+                  <Target className="h-5 w-5 text-green-600" />
+                </div>
+                <CardTitle>Post-Launch Campaigns</CardTitle>
+                <CardDescription>Follow up with readers after purchase</CardDescription>
+              </CardHeader>
+              <CardContent>
+                <div className="space-y-4">
+                  <div className="flex items-center justify-between rounded-lg bg-green-50 p-3">
+                    <div>
+                      <p className="font-medium">Romance Series #3 - Follow-ups</p>
+                      <p className="text-sm text-muted-foreground">156 emails sent • 23 reviews</p>
+                    </div>
+                    <Badge className="bg-green-100 text-green-800">Active</Badge>
+                  </div>
+                  <div className="flex items-center justify-between rounded-lg bg-green-50 p-3">
+                    <div>
+                      <p className="font-medium">Sci-Fi Adventure - Readers</p>
+                      <p className="text-sm text-muted-foreground">89 follow-ups • 34 reviews</p>
+                    </div>
+                    <Badge className="bg-green-100 text-green-800">Active</Badge>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+
+          {/* Recent Reviews */}
+          <Card>
+            <CardHeader>
+              <div className="flex items-center justify-between">
+                <CardTitle>Recent Reviews</CardTitle>
+                <Button variant="outline" size="sm">
+                  <Eye className="mr-2 h-4 w-4" />
+                  View All
+                </Button>
+              </div>
+              <CardDescription>Latest reviews across all platforms</CardDescription>
+            </CardHeader>
+            <CardContent>
+              <div className="space-y-4">
+                <div className="flex items-start gap-4 rounded-lg border p-4">
+                  <div className="flex text-yellow-500">
+                    {[...Array(5)].map((_, i) => (
+                      <Star key={i} className="h-4 w-4 fill-current" />
+                    ))}
+                  </div>
+                  <div className="flex-1">
+                    <div className="flex items-center justify-between">
+                      <p className="font-medium">The Digital Dawn</p>
+                      <Badge variant="outline">Amazon</Badge>
+                    </div>
+                    <p className="mt-1 text-sm text-muted-foreground">
+                      "Absolutely captivating! The world-building is incredible and the characters
+                      feel so real..."
+                    </p>
+                    <p className="mt-2 text-xs text-muted-foreground">Sarah M. • 2 hours ago</p>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-4 rounded-lg border p-4">
+                  <div className="flex text-yellow-500">
+                    {[...Array(4)].map((_, i) => (
+                      <Star key={i} className="h-4 w-4 fill-current" />
+                    ))}
+                    <Star className="h-4 w-4" />
+                  </div>
+                  <div className="flex-1">
+                    <div className="flex items-center justify-between">
+                      <p className="font-medium">Mystery Harbor</p>
+                      <Badge variant="outline">Goodreads</Badge>
+                    </div>
+                    <p className="mt-1 text-sm text-muted-foreground">
+                      "Great cozy mystery with well-developed characters. Looking forward to the
+                      next one!"
+                    </p>
+                    <p className="mt-2 text-xs text-muted-foreground">BookLover42 • 5 hours ago</p>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-4 rounded-lg border p-4">
+                  <div className="flex text-yellow-500">
+                    {[...Array(5)].map((_, i) => (
+                      <Star key={i} className="h-4 w-4 fill-current" />
+                    ))}
+                  </div>
+                  <div className="flex-1">
+                    <div className="flex items-center justify-between">
+                      <p className="font-medium">Romance Series #3</p>
+                      <Badge variant="outline">BookBub</Badge>
+                    </div>
+                    <p className="mt-1 text-sm text-muted-foreground">
+                      "This series keeps getting better! The chemistry between the leads is
+                      perfect."
+                    </p>
+                    <p className="mt-2 text-xs text-muted-foreground">RomanceReader • 1 day ago</p>
+                  </div>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+
+          {/* Campaign Performance */}
+          <Card>
+            <CardHeader>
+              <CardTitle>Campaign Performance</CardTitle>
+              <CardDescription>Review solicitation metrics</CardDescription>
+            </CardHeader>
+            <CardContent>
+              <div className="grid gap-6 md:grid-cols-3">
+                <div className="text-center">
+                  <div className="mb-2 text-3xl font-bold text-primary">67%</div>
+                  <p className="text-sm text-muted-foreground">Email Response Rate</p>
+                  <p className="text-xs text-green-600">+15% above industry average</p>
+                </div>
+                <div className="text-center">
+                  <div className="mb-2 text-3xl font-bold text-green-600">4.6★</div>
+                  <p className="text-sm text-muted-foreground">Average Review Rating</p>
+                  <p className="text-xs text-green-600">Quality targeting working</p>
+                </div>
+                <div className="text-center">
+                  <div className="mb-2 text-3xl font-bold text-blue-600">24hr</div>
+                  <p className="text-sm text-muted-foreground">Avg Response Time</p>
+                  <p className="text-xs text-green-600">Fast reviewer engagement</p>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+        </TabsContent>
+      </Tabs>
+    </div>
+  );
+};
+
+export default Dashboard;
