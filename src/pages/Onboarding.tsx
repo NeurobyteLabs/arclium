@@ -5,9 +5,10 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Checkbox } from "@/components/ui/checkbox";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
-import { ChevronRight, CheckCircle, BookOpen, User, Sparkles } from "lucide-react";
+import { ChevronRight, CheckCircle, BookOpen, User, Sparkles, Target } from "lucide-react";
 
 const GENRES = [
   "Romance",
@@ -31,17 +32,51 @@ export default function Onboarding() {
   const navigate = useNavigate();
   const { toast } = useToast();
 
-  // Form data
+  // Step 1: Author Profile
   const [authorName, setAuthorName] = useState("");
   const [penName, setPenName] = useState("");
   const [primaryGenre, setPrimaryGenre] = useState("");
+
+  // Step 2: First Book/Campaign
+  const [bookTitle, setBookTitle] = useState("");
+  const [bookGenre, setBookGenre] = useState("");
+  const [releaseDate, setReleaseDate] = useState("");
+  const [targetPlatforms, setTargetPlatforms] = useState<string[]>([]);
+  const [arcGoal, setArcGoal] = useState("");
 
   useEffect(() => {
     document.title = "Welcome to SynopBoost";
   }, []);
 
-  const handleProfileSubmit = async () => {
+  const platforms = [
+    { id: "amazon", label: "Amazon" },
+    { id: "goodreads", label: "Goodreads" },
+    { id: "bookbub", label: "BookBub" },
+    { id: "other", label: "Other Platforms" }
+  ];
+
+  const togglePlatform = (platformId: string) => {
+    setTargetPlatforms(prev =>
+      prev.includes(platformId)
+        ? prev.filter(p => p !== platformId)
+        : [...prev, platformId]
+    );
+  };
+
+  const handleProfileSubmit = () => {
     if (!authorName || !primaryGenre) {
+      toast({
+        title: "Missing information",
+        description: "Please fill in all required fields",
+        variant: "destructive"
+      });
+      return;
+    }
+    setStep(2);
+  };
+
+  const handleCampaignSubmit = async () => {
+    if (!bookTitle || !bookGenre || targetPlatforms.length === 0) {
       toast({
         title: "Missing information",
         description: "Please fill in all required fields",
@@ -69,10 +104,10 @@ export default function Onboarding() {
 
       toast({
         title: "Profile saved!",
-        description: "Your author profile has been set up successfully"
+        description: "Your account is ready to use"
       });
 
-      setStep(2);
+      setStep(3);
     } catch (error: any) {
       toast({
         title: "Error saving profile",
@@ -169,7 +204,136 @@ export default function Onboarding() {
     );
   }
 
-  // Step 2: Completion
+  // Step 2: First Campaign Setup
+  if (step === 2) {
+    return (
+      <div className="container mx-auto max-w-2xl py-14">
+        <div className="mb-8 text-center">
+          <div className="flex items-center justify-center mb-4">
+            <BookOpen className="h-12 w-12 text-primary" />
+          </div>
+          <h1 className="text-4xl font-bold mb-2">Your First Campaign</h1>
+          <p className="text-lg text-muted-foreground">
+            Tell us about the book you want to promote
+          </p>
+        </div>
+
+        <Card>
+          <CardHeader>
+            <div className="flex items-center gap-2">
+              <Target className="h-5 w-5 text-primary" />
+              <CardTitle>Campaign Details</CardTitle>
+            </div>
+            <CardDescription>
+              This information will help us track your campaign performance
+            </CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-6">
+            <div className="space-y-2">
+              <Label htmlFor="bookTitle">
+                Book Title <span className="text-destructive">*</span>
+              </Label>
+              <Input
+                id="bookTitle"
+                placeholder="Enter your book title"
+                value={bookTitle}
+                onChange={(e) => setBookTitle(e.target.value)}
+              />
+            </div>
+
+            <div className="space-y-2">
+              <Label htmlFor="bookGenre">
+                Book Genre <span className="text-destructive">*</span>
+              </Label>
+              <Select value={bookGenre} onValueChange={setBookGenre}>
+                <SelectTrigger id="bookGenre">
+                  <SelectValue placeholder="Select book genre" />
+                </SelectTrigger>
+                <SelectContent>
+                  {GENRES.map((genre) => (
+                    <SelectItem key={genre} value={genre}>
+                      {genre}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+
+            <div className="space-y-2">
+              <Label htmlFor="releaseDate">Release/Launch Date (Optional)</Label>
+              <Input
+                id="releaseDate"
+                type="date"
+                value={releaseDate}
+                onChange={(e) => setReleaseDate(e.target.value)}
+              />
+            </div>
+
+            <div className="space-y-3">
+              <Label>
+                Target Review Platforms <span className="text-destructive">*</span>
+              </Label>
+              <p className="text-sm text-muted-foreground">
+                Where do you want to collect reviews?
+              </p>
+              <div className="space-y-3">
+                {platforms.map((platform) => (
+                  <div key={platform.id} className="flex items-center space-x-2">
+                    <Checkbox
+                      id={platform.id}
+                      checked={targetPlatforms.includes(platform.id)}
+                      onCheckedChange={() => togglePlatform(platform.id)}
+                    />
+                    <label
+                      htmlFor={platform.id}
+                      className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
+                    >
+                      {platform.label}
+                    </label>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="space-y-2">
+              <Label htmlFor="arcGoal">ARC Distribution Goal (Optional)</Label>
+              <Input
+                id="arcGoal"
+                type="number"
+                placeholder="e.g., 50"
+                value={arcGoal}
+                onChange={(e) => setArcGoal(e.target.value)}
+              />
+              <p className="text-sm text-muted-foreground">
+                How many ARCs do you plan to distribute?
+              </p>
+            </div>
+
+            <div className="flex gap-3">
+              <Button
+                variant="outline"
+                className="w-full"
+                onClick={() => setStep(1)}
+                disabled={loading}
+              >
+                Back
+              </Button>
+              <Button
+                className="w-full gap-2"
+                onClick={handleCampaignSubmit}
+                disabled={loading}
+              >
+                Complete Setup
+                <ChevronRight className="h-4 w-4" />
+              </Button>
+            </div>
+          </CardContent>
+        </Card>
+      </div>
+    );
+  }
+
+  // Step 3: Completion
   return (
     <div className="container mx-auto max-w-2xl py-14">
       <div className="text-center">
