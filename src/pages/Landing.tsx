@@ -120,15 +120,15 @@ const Landing = () => {
               distribution, automated follow-ups, and launch analytics.
             </p>
             <div className="flex flex-col gap-4 sm:flex-row sm:justify-center">
-              <Button
-                asChild
-                size="lg"
-                className="px-8 py-6 text-lg shadow-lg transition-all hover:shadow-xl"
-              >
-                <Link to="/">
-                  Get Started <ArrowRight className="ml-2 h-5 w-5" />
-                </Link>
-              </Button>
+            <Button
+              asChild
+              size="lg"
+              className="px-8 py-6 text-lg shadow-lg transition-all hover:shadow-xl"
+            >
+              <Link to="/auth?mode=signup">
+                Get Started <ArrowRight className="ml-2 h-5 w-5" />
+              </Link>
+            </Button>
             </div>
           </div>
         </div>
@@ -379,7 +379,7 @@ const Landing = () => {
                     </span>
                   </li>
                 </ul>
-                <Button className="mt-6 w-full">Get Started</Button>
+                <Button asChild className="mt-6 w-full"><Link to="/auth?mode=signup&plan=starter">Get Started</Link></Button>
               </CardContent>
             </Card>
 
@@ -430,7 +430,7 @@ const Landing = () => {
                     </span>
                   </li>
                 </ul>
-                <Button className="mt-6 w-full">Start My AI-Powered Launch</Button>
+                <Button asChild className="mt-6 w-full"><Link to="/auth?mode=signup&plan=professional">Start My AI-Powered Launch</Link></Button>
               </CardContent>
             </Card>
 
