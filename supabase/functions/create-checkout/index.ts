@@ -53,8 +53,8 @@ serve(async (req) => {
     const stripe = new Stripe(stripeKey, { apiVersion: "2025-08-27.basil" });
 
     const PLAN_PRICE: Record<string, string> = {
-      starter: "price_STARTER_ID", // TODO: replace with real Stripe price ID
-      professional: "price_PROFESSIONAL_ID", // TODO: replace with real Stripe price ID
+      starter: "price_1SDU4jP4nj4yODCz64Kt2hr5",
+      professional: "price_1SDU51P4nj4yODCzl3F5cnZF",
     };
 
     const resolvedPrice = (priceId as string) || PLAN_PRICE[(plan || "").toLowerCase()];
