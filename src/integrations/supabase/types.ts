@@ -14,6 +14,68 @@ export type Database = {
   }
   public: {
     Tables: {
+      campaigns: {
+        Row: {
+          arc_goal: number | null
+          arcs_distributed: number | null
+          average_rating: number | null
+          book_genre: string
+          book_title: string
+          created_at: string
+          email_open_rate: number | null
+          id: string
+          release_date: string | null
+          response_rate: number | null
+          reviews_received: number | null
+          status: string
+          target_platforms: string[]
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          arc_goal?: number | null
+          arcs_distributed?: number | null
+          average_rating?: number | null
+          book_genre: string
+          book_title: string
+          created_at?: string
+          email_open_rate?: number | null
+          id?: string
+          release_date?: string | null
+          response_rate?: number | null
+          reviews_received?: number | null
+          status?: string
+          target_platforms?: string[]
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          arc_goal?: number | null
+          arcs_distributed?: number | null
+          average_rating?: number | null
+          book_genre?: string
+          book_title?: string
+          created_at?: string
+          email_open_rate?: number | null
+          id?: string
+          release_date?: string | null
+          response_rate?: number | null
+          reviews_received?: number | null
+          status?: string
+          target_platforms?: string[]
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "campaigns_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       profiles: {
         Row: {
           author_name: string | null

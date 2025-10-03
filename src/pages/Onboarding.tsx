@@ -90,7 +90,8 @@ export default function Onboarding() {
       const { data: { user } } = await supabase.auth.getUser();
       if (!user) throw new Error("Not authenticated");
 
-      const { error } = await supabase
+      // Update profile
+      const { error: profileError } = await supabase
         .from("profiles")
         .update({
           author_name: authorName,
@@ -100,17 +101,32 @@ export default function Onboarding() {
         })
         .eq("id", user.id);
 
-      if (error) throw error;
+      if (profileError) throw profileError;
+
+      // Create first campaign
+      const { error: campaignError } = await supabase
+        .from("campaigns")
+        .insert({
+          user_id: user.id,
+          book_title: bookTitle,
+          book_genre: bookGenre,
+          release_date: releaseDate || null,
+          target_platforms: targetPlatforms,
+          arc_goal: arcGoal ? parseInt(arcGoal) : null,
+          status: 'active'
+        });
+
+      if (campaignError) throw campaignError;
 
       toast({
-        title: "Profile saved!",
-        description: "Your account is ready to use"
+        title: "Setup complete!",
+        description: "Your profile and first campaign have been created"
       });
 
       setStep(3);
     } catch (error: any) {
       toast({
-        title: "Error saving profile",
+        title: "Error saving data",
         description: error.message,
         variant: "destructive"
       });
