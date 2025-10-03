@@ -17,6 +17,13 @@ export default function Checkout() {
     document.title = "Choose your plan";
   }, []);
 
+  // Auto-start checkout if plan is pre-selected from landing page
+  useEffect(() => {
+    if (plan && (plan === "starter" || plan === "professional")) {
+      startCheckout(plan);
+    }
+  }, [plan]);
+
   const ensureAuth = async () => {
     const { data } = await supabase.auth.getSession();
     if (!data.session) {
