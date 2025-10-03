@@ -9,12 +9,11 @@ import { CheckCircle } from "lucide-react";
 export default function Checkout() {
   const [params] = useSearchParams();
   const plan = (params.get("plan") || "").toLowerCase();
+  const planIsValid = plan === "starter" || plan === "professional";
   const navigate = useNavigate();
   const { toast } = useToast();
   const [loading, setLoading] = useState(false);
-  const [autoRedirecting, setAutoRedirecting] = useState(
-    plan === "starter" || plan === "professional"
-  );
+  const [autoRedirecting, setAutoRedirecting] = useState(planIsValid);
 
   useEffect(() => {
     document.title = "Choose your plan";
@@ -22,10 +21,11 @@ export default function Checkout() {
 
   // Auto-start checkout if plan is pre-selected from landing page
   useEffect(() => {
-    if (plan && (plan === "starter" || plan === "professional")) {
+    if (planIsValid) {
+      setAutoRedirecting(true);
       startCheckout(plan).finally(() => setAutoRedirecting(false));
     }
-  }, [plan]);
+  }, [planIsValid, plan]);
 
   const ensureAuth = async () => {
     const { data } = await supabase.auth.getSession();
@@ -57,7 +57,7 @@ export default function Checkout() {
     }
   };
 
-  if (autoRedirecting) {
+  if (planIsValid || autoRedirecting) {
     return (
       <div className="container mx-auto max-w-4xl py-10">
         <div className="flex flex-col items-center justify-center min-h-[400px] text-center">
