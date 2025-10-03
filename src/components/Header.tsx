@@ -10,6 +10,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import scribeLogo from "@/assets/synopboost-logo.png";
+import { Link } from "react-router-dom";
 export const Header = () => {
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border/50 bg-background/95 backdrop-blur transition-all duration-500 supports-[backdrop-filter]:bg-background/60">
@@ -50,10 +51,12 @@ export const Header = () => {
 
         {/* Auth Buttons */}
         <div className="flex items-center space-x-4">
-          <Button variant="ghost" className="text-foreground">
-            Sign In
+          <Button asChild variant="ghost" className="text-foreground">
+            <Link to="/auth?returnTo=%2Fcheckout">Sign In</Link>
           </Button>
-          <Button className="bg-primary text-primary-foreground">Sign Up</Button>
+          <Button asChild className="bg-primary text-primary-foreground">
+            <Link to="/auth?returnTo=%2Fcheckout">Sign Up</Link>
+          </Button>
         </div>
 
         {/* Profile Dropdown - Hidden until authentication is implemented */}

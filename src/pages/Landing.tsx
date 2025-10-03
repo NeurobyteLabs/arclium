@@ -380,7 +380,7 @@ const Landing = () => {
                   </li>
                 </ul>
                 <Button asChild className="mt-6 w-full">
-                  <Link to="/auth?plan=starter&skipSelection=true&returnTo=/checkout">Get Started</Link>
+                  <Link to="/auth?plan=starter&skipSelection=true&returnTo=%2Fcheckout%3Fplan%3Dstarter%26skipSelection%3Dtrue">Get Started</Link>
                 </Button>
               </CardContent>
             </Card>
@@ -433,7 +433,7 @@ const Landing = () => {
                   </li>
                 </ul>
                 <Button asChild className="mt-6 w-full">
-                  <Link to="/auth?plan=professional&skipSelection=true&returnTo=/checkout">Start My AI-Powered Launch</Link>
+                  <Link to="/auth?plan=professional&skipSelection=true&returnTo=%2Fcheckout%3Fplan%3Dprofessional%26skipSelection%3Dtrue">Start My AI-Powered Launch</Link>
                 </Button>
               </CardContent>
             </Card>
@@ -479,7 +479,7 @@ const Landing = () => {
                   </li>
                 </ul>
                 <Button asChild className="mt-6 w-full">
-                  <Link to="/auth?plan=enterprise&skipSelection=true&returnTo=/checkout">Book a Consultation</Link>
+                  <Link to="/auth?plan=enterprise&skipSelection=true&returnTo=%2Fcheckout%3Fplan%3Denterprise%26skipSelection%3Dtrue">Book a Consultation</Link>
                 </Button>
               </CardContent>
             </Card>
