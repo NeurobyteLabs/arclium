@@ -12,6 +12,9 @@ export default function Checkout() {
   const navigate = useNavigate();
   const { toast } = useToast();
   const [loading, setLoading] = useState(false);
+  const [autoRedirecting, setAutoRedirecting] = useState(
+    plan === "starter" || plan === "professional"
+  );
 
   useEffect(() => {
     document.title = "Choose your plan";
@@ -20,7 +23,7 @@ export default function Checkout() {
   // Auto-start checkout if plan is pre-selected from landing page
   useEffect(() => {
     if (plan && (plan === "starter" || plan === "professional")) {
-      startCheckout(plan);
+      startCheckout(plan).finally(() => setAutoRedirecting(false));
     }
   }, [plan]);
 
@@ -53,6 +56,18 @@ export default function Checkout() {
       setLoading(false);
     }
   };
+
+  if (autoRedirecting) {
+    return (
+      <div className="container mx-auto max-w-4xl py-10">
+        <div className="flex flex-col items-center justify-center min-h-[400px] text-center">
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary mb-4"></div>
+          <h2 className="text-2xl font-semibold mb-2">Redirecting to checkout...</h2>
+          <p className="text-muted-foreground">Please wait while we prepare your {plan} plan checkout.</p>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="container mx-auto max-w-4xl py-10">
