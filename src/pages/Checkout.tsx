@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
-import { CheckCircle } from "lucide-react";
+import { CheckCircle, X } from "lucide-react";
 
 export default function Checkout() {
   const [params] = useSearchParams();
@@ -14,18 +14,36 @@ export default function Checkout() {
   const { toast } = useToast();
   const [loading, setLoading] = useState(false);
   const [autoRedirecting, setAutoRedirecting] = useState(planIsValid);
+  const [countdown, setCountdown] = useState(3);
 
   useEffect(() => {
     document.title = "Choose your plan";
   }, []);
 
+  // Countdown timer for auto-redirect
+  useEffect(() => {
+    if (!planIsValid || countdown <= 0) return;
+    
+    const timer = setTimeout(() => {
+      setCountdown(prev => prev - 1);
+    }, 1000);
+    
+    return () => clearTimeout(timer);
+  }, [planIsValid, countdown]);
+
   // Auto-start checkout if plan is pre-selected from landing page
   useEffect(() => {
-    if (planIsValid) {
+    if (planIsValid && countdown === 0) {
       setAutoRedirecting(true);
       startCheckout(plan).finally(() => setAutoRedirecting(false));
     }
-  }, [planIsValid, plan]);
+  }, [planIsValid, plan, countdown]);
+
+  const handleCancelRedirect = () => {
+    setAutoRedirecting(false);
+    setCountdown(3);
+    navigate("/checkout");
+  };
 
   const ensureAuth = async () => {
     const { data } = await supabase.auth.getSession();
@@ -62,8 +80,16 @@ export default function Checkout() {
       <div className="container mx-auto max-w-4xl py-10">
         <div className="flex flex-col items-center justify-center min-h-[400px] text-center">
           <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary mb-4"></div>
-          <h2 className="text-2xl font-semibold mb-2">Redirecting to checkout...</h2>
-          <p className="text-muted-foreground">Please wait while we prepare your {plan} plan checkout.</p>
+          <h2 className="text-2xl font-semibold mb-2">
+            {countdown > 0 ? `Redirecting to checkout in ${countdown}...` : "Redirecting to checkout..."}
+          </h2>
+          <p className="text-muted-foreground mb-6">Please wait while we prepare your {plan} plan checkout.</p>
+          {countdown > 0 && (
+            <Button variant="outline" onClick={handleCancelRedirect} className="gap-2">
+              <X className="h-4 w-4" />
+              Cancel
+            </Button>
+          )}
         </div>
       </div>
     );

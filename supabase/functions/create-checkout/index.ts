@@ -78,7 +78,7 @@ serve(async (req) => {
       mode: "subscription",
       allow_promotion_codes: true,
       success_url: `${origin}/welcome`,
-      cancel_url: `${origin}/checkout${plan ? `?plan=${plan}` : ""}`,
+      cancel_url: `${origin}/checkout`,
     });
 
     return new Response(JSON.stringify({ url: session.url }), {
