@@ -1,9 +1,10 @@
 import { useEffect, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
+import { CheckCircle } from "lucide-react";
 
 export default function Checkout() {
   const [params] = useSearchParams();
@@ -57,8 +58,42 @@ export default function Checkout() {
         <Card className={`border-border/50 bg-card ${plan === "starter" ? "ring-2 ring-primary" : ""}`}>
           <CardHeader>
             <CardTitle>Starter</CardTitle>
+            <CardDescription className="text-muted-foreground">
+              Ideal for your first launch or testing.
+            </CardDescription>
+            <CardDescription className="text-2xl font-bold">
+              $49<span className="text-sm font-normal">/month</span>
+            </CardDescription>
           </CardHeader>
           <CardContent>
+            <ul className="space-y-3 text-sm mb-6">
+              <li className="flex items-center gap-2">
+                <CheckCircle className="h-4 w-4 text-green-600" />
+                <span>
+                  Up to <b>50 Secure, Watermarked ARCs</b>
+                </span>
+              </li>
+              <li className="flex items-center gap-2">
+                <CheckCircle className="h-4 w-4 text-green-600" />
+                <span>
+                  <b>AI-Enabled Genre Refinement</b> & Prediction Score
+                </span>
+              </li>
+              <li className="flex items-center gap-2">
+                <CheckCircle className="h-4 w-4 text-green-600" />
+                <span>Basic Download & Click Tracking</span>
+              </li>
+              <li className="flex items-center gap-2">
+                <CheckCircle className="h-4 w-4 text-green-600" />
+                <span>Manual Review Reminder Notifications</span>
+              </li>
+              <li className="flex items-center gap-2">
+                <CheckCircle className="h-4 w-4 text-green-600" />
+                <span>
+                  <b>Basic Compliance Checklist</b> & Email Support
+                </span>
+              </li>
+            </ul>
             <Button className="w-full" disabled={loading} onClick={() => startCheckout("starter")}>Continue with Starter</Button>
           </CardContent>
         </Card>
@@ -66,8 +101,46 @@ export default function Checkout() {
         <Card className={`border-border/50 bg-card ${plan === "professional" ? "ring-2 ring-primary" : ""}`}>
           <CardHeader>
             <CardTitle>Professional</CardTitle>
+            <CardDescription className="text-muted-foreground">
+              Unlock full automation and higher conversion.
+            </CardDescription>
+            <CardDescription className="text-2xl font-bold">
+              $99<span className="text-sm font-normal">/month</span>
+            </CardDescription>
           </CardHeader>
           <CardContent>
+            <ul className="space-y-3 text-sm mb-6">
+              <li className="flex items-center gap-2">
+                <CheckCircle className="h-4 w-4 text-green-600" />
+                <span>
+                  <b>Unlimited</b> Secure, Watermarked ARCs
+                </span>
+              </li>
+              <li className="flex items-center gap-2">
+                <CheckCircle className="h-4 w-4 text-green-600" />
+                <span>
+                  <b>Full AI Auto-Selection</b> (40% Higher Fit)
+                </span>
+              </li>
+              <li className="flex items-center gap-2">
+                <CheckCircle className="h-4 w-4 text-green-600" />
+                <span>
+                  <b>AI-Driven Outreach</b> & Automated Follow-Ups
+                </span>
+              </li>
+              <li className="flex items-center gap-2">
+                <CheckCircle className="h-4 w-4 text-green-600" />
+                <span>
+                  <b>Real-Time Review Analytics</b> & Tracking
+                </span>
+              </li>
+              <li className="flex items-center gap-2">
+                <CheckCircle className="h-4 w-4 text-green-600" />
+                <span>
+                  <b>Compliance Check</b> & Priority Support
+                </span>
+              </li>
+            </ul>
             <Button className="w-full" disabled={loading} onClick={() => startCheckout("professional")}>Continue with Professional</Button>
           </CardContent>
         </Card>
