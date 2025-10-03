@@ -47,7 +47,7 @@ const Auth = () => {
     setLoading(true);
 
     try {
-      const { error } = await supabase.auth.signUp({
+      const { data, error } = await supabase.auth.signUp({
         email,
         password,
         options: {
@@ -61,13 +61,17 @@ const Auth = () => {
         title: "Account created!",
         description: "Redirecting you to checkout...",
       });
+
+      // Explicitly navigate after successful signup
+      if (data.session) {
+        navigate(returnTo);
+      }
     } catch (error: any) {
       toast({
         title: "Sign up failed",
         description: error.message,
         variant: "destructive",
       });
-    } finally {
       setLoading(false);
     }
   };
@@ -77,7 +81,7 @@ const Auth = () => {
     setLoading(true);
 
     try {
-      const { error } = await supabase.auth.signInWithPassword({
+      const { data, error } = await supabase.auth.signInWithPassword({
         email,
         password,
       });
@@ -88,13 +92,17 @@ const Auth = () => {
         title: "Welcome back!",
         description: "Redirecting you to checkout...",
       });
+
+      // Explicitly navigate after successful signin
+      if (data.session) {
+        navigate(returnTo);
+      }
     } catch (error: any) {
       toast({
         title: "Sign in failed",
         description: error.message,
         variant: "destructive",
       });
-    } finally {
       setLoading(false);
     }
   };
