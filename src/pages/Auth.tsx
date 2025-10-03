@@ -77,9 +77,8 @@ export default function Auth() {
         return;
       }
       
-      const redirectUrl = plan 
-        ? `${window.location.origin}/checkout?plan=${plan}`
-        : `${window.location.origin}/`;
+      const returnToParam = plan ? `/checkout?plan=${plan}` : "/checkout";
+      const redirectUrl = `${window.location.origin}/auth?verified=1&returnTo=${encodeURIComponent(returnToParam)}`;
       
       const { error } = await supabase.auth.signUp({
         email,
