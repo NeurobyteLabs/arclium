@@ -40,25 +40,27 @@ serve(async (req) => {
     }
 
     const token = authHeader.replace("Bearer ", "");
-    logStep("Fetching user with token");
-    const { data, error: userError } = await supabaseClient.auth.getUser(token);
-    if (userError) {
-      logStep("Auth getUser error", { message: userError.message });
+    logStep("Decoding JWT");
+    let userId = "";
+    let userEmail = "";
+    try {
+      const payloadPart = token.split(".")[1];
+      const payloadJson = JSON.parse(atob(payloadPart));
+      userId = payloadJson.sub || "";
+      userEmail = payloadJson.email || payloadJson.user_metadata?.email || "";
+    } catch (_) {
+      // ignore
+    }
+
+    if (!userId || !userEmail) {
+      logStep("JWT missing required claims", { hasUserId: !!userId, hasEmail: !!userEmail });
       return new Response(JSON.stringify({ error: "Authentication failed" }), {
         headers: { ...corsHeaders, "Content-Type": "application/json" },
         status: 401,
       });
     }
-    const user = data.user;
-    if (!user?.email) {
-      logStep("User missing email", { userId: user?.id });
-      return new Response(JSON.stringify({ error: "User not authenticated or email not available" }), {
-        headers: { ...corsHeaders, "Content-Type": "application/json" },
-        status: 401,
-      });
-    }
 
-    logStep("User authenticated", { userId: user.id, email: user.email });
+    logStep("User authenticated", { userId, email: userEmail });
     
     const { priceId, planId } = await req.json().catch(() => ({}) as any);
     if (!priceId) {
@@ -74,16 +76,16 @@ serve(async (req) => {
     });
 
     // Check if customer exists
-    const customers = await stripe.customers.list({ email: user.email, limit: 1 });
+    const customers = await stripe.customers.list({ email: userEmail, limit: 1 });
     let customerId: string;
     
     if (customers.data.length > 0) {
       customerId = customers.data[0].id;
     } else {
       const customer = await stripe.customers.create({
-        email: user.email,
+        email: userEmail,
         metadata: {
-          supabase_user_id: user.id,
+          supabase_user_id: userId,
         },
       });
       customerId = customer.id;
@@ -102,8 +104,8 @@ serve(async (req) => {
       success_url: `${req.headers.get("origin")}/welcome`,
       cancel_url: `${req.headers.get("origin")}/checkout?plan=${planId}`,
       metadata: {
-        supabase_user_id: user.id,
-        user_email: user.email,
+        supabase_user_id: userId,
+        user_email: userEmail,
       },
     });
 
