@@ -125,7 +125,7 @@ const Landing = () => {
                 size="lg"
                 className="px-8 py-6 text-lg shadow-lg transition-all hover:shadow-xl"
               >
-                <Link to="/auth?mode=signup&returnTo=%2Fcheckout">
+                <Link to="/">
                   Get Started <ArrowRight className="ml-2 h-5 w-5" />
                 </Link>
               </Button>
@@ -379,9 +379,7 @@ const Landing = () => {
                     </span>
                   </li>
                 </ul>
-                <Button asChild className="mt-6 w-full">
-                  <Link to="/auth?mode=signup&plan=starter&returnTo=%2Fcheckout%3Fplan%3Dstarter">Get Started</Link>
-                </Button>
+                <Button className="mt-6 w-full">Get Started</Button>
               </CardContent>
             </Card>
 
@@ -432,9 +430,7 @@ const Landing = () => {
                     </span>
                   </li>
                 </ul>
-                <Button asChild className="mt-6 w-full">
-                  <Link to="/auth?mode=signup&plan=professional&returnTo=%2Fcheckout%3Fplan%3Dprofessional">Start My AI-Powered Launch</Link>
-                </Button>
+                <Button className="mt-6 w-full">Start My AI-Powered Launch</Button>
               </CardContent>
             </Card>
 
@@ -478,9 +474,7 @@ const Landing = () => {
                     <span>Dedicated Account Manager</span>
                   </li>
                 </ul>
-                <Button asChild className="mt-6 w-full">
-                  <Link to="/auth?plan=enterprise&skipSelection=true&returnTo=%2Fcheckout%3Fplan%3Denterprise%26skipSelection%3Dtrue">Book a Consultation</Link>
-                </Button>
+                <Button className="mt-6 w-full">Book a Consultation</Button>
               </CardContent>
             </Card>
           </div>
