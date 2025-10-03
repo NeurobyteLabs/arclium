@@ -7,6 +7,16 @@ const corsHeaders = {
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
 };
 
+// Helper logging util for better debugging in logs
+const logStep = (step: string, details?: any) => {
+  try {
+    const info = details ? ` - ${JSON.stringify(details)}` : "";
+    console.log(`[CREATE-CHECKOUT] ${step}${info}`);
+  } catch (_) {
+    console.log(`[CREATE-CHECKOUT] ${step}`);
+  }
+};
+
 serve(async (req) => {
   if (req.method === "OPTIONS") {
     return new Response(null, { headers: corsHeaders });
@@ -18,19 +28,45 @@ serve(async (req) => {
   );
 
   try {
-    const authHeader = req.headers.get("Authorization")!;
-    const token = authHeader.replace("Bearer ", "");
-    const { data } = await supabaseClient.auth.getUser(token);
-    const user = data.user;
-    
-    if (!user?.email) {
-      throw new Error("User not authenticated or email not available");
+    logStep("Function started");
+
+    const authHeader = req.headers.get("Authorization");
+    if (!authHeader) {
+      logStep("Missing Authorization header");
+      return new Response(JSON.stringify({ error: "Missing Authorization header" }), {
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+        status: 401,
+      });
     }
 
-    const { priceId, planId } = await req.json();
+    const token = authHeader.replace("Bearer ", "");
+    logStep("Fetching user with token");
+    const { data, error: userError } = await supabaseClient.auth.getUser(token);
+    if (userError) {
+      logStep("Auth getUser error", { message: userError.message });
+      return new Response(JSON.stringify({ error: "Authentication failed" }), {
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+        status: 401,
+      });
+    }
+    const user = data.user;
+    if (!user?.email) {
+      logStep("User missing email", { userId: user?.id });
+      return new Response(JSON.stringify({ error: "User not authenticated or email not available" }), {
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+        status: 401,
+      });
+    }
+
+    logStep("User authenticated", { userId: user.id, email: user.email });
     
+    const { priceId, planId } = await req.json().catch(() => ({}) as any);
     if (!priceId) {
-      throw new Error("Price ID is required");
+      logStep("Missing priceId in body");
+      return new Response(JSON.stringify({ error: "Price ID is required" }), {
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+        status: 400,
+      });
     }
 
     const stripe = new Stripe(Deno.env.get("STRIPE_SECRET_KEY") || "", {
