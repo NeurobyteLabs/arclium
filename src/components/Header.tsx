@@ -52,10 +52,10 @@ export const Header = () => {
         {/* Auth Buttons */}
         <div className="flex items-center space-x-4">
           <Button asChild variant="ghost" className="text-foreground">
-            <Link to="/auth?returnTo=%2Fcheckout">Sign In</Link>
+            <Link to="/auth?mode=signin&returnTo=%2Fdashboard">Sign In</Link>
           </Button>
           <Button asChild className="bg-primary text-primary-foreground">
-            <Link to="/auth?returnTo=%2Fcheckout">Sign Up</Link>
+            <Link to="/auth?mode=signup&returnTo=%2Fcheckout">Sign Up</Link>
           </Button>
         </div>
 

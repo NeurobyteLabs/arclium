@@ -125,7 +125,7 @@ const Landing = () => {
                 size="lg"
                 className="px-8 py-6 text-lg shadow-lg transition-all hover:shadow-xl"
               >
-                <Link to="/auth?returnTo=/checkout">
+                <Link to="/auth?mode=signup&returnTo=%2Fcheckout">
                   Get Started <ArrowRight className="ml-2 h-5 w-5" />
                 </Link>
               </Button>
@@ -380,7 +380,7 @@ const Landing = () => {
                   </li>
                 </ul>
                 <Button asChild className="mt-6 w-full">
-                  <Link to="/auth?plan=starter&skipSelection=true&returnTo=%2Fcheckout%3Fplan%3Dstarter%26skipSelection%3Dtrue">Get Started</Link>
+                  <Link to="/auth?mode=signup&plan=starter&skipSelection=true&returnTo=%2Fcheckout%3Fplan%3Dstarter%26skipSelection%3Dtrue">Get Started</Link>
                 </Button>
               </CardContent>
             </Card>
@@ -433,7 +433,7 @@ const Landing = () => {
                   </li>
                 </ul>
                 <Button asChild className="mt-6 w-full">
-                  <Link to="/auth?plan=professional&skipSelection=true&returnTo=%2Fcheckout%3Fplan%3Dprofessional%26skipSelection%3Dtrue">Start My AI-Powered Launch</Link>
+                  <Link to="/auth?mode=signup&plan=professional&skipSelection=true&returnTo=%2Fcheckout%3Fplan%3Dprofessional%26skipSelection%3Dtrue">Start My AI-Powered Launch</Link>
                 </Button>
               </CardContent>
             </Card>

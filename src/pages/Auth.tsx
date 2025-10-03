@@ -16,7 +16,10 @@ const Auth = () => {
   const [loading, setLoading] = useState(false);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [activeTab, setActiveTab] = useState<"signin" | "signup">("signup");
+  const [activeTab, setActiveTab] = useState<"signin" | "signup">(() => {
+    const mode = searchParams.get("mode");
+    return mode === "signin" ? "signin" : "signup";
+  });
 
   const plan = searchParams.get("plan") || "professional";
   const skipSelection = searchParams.get("skipSelection") === "true";
@@ -42,6 +45,14 @@ const Auth = () => {
     return () => subscription.unsubscribe();
   }, [navigate, returnTo]);
 
+  // Sync active tab from ?mode=signin|signup
+  useEffect(() => {
+    const mode = searchParams.get("mode");
+    if (mode === "signin" || mode === "signup") {
+      setActiveTab(mode);
+    }
+  }, [searchParams]);
+
   const handleSignUp = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
@@ -59,12 +70,16 @@ const Auth = () => {
 
       toast({
         title: "Account created!",
-        description: "Redirecting you to checkout...",
+        description: data.session
+          ? "Redirecting you to checkout..."
+          : "Please check your email to verify your account. You'll be redirected after verification.",
       });
 
-      // Explicitly navigate after successful signup
+      // Navigate only if session exists; otherwise wait for email verification
       if (data.session) {
         navigate(returnTo);
+      } else {
+        setLoading(false);
       }
     } catch (error: any) {
       toast({
