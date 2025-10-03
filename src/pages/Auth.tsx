@@ -24,6 +24,8 @@ export default function Auth() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
+  const [resendLoading, setResendLoading] = useState(false);
+  const [showResendButton, setShowResendButton] = useState(false);
 
   useEffect(() => {
     document.title = mode === "signup" ? "Create your account" : "Sign in";
@@ -76,21 +78,88 @@ export default function Auth() {
         toast({ title: "Invalid input", description: "Enter a valid email and password." });
         return;
       }
+      
       const redirectUrl = `${window.location.origin}/auth?verified=1${plan ? `&plan=${plan}` : ""}`;
-      const { error } = await supabase.auth.signUp({
+      
+      // Sign up the user
+      const { data, error } = await supabase.auth.signUp({
         email,
         password,
         options: { emailRedirectTo: redirectUrl },
       });
       if (error) throw error;
+      
+      // After successful signup, generate OTP for email verification
+      if (data.user && !data.user.email_confirmed_at) {
+        const { error: otpError } = await supabase.auth.signInWithOtp({
+          email,
+          options: {
+            emailRedirectTo: redirectUrl,
+            shouldCreateUser: false,
+          }
+        });
+        
+        if (!otpError) {
+          // Now send the custom email via our edge function
+          await supabase.functions.invoke("send-verification-email", {
+            body: { 
+              email, 
+              verificationLink: redirectUrl 
+            },
+          });
+        }
+      }
+      
+      setShowResendButton(true);
       toast({
         title: "Verify your email",
-        description: "We've sent you a verification link. After verifying, you'll continue to checkout.",
+        description: "We've sent you a verification link. Check your email to continue.",
       });
     } catch (err: any) {
       toast({ title: "Sign up failed", description: err.message, variant: "destructive" });
     } finally {
       setLoading(false);
+    }
+  };
+
+  const handleResendVerification = async () => {
+    try {
+      setResendLoading(true);
+      const emailParsed = emailSchema.safeParse(email);
+      if (!emailParsed.success) {
+        toast({ title: "Invalid email", description: "Please enter a valid email address." });
+        return;
+      }
+      
+      const redirectUrl = `${window.location.origin}/auth?verified=1${plan ? `&plan=${plan}` : ""}`;
+      
+      // Request new OTP
+      const { error: otpError } = await supabase.auth.signInWithOtp({
+        email,
+        options: {
+          emailRedirectTo: redirectUrl,
+          shouldCreateUser: false,
+        }
+      });
+      
+      if (otpError) throw otpError;
+      
+      // Send custom email
+      await supabase.functions.invoke("send-verification-email", {
+        body: { 
+          email, 
+          verificationLink: redirectUrl 
+        },
+      });
+      
+      toast({
+        title: "Email sent",
+        description: "Verification email has been resent. Check your inbox.",
+      });
+    } catch (err: any) {
+      toast({ title: "Failed to resend", description: err.message, variant: "destructive" });
+    } finally {
+      setResendLoading(false);
     }
   };
 
@@ -123,6 +192,16 @@ export default function Auth() {
                 <Input type="email" placeholder="Email" value={email} onChange={(e) => setEmail(e.target.value)} />
                 <Input type="password" placeholder="Password" value={password} onChange={(e) => setPassword(e.target.value)} />
                 <Button className="w-full" onClick={handleSignUp} disabled={loading}>{loading ? "Creating account..." : "Create Account"}</Button>
+                {showResendButton && (
+                  <Button 
+                    variant="outline" 
+                    className="w-full" 
+                    onClick={handleResendVerification} 
+                    disabled={resendLoading}
+                  >
+                    {resendLoading ? "Sending..." : "Resend Verification Email"}
+                  </Button>
+                )}
                 {plan && (
                   <p className="text-center text-xs text-muted-foreground">Selected plan: <span className="font-medium">{plan}</span>. You'll choose or confirm during checkout.</p>
                 )}
