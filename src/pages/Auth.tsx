@@ -100,6 +100,12 @@ export default function Auth() {
   };
 
 
+  const handleTabChange = (value: string) => {
+    const newParams = new URLSearchParams(params);
+    newParams.set("mode", value);
+    navigate(`/auth?${newParams.toString()}`, { replace: true });
+  };
+
   return (
     <div className="container mx-auto max-w-md py-10">
       <Card className="border-border/50 bg-card">
@@ -107,7 +113,7 @@ export default function Auth() {
           <CardTitle className="text-center">{activeTab === "signup" ? "Create account" : "Sign in"}</CardTitle>
         </CardHeader>
         <CardContent>
-          <Tabs value={activeTab} className="w-full">
+          <Tabs value={activeTab} onValueChange={handleTabChange} className="w-full">
             <TabsList className="grid w-full grid-cols-2">
               <TabsTrigger value="signin">Sign In</TabsTrigger>
               <TabsTrigger value="signup">Sign Up</TabsTrigger>
