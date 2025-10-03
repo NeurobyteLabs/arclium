@@ -9,7 +9,7 @@ import Dashboard from "@/components/Dashboard";
 import Landing from "@/pages/Landing";
 import Auth from "@/pages/Auth";
 import Checkout from "@/pages/Checkout";
-import Welcome from "@/pages/Welcome";
+import Onboarding from "@/pages/Onboarding";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -28,7 +28,7 @@ const App = () => (
               <Route path="/dashboard" element={<Dashboard />} />
               <Route path="/auth" element={<Auth />} />
               <Route path="/checkout" element={<Checkout />} />
-              <Route path="/welcome" element={<Welcome />} />
+              <Route path="/welcome" element={<Onboarding />} />
               {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
               <Route path="*" element={<NotFound />} />
             </Routes>
