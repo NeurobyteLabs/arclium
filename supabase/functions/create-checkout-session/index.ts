@@ -91,6 +91,21 @@ serve(async (req) => {
       customerId = customer.id;
     }
 
+    // Determine origin for redirect URLs with a safe fallback
+    const originFromHeader = req.headers.get("origin");
+    const originFromReferrer = (() => {
+      const ref = req.headers.get("referer");
+      try { return ref ? new URL(ref).origin : ""; } catch { return ""; }
+    })();
+    const origin = originFromHeader || originFromReferrer;
+    if (!origin) {
+      logStep("Missing origin and referer headers");
+      return new Response(JSON.stringify({ error: "Unable to determine origin for redirects" }), {
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+        status: 400,
+      });
+    }
+
     // Create checkout session with metadata
     const session = await stripe.checkout.sessions.create({
       customer: customerId,
@@ -101,8 +116,8 @@ serve(async (req) => {
         },
       ],
       mode: "subscription",
-      success_url: `${req.headers.get("origin")}/welcome`,
-      cancel_url: `${req.headers.get("origin")}/checkout?plan=${planId}`,
+      success_url: `${origin}/welcome`,
+      cancel_url: `${origin}/checkout?plan=${planId}`,
       metadata: {
         supabase_user_id: userId,
         user_email: userEmail,
