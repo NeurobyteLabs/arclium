@@ -66,43 +66,54 @@ const Checkout = () => {
     
     if (planParam && PLANS[planParam]) {
       setSelectedPlan(planParam);
-      
-      // If coming from pricing cards and user is authenticated, go directly to checkout
-      if (skipSelection) {
-        setLoading(true);
-        supabase.auth.getSession().then(async ({ data: { session } }) => {
-          if (session) {
-            try {
-              const { data, error } = await supabase.functions.invoke("create-checkout-session", {
-                body: {
-                  priceId: PLANS[planParam].priceId,
-                  planId: PLANS[planParam].id,
-                },
-              });
-
-              if (error) throw error;
-
-              if (data?.url) {
-                window.location.href = data.url;
-              } else {
-                throw new Error("No checkout URL returned");
-              }
-            } catch (error: any) {
-              console.error("Checkout error:", error);
-              toast({
-                title: "Checkout Error",
-                description: error.message || "Failed to create checkout session",
-                variant: "destructive",
-              });
-              setLoading(false);
-            }
-          } else {
-            setLoading(false);
-          }
-        });
-      }
     }
-  }, [searchParams, toast]);
+
+    // Check authentication and handle auto-checkout flow
+    const checkAuthAndProceed = async () => {
+      const { data: { session } } = await supabase.auth.getSession();
+      
+      // If not authenticated, redirect to auth
+      if (!session) {
+        if (skipSelection) {
+          navigate(`/auth?plan=${planParam || selectedPlan}&skipSelection=true&returnTo=/checkout`);
+        }
+        return;
+      }
+
+      // If authenticated and skipSelection is true, auto-redirect to Stripe
+      if (skipSelection && planParam && PLANS[planParam]) {
+        setLoading(true);
+        try {
+          const { data, error } = await supabase.functions.invoke("create-checkout-session", {
+            body: {
+              priceId: PLANS[planParam].priceId,
+              planId: PLANS[planParam].id,
+            },
+          });
+
+          if (error) throw error;
+
+          if (data?.url) {
+            window.location.href = data.url;
+          } else {
+            throw new Error("No checkout URL returned");
+          }
+        } catch (error: any) {
+          console.error("Checkout error:", error);
+          toast({
+            title: "Checkout Error",
+            description: error.message || "Failed to create checkout session",
+            variant: "destructive",
+          });
+          setLoading(false);
+        }
+      }
+    };
+
+    if (skipSelection) {
+      checkAuthAndProceed();
+    }
+  }, [searchParams, navigate, selectedPlan, toast]);
 
   const handleCheckout = async () => {
     setLoading(true);

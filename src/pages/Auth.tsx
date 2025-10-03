@@ -51,7 +51,7 @@ const Auth = () => {
         email,
         password,
         options: {
-          emailRedirectTo: `${window.location.origin}/checkout?plan=${plan}`,
+          emailRedirectTo: `${window.location.origin}${returnTo}`,
         },
       });
 
