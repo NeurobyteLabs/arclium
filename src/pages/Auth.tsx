@@ -44,18 +44,24 @@ export default function Auth() {
         const pendingPlan = sessionStorage.getItem('pendingPlan');
         sessionStorage.removeItem('pendingPlan');
         
-        // Check if user just signed up (new user) or signed in (existing user)
-        const isNewUser = event === 'SIGNED_IN' && session.user.created_at === session.user.last_sign_in_at;
+        // Check if user has completed onboarding by querying profiles table
+        const { data: profile } = await supabase
+          .from('profiles')
+          .select('onboarding_completed')
+          .eq('id', session.user.id)
+          .single();
         
-        if (isNewUser) {
-          // New user: go through onboarding, then checkout if plan exists
+        const needsOnboarding = !profile?.onboarding_completed;
+        
+        if (needsOnboarding) {
+          // New user or hasn't completed onboarding: go through onboarding
           if (pendingPlan) {
             navigate(`/welcome?plan=${pendingPlan}`, { replace: true });
           } else {
             navigate('/welcome', { replace: true });
           }
         } else {
-          // Existing user: go directly to checkout or dashboard
+          // Existing user with completed onboarding
           if (pendingPlan) {
             navigate(`/checkout?plan=${pendingPlan}`, { replace: true });
           } else {

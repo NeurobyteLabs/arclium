@@ -125,7 +125,7 @@ const Landing = () => {
               size="lg"
               className="px-8 py-6 text-lg shadow-lg transition-all hover:shadow-xl"
             >
-              <Link to="/auth?mode=signup">
+              <Link to="/checkout">
                 Get Started <ArrowRight className="ml-2 h-5 w-5" />
               </Link>
             </Button>
