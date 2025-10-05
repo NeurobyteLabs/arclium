@@ -53,7 +53,7 @@ const handler = async (req: Request): Promise<Response> => {
               </div>
               <p style="font-size: 14px; color: #666; margin-top: 30px;">If you didn't create an account, you can safely ignore this email.</p>
               <hr style="border: none; border-top: 1px solid #eee; margin: 30px 0;">
-              <p style="font-size: 12px; color: #999; text-align: center;">SynopBoost - AI-Powered Synopsis Generation</p>
+              <p style="font-size: 12px; color: #999; text-align: center;">Arclium - ARC Management & AI Automation</p>
             </div>
           </body>
         </html>
