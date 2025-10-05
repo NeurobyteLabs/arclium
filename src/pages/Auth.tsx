@@ -32,52 +32,33 @@ export default function Auth() {
 
   // Handle OAuth redirect and email verification
   useEffect(() => {
-    const { data: listener } = supabase.auth.onAuthStateChange(async (event, session) => {
-      // Handle email verification redirect
+    const { data: listener } = supabase.auth.onAuthStateChange(async (_event, session) => {
+      // Handle email verification redirect (email/password flow)
       if (verified && session?.user) {
         navigate(returnTo, { replace: true });
         return;
       }
-      
-      // Handle Google OAuth redirect
+
+      // Handle Google OAuth redirect: always go to checkout flow first
       if (params.get('provider') === 'google' && session?.user) {
         const pendingPlan = sessionStorage.getItem('pendingPlan');
         sessionStorage.removeItem('pendingPlan');
-        
-        // Check if user has completed onboarding by querying profiles table
-        const { data: profile } = await supabase
-          .from('profiles')
-          .select('onboarding_completed')
-          .eq('id', session.user.id)
-          .single();
-        
-        const needsOnboarding = !profile?.onboarding_completed;
-        
-        if (needsOnboarding) {
-          // New user or hasn't completed onboarding: go through onboarding
-          if (pendingPlan) {
-            navigate(`/welcome?plan=${pendingPlan}`, { replace: true });
-          } else {
-            navigate('/welcome', { replace: true });
-          }
+
+        if (pendingPlan) {
+          navigate(`/checkout?plan=${pendingPlan}`, { replace: true });
         } else {
-          // Existing user with completed onboarding
-          if (pendingPlan) {
-            navigate(`/checkout?plan=${pendingPlan}`, { replace: true });
-          } else {
-            navigate('/dashboard', { replace: true });
-          }
+          navigate('/checkout', { replace: true });
         }
       }
     });
-    
+
     // Also check immediately in case session already exists
     supabase.auth.getSession().then(({ data }) => {
       if (verified && data.session?.user) {
         navigate(returnTo, { replace: true });
       }
     });
-    
+
     return () => listener.subscription.unsubscribe();
   }, [navigate, returnTo, verified, params]);
 
