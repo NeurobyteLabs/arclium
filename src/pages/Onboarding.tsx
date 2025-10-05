@@ -136,7 +136,14 @@ export default function Onboarding() {
   };
 
   const handleComplete = () => {
-    navigate("/dashboard");
+    const params = new URLSearchParams(window.location.search);
+    const plan = params.get('plan');
+    
+    if (plan) {
+      navigate(`/checkout?plan=${plan}`);
+    } else {
+      navigate("/dashboard");
+    }
   };
 
   if (step === 1) {

@@ -30,21 +30,50 @@ export default function Auth() {
     document.title = mode === "signup" ? "Create your account" : "Sign in";
   }, [mode]);
 
-  // If redirected back after email verification, wait for session then continue to plan selection / checkout
+  // Handle OAuth redirect and email verification
   useEffect(() => {
-    const { data: listener } = supabase.auth.onAuthStateChange((_event, session) => {
+    const { data: listener } = supabase.auth.onAuthStateChange(async (event, session) => {
+      // Handle email verification redirect
       if (verified && session?.user) {
         navigate(returnTo, { replace: true });
+        return;
+      }
+      
+      // Handle Google OAuth redirect
+      if (params.get('provider') === 'google' && session?.user) {
+        const pendingPlan = sessionStorage.getItem('pendingPlan');
+        sessionStorage.removeItem('pendingPlan');
+        
+        // Check if user just signed up (new user) or signed in (existing user)
+        const isNewUser = event === 'SIGNED_IN' && session.user.created_at === session.user.last_sign_in_at;
+        
+        if (isNewUser) {
+          // New user: go through onboarding, then checkout if plan exists
+          if (pendingPlan) {
+            navigate(`/welcome?plan=${pendingPlan}`, { replace: true });
+          } else {
+            navigate('/welcome', { replace: true });
+          }
+        } else {
+          // Existing user: go directly to checkout or dashboard
+          if (pendingPlan) {
+            navigate(`/checkout?plan=${pendingPlan}`, { replace: true });
+          } else {
+            navigate('/dashboard', { replace: true });
+          }
+        }
       }
     });
+    
     // Also check immediately in case session already exists
     supabase.auth.getSession().then(({ data }) => {
       if (verified && data.session?.user) {
         navigate(returnTo, { replace: true });
       }
     });
+    
     return () => listener.subscription.unsubscribe();
-  }, [navigate, returnTo, verified]);
+  }, [navigate, returnTo, verified, params]);
 
   const activeTab = useMemo(() => (mode === "signup" ? "signup" : "signin"), [mode]);
 
@@ -115,8 +144,12 @@ export default function Auth() {
   const handleGoogleSignIn = async () => {
     try {
       setLoading(true);
-      const returnToParam = plan ? `/checkout?plan=${plan}` : "/welcome";
-      const redirectUrl = `${window.location.origin}${returnToParam}`;
+      // Store plan in sessionStorage so we can access it after OAuth redirect
+      if (plan) {
+        sessionStorage.setItem('pendingPlan', plan);
+      }
+      
+      const redirectUrl = `${window.location.origin}/auth?provider=google`;
       
       const { error } = await supabase.auth.signInWithOAuth({
         provider: 'google',
