@@ -81,9 +81,9 @@ export default function Checkout() {
         <div className="flex flex-col items-center justify-center min-h-[400px] text-center">
           <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary mb-4"></div>
           <h2 className="text-2xl font-semibold mb-2">
-            {countdown > 0 ? `Redirecting to checkout in ${countdown}...` : "Redirecting to checkout..."}
+            {countdown > 0 ? `Redirecting to payment in ${countdown}...` : "Redirecting to payment..."}
           </h2>
-          <p className="text-muted-foreground mb-6">Please wait while we prepare your {plan} plan checkout.</p>
+          <p className="text-muted-foreground mb-6">Please wait while we prepare your {plan} plan payment.</p>
           {countdown > 0 && (
             <Button variant="outline" onClick={handleCancelRedirect} className="gap-2">
               <X className="h-4 w-4" />
@@ -98,8 +98,8 @@ export default function Checkout() {
   return (
     <div className="container mx-auto max-w-4xl py-10">
       <div className="mb-8 text-center">
-        <h1 className="text-3xl font-bold">Complete your subscription</h1>
-        <p className="text-muted-foreground">Select a plan to continue to secure checkout.</p>
+        <h1 className="text-3xl font-bold">Choose your plan</h1>
+        <p className="text-muted-foreground">Select a plan to continue to secure payment.</p>
       </div>
 
       <div className="grid gap-6 md:grid-cols-2">

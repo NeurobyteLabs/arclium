@@ -29,15 +29,14 @@ export function ProtectedRoute({ children }: ProtectedRouteProps) {
 
       setIsAuthenticated(true);
 
-      // Check for active subscription
-      const { data: subscriptions } = await supabase
-        .from('subscriptions')
-        .select('status')
-        .eq('user_id', session.user.id)
-        .eq('status', 'active')
-        .limit(1);
-
-      setHasSubscription(subscriptions && subscriptions.length > 0);
+      // Check for active subscription via backend function (Stripe)
+      const { data, error } = await supabase.functions.invoke('check-subscription');
+      if (error) {
+        console.error('check-subscription error:', error);
+        setHasSubscription(false);
+      } else {
+        setHasSubscription(Boolean(data?.subscribed));
+      }
     } catch (error) {
       console.error('Error checking access:', error);
       setHasSubscription(false);
