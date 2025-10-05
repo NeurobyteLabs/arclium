@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
-import { CheckCircle, X } from "lucide-react";
+import { CheckCircle, X, Loader2 } from "lucide-react";
 
 export default function Checkout() {
   const [params] = useSearchParams();
@@ -142,7 +142,16 @@ export default function Checkout() {
                 </span>
               </li>
             </ul>
-            <Button className="w-full" disabled={loading} onClick={() => startCheckout("starter")}>Continue with Starter</Button>
+            <Button className="w-full" disabled={loading} onClick={() => startCheckout("starter")}>
+              {loading ? (
+                <>
+                  <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                  Processing...
+                </>
+              ) : (
+                "Continue with Starter"
+              )}
+            </Button>
           </CardContent>
         </Card>
 
@@ -189,7 +198,16 @@ export default function Checkout() {
                 </span>
               </li>
             </ul>
-            <Button className="w-full" disabled={loading} onClick={() => startCheckout("professional")}>Continue with Professional</Button>
+            <Button className="w-full" disabled={loading} onClick={() => startCheckout("professional")}>
+              {loading ? (
+                <>
+                  <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                  Processing...
+                </>
+              ) : (
+                "Continue with Professional"
+              )}
+            </Button>
           </CardContent>
         </Card>
       </div>
