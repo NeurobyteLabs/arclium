@@ -25,6 +25,7 @@ export default function Auth() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
+  const [isRedirecting, setIsRedirecting] = useState(verified);
 
   useEffect(() => {
     document.title = mode === "signup" ? "Create your account" : "Sign in";
@@ -35,12 +36,14 @@ export default function Auth() {
     const { data: listener } = supabase.auth.onAuthStateChange(async (_event, session) => {
       // Handle email verification redirect (email/password flow)
       if (verified && session?.user) {
+        setIsRedirecting(true);
         navigate(returnTo, { replace: true });
         return;
       }
 
       // Handle Google OAuth redirect: always go to checkout flow first
       if (params.get('provider') === 'google' && session?.user) {
+        setIsRedirecting(true);
         const pendingPlan = sessionStorage.getItem('pendingPlan');
         sessionStorage.removeItem('pendingPlan');
 
@@ -53,11 +56,14 @@ export default function Auth() {
     });
 
     // Also check immediately in case session already exists
-    supabase.auth.getSession().then(({ data }) => {
-      if (verified && data.session?.user) {
-        navigate(returnTo, { replace: true });
-      }
-    });
+    if (verified) {
+      supabase.auth.getSession().then(({ data }) => {
+        if (data.session?.user) {
+          setIsRedirecting(true);
+          navigate(returnTo, { replace: true });
+        }
+      });
+    }
 
     return () => listener.subscription.unsubscribe();
   }, [navigate, returnTo, verified, params]);
@@ -175,6 +181,18 @@ export default function Auth() {
     newParams.set("mode", value);
     navigate(`/auth?${newParams.toString()}`, { replace: true });
   };
+
+  // Show loading state during redirect to prevent flash
+  if (isRedirecting) {
+    return (
+      <div className="container mx-auto max-w-md py-10 flex items-center justify-center min-h-[400px]">
+        <div className="flex flex-col items-center gap-4">
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary"></div>
+          <p className="text-muted-foreground">Redirecting to checkout...</p>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="container mx-auto max-w-md py-10">
