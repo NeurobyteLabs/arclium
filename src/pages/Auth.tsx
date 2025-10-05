@@ -7,6 +7,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { supabase } from "@/integrations/supabase/client";
 import { z } from "zod";
 import { useToast } from "@/hooks/use-toast";
+import { FcGoogle } from "react-icons/fc";
 
 const emailSchema = z.string().email();
 const passwordSchema = z.string().min(6, "Password must be at least 6 characters");
@@ -111,6 +112,26 @@ export default function Auth() {
     }
   };
 
+  const handleGoogleSignIn = async () => {
+    try {
+      setLoading(true);
+      const returnToParam = plan ? `/checkout?plan=${plan}` : "/welcome";
+      const redirectUrl = `${window.location.origin}${returnToParam}`;
+      
+      const { error } = await supabase.auth.signInWithOAuth({
+        provider: 'google',
+        options: {
+          redirectTo: redirectUrl,
+        }
+      });
+      
+      if (error) throw error;
+    } catch (err: any) {
+      toast({ title: "Google sign-in failed", description: err.message, variant: "destructive" });
+      setLoading(false);
+    }
+  };
+
 
   const handleTabChange = (value: string) => {
     const newParams = new URLSearchParams(params);
@@ -136,6 +157,26 @@ export default function Auth() {
                 <Input type="email" placeholder="Email" value={email} onChange={(e) => setEmail(e.target.value)} />
                 <Input type="password" placeholder="Password" value={password} onChange={(e) => setPassword(e.target.value)} />
                 <Button className="w-full" onClick={handleSignIn} disabled={loading}>{loading ? "Signing in..." : "Sign In"}</Button>
+                
+                <div className="relative">
+                  <div className="absolute inset-0 flex items-center">
+                    <span className="w-full border-t border-border" />
+                  </div>
+                  <div className="relative flex justify-center text-xs uppercase">
+                    <span className="bg-card px-2 text-muted-foreground">Or continue with</span>
+                  </div>
+                </div>
+
+                <Button
+                  variant="outline"
+                  className="w-full"
+                  onClick={handleGoogleSignIn}
+                  disabled={loading}
+                >
+                  <FcGoogle className="mr-2 h-5 w-5" />
+                  Google
+                </Button>
+                
                 <p className="text-center text-sm text-muted-foreground">
                   Don't have an account? <Link className="text-primary underline" to={plan ? `/auth?mode=signup&plan=${plan}` : "/auth?mode=signup"}>Sign up</Link>
                 </p>
@@ -147,6 +188,26 @@ export default function Auth() {
                 <Input type="email" placeholder="Email" value={email} onChange={(e) => setEmail(e.target.value)} />
                 <Input type="password" placeholder="Password" value={password} onChange={(e) => setPassword(e.target.value)} />
                 <Button className="w-full" onClick={handleSignUp} disabled={loading}>{loading ? "Creating account..." : "Create Account"}</Button>
+                
+                <div className="relative">
+                  <div className="absolute inset-0 flex items-center">
+                    <span className="w-full border-t border-border" />
+                  </div>
+                  <div className="relative flex justify-center text-xs uppercase">
+                    <span className="bg-card px-2 text-muted-foreground">Or continue with</span>
+                  </div>
+                </div>
+
+                <Button
+                  variant="outline"
+                  className="w-full"
+                  onClick={handleGoogleSignIn}
+                  disabled={loading}
+                >
+                  <FcGoogle className="mr-2 h-5 w-5" />
+                  Google
+                </Button>
+                
                 {plan && (
                   <p className="text-center text-xs text-muted-foreground">Selected plan: <span className="font-medium">{plan}</span>. You'll be redirected to checkout after verification.</p>
                 )}
