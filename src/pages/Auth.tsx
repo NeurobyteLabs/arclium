@@ -73,10 +73,27 @@ export default function Auth() {
         toast({ title: "Invalid credentials", description: "Check your email and password." });
         return;
       }
-      const { error } = await supabase.auth.signInWithPassword({ email, password });
+      const { error, data } = await supabase.auth.signInWithPassword({ email, password });
       if (error) throw error;
+
+      // Check if user has an active subscription
+      const { data: subscriptions } = await supabase
+        .from('subscriptions')
+        .select('status')
+        .eq('user_id', data.user.id)
+        .eq('status', 'active')
+        .limit(1);
+
+      const hasSubscription = subscriptions && subscriptions.length > 0;
+
       toast({ title: "Signed in", description: "Welcome back!" });
-      navigate("/welcome", { replace: true });
+      
+      // Redirect based on subscription status
+      if (hasSubscription) {
+        navigate("/dashboard", { replace: true });
+      } else {
+        navigate("/checkout", { replace: true });
+      }
     } catch (err: any) {
       toast({ title: "Sign in failed", description: err.message, variant: "destructive" });
     } finally {
