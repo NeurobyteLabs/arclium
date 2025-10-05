@@ -29,6 +29,9 @@ export const Header = () => {
 
         {/* Navigation Links */}
         <nav className="hidden items-center space-x-8 md:flex">
+          <a href="/" className="text-foreground/70 transition-colors hover:text-foreground">
+            Home
+          </a>
           <a
             href="#features"
             className="text-foreground/70 transition-colors hover:text-foreground"
