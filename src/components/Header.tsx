@@ -125,7 +125,7 @@ export const Header = () => {
                 Settings
               </DropdownMenuItem>
               <DropdownMenuItem className="cursor-pointer text-foreground hover:bg-secondary" asChild>
-                <Link to="/checkout">
+                <Link to="/subscription">
                   <CreditCard className="mr-2 h-4 w-4" />
                   Subscription
                 </Link>

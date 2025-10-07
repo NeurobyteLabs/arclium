@@ -10,6 +10,7 @@ import Dashboard from "@/components/Dashboard";
 import Landing from "@/pages/Landing";
 import Auth from "@/pages/Auth";
 import Checkout from "@/pages/Checkout";
+import Subscription from "@/pages/Subscription";
 import Onboarding from "@/pages/Onboarding";
 import NotFound from "./pages/NotFound";
 
@@ -29,6 +30,7 @@ const App = () => (
               <Route path="/dashboard" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
               <Route path="/auth" element={<Auth />} />
               <Route path="/checkout" element={<Checkout />} />
+              <Route path="/subscription" element={<ProtectedRoute><Subscription /></ProtectedRoute>} />
               <Route path="/welcome" element={<ProtectedRoute><Onboarding /></ProtectedRoute>} />
               {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
               <Route path="*" element={<NotFound />} />
