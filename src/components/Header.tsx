@@ -58,24 +58,26 @@ export const Header = () => {
           </div>
         </div>
 
-        {/* Navigation Links */}
-        <nav className="hidden items-center space-x-8 md:flex">
-          <a href="/" className="text-foreground/70 transition-colors hover:text-foreground">
-            Home
-          </a>
-          <a href="#features" className="text-foreground/70 transition-colors hover:text-foreground">
-            Features
-          </a>
-          <a href="#pricing" className="text-foreground/70 transition-colors hover:text-foreground">
-            Pricing
-          </a>
-          <a href="#resources" className="text-foreground/70 transition-colors hover:text-foreground">
-            Resources
-          </a>
-          <a href="#faq" className="text-foreground/70 transition-colors hover:text-foreground">
-            FAQ
-          </a>
-        </nav>
+        {/* Navigation Links - Show only when not authenticated */}
+        {!user && (
+          <nav className="hidden items-center space-x-8 md:flex">
+            <a href="/" className="text-foreground/70 transition-colors hover:text-foreground">
+              Home
+            </a>
+            <a href="#features" className="text-foreground/70 transition-colors hover:text-foreground">
+              Features
+            </a>
+            <a href="#pricing" className="text-foreground/70 transition-colors hover:text-foreground">
+              Pricing
+            </a>
+            <a href="#resources" className="text-foreground/70 transition-colors hover:text-foreground">
+              Resources
+            </a>
+            <a href="#faq" className="text-foreground/70 transition-colors hover:text-foreground">
+              FAQ
+            </a>
+          </nav>
+        )}
 
         {/* Auth Buttons - Show when not authenticated */}
         {!user && (
