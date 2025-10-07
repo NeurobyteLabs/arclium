@@ -29,6 +29,14 @@ export function ProtectedRoute({ children }: ProtectedRouteProps) {
 
       setIsAuthenticated(true);
 
+      // Skip subscription check in development mode
+      if (import.meta.env.DEV) {
+        console.log('[DEV MODE] Skipping subscription check');
+        setHasSubscription(true);
+        setLoading(false);
+        return;
+      }
+
       // Check for active subscription via backend function (Stripe)
       const { data, error } = await supabase.functions.invoke('check-subscription');
       if (error) {
