@@ -114,7 +114,7 @@ export const Header = () => {
                   Dashboard
                 </Link>
               </DropdownMenuItem>
-              <DropdownMenuItem className="cursor-pointer text-foreground hover:bg-secondary">
+              <DropdownMenuItem className="cursor-pointer text-foreground hover:bg-secondary" asChild>
                 <Link to="/settings">
                   <Settings className="mr-2 h-4 w-4" />
                   Settings
