@@ -23,7 +23,7 @@ const GENRES = [
   "Non-Fiction",
   "Biography/Memoir",
   "Self-Help",
-  "Other"
+  "Other",
 ];
 
 export default function Onboarding() {
@@ -52,14 +52,12 @@ export default function Onboarding() {
     { id: "amazon", label: "Amazon" },
     { id: "goodreads", label: "Goodreads" },
     { id: "bookbub", label: "BookBub" },
-    { id: "other", label: "Other Platforms" }
+    { id: "other", label: "Other Platforms" },
   ];
 
   const togglePlatform = (platformId: string) => {
-    setTargetPlatforms(prev =>
-      prev.includes(platformId)
-        ? prev.filter(p => p !== platformId)
-        : [...prev, platformId]
+    setTargetPlatforms((prev) =>
+      prev.includes(platformId) ? prev.filter((p) => p !== platformId) : [...prev, platformId],
     );
   };
 
@@ -68,7 +66,7 @@ export default function Onboarding() {
       toast({
         title: "Missing information",
         description: "Please fill in all required fields",
-        variant: "destructive"
+        variant: "destructive",
       });
       return;
     }
@@ -80,14 +78,16 @@ export default function Onboarding() {
       toast({
         title: "Missing information",
         description: "Please fill in all required fields",
-        variant: "destructive"
+        variant: "destructive",
       });
       return;
     }
 
     setLoading(true);
     try {
-      const { data: { user } } = await supabase.auth.getUser();
+      const {
+        data: { user },
+      } = await supabase.auth.getUser();
       if (!user) throw new Error("Not authenticated");
 
       // Update profile
@@ -97,30 +97,28 @@ export default function Onboarding() {
           author_name: authorName,
           pen_name: penName || null,
           primary_genre: primaryGenre,
-          onboarding_completed: true
+          onboarding_completed: true,
         })
         .eq("id", user.id);
 
       if (profileError) throw profileError;
 
       // Create first campaign
-      const { error: campaignError } = await supabase
-        .from("campaigns")
-        .insert({
-          user_id: user.id,
-          book_title: bookTitle,
-          book_genre: bookGenre,
-          release_date: releaseDate || null,
-          target_platforms: targetPlatforms,
-          arc_goal: arcGoal ? parseInt(arcGoal) : null,
-          status: 'active'
-        });
+      const { error: campaignError } = await supabase.from("campaigns").insert({
+        user_id: user.id,
+        book_title: bookTitle,
+        book_genre: bookGenre,
+        release_date: releaseDate || null,
+        target_platforms: targetPlatforms,
+        arc_goal: arcGoal ? parseInt(arcGoal) : null,
+        status: "active",
+      });
 
       if (campaignError) throw campaignError;
 
       toast({
         title: "Setup complete!",
-        description: "Your profile and first campaign have been created"
+        description: "Your profile and first campaign have been created",
       });
 
       setStep(3);
@@ -128,7 +126,7 @@ export default function Onboarding() {
       toast({
         title: "Error saving data",
         description: error.message,
-        variant: "destructive"
+        variant: "destructive",
       });
     } finally {
       setLoading(false);
@@ -137,8 +135,8 @@ export default function Onboarding() {
 
   const handleComplete = () => {
     const params = new URLSearchParams(window.location.search);
-    const plan = params.get('plan');
-    
+    const plan = params.get("plan");
+
     if (plan) {
       navigate(`/checkout?plan=${plan}`);
     } else {
@@ -153,10 +151,8 @@ export default function Onboarding() {
           <div className="flex items-center justify-center mb-4">
             <Sparkles className="h-12 w-12 text-primary" />
           </div>
-          <h1 className="text-4xl font-bold mb-2">Welcome to SynopBoost! 🎉</h1>
-          <p className="text-lg text-muted-foreground">
-            Let's set up your author profile to get you started
-          </p>
+          <h1 className="text-4xl font-bold mb-2">Welcome to Arclium! 🎉</h1>
+          <p className="text-lg text-muted-foreground">Let's set up your author profile to get you started</p>
         </div>
 
         <Card>
@@ -165,9 +161,7 @@ export default function Onboarding() {
               <User className="h-5 w-5 text-primary" />
               <CardTitle>Author Profile</CardTitle>
             </div>
-            <CardDescription>
-              Tell us a bit about yourself so we can personalize your experience
-            </CardDescription>
+            <CardDescription>Tell us a bit about yourself so we can personalize your experience</CardDescription>
           </CardHeader>
           <CardContent className="space-y-6">
             <div className="space-y-2">
@@ -180,9 +174,7 @@ export default function Onboarding() {
                 value={authorName}
                 onChange={(e) => setAuthorName(e.target.value)}
               />
-              <p className="text-sm text-muted-foreground">
-                This is the name associated with your account
-              </p>
+              <p className="text-sm text-muted-foreground">This is the name associated with your account</p>
             </div>
 
             <div className="space-y-2">
@@ -213,11 +205,7 @@ export default function Onboarding() {
               </Select>
             </div>
 
-            <Button
-              className="w-full gap-2"
-              onClick={handleProfileSubmit}
-              disabled={loading}
-            >
+            <Button className="w-full gap-2" onClick={handleProfileSubmit} disabled={loading}>
               Continue
               <ChevronRight className="h-4 w-4" />
             </Button>
@@ -236,9 +224,7 @@ export default function Onboarding() {
             <BookOpen className="h-12 w-12 text-primary" />
           </div>
           <h1 className="text-4xl font-bold mb-2">Your First Campaign</h1>
-          <p className="text-lg text-muted-foreground">
-            Tell us about the book you want to promote
-          </p>
+          <p className="text-lg text-muted-foreground">Tell us about the book you want to promote</p>
         </div>
 
         <Card>
@@ -247,9 +233,7 @@ export default function Onboarding() {
               <Target className="h-5 w-5 text-primary" />
               <CardTitle>Campaign Details</CardTitle>
             </div>
-            <CardDescription>
-              This information will help us track your campaign performance
-            </CardDescription>
+            <CardDescription>This information will help us track your campaign performance</CardDescription>
           </CardHeader>
           <CardContent className="space-y-6">
             <div className="space-y-2">
@@ -296,9 +280,7 @@ export default function Onboarding() {
               <Label>
                 Target Review Platforms <span className="text-destructive">*</span>
               </Label>
-              <p className="text-sm text-muted-foreground">
-                Where do you want to collect reviews?
-              </p>
+              <p className="text-sm text-muted-foreground">Where do you want to collect reviews?</p>
               <div className="space-y-3">
                 {platforms.map((platform) => (
                   <div key={platform.id} className="flex items-center space-x-2">
@@ -327,25 +309,14 @@ export default function Onboarding() {
                 value={arcGoal}
                 onChange={(e) => setArcGoal(e.target.value)}
               />
-              <p className="text-sm text-muted-foreground">
-                How many ARCs do you plan to distribute?
-              </p>
+              <p className="text-sm text-muted-foreground">How many ARCs do you plan to distribute?</p>
             </div>
 
             <div className="flex gap-3">
-              <Button
-                variant="outline"
-                className="w-full"
-                onClick={() => setStep(1)}
-                disabled={loading}
-              >
+              <Button variant="outline" className="w-full" onClick={() => setStep(1)} disabled={loading}>
                 Back
               </Button>
-              <Button
-                className="w-full gap-2"
-                onClick={handleCampaignSubmit}
-                disabled={loading}
-              >
+              <Button className="w-full gap-2" onClick={handleCampaignSubmit} disabled={loading}>
                 Complete Setup
                 <ChevronRight className="h-4 w-4" />
               </Button>
@@ -395,9 +366,7 @@ export default function Onboarding() {
               </div>
               <div>
                 <h3 className="font-medium">Find Perfect Reviewers</h3>
-                <p className="text-sm text-muted-foreground">
-                  Use AI-powered matching to connect with ideal readers
-                </p>
+                <p className="text-sm text-muted-foreground">Use AI-powered matching to connect with ideal readers</p>
               </div>
             </div>
             <div className="flex items-start gap-3">
@@ -406,9 +375,7 @@ export default function Onboarding() {
               </div>
               <div>
                 <h3 className="font-medium">Track Your Success</h3>
-                <p className="text-sm text-muted-foreground">
-                  Monitor review submissions and engagement in real-time
-                </p>
+                <p className="text-sm text-muted-foreground">Monitor review submissions and engagement in real-time</p>
               </div>
             </div>
           </CardContent>
