@@ -25,9 +25,7 @@ export const Header = () => {
     });
 
     // Listen for auth changes
-    const {
-      data: { subscription },
-    } = supabase.auth.onAuthStateChange((_event, session) => {
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
       setUser(session?.user ?? null);
     });
 
@@ -63,13 +61,19 @@ export const Header = () => {
           <a href="/" className="text-foreground/70 transition-colors hover:text-foreground">
             Home
           </a>
-          <a href="#features" className="text-foreground/70 transition-colors hover:text-foreground">
+          <a
+            href="#features"
+            className="text-foreground/70 transition-colors hover:text-foreground"
+          >
             Features
           </a>
           <a href="#pricing" className="text-foreground/70 transition-colors hover:text-foreground">
             Pricing
           </a>
-          <a href="#resources" className="text-foreground/70 transition-colors hover:text-foreground">
+          <a
+            href="#resources"
+            className="text-foreground/70 transition-colors hover:text-foreground"
+          >
             Resources
           </a>
           <a href="#faq" className="text-foreground/70 transition-colors hover:text-foreground">
@@ -104,7 +108,9 @@ export const Header = () => {
               <div className="flex items-center justify-start gap-2 p-2">
                 <div className="flex flex-col space-y-1 leading-none">
                   <p className="font-medium text-foreground">User</p>
-                  <p className="w-[200px] truncate text-sm text-muted-foreground">{user.email}</p>
+                  <p className="w-[200px] truncate text-sm text-muted-foreground">
+                    {user.email}
+                  </p>
                 </div>
               </div>
               <DropdownMenuSeparator className="bg-border" />
@@ -115,8 +121,10 @@ export const Header = () => {
                 </Link>
               </DropdownMenuItem>
               <DropdownMenuItem className="cursor-pointer text-foreground hover:bg-secondary">
-                <Settings className="mr-2 h-4 w-4" />
-                Settings
+                <Link to="/settings"
+                  <Settings className="mr-2 h-4 w-4" />
+                  Settings
+                </Link>
               </DropdownMenuItem>
               <DropdownMenuItem className="cursor-pointer text-foreground hover:bg-secondary" asChild>
                 <Link to="/checkout">
@@ -125,10 +133,7 @@ export const Header = () => {
                 </Link>
               </DropdownMenuItem>
               <DropdownMenuSeparator className="bg-border" />
-              <DropdownMenuItem
-                className="cursor-pointer text-destructive hover:bg-destructive/10"
-                onClick={handleSignOut}
-              >
+              <DropdownMenuItem className="cursor-pointer text-destructive hover:bg-destructive/10" onClick={handleSignOut}>
                 <LogOut className="mr-2 h-4 w-4" />
                 Log out
               </DropdownMenuItem>
