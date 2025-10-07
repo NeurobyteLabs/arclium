@@ -82,6 +82,15 @@ export default function Auth() {
       const { error, data } = await supabase.auth.signInWithPassword({ email, password });
       if (error) throw error;
 
+      toast({ title: "Signed in", description: "Welcome back!" });
+
+      // In dev mode, skip subscription check and go directly to dashboard
+      if (import.meta.env.DEV) {
+        console.log('[DEV MODE] Skipping subscription check on sign-in');
+        navigate("/dashboard", { replace: true });
+        return;
+      }
+
       // Check if user has an active subscription
       const { data: subscriptions } = await supabase
         .from('subscriptions')
@@ -91,8 +100,6 @@ export default function Auth() {
         .limit(1);
 
       const hasSubscription = subscriptions && subscriptions.length > 0;
-
-      toast({ title: "Signed in", description: "Welcome back!" });
       
       // Redirect based on subscription status
       if (hasSubscription) {
