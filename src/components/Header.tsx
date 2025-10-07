@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { User, Settings, CreditCard, LogOut, ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
@@ -10,8 +10,37 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import scribeLogo from "@/assets/synopboost-logo.png";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import { supabase } from "@/integrations/supabase/client";
+import type { User as SupabaseUser } from "@supabase/supabase-js";
+
 export const Header = () => {
+  const [user, setUser] = useState<SupabaseUser | null>(null);
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    // Check current session
+    supabase.auth.getSession().then(({ data: { session } }) => {
+      setUser(session?.user ?? null);
+    });
+
+    // Listen for auth changes
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
+      setUser(session?.user ?? null);
+    });
+
+    return () => subscription.unsubscribe();
+  }, []);
+
+  const handleSignOut = async () => {
+    await supabase.auth.signOut();
+    navigate("/");
+  };
+
+  const getUserInitials = () => {
+    if (!user?.email) return "U";
+    return user.email.substring(0, 2).toUpperCase();
+  };
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border/50 bg-background/95 backdrop-blur transition-all duration-500 supports-[backdrop-filter]:bg-background/60">
       <div className="container flex h-16 items-center justify-between px-6">
@@ -52,57 +81,63 @@ export const Header = () => {
           </a>
         </nav>
 
-        {/* Auth Buttons */}
-        <div className="flex items-center space-x-4">
-          <Button variant="ghost" asChild className="text-foreground">
-            <Link to="/auth?mode=signin">Sign In</Link>
-          </Button>
-          <Button asChild className="bg-primary text-primary-foreground">
-            <Link to="/auth?mode=signup">Sign Up</Link>
-          </Button>
-        </div>
+        {/* Auth Buttons - Show when not authenticated */}
+        {!user && (
+          <div className="flex items-center space-x-4">
+            <Button variant="ghost" asChild className="text-foreground">
+              <Link to="/auth?mode=signin">Sign In</Link>
+            </Button>
+            <Button asChild className="bg-primary text-primary-foreground">
+              <Link to="/auth?mode=signup">Sign Up</Link>
+            </Button>
+          </div>
+        )}
 
-        {/* Profile Dropdown - Hidden until authentication is implemented */}
-        <div className="hidden">
+        {/* Profile Dropdown - Show when authenticated */}
+        {user && (
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <Button variant="ghost" className="relative h-10 w-10 rounded-full">
                 <Avatar className="h-10 w-10 border-2 border-primary/20">
                   <AvatarImage src="/placeholder-avatar.jpg" alt="User" />
-                  <AvatarFallback className="bg-secondary text-foreground">AU</AvatarFallback>
+                  <AvatarFallback className="bg-secondary text-foreground">{getUserInitials()}</AvatarFallback>
                 </Avatar>
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent className="w-56 border-border bg-popover" align="end" forceMount>
               <div className="flex items-center justify-start gap-2 p-2">
                 <div className="flex flex-col space-y-1 leading-none">
-                  <p className="font-medium text-foreground">Author User</p>
+                  <p className="font-medium text-foreground">User</p>
                   <p className="w-[200px] truncate text-sm text-muted-foreground">
-                    author@example.com
+                    {user.email}
                   </p>
                 </div>
               </div>
               <DropdownMenuSeparator className="bg-border" />
-              <DropdownMenuItem className="cursor-pointer text-foreground hover:bg-secondary">
-                <User className="mr-2 h-4 w-4" />
-                Profile
+              <DropdownMenuItem className="cursor-pointer text-foreground hover:bg-secondary" asChild>
+                <Link to="/dashboard">
+                  <User className="mr-2 h-4 w-4" />
+                  Dashboard
+                </Link>
               </DropdownMenuItem>
               <DropdownMenuItem className="cursor-pointer text-foreground hover:bg-secondary">
                 <Settings className="mr-2 h-4 w-4" />
                 Settings
               </DropdownMenuItem>
-              <DropdownMenuItem className="cursor-pointer text-foreground hover:bg-secondary">
-                <CreditCard className="mr-2 h-4 w-4" />
-                Subscription
+              <DropdownMenuItem className="cursor-pointer text-foreground hover:bg-secondary" asChild>
+                <Link to="/checkout">
+                  <CreditCard className="mr-2 h-4 w-4" />
+                  Subscription
+                </Link>
               </DropdownMenuItem>
               <DropdownMenuSeparator className="bg-border" />
-              <DropdownMenuItem className="cursor-pointer text-destructive hover:bg-destructive/10">
+              <DropdownMenuItem className="cursor-pointer text-destructive hover:bg-destructive/10" onClick={handleSignOut}>
                 <LogOut className="mr-2 h-4 w-4" />
                 Log out
               </DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
-        </div>
+        )}
       </div>
     </header>
   );
