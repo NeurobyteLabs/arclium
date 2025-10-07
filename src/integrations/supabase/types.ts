@@ -76,6 +76,39 @@ export type Database = {
           },
         ]
       }
+      notification_preferences: {
+        Row: {
+          created_at: string
+          email_campaign_updates: boolean
+          email_marketing: boolean
+          email_review_notifications: boolean
+          email_weekly_reports: boolean
+          id: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          email_campaign_updates?: boolean
+          email_marketing?: boolean
+          email_review_notifications?: boolean
+          email_weekly_reports?: boolean
+          id?: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          email_campaign_updates?: boolean
+          email_marketing?: boolean
+          email_review_notifications?: boolean
+          email_weekly_reports?: boolean
+          id?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       profiles: {
         Row: {
           author_name: string | null
