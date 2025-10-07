@@ -29,8 +29,8 @@ export function ProtectedRoute({ children }: ProtectedRouteProps) {
 
       setIsAuthenticated(true);
 
-      // Skip subscription check in development mode
-      if (import.meta.env.DEV) {
+      // Skip subscription check in development mode or when bypass flag is set
+      if (import.meta.env.DEV || import.meta.env.VITE_BYPASS_SUBSCRIPTION_CHECK === 'true') {
         console.log('[DEV MODE] Skipping subscription check');
         setHasSubscription(true);
         setLoading(false);

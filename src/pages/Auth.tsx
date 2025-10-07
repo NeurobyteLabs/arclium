@@ -84,8 +84,8 @@ export default function Auth() {
 
       toast({ title: "Signed in", description: "Welcome back!" });
 
-      // In dev mode, skip subscription check and go directly to dashboard
-      if (import.meta.env.DEV) {
+      // In dev mode or with bypass flag, skip subscription check and go directly to dashboard
+      if (import.meta.env.DEV || import.meta.env.VITE_BYPASS_SUBSCRIPTION_CHECK === 'true') {
         console.log('[DEV MODE] Skipping subscription check on sign-in');
         navigate("/dashboard", { replace: true });
         return;
