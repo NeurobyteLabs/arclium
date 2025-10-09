@@ -69,6 +69,33 @@ const Dashboard = () => {
         setSelectedTier(pendingPlan);
       }
 
+      // Check if returning from cancelled checkout
+      const urlParams = new URLSearchParams(window.location.search);
+      const checkoutStatus = urlParams.get('checkout');
+      
+      if (checkoutStatus === 'cancelled') {
+        // User cancelled checkout, revert to demo mode
+        await supabase
+          .from('profiles')
+          .update({ demo_mode: true })
+          .eq('id', user.id);
+        setDemoMode(true);
+        toast({ 
+          title: "Checkout cancelled", 
+          description: "You're back in demo mode. Toggle to live mode when ready to upgrade." 
+        });
+        // Clean up URL
+        window.history.replaceState({}, '', '/dashboard');
+      } else if (checkoutStatus === 'success') {
+        // User completed checkout
+        toast({ 
+          title: "Welcome!", 
+          description: "Your subscription is now active." 
+        });
+        // Clean up URL
+        window.history.replaceState({}, '', '/dashboard');
+      }
+
       const { data: profile } = await supabase
         .from('profiles')
         .select('demo_mode, selected_tier')
@@ -140,14 +167,13 @@ const Dashboard = () => {
       });
       if (error) throw error;
       if (data?.url) {
-        window.open(data.url, '_blank');
-        setShowUpgradeDialog(false);
+        // Redirect in same tab to Stripe checkout
+        window.location.href = data.url;
       } else {
         throw new Error("No checkout URL returned");
       }
     } catch (err: any) {
       toast({ title: "Checkout failed", description: err.message || "Please try again.", variant: "destructive" });
-    } finally {
       setCheckoutLoading(false);
     }
   };
