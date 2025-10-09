@@ -69,9 +69,10 @@ const Dashboard = () => {
         setSelectedTier(pendingPlan);
       }
 
-      // Check if returning from cancelled checkout
+      // Check if returning from checkout or if user pressed back button
       const urlParams = new URLSearchParams(window.location.search);
       const checkoutStatus = urlParams.get('checkout');
+      const wasRedirectedToCheckout = sessionStorage.getItem('checkoutInProgress');
       
       if (checkoutStatus === 'cancelled') {
         // User cancelled checkout, revert to demo mode
@@ -80,6 +81,7 @@ const Dashboard = () => {
           .update({ demo_mode: true })
           .eq('id', user.id);
         setDemoMode(true);
+        sessionStorage.removeItem('checkoutInProgress');
         toast({ 
           title: "Checkout cancelled", 
           description: "You're back in demo mode. Toggle to live mode when ready to upgrade." 
@@ -87,13 +89,26 @@ const Dashboard = () => {
         // Clean up URL
         window.history.replaceState({}, '', '/dashboard');
       } else if (checkoutStatus === 'success') {
-        // User completed checkout
+        // User completed checkout successfully
+        sessionStorage.removeItem('checkoutInProgress');
         toast({ 
           title: "Welcome!", 
           description: "Your subscription is now active." 
         });
         // Clean up URL
         window.history.replaceState({}, '', '/dashboard');
+      } else if (wasRedirectedToCheckout) {
+        // User was redirected to checkout but didn't complete (pressed back button)
+        await supabase
+          .from('profiles')
+          .update({ demo_mode: true })
+          .eq('id', user.id);
+        setDemoMode(true);
+        sessionStorage.removeItem('checkoutInProgress');
+        toast({ 
+          title: "Checkout not completed", 
+          description: "You're back in demo mode. Toggle to live mode when ready to upgrade." 
+        });
       }
 
       const { data: profile } = await supabase
@@ -167,6 +182,8 @@ const Dashboard = () => {
       });
       if (error) throw error;
       if (data?.url) {
+        // Mark that we're redirecting to checkout
+        sessionStorage.setItem('checkoutInProgress', 'true');
         // Redirect in same tab to Stripe checkout
         window.location.href = data.url;
       } else {
