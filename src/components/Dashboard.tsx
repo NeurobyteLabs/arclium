@@ -21,6 +21,7 @@ import {
   Settings,
   Filter,
   Download,
+  Loader2,
 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
@@ -39,6 +40,7 @@ import {
 } from "@/components/ui/select";
 import { Switch } from "@/components/ui/switch";
 import { Label } from "@/components/ui/label";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 
 const Dashboard = () => {
   const navigate = useNavigate();
@@ -47,6 +49,8 @@ const Dashboard = () => {
   const [demoMode, setDemoMode] = useState(true);
   const [selectedTier, setSelectedTier] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
+  const [showUpgradeDialog, setShowUpgradeDialog] = useState(false);
+  const [checkoutLoading, setCheckoutLoading] = useState(false);
 
   // Load demo mode and selected tier from database
   useEffect(() => {
@@ -81,7 +85,7 @@ const Dashboard = () => {
     const newDemoMode = !checked; // Switch is "live" when checked=true, so demo_mode=false
     
     if (!newDemoMode) {
-      // Switching to live mode
+      // Switching to live mode - show upgrade dialog
       const { data: { user } } = await supabase.auth.getUser();
       if (!user) return;
 
@@ -91,25 +95,8 @@ const Dashboard = () => {
         .update({ demo_mode: false })
         .eq('id', user.id);
 
-      // Redirect based on whether they have a selected tier
-      if (selectedTier) {
-        try {
-          const { data, error } = await supabase.functions.invoke("create-checkout", {
-            body: { plan: selectedTier },
-          });
-          if (error) throw error;
-          if (data?.url) {
-            window.location.href = data.url;
-            return;
-          }
-          toast({ title: "Checkout unavailable", description: "No checkout URL returned.", variant: "destructive" });
-        } catch (err: any) {
-          toast({ title: "Checkout failed", description: err.message || "Please try again.", variant: "destructive" });
-          navigate(`/checkout?plan=${selectedTier}`);
-        }
-      } else {
-        navigate('/checkout');
-      }
+      setDemoMode(false);
+      setShowUpgradeDialog(true);
     } else {
       // Switching back to demo mode
       const { data: { user } } = await supabase.auth.getUser();
@@ -122,6 +109,26 @@ const Dashboard = () => {
 
       setDemoMode(true);
       toast({ title: "Demo mode enabled", description: "You're back in demo mode" });
+    }
+  };
+
+  const startCheckout = async (plan: string) => {
+    try {
+      setCheckoutLoading(true);
+      const { data, error } = await supabase.functions.invoke("create-checkout", {
+        body: { plan },
+      });
+      if (error) throw error;
+      if (data?.url) {
+        window.open(data.url, '_blank');
+        setShowUpgradeDialog(false);
+      } else {
+        throw new Error("No checkout URL returned");
+      }
+    } catch (err: any) {
+      toast({ title: "Checkout failed", description: err.message || "Please try again.", variant: "destructive" });
+    } finally {
+      setCheckoutLoading(false);
     }
   };
 
@@ -740,6 +747,126 @@ const Dashboard = () => {
           </Card>
         </TabsContent>
       </Tabs>
+
+      {/* Upgrade Dialog */}
+      <Dialog open={showUpgradeDialog} onOpenChange={setShowUpgradeDialog}>
+        <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle>Choose your plan</DialogTitle>
+            <DialogDescription>Select a plan to unlock full features</DialogDescription>
+          </DialogHeader>
+          
+          <div className="grid gap-6 md:grid-cols-2 mt-4">
+            <Card className="border-border/50 bg-card">
+              <CardHeader>
+                <CardTitle>Starter</CardTitle>
+                <CardDescription className="text-muted-foreground">
+                  Ideal for your first launch or testing.
+                </CardDescription>
+                <CardDescription className="text-2xl font-bold">
+                  $49<span className="text-sm font-normal">/month</span>
+                </CardDescription>
+              </CardHeader>
+              <CardContent>
+                <ul className="space-y-3 text-sm mb-6">
+                  <li className="flex items-center gap-2">
+                    <CheckCircle className="h-4 w-4 text-green-600" />
+                    <span>
+                      Up to <b>50 Secure, Watermarked ARCs</b>
+                    </span>
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <CheckCircle className="h-4 w-4 text-green-600" />
+                    <span>
+                      <b>AI-Enabled Genre Refinement</b> & Prediction Score
+                    </span>
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <CheckCircle className="h-4 w-4 text-green-600" />
+                    <span>Basic Download & Click Tracking</span>
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <CheckCircle className="h-4 w-4 text-green-600" />
+                    <span>Manual Review Reminder Notifications</span>
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <CheckCircle className="h-4 w-4 text-green-600" />
+                    <span>
+                      <b>Basic Compliance Checklist</b> & Email Support
+                    </span>
+                  </li>
+                </ul>
+                <Button className="w-full" disabled={checkoutLoading} onClick={() => startCheckout("starter")}>
+                  {checkoutLoading ? (
+                    <>
+                      <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                      Processing...
+                    </>
+                  ) : (
+                    "Continue with Starter"
+                  )}
+                </Button>
+              </CardContent>
+            </Card>
+
+            <Card className="border-border/50 bg-card">
+              <CardHeader>
+                <CardTitle>Professional</CardTitle>
+                <CardDescription className="text-muted-foreground">
+                  Unlock full automation and higher conversion.
+                </CardDescription>
+                <CardDescription className="text-2xl font-bold">
+                  $99<span className="text-sm font-normal">/month</span>
+                </CardDescription>
+              </CardHeader>
+              <CardContent>
+                <ul className="space-y-3 text-sm mb-6">
+                  <li className="flex items-center gap-2">
+                    <CheckCircle className="h-4 w-4 text-green-600" />
+                    <span>
+                      <b>Unlimited</b> Secure, Watermarked ARCs
+                    </span>
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <CheckCircle className="h-4 w-4 text-green-600" />
+                    <span>
+                      <b>Full AI Auto-Selection</b> (40% Higher Fit)
+                    </span>
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <CheckCircle className="h-4 w-4 text-green-600" />
+                    <span>
+                      <b>AI-Driven Outreach</b> & Automated Follow-Ups
+                    </span>
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <CheckCircle className="h-4 w-4 text-green-600" />
+                    <span>
+                      <b>Real-Time Review Analytics</b> & Tracking
+                    </span>
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <CheckCircle className="h-4 w-4 text-green-600" />
+                    <span>
+                      <b>Compliance Check</b> & Priority Support
+                    </span>
+                  </li>
+                </ul>
+                <Button className="w-full" disabled={checkoutLoading} onClick={() => startCheckout("professional")}>
+                  {checkoutLoading ? (
+                    <>
+                      <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                      Processing...
+                    </>
+                  ) : (
+                    "Continue with Professional"
+                  )}
+                </Button>
+              </CardContent>
+            </Card>
+          </div>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 };
