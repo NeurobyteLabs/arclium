@@ -36,6 +36,13 @@ export default function Auth() {
     const { data: listener } = supabase.auth.onAuthStateChange(async (_event, session) => {
       // Handle email verification redirect (email/password flow)
       if (verified && session?.user) {
+        // Save plan to profile if it exists in URL
+        if (plan) {
+          await supabase
+            .from('profiles')
+            .update({ selected_tier: plan })
+            .eq('id', session.user.id);
+        }
         setIsRedirecting(true);
         navigate(returnTo, { replace: true });
         return;
@@ -45,8 +52,15 @@ export default function Auth() {
 
     // Also check immediately in case session already exists
     if (verified) {
-      supabase.auth.getSession().then(({ data }) => {
+      supabase.auth.getSession().then(async ({ data }) => {
         if (data.session?.user) {
+          // Save plan to profile if it exists in URL
+          if (plan) {
+            await supabase
+              .from('profiles')
+              .update({ selected_tier: plan })
+              .eq('id', data.session.user.id);
+          }
           setIsRedirecting(true);
           navigate(returnTo, { replace: true });
         }
@@ -54,7 +68,7 @@ export default function Auth() {
     }
 
     return () => listener.subscription.unsubscribe();
-  }, [navigate, returnTo, verified, params]);
+  }, [navigate, returnTo, verified, plan]);
 
   const activeTab = useMemo(() => (mode === "signup" ? "signup" : "signin"), [mode]);
 
@@ -91,7 +105,10 @@ export default function Auth() {
         return;
       }
       
-      const redirectUrl = `${window.location.origin}/auth?verified=1`;
+      // Include plan in redirect URL to preserve it after email verification
+      const redirectUrl = plan 
+        ? `${window.location.origin}/auth?verified=1&plan=${plan}`
+        : `${window.location.origin}/auth?verified=1`;
       
       const { error, data } = await supabase.auth.signUp({
         email,
