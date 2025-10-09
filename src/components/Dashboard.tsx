@@ -242,22 +242,22 @@ const Dashboard = () => {
   }
 
   return (
-    <div className="flex-1 space-y-6 p-6">
+    <div className="flex-1 space-y-4 sm:space-y-6 p-4 sm:p-6">
       {/* Demo/Live Toggle Banner */}
-      <div className="rounded-lg border-2 border-primary/20 bg-primary/5 p-4">
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <Badge variant="outline" className="bg-background">
+      <div className="rounded-lg border-2 border-primary/20 bg-primary/5 p-3 sm:p-4">
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 sm:gap-4">
+          <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3">
+            <Badge variant="outline" className="bg-background w-fit">
               {demoMode ? "Demo Mode" : "Live Mode"}
             </Badge>
-            <p className="text-sm text-muted-foreground">
+            <p className="text-xs sm:text-sm text-muted-foreground">
               {demoMode 
                 ? "You're exploring in demo mode. Switch to live to access full features."
                 : "You're in live mode with full features enabled."}
             </p>
           </div>
-          <div className="flex items-center gap-3">
-            <Label htmlFor="mode-toggle" className="text-sm font-medium">
+          <div className="flex items-center gap-3 self-end sm:self-auto">
+            <Label htmlFor="mode-toggle" className="text-xs sm:text-sm font-medium">
               {demoMode ? "Live Mode" : "Demo Mode"}
             </Label>
             <Switch
@@ -270,19 +270,21 @@ const Dashboard = () => {
       </div>
 
       {/* Header */}
-      <div className="flex items-center justify-between">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-bold">Dashboard</h1>
-          <p className="text-muted-foreground">Manage your ARC distribution and review campaigns</p>
+          <h1 className="text-2xl sm:text-3xl font-bold">Dashboard</h1>
+          <p className="text-sm sm:text-base text-muted-foreground">Manage your ARC distribution and review campaigns</p>
         </div>
-        <div className="flex gap-3">
-          <Button variant="outline">
-            <Download className="mr-2 h-4 w-4" />
-            Export Data
+        <div className="flex gap-2 sm:gap-3">
+          <Button variant="outline" size="sm" className="flex-1 sm:flex-none">
+            <Download className="mr-1 sm:mr-2 h-4 w-4" />
+            <span className="hidden sm:inline">Export Data</span>
+            <span className="sm:hidden">Export</span>
           </Button>
-          <Button>
-            <Plus className="mr-2 h-4 w-4" />
-            New Campaign
+          <Button size="sm" className="flex-1 sm:flex-none">
+            <Plus className="mr-1 sm:mr-2 h-4 w-4" />
+            <span className="hidden sm:inline">New Campaign</span>
+            <span className="sm:hidden">New</span>
           </Button>
         </div>
       </div>
@@ -310,19 +312,22 @@ const Dashboard = () => {
       </div>
 
       {/* Main Dashboard Tabs */}
-      <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-6">
-        <TabsList className="grid w-full max-w-md grid-cols-3 bg-secondary">
-          <TabsTrigger value="overview">
-            <BarChart3 className="mr-2 h-4 w-4" />
-            Overview
+      <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-4 sm:space-y-6">
+        <TabsList className="grid w-full max-w-md grid-cols-3 bg-secondary h-auto">
+          <TabsTrigger value="overview" className="flex-col sm:flex-row gap-1 sm:gap-2 py-2 text-xs sm:text-sm">
+            <BarChart3 className="h-4 w-4" />
+            <span className="hidden sm:inline">Overview</span>
+            <span className="sm:hidden">Stats</span>
           </TabsTrigger>
-          <TabsTrigger value="arc-distribution">
-            <BookOpen className="mr-2 h-4 w-4" />
-            ARC Distribution
+          <TabsTrigger value="arc-distribution" className="flex-col sm:flex-row gap-1 sm:gap-2 py-2 text-xs sm:text-sm">
+            <BookOpen className="h-4 w-4" />
+            <span className="hidden sm:inline">ARC Distribution</span>
+            <span className="sm:hidden">ARCs</span>
           </TabsTrigger>
-          <TabsTrigger value="review-management">
-            <MessageSquare className="mr-2 h-4 w-4" />
-            Review Management
+          <TabsTrigger value="review-management" className="flex-col sm:flex-row gap-1 sm:gap-2 py-2 text-xs sm:text-sm">
+            <MessageSquare className="h-4 w-4" />
+            <span className="hidden sm:inline">Review Management</span>
+            <span className="sm:hidden">Reviews</span>
           </TabsTrigger>
         </TabsList>
 
@@ -483,13 +488,13 @@ const Dashboard = () => {
         </TabsContent>
 
         {/* ARC Distribution Tab */}
-        <TabsContent value="arc-distribution" className="space-y-6">
-          <div className="flex items-center justify-between">
+        <TabsContent value="arc-distribution" className="space-y-4 sm:space-y-6">
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 sm:gap-4">
             <div>
-              <h2 className="text-2xl font-bold">ARC Distribution</h2>
-              <p className="text-muted-foreground">Manage your Advanced Reader Copy campaigns</p>
+              <h2 className="text-xl sm:text-2xl font-bold">ARC Distribution</h2>
+              <p className="text-sm sm:text-base text-muted-foreground">Manage your Advanced Reader Copy campaigns</p>
             </div>
-            <Button>
+            <Button size="sm" className="w-full sm:w-auto">
               <Plus className="mr-2 h-4 w-4" />
               New ARC Campaign
             </Button>
@@ -618,17 +623,17 @@ const Dashboard = () => {
         </TabsContent>
 
         {/* Review Management Tab */}
-        <TabsContent value="review-management" className="space-y-6">
-          <div className="flex items-center justify-between">
+        <TabsContent value="review-management" className="space-y-4 sm:space-y-6">
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 sm:gap-4">
             <div>
-              <h2 className="text-2xl font-bold">Review Management</h2>
-              <p className="text-muted-foreground">
+              <h2 className="text-xl sm:text-2xl font-bold">Review Management</h2>
+              <p className="text-sm sm:text-base text-muted-foreground">
                 Manage pre-launch and post-launch review campaigns
               </p>
             </div>
-            <div className="flex gap-3">
+            <div className="flex gap-2 sm:gap-3 w-full sm:w-auto">
               <Select defaultValue="all">
-                <SelectTrigger className="w-32">
+                <SelectTrigger className="w-full sm:w-32 text-xs sm:text-sm">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -637,9 +642,10 @@ const Dashboard = () => {
                   <SelectItem value="post-launch">Post-Launch</SelectItem>
                 </SelectContent>
               </Select>
-              <Button>
-                <Plus className="mr-2 h-4 w-4" />
-                New Campaign
+              <Button size="sm" className="whitespace-nowrap">
+                <Plus className="mr-1 sm:mr-2 h-4 w-4" />
+                <span className="hidden sm:inline">New Campaign</span>
+                <span className="sm:hidden">New</span>
               </Button>
             </div>
           </div>
@@ -826,13 +832,13 @@ const Dashboard = () => {
             .eq('id', user.id);
         }
       }}>
-        <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto">
+        <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto p-4 sm:p-6">
           <DialogHeader>
-            <DialogTitle>Choose your plan</DialogTitle>
-            <DialogDescription>Select a plan to unlock full features</DialogDescription>
+            <DialogTitle className="text-xl sm:text-2xl">Choose your plan</DialogTitle>
+            <DialogDescription className="text-sm sm:text-base">Select a plan to unlock full features</DialogDescription>
           </DialogHeader>
           
-          <div className="grid gap-6 md:grid-cols-2 mt-4">
+          <div className="grid gap-4 sm:gap-6 md:grid-cols-2 mt-4">
             <Card className="border-border/50 bg-card">
               <CardHeader>
                 <CardTitle>Starter</CardTitle>
