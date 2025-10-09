@@ -98,7 +98,7 @@ const Dashboard = () => {
     const newDemoMode = !checked; // Switch is "live" when checked=true, so demo_mode=false
     
     if (!newDemoMode) {
-      // Switching to live mode - show upgrade dialog
+      // Switching to live mode
       const { data: { user } } = await supabase.auth.getUser();
       if (!user) return;
 
@@ -109,7 +109,14 @@ const Dashboard = () => {
         .eq('id', user.id);
 
       setDemoMode(false);
-      setShowUpgradeDialog(true);
+      
+      // If user has a selected tier, go directly to checkout
+      // Otherwise show the plan selection dialog
+      if (selectedTier) {
+        await startCheckout(selectedTier);
+      } else {
+        setShowUpgradeDialog(true);
+      }
     } else {
       // Switching back to demo mode
       const { data: { user } } = await supabase.auth.getUser();
