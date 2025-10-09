@@ -20,7 +20,7 @@ export default function Auth() {
   const mode = (params.get("mode") || "signin").toLowerCase();
   const plan = params.get("plan") || undefined;
   const verified = params.get("verified") === "1";
-  const returnTo = params.get("returnTo") || (plan ? `/checkout?plan=${plan}` : "/checkout");
+  const returnTo = "/dashboard"; // Always redirect to dashboard after verification
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -111,8 +111,7 @@ export default function Auth() {
         return;
       }
       
-      const returnToParam = plan ? `/checkout?plan=${plan}` : "/checkout";
-      const redirectUrl = `${window.location.origin}/auth?verified=1&returnTo=${encodeURIComponent(returnToParam)}`;
+      const redirectUrl = `${window.location.origin}/auth?verified=1`;
       
       const { error, data } = await supabase.auth.signUp({
         email,
@@ -190,7 +189,7 @@ export default function Auth() {
       <div className="container mx-auto max-w-md py-10 flex items-center justify-center min-h-[400px]">
         <div className="flex flex-col items-center gap-4">
           <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary"></div>
-          <p className="text-muted-foreground">Redirecting to plan selection...</p>
+          <p className="text-muted-foreground">Redirecting to dashboard...</p>
         </div>
       </div>
     );
@@ -266,7 +265,7 @@ export default function Auth() {
                 </Button>
                 
                 {plan && (
-                  <p className="text-center text-xs text-muted-foreground">Selected plan: <span className="font-medium">{plan}</span>. You'll be redirected to checkout after verification.</p>
+                  <p className="text-center text-xs text-muted-foreground">Selected plan: <span className="font-medium">{plan}</span>. You can upgrade from the dashboard after verification.</p>
                 )}
                 <p className="text-center text-sm text-muted-foreground">
                   Already have an account? <Link className="text-primary underline" to={plan ? `/auth?mode=signin&plan=${plan}` : "/auth?mode=signin"}>Sign in</Link>
