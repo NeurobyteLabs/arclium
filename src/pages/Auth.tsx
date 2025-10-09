@@ -53,10 +53,13 @@ export default function Auth() {
             .from('profiles')
             .update({ selected_tier: pendingPlan })
             .eq('id', session.user.id);
+          
+          // Redirect to dashboard - user will explore in demo mode first
+          navigate('/dashboard', { replace: true });
+        } else {
+          // No plan selected, go to dashboard
+          navigate('/dashboard', { replace: true });
         }
-        
-        // Always redirect to dashboard (demo mode by default)
-        navigate('/dashboard', { replace: true });
       }
     });
 

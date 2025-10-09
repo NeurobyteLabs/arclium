@@ -63,12 +63,22 @@ const Dashboard = () => {
       if (profile) {
         setDemoMode(profile.demo_mode ?? true);
         setSelectedTier(profile.selected_tier);
+        
+        // If user is not in demo mode, redirect them back to checkout
+        if (profile.demo_mode === false) {
+          if (profile.selected_tier) {
+            navigate(`/checkout?plan=${profile.selected_tier}`);
+          } else {
+            navigate('/checkout');
+          }
+          return;
+        }
       }
       setLoading(false);
     };
 
     loadUserPreferences();
-  }, []);
+  }, [navigate]);
 
   // Handle toggle switch to live mode
   const handleToggleChange = async (checked: boolean) => {
