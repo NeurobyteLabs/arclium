@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
 import {
   BookOpen,
   MessageSquare,
@@ -21,6 +22,8 @@ import {
   Filter,
   Download,
 } from "lucide-react";
+import { supabase } from "@/integrations/supabase/client";
+import { useToast } from "@/hooks/use-toast";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Button } from "@/components/ui/button";
@@ -34,9 +37,74 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { Switch } from "@/components/ui/switch";
+import { Label } from "@/components/ui/label";
 
 const Dashboard = () => {
+  const navigate = useNavigate();
+  const { toast } = useToast();
   const [activeTab, setActiveTab] = useState("overview");
+  const [demoMode, setDemoMode] = useState(true);
+  const [selectedTier, setSelectedTier] = useState<string | null>(null);
+  const [loading, setLoading] = useState(true);
+
+  // Load demo mode and selected tier from database
+  useEffect(() => {
+    const loadUserPreferences = async () => {
+      const { data: { user } } = await supabase.auth.getUser();
+      if (!user) return;
+
+      const { data: profile } = await supabase
+        .from('profiles')
+        .select('demo_mode, selected_tier')
+        .eq('id', user.id)
+        .single();
+
+      if (profile) {
+        setDemoMode(profile.demo_mode ?? true);
+        setSelectedTier(profile.selected_tier);
+      }
+      setLoading(false);
+    };
+
+    loadUserPreferences();
+  }, []);
+
+  // Handle toggle switch to live mode
+  const handleToggleChange = async (checked: boolean) => {
+    const newDemoMode = !checked; // Switch is "live" when checked=true, so demo_mode=false
+    
+    if (!newDemoMode) {
+      // Switching to live mode
+      const { data: { user } } = await supabase.auth.getUser();
+      if (!user) return;
+
+      // Update demo_mode in database
+      await supabase
+        .from('profiles')
+        .update({ demo_mode: false })
+        .eq('id', user.id);
+
+      // Redirect based on whether they have a selected tier
+      if (selectedTier) {
+        navigate(`/checkout?plan=${selectedTier}`);
+      } else {
+        navigate('/checkout');
+      }
+    } else {
+      // Switching back to demo mode
+      const { data: { user } } = await supabase.auth.getUser();
+      if (!user) return;
+
+      await supabase
+        .from('profiles')
+        .update({ demo_mode: true })
+        .eq('id', user.id);
+
+      setDemoMode(true);
+      toast({ title: "Demo mode enabled", description: "You're back in demo mode" });
+    }
+  };
 
   const stats = [
     {
@@ -76,8 +144,40 @@ const Dashboard = () => {
     },
   ];
 
+  if (loading) {
+    return (
+      <div className="flex items-center justify-center min-h-screen">
+        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary"></div>
+      </div>
+    );
+  }
+
   return (
     <div className="flex-1 space-y-6 p-6">
+      {/* Demo/Live Toggle Banner */}
+      {demoMode && (
+        <div className="rounded-lg border-2 border-primary/20 bg-primary/5 p-4">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-3">
+              <Badge variant="outline" className="bg-background">Demo Mode</Badge>
+              <p className="text-sm text-muted-foreground">
+                You're exploring in demo mode. Switch to live to access full features.
+              </p>
+            </div>
+            <div className="flex items-center gap-3">
+              <Label htmlFor="mode-toggle" className="text-sm font-medium">
+                Live Mode
+              </Label>
+              <Switch
+                id="mode-toggle"
+                checked={!demoMode}
+                onCheckedChange={handleToggleChange}
+              />
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>

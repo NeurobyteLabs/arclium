@@ -41,17 +41,22 @@ export default function Auth() {
         return;
       }
 
-      // Handle Google OAuth redirect: always go to checkout flow first
+      // Handle Google OAuth redirect
       if (params.get('provider') === 'google' && session?.user) {
         setIsRedirecting(true);
         const pendingPlan = sessionStorage.getItem('pendingPlan');
         sessionStorage.removeItem('pendingPlan');
 
+        // Save selected tier to profile if plan was selected
         if (pendingPlan) {
-          navigate(`/checkout?plan=${pendingPlan}`, { replace: true });
-        } else {
-          navigate('/checkout', { replace: true });
+          await supabase
+            .from('profiles')
+            .update({ selected_tier: pendingPlan })
+            .eq('id', session.user.id);
         }
+        
+        // Always redirect to dashboard (demo mode by default)
+        navigate('/dashboard', { replace: true });
       }
     });
 
@@ -84,29 +89,8 @@ export default function Auth() {
 
       toast({ title: "Signed in", description: "Welcome back!" });
 
-      // In dev mode or with bypass flag, skip subscription check and go directly to dashboard
-      if (import.meta.env.DEV || import.meta.env.VITE_BYPASS_SUBSCRIPTION_CHECK === 'true') {
-        console.log('[DEV MODE] Skipping subscription check on sign-in');
-        navigate("/dashboard", { replace: true });
-        return;
-      }
-
-      // Check if user has an active subscription
-      const { data: subscriptions } = await supabase
-        .from('subscriptions')
-        .select('status')
-        .eq('user_id', data.user.id)
-        .eq('status', 'active')
-        .limit(1);
-
-      const hasSubscription = subscriptions && subscriptions.length > 0;
-      
-      // Redirect based on subscription status
-      if (hasSubscription) {
-        navigate("/dashboard", { replace: true });
-      } else {
-        navigate("/checkout", { replace: true });
-      }
+      // Always redirect to dashboard (users start in demo mode)
+      navigate("/dashboard", { replace: true });
     } catch (err: any) {
       toast({ title: "Sign in failed", description: err.message, variant: "destructive" });
     } finally {
@@ -127,13 +111,21 @@ export default function Auth() {
       const returnToParam = plan ? `/checkout?plan=${plan}` : "/checkout";
       const redirectUrl = `${window.location.origin}/auth?verified=1&returnTo=${encodeURIComponent(returnToParam)}`;
       
-      const { error } = await supabase.auth.signUp({
+      const { error, data } = await supabase.auth.signUp({
         email,
         password,
         options: { emailRedirectTo: redirectUrl },
       });
       
       if (error) throw error;
+      
+      // Save selected tier to profile if plan was selected
+      if (plan && data.user) {
+        await supabase
+          .from('profiles')
+          .update({ selected_tier: plan })
+          .eq('id', data.user.id);
+      }
       
       // Send verification email via edge function
       const { error: emailError } = await supabase.functions.invoke('send-verification-email', {

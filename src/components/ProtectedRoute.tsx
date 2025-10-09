@@ -28,27 +28,13 @@ export function ProtectedRoute({ children }: ProtectedRouteProps) {
       }
 
       setIsAuthenticated(true);
-
-      // Skip subscription check in development mode or when bypass flag is set
-      if (import.meta.env.DEV || import.meta.env.VITE_BYPASS_SUBSCRIPTION_CHECK === 'true') {
-        console.log('[DEV MODE] Skipping subscription check');
-        setHasSubscription(true);
-        setLoading(false);
-        return;
-      }
-
-      // Check for active subscription via backend function (Stripe)
-      const { data, error } = await supabase.functions.invoke('check-subscription');
-      if (error) {
-        console.error('check-subscription error:', error);
-        setHasSubscription(false);
-      } else {
-        setHasSubscription(Boolean(data?.subscribed));
-      }
+      
+      // Allow access to dashboard - users can access in demo mode
+      setHasSubscription(true);
+      setLoading(false);
     } catch (error) {
       console.error('Error checking access:', error);
       setHasSubscription(false);
-    } finally {
       setLoading(false);
     }
   };

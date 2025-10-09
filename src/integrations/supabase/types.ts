@@ -113,31 +113,37 @@ export type Database = {
         Row: {
           author_name: string | null
           created_at: string | null
+          demo_mode: boolean
           email: string
           id: string
           onboarding_completed: boolean | null
           pen_name: string | null
           primary_genre: string | null
+          selected_tier: string | null
           updated_at: string | null
         }
         Insert: {
           author_name?: string | null
           created_at?: string | null
+          demo_mode?: boolean
           email: string
           id: string
           onboarding_completed?: boolean | null
           pen_name?: string | null
           primary_genre?: string | null
+          selected_tier?: string | null
           updated_at?: string | null
         }
         Update: {
           author_name?: string | null
           created_at?: string | null
+          demo_mode?: boolean
           email?: string
           id?: string
           onboarding_completed?: boolean | null
           pen_name?: string | null
           primary_genre?: string | null
+          selected_tier?: string | null
           updated_at?: string | null
         }
         Relationships: []
