@@ -203,28 +203,30 @@ const Dashboard = () => {
   return (
     <div className="flex-1 space-y-6 p-6">
       {/* Demo/Live Toggle Banner */}
-      {demoMode && (
-        <div className="rounded-lg border-2 border-primary/20 bg-primary/5 p-4">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-3">
-              <Badge variant="outline" className="bg-background">Demo Mode</Badge>
-              <p className="text-sm text-muted-foreground">
-                You're exploring in demo mode. Switch to live to access full features.
-              </p>
-            </div>
-            <div className="flex items-center gap-3">
-              <Label htmlFor="mode-toggle" className="text-sm font-medium">
-                Live Mode
-              </Label>
-              <Switch
-                id="mode-toggle"
-                checked={!demoMode}
-                onCheckedChange={handleToggleChange}
-              />
-            </div>
+      <div className="rounded-lg border-2 border-primary/20 bg-primary/5 p-4">
+        <div className="flex items-center justify-between">
+          <div className="flex items-center gap-3">
+            <Badge variant="outline" className="bg-background">
+              {demoMode ? "Demo Mode" : "Live Mode"}
+            </Badge>
+            <p className="text-sm text-muted-foreground">
+              {demoMode 
+                ? "You're exploring in demo mode. Switch to live to access full features."
+                : "You're in live mode with full features enabled."}
+            </p>
+          </div>
+          <div className="flex items-center gap-3">
+            <Label htmlFor="mode-toggle" className="text-sm font-medium">
+              {demoMode ? "Live Mode" : "Demo Mode"}
+            </Label>
+            <Switch
+              id="mode-toggle"
+              checked={!demoMode}
+              onCheckedChange={handleToggleChange}
+            />
           </div>
         </div>
-      )}
+      </div>
 
       {/* Header */}
       <div className="flex items-center justify-between">
