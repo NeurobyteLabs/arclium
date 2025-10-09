@@ -65,38 +65,9 @@ const Dashboard = () => {
         setSelectedTier(profile.selected_tier);
         
         if (profile.demo_mode === false) {
-          // If in live mode, verify subscription; if none, start checkout or go to plan selection
-          try {
-            const { data: { session } } = await supabase.auth.getSession();
-            if (session) {
-              const { data } = await supabase.functions.invoke("check-subscription", {
-                headers: { Authorization: `Bearer ${session.access_token}` },
-              });
-              if (data?.subscribed) {
-                setDemoMode(false);
-              } else if (profile.selected_tier) {
-                // Immediately start checkout for preserved tier
-                const { data: checkoutData, error: checkoutError } = await supabase.functions.invoke("create-checkout", {
-                  body: { plan: profile.selected_tier },
-                });
-                if (checkoutError) throw checkoutError;
-                if (checkoutData?.url) {
-                  window.location.href = checkoutData.url;
-                  return;
-                }
-              } else {
-                navigate("/checkout");
-                return;
-              }
-            } else {
-              navigate("/auth?mode=signin");
-              return;
-            }
-          } catch (e) {
-            console.error("Live mode access check failed:", e);
-            navigate("/checkout");
-            return;
-          }
+          // Stay on dashboard in live mode; do not auto-redirect.
+          // Users can toggle back to demo or start checkout manually.
+          setDemoMode(false);
         }
       }
       setLoading(false);
