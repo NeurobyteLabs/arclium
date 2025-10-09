@@ -64,14 +64,39 @@ const Dashboard = () => {
         setDemoMode(profile.demo_mode ?? true);
         setSelectedTier(profile.selected_tier);
         
-        // If user is not in demo mode, redirect them back to checkout
         if (profile.demo_mode === false) {
-          if (profile.selected_tier) {
-            navigate(`/checkout?plan=${profile.selected_tier}`);
-          } else {
-            navigate('/checkout');
+          // If in live mode, verify subscription; if none, start checkout or go to plan selection
+          try {
+            const { data: { session } } = await supabase.auth.getSession();
+            if (session) {
+              const { data } = await supabase.functions.invoke("check-subscription", {
+                headers: { Authorization: `Bearer ${session.access_token}` },
+              });
+              if (data?.subscribed) {
+                setDemoMode(false);
+              } else if (profile.selected_tier) {
+                // Immediately start checkout for preserved tier
+                const { data: checkoutData, error: checkoutError } = await supabase.functions.invoke("create-checkout", {
+                  body: { plan: profile.selected_tier },
+                });
+                if (checkoutError) throw checkoutError;
+                if (checkoutData?.url) {
+                  window.location.href = checkoutData.url;
+                  return;
+                }
+              } else {
+                navigate("/checkout");
+                return;
+              }
+            } else {
+              navigate("/auth?mode=signin");
+              return;
+            }
+          } catch (e) {
+            console.error("Live mode access check failed:", e);
+            navigate("/checkout");
+            return;
           }
-          return;
         }
       }
       setLoading(false);
@@ -97,7 +122,20 @@ const Dashboard = () => {
 
       // Redirect based on whether they have a selected tier
       if (selectedTier) {
-        navigate(`/checkout?plan=${selectedTier}`);
+        try {
+          const { data, error } = await supabase.functions.invoke("create-checkout", {
+            body: { plan: selectedTier },
+          });
+          if (error) throw error;
+          if (data?.url) {
+            window.location.href = data.url;
+            return;
+          }
+          toast({ title: "Checkout unavailable", description: "No checkout URL returned.", variant: "destructive" });
+        } catch (err: any) {
+          toast({ title: "Checkout failed", description: err.message || "Please try again.", variant: "destructive" });
+          navigate(`/checkout?plan=${selectedTier}`);
+        }
       } else {
         navigate('/checkout');
       }
