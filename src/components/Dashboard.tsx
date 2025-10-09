@@ -58,6 +58,17 @@ const Dashboard = () => {
       const { data: { user } } = await supabase.auth.getUser();
       if (!user) return;
 
+      // Handle Google OAuth redirect - check for pending plan
+      const pendingPlan = sessionStorage.getItem('pendingPlan');
+      if (pendingPlan) {
+        sessionStorage.removeItem('pendingPlan');
+        await supabase
+          .from('profiles')
+          .update({ selected_tier: pendingPlan })
+          .eq('id', user.id);
+        setSelectedTier(pendingPlan);
+      }
+
       const { data: profile } = await supabase
         .from('profiles')
         .select('demo_mode, selected_tier')
@@ -66,7 +77,9 @@ const Dashboard = () => {
 
       if (profile) {
         setDemoMode(profile.demo_mode ?? true);
-        setSelectedTier(profile.selected_tier);
+        if (!pendingPlan) {
+          setSelectedTier(profile.selected_tier);
+        }
         
         if (profile.demo_mode === false) {
           // Stay on dashboard in live mode; do not auto-redirect.
@@ -749,7 +762,20 @@ const Dashboard = () => {
       </Tabs>
 
       {/* Upgrade Dialog */}
-      <Dialog open={showUpgradeDialog} onOpenChange={setShowUpgradeDialog}>
+      <Dialog open={showUpgradeDialog} onOpenChange={async (open) => {
+        setShowUpgradeDialog(open);
+        if (!open && !demoMode) {
+          // User closed dialog without completing checkout, revert to demo mode
+          const { data: { user } } = await supabase.auth.getUser();
+          if (!user) return;
+          
+          setDemoMode(true);
+          await supabase
+            .from('profiles')
+            .update({ demo_mode: true })
+            .eq('id', user.id);
+        }
+      }}>
         <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto">
           <DialogHeader>
             <DialogTitle>Choose your plan</DialogTitle>

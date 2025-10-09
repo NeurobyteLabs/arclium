@@ -41,26 +41,6 @@ export default function Auth() {
         return;
       }
 
-      // Handle Google OAuth redirect
-      if (params.get('provider') === 'google' && session?.user) {
-        setIsRedirecting(true);
-        const pendingPlan = sessionStorage.getItem('pendingPlan');
-        sessionStorage.removeItem('pendingPlan');
-
-        // Save selected tier to profile if plan was selected
-        if (pendingPlan) {
-          await supabase
-            .from('profiles')
-            .update({ selected_tier: pendingPlan })
-            .eq('id', session.user.id);
-          
-          // Redirect to dashboard - user will explore in demo mode first
-          navigate('/dashboard', { replace: true });
-        } else {
-          // No plan selected, go to dashboard
-          navigate('/dashboard', { replace: true });
-        }
-      }
     });
 
     // Also check immediately in case session already exists
@@ -160,7 +140,8 @@ export default function Auth() {
         sessionStorage.setItem('pendingPlan', plan);
       }
       
-      const redirectUrl = `${window.location.origin}/auth?provider=google`;
+      // Redirect directly to dashboard to avoid flash
+      const redirectUrl = `${window.location.origin}/dashboard`;
       
       const { error } = await supabase.auth.signInWithOAuth({
         provider: 'google',
