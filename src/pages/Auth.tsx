@@ -38,16 +38,12 @@ export default function Auth() {
       if (verified && session?.user) {
         // Save plan to profile if it exists in URL
         if (plan) {
-          await supabase
-            .from('profiles')
-            .update({ selected_tier: plan })
-            .eq('id', session.user.id);
+          await supabase.from("profiles").update({ selected_tier: plan }).eq("id", session.user.id);
         }
         setIsRedirecting(true);
         navigate(returnTo, { replace: true });
         return;
       }
-
     });
 
     // Also check immediately in case session already exists
@@ -56,10 +52,7 @@ export default function Auth() {
         if (data.session?.user) {
           // Save plan to profile if it exists in URL
           if (plan) {
-            await supabase
-              .from('profiles')
-              .update({ selected_tier: plan })
-              .eq('id', data.session.user.id);
+            await supabase.from("profiles").update({ selected_tier: plan }).eq("id", data.session.user.id);
           }
           setIsRedirecting(true);
           navigate(returnTo, { replace: true });
@@ -104,40 +97,37 @@ export default function Auth() {
         toast({ title: "Invalid input", description: "Enter a valid email and password." });
         return;
       }
-      
+
       // Include plan in redirect URL to preserve it after email verification
-      const redirectUrl = plan 
+      const redirectUrl = plan
         ? `${window.location.origin}/auth?verified=1&plan=${plan}`
         : `${window.location.origin}/auth?verified=1`;
-      
+
       const { error, data } = await supabase.auth.signUp({
         email,
         password,
         options: { emailRedirectTo: redirectUrl },
       });
-      
+
       if (error) throw error;
-      
+
       // Save selected tier to profile if plan was selected
       if (plan && data.user) {
-        await supabase
-          .from('profiles')
-          .update({ selected_tier: plan })
-          .eq('id', data.user.id);
+        await supabase.from("profiles").update({ selected_tier: plan }).eq("id", data.user.id);
       }
-      
+
       // Send verification email via edge function
-      const { error: emailError } = await supabase.functions.invoke('send-verification-email', {
+      const { error: emailError } = await supabase.functions.invoke("send-verification-email", {
         body: {
           email,
           verificationLink: redirectUrl,
-        }
+        },
       });
-      
+
       if (emailError) {
-        console.error('Error sending verification email:', emailError);
+        console.error("Error sending verification email:", emailError);
       }
-      
+
       toast({
         title: "Check your email",
         description: "We've sent you a verification link to complete signup.",
@@ -154,26 +144,25 @@ export default function Auth() {
       setLoading(true);
       // Store plan in sessionStorage so we can access it after OAuth redirect
       if (plan) {
-        sessionStorage.setItem('pendingPlan', plan);
+        sessionStorage.setItem("pendingPlan", plan);
       }
-      
+
       // Redirect directly to dashboard to avoid flash
       const redirectUrl = `${window.location.origin}/dashboard`;
-      
+
       const { error } = await supabase.auth.signInWithOAuth({
-        provider: 'google',
+        provider: "google",
         options: {
           redirectTo: redirectUrl,
-        }
+        },
       });
-      
+
       if (error) throw error;
     } catch (err: any) {
       toast({ title: "Google sign-in failed", description: err.message, variant: "destructive" });
       setLoading(false);
     }
   };
-
 
   const handleTabChange = (value: string) => {
     const newParams = new URLSearchParams(params);
@@ -209,30 +198,38 @@ export default function Auth() {
             <TabsContent value="signin" className="mt-4">
               <div className="space-y-4">
                 <Input type="email" placeholder="Email" value={email} onChange={(e) => setEmail(e.target.value)} />
-                <Input type="password" placeholder="Password" value={password} onChange={(e) => setPassword(e.target.value)} />
-                <Button className="w-full" onClick={handleSignIn} disabled={loading}>{loading ? "Signing in..." : "Sign In"}</Button>
-                
+                <Input
+                  type="password"
+                  placeholder="Password"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                />
+                <Button className="w-full" onClick={handleSignIn} disabled={loading}>
+                  {loading ? "Signing in..." : "Sign In"}
+                </Button>
+
                 <div className="relative">
                   <div className="absolute inset-0 flex items-center">
                     <span className="w-full border-t border-border" />
                   </div>
-                  <div className="relative flex justify-center text-xs uppercase">
+                  <div className="relative flex justify-center text-xs">
                     <span className="bg-card px-2 text-muted-foreground">Or continue with</span>
                   </div>
                 </div>
 
-                <Button
-                  variant="outline"
-                  className="w-full"
-                  onClick={handleGoogleSignIn}
-                  disabled={loading}
-                >
+                <Button variant="outline" className="w-full" onClick={handleGoogleSignIn} disabled={loading}>
                   <FcGoogle className="mr-2 h-5 w-5" />
                   Google
                 </Button>
-                
+
                 <p className="text-center text-sm text-muted-foreground">
-                  Don't have an account? <Link className="text-primary underline" to={plan ? `/auth?mode=signup&plan=${plan}` : "/auth?mode=signup"}>Sign up</Link>
+                  Don't have an account?{" "}
+                  <Link
+                    className="text-primary underline"
+                    to={plan ? `/auth?mode=signup&plan=${plan}` : "/auth?mode=signup"}
+                  >
+                    Sign up
+                  </Link>
                 </p>
               </div>
             </TabsContent>
@@ -240,9 +237,16 @@ export default function Auth() {
             <TabsContent value="signup" className="mt-4">
               <div className="space-y-4">
                 <Input type="email" placeholder="Email" value={email} onChange={(e) => setEmail(e.target.value)} />
-                <Input type="password" placeholder="Password" value={password} onChange={(e) => setPassword(e.target.value)} />
-                <Button className="w-full" onClick={handleSignUp} disabled={loading}>{loading ? "Creating account..." : "Create Account"}</Button>
-                
+                <Input
+                  type="password"
+                  placeholder="Password"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                />
+                <Button className="w-full" onClick={handleSignUp} disabled={loading}>
+                  {loading ? "Creating account..." : "Create Account"}
+                </Button>
+
                 <div className="relative">
                   <div className="absolute inset-0 flex items-center">
                     <span className="w-full border-t border-border" />
@@ -252,21 +256,25 @@ export default function Auth() {
                   </div>
                 </div>
 
-                <Button
-                  variant="outline"
-                  className="w-full"
-                  onClick={handleGoogleSignIn}
-                  disabled={loading}
-                >
+                <Button variant="outline" className="w-full" onClick={handleGoogleSignIn} disabled={loading}>
                   <FcGoogle className="mr-2 h-5 w-5" />
                   Google
                 </Button>
-                
+
                 {plan && (
-                  <p className="text-center text-xs text-muted-foreground">Selected plan: <span className="font-medium">{plan}</span>. You can upgrade from the dashboard after verification.</p>
+                  <p className="text-center text-xs text-muted-foreground">
+                    Selected plan: <span className="font-medium">{plan}</span>. You can upgrade from the dashboard after
+                    verification.
+                  </p>
                 )}
                 <p className="text-center text-sm text-muted-foreground">
-                  Already have an account? <Link className="text-primary underline" to={plan ? `/auth?mode=signin&plan=${plan}` : "/auth?mode=signin"}>Sign in</Link>
+                  Already have an account?{" "}
+                  <Link
+                    className="text-primary underline"
+                    to={plan ? `/auth?mode=signin&plan=${plan}` : "/auth?mode=signin"}
+                  >
+                    Sign in
+                  </Link>
                 </p>
               </div>
             </TabsContent>
