@@ -392,16 +392,15 @@ const Landing = () => {
             </Card>
 
             {/* Professional Plan: The Core AI Value Tier - FIXED Wording: Uses "Unlimited" as the differentiator */}
-            <div className="relative">
-              <Badge className="pointer-events-none absolute left-1/2 top-6 z-20 -translate-x-1/2 -translate-y-1/2 transform rounded-full border-2 border-primary bg-background px-4 py-1.5 text-xs font-semibold text-primary shadow-glow">
+            <Card className="group relative scale-105 overflow-visible border-2 border-primary bg-gradient-card shadow-glow shadow-primary/20 transition-all duration-500 hover:shadow-xl hover:shadow-primary/40 hover:border-primary">
+              <Badge className="pointer-events-none absolute left-1/2 top-0 z-20 -translate-x-1/2 -translate-y-1/2 transform rounded-full border-2 border-primary bg-background px-4 py-1.5 text-xs font-semibold text-primary shadow-glow">
                 <span className="inline-flex items-center gap-1">
                   <Sparkles className="h-3 w-3" />
                   Most Popular
                 </span>
               </Badge>
-              <Card className="group relative mt-6 scale-105 overflow-hidden border-2 border-primary bg-gradient-card shadow-glow shadow-primary/20 transition-all duration-500 hover:shadow-xl hover:shadow-primary/40 hover:border-primary">
-                <div className="absolute inset-0 bg-gradient-brand opacity-10"></div>
-                <div className="absolute inset-0 bg-gradient-to-br from-primary/20 via-transparent to-accent/20 opacity-50"></div>
+              <div className="absolute inset-0 bg-gradient-brand opacity-10"></div>
+              <div className="absolute inset-0 bg-gradient-to-br from-primary/20 via-transparent to-accent/20 opacity-50"></div>
               <div className="relative">
                 <CardHeader>
                   <CardTitle>Professional</CardTitle>
@@ -451,7 +450,6 @@ const Landing = () => {
                 </CardContent>
               </div>
             </Card>
-            </div>
 
             {/* Enterprise Plan: The Scale/Advanced Tier */}
             <Card className="group relative overflow-hidden border-border/50 bg-gradient-card transition-all duration-500 hover:shadow-glow hover:border-primary/50">
