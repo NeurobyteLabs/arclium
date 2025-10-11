@@ -310,10 +310,7 @@ const Landing = () => {
         ></div>
         <div className="container relative mx-auto px-4">
           <div className="mx-auto max-w-4xl text-center">
-            <h2 className="mb-6 text-4xl font-bold sm:text-5xl lg:text-6xl">
-              Ready to grow your{" "}
-              <span className="bg-gradient-brand bg-clip-text text-transparent">audience & revenue?</span>
-            </h2>
+            <h2 className="mb-6 text-4xl font-bold sm:text-5xl lg:text-6xl">Ready to grow your audience & revenue?</h2>
             <p className="mx-auto mb-8 max-w-2xl text-xl leading-relaxed text-muted-foreground">
               Join thousands of authors who've built profitable publishing businesses with AI automation
             </p>
