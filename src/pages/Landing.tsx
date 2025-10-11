@@ -392,10 +392,10 @@ const Landing = () => {
             </Card>
 
             {/* Professional Plan: The Core AI Value Tier - FIXED Wording: Uses "Unlimited" as the differentiator */}
-            <Card className="group relative scale-105 overflow-hidden border-2 border-primary bg-gradient-card shadow-glow shadow-primary/20 transition-all duration-500 hover:shadow-xl hover:shadow-primary/40 hover:border-primary">
+            <Card className="group relative mt-4 scale-105 overflow-hidden border-2 border-primary bg-gradient-card shadow-glow shadow-primary/20 transition-all duration-500 hover:shadow-xl hover:shadow-primary/40 hover:border-primary">
               <div className="absolute inset-0 bg-gradient-brand opacity-10"></div>
               <div className="absolute inset-0 bg-gradient-to-br from-primary/20 via-transparent to-accent/20 opacity-50"></div>
-              <Badge className="absolute -top-3 left-1/2 -translate-x-1/2 transform bg-gradient-brand shadow-lg">
+              <Badge className="absolute -top-4 left-1/2 -translate-x-1/2 transform bg-gradient-brand shadow-lg z-10">
                 <Sparkles className="mr-1 h-3 w-3" />
                 Most Popular
               </Badge>
