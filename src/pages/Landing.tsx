@@ -491,7 +491,7 @@ const Landing = () => {
                     </li>
                   </ul>
                   <Button asChild className="mt-6 w-full">
-                    <a href="https://calendly.com/your-calendly-link" target="_blank" rel="noopener noreferrer">
+                    <a href="https://calendly.com/admin-neurobytelabs/30min" target="_blank" rel="noopener noreferrer">
                       Book a Consultation
                     </a>
                   </Button>
