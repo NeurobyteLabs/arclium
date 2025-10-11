@@ -490,7 +490,11 @@ const Landing = () => {
                       <span>Dedicated Account Manager</span>
                     </li>
                   </ul>
-                  <Button className="mt-6 w-full">Book a Consultation</Button>
+                  <Button asChild className="mt-6 w-full">
+                    <a href="https://calendly.com/your-calendly-link" target="_blank" rel="noopener noreferrer">
+                      Book a Consultation
+                    </a>
+                  </Button>
                 </CardContent>
               </div>
             </Card>
