@@ -663,16 +663,16 @@ const Dashboard = () => {
               </CardHeader>
               <CardContent>
                 <div className="space-y-4">
-                  <div className="flex items-center justify-between rounded-lg bg-blue-50 p-3">
+                  <div className="flex items-center justify-between rounded-lg bg-secondary/50 border border-primary/20 p-3">
                     <div>
                       <p className="font-medium">The Digital Dawn - ARC Reviews</p>
                       <p className="text-sm text-muted-foreground">
                         47 ARCs sent • 12 reviews received
                       </p>
                     </div>
-                    <Badge className="bg-blue-100 text-blue-800">Active</Badge>
+                    <Badge className="bg-primary/20 text-primary border border-primary/30">Active</Badge>
                   </div>
-                  <div className="flex items-center justify-between rounded-lg bg-gray-50 p-3">
+                  <div className="flex items-center justify-between rounded-lg bg-secondary/50 border p-3">
                     <div>
                       <p className="font-medium">Mystery Harbor - Pre-Orders</p>
                       <p className="text-sm text-muted-foreground">Launching March 20</p>
@@ -694,19 +694,19 @@ const Dashboard = () => {
               </CardHeader>
               <CardContent>
                 <div className="space-y-4">
-                  <div className="flex items-center justify-between rounded-lg bg-green-50 p-3">
+                  <div className="flex items-center justify-between rounded-lg bg-secondary/50 border border-accent/20 p-3">
                     <div>
                       <p className="font-medium">Romance Series #3 - Follow-ups</p>
                       <p className="text-sm text-muted-foreground">156 emails sent • 23 reviews</p>
                     </div>
-                    <Badge className="bg-green-100 text-green-800">Active</Badge>
+                    <Badge className="bg-accent/20 text-accent-foreground border border-accent/30">Active</Badge>
                   </div>
-                  <div className="flex items-center justify-between rounded-lg bg-green-50 p-3">
+                  <div className="flex items-center justify-between rounded-lg bg-secondary/50 border border-accent/20 p-3">
                     <div>
                       <p className="font-medium">Sci-Fi Adventure - Readers</p>
                       <p className="text-sm text-muted-foreground">89 follow-ups • 34 reviews</p>
                     </div>
-                    <Badge className="bg-green-100 text-green-800">Active</Badge>
+                    <Badge className="bg-accent/20 text-accent-foreground border border-accent/30">Active</Badge>
                   </div>
                 </div>
               </CardContent>
