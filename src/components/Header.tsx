@@ -44,7 +44,7 @@ export const Header = () => {
     return user.email.substring(0, 2).toUpperCase();
   };
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-border/50 bg-background/95 backdrop-blur transition-all duration-500 supports-[backdrop-filter]:bg-background/60">
+    <header className="sticky top-0 z-50 w-full border-b border-border/50 bg-background/80 backdrop-blur-xl transition-all duration-500">
       <div className="container flex h-16 items-center justify-between px-6">
         {/* Logo */}
         <div className="group flex items-center space-x-3 transition-all duration-300 hover:scale-105">
@@ -52,9 +52,8 @@ export const Header = () => {
             <img
               src={scribeLogo}
               alt="Scribe"
-              className="group-hover:drop-shadow-glow h-16 w-16 transition-all duration-500 group-hover:scale-110"
+              className="h-16 w-16 transition-all duration-500 group-hover:scale-110 group-hover:drop-shadow-[0_0_20px_rgba(147,51,234,0.5)]"
             />
-            <div className="absolute inset-0 h-16 w-16 rounded-full bg-gradient-primary opacity-0 blur-sm transition-all duration-500 group-hover:opacity-40"></div>
           </div>
         </div>
 

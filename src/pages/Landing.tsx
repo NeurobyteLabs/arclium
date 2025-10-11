@@ -13,6 +13,12 @@ import {
   Clock,
   Target,
   BarChart3,
+  Sparkles,
+  Shield,
+  Rocket,
+  Activity,
+  Database,
+  Brain,
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useState } from "react";
@@ -30,19 +36,19 @@ const Landing = () => {
 
   const features = [
     {
-      icon: <Search className="h-6 w-6" />,
+      icon: <Brain className="h-6 w-6" />,
       title: "AI-Powered Reviewer Matchmaking",
       description:
         "Stop guessing. Our intelligence engine analyzes genre, tone, and keywords to find reviewers who are 40% more likely to connect with your book and post a high-quality review.",
     },
     {
-      icon: <Zap className="h-6 w-6" />,
+      icon: <Rocket className="h-6 w-6" />,
       title: "Automated Pre/Post-Launch Follow-ups",
       description:
         "Never send a manual reminder again. The platform handles personalized invitations, gentle follow-ups, and review collection reminders.",
     },
     {
-      icon: <BookOpen className="h-6 w-6" />,
+      icon: <Shield className="h-6 w-6" />,
       title: "Secure, Watermarked ARC Delivery",
       description:
         "Protect your manuscript. Every file is securely distributed with unique reviewer-specific watermarks and tracked download links to prevent piracy and unauthorized sharing.",
@@ -54,13 +60,13 @@ const Landing = () => {
         "Launch with confidence. Our system runs automated checks against your outreach and distribution plan to ensure 99% compliance with major platform policies (Amazon/Goodreads).",
     },
     {
-      icon: <BarChart3 className="h-6 w-6" />,
+      icon: <Activity className="h-6 w-6" />,
       title: "Unified Review Analytics & Thematic Analysis",
       description:
         "Get instant clarity on your launch performance. Track reviewer engagement, download rates, and verified review links in one place. Scribe processes review text to uncover key emotional trends and actionable data on character, plot, and market feedback.",
     },
     {
-      icon: <Users className="h-6 w-6" />,
+      icon: <Database className="h-6 w-6" />,
       title: "Single-Screen Campaign Dashboard",
       description:
         "Reclaim your time. Manage all your ARC campaigns, track deadlines, and monitor every reviewer's status without ever leaving the main screen.",
@@ -100,33 +106,39 @@ const Landing = () => {
   return (
     <main className="min-h-screen bg-background">
       {/* Hero Section */}
-      <section className="relative overflow-hidden py-12 lg:py-16">
-        <div className="absolute inset-0 bg-gradient-hero" />
-        <div className="from-brand-royal-blue/8 to-brand-gold-orange/8 absolute inset-0 bg-gradient-to-br via-transparent" />
+      <section className="relative overflow-hidden py-20 lg:py-32">
+        <div className="absolute inset-0 bg-gradient-hero opacity-50" />
+        <div className="absolute inset-0">
+          <div className="absolute inset-0 bg-gradient-to-b from-transparent via-primary/5 to-background"></div>
+          <div className="animate-glow-pulse absolute left-1/4 top-1/4 h-96 w-96 rounded-full bg-primary/20 blur-3xl"></div>
+          <div className="animate-glow-pulse absolute bottom-1/4 right-1/4 h-96 w-96 rounded-full bg-accent/20 blur-3xl" style={{ animationDelay: '1.5s' }}></div>
+        </div>
         <div className="container relative mx-auto px-4">
           <div className="mx-auto max-w-4xl text-center">
-            <Badge variant="secondary" className="mb-6 px-6 py-3 text-sm font-semibold shadow-lg">
+            <Badge className="animate-slide-up mb-6 border-primary/50 bg-primary/10 px-6 py-3 text-sm font-semibold backdrop-blur-sm">
+              <Sparkles className="mr-2 h-4 w-4" />
               Built for Indie Authors
             </Badge>
-            <h1 className="mb-6 text-4xl font-bold tracking-tight sm:text-6xl lg:text-7xl">
-              Automate Your Success From Pre-Launch Buzz to Post-Launch Reviews
-              <span className="from-brand-royal-blue via-brand-electric-teal to-brand-gold-orange bg-gradient-to-r bg-clip-text text-transparent">
-                {" "}
-                Success
+            <h1 className="animate-slide-up mb-6 text-4xl font-bold tracking-tight sm:text-6xl lg:text-7xl" style={{ animationDelay: '0.1s' }}>
+              Automate Your Success From Pre-Launch Buzz to{" "}
+              <span className="bg-gradient-brand bg-clip-text text-transparent">
+                Post-Launch Reviews
               </span>
             </h1>
-            <p className="mb-8 text-xl leading-relaxed text-muted-foreground sm:text-2xl">
+            <p className="animate-slide-up mb-8 text-xl leading-relaxed text-muted-foreground sm:text-2xl" style={{ animationDelay: '0.2s' }}>
               AI-powered tool for self-published authors: Full-cycle ARC campaigns, secure
               distribution, automated follow-ups, and launch analytics.
             </p>
-            <div className="flex flex-col gap-4 sm:flex-row sm:justify-center">
+            <div className="animate-slide-up flex flex-col gap-4 sm:flex-row sm:justify-center" style={{ animationDelay: '0.3s' }}>
             <Button
               asChild
               size="lg"
-              className="px-8 py-6 text-lg shadow-lg transition-all hover:shadow-xl"
+              className="group relative overflow-hidden bg-gradient-brand px-8 py-6 text-lg shadow-glow transition-all hover:shadow-xl hover:scale-105"
             >
               <Link to="./auth?mode=signup">
-                Get Started <ArrowRight className="ml-2 h-5 w-5" />
+                <span className="relative z-10">Get Started</span>
+                <ArrowRight className="relative z-10 ml-2 h-5 w-5 transition-transform group-hover:translate-x-1" />
+                <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-1000"></div>
               </Link>
             </Button>
             </div>
@@ -135,9 +147,9 @@ const Landing = () => {
       </section>
 
       {/* Social Proof */}
-      <section className="border-y bg-secondary/30 py-8">
+      <section className="border-y border-border/50 bg-secondary/30 py-8 backdrop-blur-sm">
         <div className="container mx-auto px-4">
-          <p className="mb-6 text-center text-sm text-muted-foreground">
+          <p className="mb-6 text-center text-sm font-medium text-muted-foreground">
             Trusted by authors publishing on
           </p>
           <CompanyCarousel companies={companies} className="opacity-60" />
@@ -161,10 +173,11 @@ const Landing = () => {
               {features.map((feature, index) => (
                 <Card
                   key={index}
-                  className="hover:shadow-modern group border-border/50 bg-card/50 text-center backdrop-blur-sm transition-all duration-300"
+                  className="group relative overflow-hidden border-border/50 bg-gradient-card text-center backdrop-blur-sm transition-all duration-500 hover:shadow-glow hover:border-primary/50"
                 >
-                  <CardContent className="p-6">
-                    <div className="from-brand-royal-blue/10 to-brand-electric-teal/10 mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br text-primary transition-all duration-300 group-hover:scale-105 group-hover:shadow-glow">
+                  <div className="absolute inset-0 bg-gradient-brand opacity-0 transition-opacity duration-500 group-hover:opacity-10"></div>
+                  <CardContent className="relative p-6">
+                    <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-primary/10 text-primary transition-all duration-500 group-hover:scale-110 group-hover:bg-primary/20 group-hover:shadow-glow">
                       {feature.icon}
                     </div>
                     <h3 className="mb-3 text-lg font-semibold text-foreground">{feature.title}</h3>
@@ -180,8 +193,9 @@ const Landing = () => {
       </section>
 
       {/* Value Proposition */}
-      <section className="bg-secondary/30 py-10">
-        <div className="container mx-auto px-4">
+      <section className="relative bg-secondary/30 py-10">
+        <div className="absolute inset-0 bg-gradient-to-b from-background via-transparent to-background"></div>
+        <div className="container relative mx-auto px-4">
           <div className="mb-12 text-center">
             <h2 className="mb-4 text-3xl font-bold sm:text-4xl">
               Stop wasting time on manual marketing
@@ -195,9 +209,10 @@ const Landing = () => {
             {painPoints.map((point, index) => (
               <Card
                 key={index}
-                className="hover:shadow-modern group border-border/50 bg-card transition-all duration-300"
+                className="group relative overflow-hidden border-border/50 bg-gradient-card transition-all duration-500 hover:shadow-glow hover:border-primary/50"
               >
-                <CardContent className="space-y-6 p-8">
+                <div className="absolute inset-0 bg-gradient-brand opacity-0 transition-opacity duration-500 group-hover:opacity-5"></div>
+                <CardContent className="relative space-y-6 p-8">
                   {/* Problem Section */}
                   <div className="space-y-4">
                     <div className="flex items-center gap-4">
@@ -242,8 +257,9 @@ const Landing = () => {
       </section>
 
       {/* Industry Problems Section */}
-      <section className="bg-muted/30 py-16">
-        <div className="container mx-auto px-4">
+      <section className="relative bg-muted/30 py-16">
+        <div className="absolute inset-0 bg-gradient-to-b from-background via-transparent to-background opacity-50"></div>
+        <div className="container relative mx-auto px-4">
           <div className="mb-12 text-center">
             <h2 className="mb-4 text-3xl font-bold sm:text-4xl">
               The harsh reality of indie publishing
@@ -255,7 +271,9 @@ const Landing = () => {
           </div>
 
           <div className="grid gap-8 text-center md:grid-cols-2 lg:grid-cols-4">
-            <Card className="border-border/50 bg-card p-6">
+            <Card className="group relative overflow-hidden border-border/50 bg-gradient-card p-6 transition-all duration-500 hover:shadow-glow hover:border-destructive/50">
+              <div className="absolute inset-0 bg-destructive/5 opacity-0 transition-opacity duration-500 group-hover:opacity-100"></div>
+              <div className="relative">
               <div className="mb-3 text-4xl font-bold text-destructive">89%</div>
               <div className="text-sm leading-relaxed text-muted-foreground">
                 of indie authors spend more time marketing than writing
@@ -263,9 +281,12 @@ const Landing = () => {
               <div className="mt-2 text-xs text-muted-foreground/60">
                 Source: ALLi Author Survey 2024
               </div>
+              </div>
             </Card>
 
-            <Card className="border-border/50 bg-card p-6">
+            <Card className="group relative overflow-hidden border-border/50 bg-gradient-card p-6 transition-all duration-500 hover:shadow-glow hover:border-destructive/50">
+              <div className="absolute inset-0 bg-destructive/5 opacity-0 transition-opacity duration-500 group-hover:opacity-100"></div>
+              <div className="relative">
               <div className="mb-3 text-4xl font-bold text-destructive">74%</div>
               <div className="text-sm leading-relaxed text-muted-foreground">
                 struggle to get reviews for their books
@@ -273,9 +294,12 @@ const Landing = () => {
               <div className="mt-2 text-xs text-muted-foreground/60">
                 Source: Reedsy Author Survey 2023
               </div>
+              </div>
             </Card>
 
-            <Card className="border-border/50 bg-card p-6">
+            <Card className="group relative overflow-hidden border-border/50 bg-gradient-card p-6 transition-all duration-500 hover:shadow-glow hover:border-destructive/50">
+              <div className="absolute inset-0 bg-destructive/5 opacity-0 transition-opacity duration-500 group-hover:opacity-100"></div>
+              <div className="relative">
               <div className="mb-3 text-4xl font-bold text-destructive">$1,000</div>
               <div className="text-sm leading-relaxed text-muted-foreground">
                 average self-published author annual income
@@ -283,9 +307,12 @@ const Landing = () => {
               <div className="mt-2 text-xs text-muted-foreground/60">
                 Source: Written Word Media 2024
               </div>
+              </div>
             </Card>
 
-            <Card className="border-border/50 bg-card p-6">
+            <Card className="group relative overflow-hidden border-border/50 bg-gradient-card p-6 transition-all duration-500 hover:shadow-glow hover:border-destructive/50">
+              <div className="absolute inset-0 bg-destructive/5 opacity-0 transition-opacity duration-500 group-hover:opacity-100"></div>
+              <div className="relative">
               <div className="mb-3 text-4xl font-bold text-destructive">15%</div>
               <div className="text-sm leading-relaxed text-muted-foreground">
                 typical ARC-to-review conversion rate
@@ -293,20 +320,22 @@ const Landing = () => {
               <div className="mt-2 text-xs text-muted-foreground/60">
                 Source: BookFunnel Analytics 2024
               </div>
+              </div>
             </Card>
           </div>
         </div>
       </section>
 
       {/* Final CTA */}
-      <section className="from-brand-royal-blue/5 to-brand-gold-orange/5 bg-gradient-to-br via-background py-16">
-        <div className="container mx-auto px-4">
+      <section className="relative overflow-hidden bg-gradient-to-br from-primary/10 via-background to-accent/10 py-16">
+        <div className="animate-glow-pulse absolute left-1/3 top-1/2 h-96 w-96 rounded-full bg-primary/10 blur-3xl"></div>
+        <div className="animate-glow-pulse absolute right-1/3 bottom-1/2 h-96 w-96 rounded-full bg-accent/10 blur-3xl" style={{ animationDelay: '2s' }}></div>
+        <div className="container relative mx-auto px-4">
           <div className="mx-auto max-w-4xl text-center">
             <h2 className="mb-6 text-4xl font-bold sm:text-5xl lg:text-6xl">
-              Ready to grow your audience?
-              <span className="from-brand-royal-blue to-brand-gold-orange bg-gradient-to-r bg-clip-text text-transparent">
-                {" "}
-                revenue?
+              Ready to grow your{" "}
+              <span className="bg-gradient-brand bg-clip-text text-transparent">
+                audience & revenue?
               </span>
             </h2>
             <p className="mx-auto mb-8 max-w-2xl text-xl leading-relaxed text-muted-foreground">
@@ -316,11 +345,11 @@ const Landing = () => {
 
             <div className="flex items-center justify-center gap-6 text-sm text-muted-foreground">
               <div className="flex items-center gap-2">
-                <CheckCircle className="h-4 w-4 text-green-600" />
+                <CheckCircle className="h-4 w-4 text-green-500" />
                 <span>No setup fees</span>
               </div>
               <div className="flex items-center gap-2">
-                <CheckCircle className="h-4 w-4 text-green-600" />
+                <CheckCircle className="h-4 w-4 text-green-500" />
                 <span>Cancel anytime</span>
               </div>
             </div>
@@ -329,8 +358,9 @@ const Landing = () => {
       </section>
 
       {/* Pricing Section - UPDATED */}
-      <section id="pricing" className="bg-secondary/30 py-16">
-        <div className="container mx-auto px-4">
+      <section id="pricing" className="relative bg-secondary/30 py-16">
+        <div className="absolute inset-0 bg-gradient-to-b from-background via-transparent to-background opacity-50"></div>
+        <div className="container relative mx-auto px-4">
           <div className="mb-12 text-center">
             <h2 className="mb-4 text-3xl font-bold sm:text-4xl">Simple, transparent pricing</h2>
             <p className="text-xl text-muted-foreground">
@@ -340,7 +370,9 @@ const Landing = () => {
 
           <div className="mx-auto grid max-w-5xl gap-8 md:grid-cols-3">
             {/* Starter Plan: The Basic Tier - FIX: Make Secure Distribution clear */}
-            <Card className="border-border/50 bg-card">
+            <Card className="group relative overflow-hidden border-border/50 bg-gradient-card transition-all duration-500 hover:shadow-glow hover:border-primary/50">
+              <div className="absolute inset-0 bg-gradient-brand opacity-0 transition-opacity duration-500 group-hover:opacity-5"></div>
+              <div className="relative">
               <CardHeader>
                 <CardTitle>Starter</CardTitle>
                 <CardDescription className="text-muted-foreground">
@@ -381,13 +413,17 @@ const Landing = () => {
                 </ul>
                 <Button asChild className="mt-6 w-full"><Link to="/auth?mode=signup&plan=starter">Get Started</Link></Button>
               </CardContent>
+              </div>
             </Card>
 
             {/* Professional Plan: The Core AI Value Tier - FIXED Wording: Uses "Unlimited" as the differentiator */}
-            <Card className="relative border-2 border-primary/50 bg-card">
-              <Badge className="absolute -top-3 left-1/2 -translate-x-1/2 transform bg-primary">
+            <Card className="group relative scale-105 overflow-hidden border-2 border-primary/50 bg-gradient-card shadow-glow transition-all duration-500 hover:shadow-xl hover:border-primary">
+              <div className="absolute inset-0 bg-gradient-brand opacity-10"></div>
+              <Badge className="absolute -top-3 left-1/2 -translate-x-1/2 transform bg-gradient-brand shadow-lg">
+                <Sparkles className="mr-1 h-3 w-3" />
                 Most Popular
               </Badge>
+              <div className="relative">
               <CardHeader>
                 <CardTitle>Professional</CardTitle>
                 <CardDescription className="text-muted-foreground">
@@ -432,10 +468,13 @@ const Landing = () => {
                 </ul>
                 <Button asChild className="mt-6 w-full"><Link to="/auth?mode=signup&plan=professional">Start My AI-Powered Launch</Link></Button>
               </CardContent>
+              </div>
             </Card>
 
             {/* Enterprise Plan: The Scale/Advanced Tier */}
-            <Card className="border-border/50 bg-card">
+            <Card className="group relative overflow-hidden border-border/50 bg-gradient-card transition-all duration-500 hover:shadow-glow hover:border-primary/50">
+              <div className="absolute inset-0 bg-gradient-brand opacity-0 transition-opacity duration-500 group-hover:opacity-5"></div>
+              <div className="relative">
               <CardHeader>
                 <CardTitle>Enterprise</CardTitle>
                 <CardDescription className="text-muted-foreground">
@@ -476,14 +515,16 @@ const Landing = () => {
                 </ul>
                 <Button className="mt-6 w-full">Book a Consultation</Button>
               </CardContent>
+              </div>
             </Card>
           </div>
         </div>
       </section>
 
       {/* Competitor Comparison Section */}
-      <section id="comparison" className="bg-background py-16">
-        <div className="container mx-auto px-4">
+      <section id="comparison" className="relative bg-background py-16">
+        <div className="absolute inset-0 bg-gradient-to-b from-secondary/30 via-transparent to-secondary/30 opacity-50"></div>
+        <div className="container relative mx-auto px-4">
           <div className="mb-12 text-center">
             <h2 className="mb-4 text-3xl font-bold sm:text-4xl">
               The ARC Market Comparison: Why AI Wins

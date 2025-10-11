@@ -2,7 +2,7 @@ import scribeLogo from "@/assets/synopboost-logo.png";
 
 export const Footer = () => {
   return (
-    <footer className="border-t border-border/50 bg-secondary/30">
+    <footer className="border-t border-border/50 bg-secondary/50 backdrop-blur-sm">
       <div className="container mx-auto px-6 py-12">
         <div className="grid grid-cols-1 gap-8 md:grid-cols-4">
           {/* Logo and Company Info */}
