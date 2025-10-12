@@ -49,11 +49,13 @@ export const Header = () => {
         {/* Logo */}
         <div className="group flex items-center space-x-3 transition-all duration-300 hover:scale-105">
           <div className="relative">
-            <img
-              src={arcliumLogo}
-              alt="Arclium"
-              className="h-16 w-16 transition-all duration-500 group-hover:scale-110 group-hover:drop-shadow-[0_0_20px_rgba(147,51,234,0.5)]"
-            />
+            <Link to="/">
+              <img
+                src={arcliumLogo}
+                alt="Arclium"
+                className="h-16 w-16 transition-all duration-500 group-hover:scale-110 group-hover:drop-shadow-[0_0_20px_rgba(147,51,234,0.5)]"
+              />
+            </Link>
           </div>
         </div>
 
