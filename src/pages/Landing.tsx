@@ -208,13 +208,13 @@ const Landing = () => {
                   {/* Problem Section */}
                   <div className="space-y-4">
                     <div className="flex items-center gap-4">
-                      <div className="flex h-14 w-14 flex-shrink-0 items-center justify-center rounded-full bg-destructive/10 text-destructive transition-transform duration-300 group-hover:scale-105">
+                      <div className="flex h-14 w-14 flex-shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary transition-transform duration-300 group-hover:scale-105">
                         {React.cloneElement(point.icon as React.ReactElement, {
                           className: "h-7 w-7",
                         })}
                       </div>
                       <div className="flex-1">
-                        <h3 className="mb-1 text-lg font-semibold text-destructive">The Problem</h3>
+                        <h3 className="mb-1 text-lg font-semibold text-primary">The Problem</h3>
                         <p className="text-sm leading-relaxed text-muted-foreground">{point.problem}</p>
                       </div>
                     </div>
@@ -226,11 +226,11 @@ const Landing = () => {
                   {/* Solution Section */}
                   <div className="space-y-3">
                     <div className="flex items-start gap-4">
-                      <div className="mt-0.5 flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full bg-green-500/10">
-                        <CheckCircle className="h-4 w-4 text-green-600" />
+                      <div className="mt-0.5 flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full bg-success/10">
+                        <CheckCircle className="h-4 w-4 text-success" />
                       </div>
                       <div className="flex-1">
-                        <h4 className="mb-2 text-sm font-medium text-green-700 dark:text-green-400">Our Solution</h4>
+                        <h4 className="mb-2 text-sm font-medium text-success">Our Solution</h4>
                         <p className="text-sm font-medium leading-relaxed text-foreground">{point.solution}</p>
                       </div>
                     </div>
@@ -254,10 +254,10 @@ const Landing = () => {
           </div>
 
           <div className="grid gap-8 text-center md:grid-cols-2 lg:grid-cols-4">
-            <Card className="group relative overflow-hidden border-border/50 bg-gradient-card p-6 transition-all duration-500 hover:shadow-glow hover:border-destructive/50">
-              <div className="absolute inset-0 bg-destructive/5 opacity-0 transition-opacity duration-500 group-hover:opacity-100"></div>
+            <Card className="group relative overflow-hidden border-border/50 bg-gradient-card p-6 transition-all duration-500 hover:shadow-glow hover:border-accent/50">
+              <div className="absolute inset-0 bg-accent/5 opacity-0 transition-opacity duration-500 group-hover:opacity-100"></div>
               <div className="relative">
-                <div className="mb-3 text-4xl font-bold text-destructive">89%</div>
+                <div className="mb-3 text-4xl font-bold text-accent">89%</div>
                 <div className="text-sm leading-relaxed text-muted-foreground">
                   of indie authors spend more time marketing than writing
                 </div>
@@ -265,10 +265,10 @@ const Landing = () => {
               </div>
             </Card>
 
-            <Card className="group relative overflow-hidden border-border/50 bg-gradient-card p-6 transition-all duration-500 hover:shadow-glow hover:border-destructive/50">
-              <div className="absolute inset-0 bg-destructive/5 opacity-0 transition-opacity duration-500 group-hover:opacity-100"></div>
+            <Card className="group relative overflow-hidden border-border/50 bg-gradient-card p-6 transition-all duration-500 hover:shadow-glow hover:border-accent/50">
+              <div className="absolute inset-0 bg-accent/5 opacity-0 transition-opacity duration-500 group-hover:opacity-100"></div>
               <div className="relative">
-                <div className="mb-3 text-4xl font-bold text-destructive">74%</div>
+                <div className="mb-3 text-4xl font-bold text-accent">74%</div>
                 <div className="text-sm leading-relaxed text-muted-foreground">
                   struggle to get reviews for their books
                 </div>
@@ -276,10 +276,10 @@ const Landing = () => {
               </div>
             </Card>
 
-            <Card className="group relative overflow-hidden border-border/50 bg-gradient-card p-6 transition-all duration-500 hover:shadow-glow hover:border-destructive/50">
-              <div className="absolute inset-0 bg-destructive/5 opacity-0 transition-opacity duration-500 group-hover:opacity-100"></div>
+            <Card className="group relative overflow-hidden border-border/50 bg-gradient-card p-6 transition-all duration-500 hover:shadow-glow hover:border-accent/50">
+              <div className="absolute inset-0 bg-accent/5 opacity-0 transition-opacity duration-500 group-hover:opacity-100"></div>
               <div className="relative">
-                <div className="mb-3 text-4xl font-bold text-destructive">$1,000</div>
+                <div className="mb-3 text-4xl font-bold text-accent">$1,000</div>
                 <div className="text-sm leading-relaxed text-muted-foreground">
                   average self-published author annual income
                 </div>
@@ -287,10 +287,10 @@ const Landing = () => {
               </div>
             </Card>
 
-            <Card className="group relative overflow-hidden border-border/50 bg-gradient-card p-6 transition-all duration-500 hover:shadow-glow hover:border-destructive/50">
-              <div className="absolute inset-0 bg-destructive/5 opacity-0 transition-opacity duration-500 group-hover:opacity-100"></div>
+            <Card className="group relative overflow-hidden border-border/50 bg-gradient-card p-6 transition-all duration-500 hover:shadow-glow hover:border-accent/50">
+              <div className="absolute inset-0 bg-accent/5 opacity-0 transition-opacity duration-500 group-hover:opacity-100"></div>
               <div className="relative">
-                <div className="mb-3 text-4xl font-bold text-destructive">15%</div>
+                <div className="mb-3 text-4xl font-bold text-accent">15%</div>
                 <div className="text-sm leading-relaxed text-muted-foreground">
                   typical ARC-to-review conversion rate
                 </div>
