@@ -9,7 +9,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import scribeLogo from "@/assets/synopboost-logo.png";
+import arcliumLogo from "@/assets/arcliumLogo.png";
 import { Link, useNavigate } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import type { User as SupabaseUser } from "@supabase/supabase-js";
@@ -50,8 +50,8 @@ export const Header = () => {
         <div className="group flex items-center space-x-3 transition-all duration-300 hover:scale-105">
           <div className="relative">
             <img
-              src={scribeLogo}
-              alt="Scribe"
+              src={arcliumLogo}
+              alt="Arclium"
               className="h-16 w-16 transition-all duration-500 group-hover:scale-110 group-hover:drop-shadow-[0_0_20px_rgba(147,51,234,0.5)]"
             />
           </div>

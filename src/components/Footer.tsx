@@ -1,4 +1,4 @@
-import scribeLogo from "@/assets/synopboost-logo.png";
+import arcliumLogo from "@/assets/arcliumLogo.png";
 
 export const Footer = () => {
   return (
@@ -9,12 +9,8 @@ export const Footer = () => {
           <div className="md:col-span-2">
             <div className="mb-6 flex items-center space-x-3">
               <div className="relative">
-                <img src={scribeLogo} alt="SCRIBE" className="h-12 w-12" />
+                <img src={arcliumLogo} alt="Arclium" className="h-12 w-12" />
               </div>
-              {/* LOGO FONT FIXED for the Geometric Aeonik Style */}
-              <h2 className="font-serif-elegant text-2xl font-thin uppercase tracking-widest text-gray-500 dark:text-white">
-                Scribe
-              </h2>
             </div>
             {/* SECONDARY FONT: Functional Sans-Serif for Legibility */}
             {/* Adjusted tracking and applied the functional sans-serif font */}
