@@ -28,7 +28,6 @@ export default function Auth() {
   const [isRedirecting, setIsRedirecting] = useState(verified);
   const [showResetPassword, setShowResetPassword] = useState(false);
   const [newPassword, setNewPassword] = useState("");
-  const [emailVerified, setEmailVerified] = useState(false);
 
   useEffect(() => {
     document.title = mode === "signup" ? "Create your account" : "Sign in";
@@ -194,17 +193,9 @@ export default function Auth() {
 
       if (error) throw error;
 
-      // Immediately sign out for security - user must sign in with new password
-      await supabase.auth.signOut();
-
-      toast({ 
-        title: "Password updated successfully", 
-        description: "Please sign in with your new password." 
-      });
-      
+      toast({ title: "Password updated", description: "Your password has been successfully reset." });
       setShowResetPassword(false);
-      setEmailVerified(false);
-      navigate("/auth?mode=signin", { replace: true });
+      navigate("/dashboard", { replace: true });
     } catch (err: any) {
       toast({ title: "Password reset failed", description: err.message, variant: "destructive" });
     } finally {
@@ -264,31 +255,17 @@ export default function Auth() {
             <CardTitle className="text-center">Reset Your Password</CardTitle>
           </CardHeader>
           <CardContent>
-            {!emailVerified ? (
-              <div className="space-y-4">
-                <p className="text-sm text-muted-foreground text-center">
-                  Your email has been verified. You can now create a new password.
-                </p>
-                <Button className="w-full" onClick={() => setEmailVerified(true)}>
-                  Continue to Reset Password
-                </Button>
-              </div>
-            ) : (
-              <div className="space-y-4">
-                <p className="text-sm text-muted-foreground text-center">
-                  Enter your new password below. You will need to sign in with this password after resetting.
-                </p>
-                <Input
-                  type="password"
-                  placeholder="New Password (min 6 characters)"
-                  value={newPassword}
-                  onChange={(e) => setNewPassword(e.target.value)}
-                />
-                <Button className="w-full" onClick={handleResetPassword} disabled={loading}>
-                  {loading ? "Updating..." : "Update Password"}
-                </Button>
-              </div>
-            )}
+            <div className="space-y-4">
+              <Input
+                type="password"
+                placeholder="New Password"
+                value={newPassword}
+                onChange={(e) => setNewPassword(e.target.value)}
+              />
+              <Button className="w-full" onClick={handleResetPassword} disabled={loading}>
+                {loading ? "Updating..." : "Update Password"}
+              </Button>
+            </div>
           </CardContent>
         </Card>
       </div>
