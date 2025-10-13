@@ -26,10 +26,21 @@ export default function Auth() {
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
   const [isRedirecting, setIsRedirecting] = useState(verified);
+  const [showResetPassword, setShowResetPassword] = useState(false);
+  const [newPassword, setNewPassword] = useState("");
 
   useEffect(() => {
     document.title = mode === "signup" ? "Create your account" : "Sign in";
   }, [mode]);
+
+  // Check if this is a password recovery redirect
+  useEffect(() => {
+    const hashParams = new URLSearchParams(window.location.hash.substring(1));
+    const type = hashParams.get("type");
+    if (type === "recovery") {
+      setShowResetPassword(true);
+    }
+  }, []);
 
   // Handle OAuth redirect and email verification
   useEffect(() => {
@@ -139,6 +150,59 @@ export default function Auth() {
     }
   };
 
+  const handleForgotPassword = async () => {
+    try {
+      setLoading(true);
+      const emailParsed = emailSchema.safeParse(email);
+      if (!emailParsed.success) {
+        toast({ title: "Invalid email", description: "Please enter a valid email address." });
+        return;
+      }
+
+      const redirectUrl = `${window.location.origin}/auth`;
+
+      const { error } = await supabase.auth.resetPasswordForEmail(email, {
+        redirectTo: redirectUrl,
+      });
+
+      if (error) throw error;
+
+      toast({
+        title: "Check your email",
+        description: "We've sent you a password reset link.",
+      });
+    } catch (err: any) {
+      toast({ title: "Password reset failed", description: err.message, variant: "destructive" });
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleResetPassword = async () => {
+    try {
+      setLoading(true);
+      const passParsed = passwordSchema.safeParse(newPassword);
+      if (!passParsed.success) {
+        toast({ title: "Invalid password", description: "Password must be at least 6 characters." });
+        return;
+      }
+
+      const { error } = await supabase.auth.updateUser({
+        password: newPassword,
+      });
+
+      if (error) throw error;
+
+      toast({ title: "Password updated", description: "Your password has been successfully reset." });
+      setShowResetPassword(false);
+      navigate("/dashboard", { replace: true });
+    } catch (err: any) {
+      toast({ title: "Password reset failed", description: err.message, variant: "destructive" });
+    } finally {
+      setLoading(false);
+    }
+  };
+
   const handleGoogleSignIn = async () => {
     try {
       setLoading(true);
@@ -182,6 +246,32 @@ export default function Auth() {
     );
   }
 
+  // Show password reset form if this is a recovery redirect
+  if (showResetPassword) {
+    return (
+      <div className="container mx-auto max-w-md py-10">
+        <Card className="border-border/50 bg-card">
+          <CardHeader>
+            <CardTitle className="text-center">Reset Your Password</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="space-y-4">
+              <Input
+                type="password"
+                placeholder="New Password"
+                value={newPassword}
+                onChange={(e) => setNewPassword(e.target.value)}
+              />
+              <Button className="w-full" onClick={handleResetPassword} disabled={loading}>
+                {loading ? "Updating..." : "Update Password"}
+              </Button>
+            </div>
+          </CardContent>
+        </Card>
+      </div>
+    );
+  }
+
   return (
     <div className="container mx-auto max-w-md py-10">
       <Card className="border-border/50 bg-card">
@@ -207,6 +297,15 @@ export default function Auth() {
                 <Button className="w-full" onClick={handleSignIn} disabled={loading}>
                   {loading ? "Signing in..." : "Sign In"}
                 </Button>
+
+                <button
+                  type="button"
+                  onClick={handleForgotPassword}
+                  disabled={loading}
+                  className="text-sm text-primary hover:underline text-center w-full"
+                >
+                  Forgot password?
+                </button>
 
                 <div className="relative">
                   <div className="absolute inset-0 flex items-center">
