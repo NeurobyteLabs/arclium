@@ -187,11 +187,21 @@ export default function Auth() {
         return;
       }
 
-      const { error } = await supabase.auth.updateUser({
-        password: newPassword,
+      // Call the edge function to reset password with history validation
+      const { data, error } = await supabase.functions.invoke("reset-password", {
+        body: { newPassword },
       });
 
       if (error) throw error;
+      
+      if (data?.error) {
+        toast({ 
+          title: "Cannot use this password", 
+          description: data.error, 
+          variant: "destructive" 
+        });
+        return;
+      }
 
       toast({ title: "Password updated", description: "Your password has been successfully reset." });
       setShowResetPassword(false);
