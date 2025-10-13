@@ -186,7 +186,7 @@ export default function Auth() {
     <div className="container mx-auto max-w-md py-10">
       <Card className="border-border/50 bg-card">
         <CardHeader>
-          <CardTitle className="text-center">{activeTab === "signup" ? "Create Account" : "Sign in"}</CardTitle>
+          <CardTitle className="text-center">{activeTab === "signup" ? "Create account" : "Sign In"}</CardTitle>
         </CardHeader>
         <CardContent>
           <Tabs value={activeTab} onValueChange={handleTabChange} className="w-full">
@@ -273,7 +273,7 @@ export default function Auth() {
                     className="text-primary underline"
                     to={plan ? `/auth?mode=signin&plan=${plan}` : "/auth?mode=signin"}
                   >
-                    Sign In
+                    Sign in
                   </Link>
                 </p>
               </div>
