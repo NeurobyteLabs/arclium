@@ -71,14 +71,6 @@ export const Footer = () => {
               </li>
               <li>
                 <a
-                  href="/help"
-                  className="text-muted-foreground transition-colors hover:text-foreground"
-                >
-                  Help Center
-                </a>
-              </li>
-              <li>
-                <a
                   href="/privacy"
                   className="text-muted-foreground transition-colors hover:text-foreground"
                 >
