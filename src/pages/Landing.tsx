@@ -195,7 +195,10 @@ const Landing = () => {
         <div className="container relative mx-auto px-4">
           <div className="mb-12 text-center">
             <h2 className="mb-4 text-3xl font-bold sm:text-4xl">Stop wasting time on manual marketing</h2>
-            <p className="text-xl text-muted-foreground">Focus on writing while your AI Co-Pilot handles the research</p>
+            <p className="text-xl text-muted-foreground">
+              Focus on writing while your AI Co-Pilot handles the research
+            </p>
+          </div>
 
           <div className="grid gap-8 lg:grid-cols-3">
             {painPoints.map((point, index) => (
