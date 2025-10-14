@@ -16,20 +16,19 @@ const resourceContent: Record<string, any> = {
     publishDate: "2024-10-14",
     author: "Arclium Team",
     content: `
-      <h2>Introduction</h2>
-      <p>Choosing between self-publishing and traditional publishing is one of the most important decisions you'll make as an author. In 2024, the landscape has evolved significantly, with self-publishing platforms offering unprecedented control and profitability.</p>
+      <p class="lead text-lg text-muted-foreground mb-6">Choosing between self-publishing and traditional publishing is one of the most important decisions you'll make as an author. In 2024, the landscape has evolved significantly, with self-publishing platforms offering unprecedented control and profitability.</p>
 
-      <h2>Cost Comparison</h2>
-      <h3>Traditional Publishing</h3>
-      <ul>
+      <h2 class="text-2xl font-bold mb-4 mt-8">Cost Comparison</h2>
+      <h3 class="text-xl font-semibold mb-3">Traditional Publishing</h3>
+      <ul class="list-disc pl-6 mb-6 space-y-2">
         <li><strong>Upfront Costs:</strong> $0 (publisher covers all costs)</li>
         <li><strong>Agent Fees:</strong> 15% of all earnings</li>
         <li><strong>Marketing:</strong> Limited publisher support ($0-$5,000)</li>
         <li><strong>Total Investment:</strong> Minimal upfront, high percentage ongoing</li>
       </ul>
 
-      <h3>Self-Publishing</h3>
-      <ul>
+      <h3 class="text-xl font-semibold mb-3 mt-6">Self-Publishing</h3>
+      <ul class="list-disc pl-6 mb-6 space-y-2">
         <li><strong>Editing:</strong> $1,000-$3,000</li>
         <li><strong>Cover Design:</strong> $300-$1,500</li>
         <li><strong>Formatting:</strong> $100-$500</li>

@@ -605,35 +605,50 @@ const Landing = () => {
           </div>
 
           <div className="grid gap-8 md:grid-cols-3">
-            <Card className="border-border/50 bg-card transition-all duration-300 hover:shadow-lg">
-              <CardHeader>
-                <BookOpen className="mb-2 h-8 w-8 text-primary" />
-                <CardTitle>Author Guides</CardTitle>
-                <CardDescription>
-                  Comprehensive guides on ARC campaigns, review strategies, and book marketing
-                </CardDescription>
-              </CardHeader>
-            </Card>
+            <Link to="/resources#publishing-guides">
+              <Card className="h-full border-border/50 bg-card transition-all duration-300 hover:shadow-lg hover:border-primary/50 cursor-pointer group">
+                <CardHeader>
+                  <BookOpen className="mb-2 h-8 w-8 text-primary transition-transform group-hover:scale-110" />
+                  <CardTitle className="group-hover:text-primary transition-colors">Publishing Guides</CardTitle>
+                  <CardDescription>
+                    Complete guides to self-publishing, KDP, IngramSpark, and platform comparisons
+                  </CardDescription>
+                </CardHeader>
+              </Card>
+            </Link>
 
-            <Card className="border-border/50 bg-card transition-all duration-300 hover:shadow-lg">
-              <CardHeader>
-                <Users className="mb-2 h-8 w-8 text-primary" />
-                <CardTitle>Community</CardTitle>
-                <CardDescription>
-                  Connect with other authors, share experiences, and learn from success stories
-                </CardDescription>
-              </CardHeader>
-            </Card>
+            <Link to="/resources#marketing-strategies">
+              <Card className="h-full border-border/50 bg-card transition-all duration-300 hover:shadow-lg hover:border-primary/50 cursor-pointer group">
+                <CardHeader>
+                  <TrendingUp className="mb-2 h-8 w-8 text-primary transition-transform group-hover:scale-110" />
+                  <CardTitle className="group-hover:text-primary transition-colors">Marketing Strategies</CardTitle>
+                  <CardDescription>
+                    Proven tactics for book launches, ARC campaigns, and Amazon algorithm optimization
+                  </CardDescription>
+                </CardHeader>
+              </Card>
+            </Link>
 
-            <Card className="border-border/50 bg-card transition-all duration-300 hover:shadow-lg">
-              <CardHeader>
-                <Zap className="mb-2 h-8 w-8 text-primary" />
-                <CardTitle>Templates</CardTitle>
-                <CardDescription>
-                  Ready-to-use email templates, reviewer outreach scripts, and marketing materials
-                </CardDescription>
-              </CardHeader>
-            </Card>
+            <Link to="/resources#review-strategies">
+              <Card className="h-full border-border/50 bg-card transition-all duration-300 hover:shadow-lg hover:border-primary/50 cursor-pointer group">
+                <CardHeader>
+                  <Users className="mb-2 h-8 w-8 text-primary transition-transform group-hover:scale-110" />
+                  <CardTitle className="group-hover:text-primary transition-colors">Review Acquisition</CardTitle>
+                  <CardDescription>
+                    Ethical strategies to get more reviews, ARC reader templates, and platform comparisons
+                  </CardDescription>
+                </CardHeader>
+              </Card>
+            </Link>
+          </div>
+
+          <div className="mt-12 text-center">
+            <Button asChild size="lg" variant="outline" className="group">
+              <Link to="/resources">
+                View All Resources
+                <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
+              </Link>
+            </Button>
           </div>
         </div>
       </section>
