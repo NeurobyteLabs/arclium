@@ -354,9 +354,9 @@ export default function Onboarding() {
                 1
               </div>
               <div>
-                <h3 className="font-medium">Create Your First Campaign</h3>
+                <h3 className="font-medium">AI Discovers Your Perfect Reviewers</h3>
                 <p className="text-sm text-muted-foreground">
-                  Upload your book details and set up your ARC distribution
+                  Our AI scans Goodreads, BookBub, and thousands of blogs to build a custom reviewer list for your book's genre
                 </p>
               </div>
             </div>
@@ -365,8 +365,8 @@ export default function Onboarding() {
                 2
               </div>
               <div>
-                <h3 className="font-medium">Find Perfect Reviewers</h3>
-                <p className="text-sm text-muted-foreground">Use AI-powered matching to connect with ideal readers</p>
+                <h3 className="font-medium">Ethical, Compliant Outreach</h3>
+                <p className="text-sm text-muted-foreground">AI vetting ensures all contacts have public opt-in language—protecting you from policy violations</p>
               </div>
             </div>
             <div className="flex items-start gap-3">
@@ -374,8 +374,17 @@ export default function Onboarding() {
                 3
               </div>
               <div>
-                <h3 className="font-medium">Track Your Success</h3>
-                <p className="text-sm text-muted-foreground">Monitor review submissions and engagement in real-time</p>
+                <h3 className="font-medium">Ongoing Post-Launch Tracking</h3>
+                <p className="text-sm text-muted-foreground">Automatic daily review tracking across Amazon, Goodreads, BookBub with sentiment analysis</p>
+              </div>
+            </div>
+            <div className="flex items-start gap-3">
+              <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary/10 text-sm font-medium text-primary">
+                4
+              </div>
+              <div>
+                <h3 className="font-medium">Build Your Reviewer Network</h3>
+                <p className="text-sm text-muted-foreground">Create your personal Reviewer CRM of "Superfans"—an asset that grows with every launch</p>
               </div>
             </div>
           </CardContent>
