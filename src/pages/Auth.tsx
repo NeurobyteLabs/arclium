@@ -91,8 +91,18 @@ export default function Auth() {
 
       toast({ title: "Signed in", description: "Welcome back!" });
 
-      // Always redirect to dashboard (users start in demo mode)
-      navigate("/dashboard", { replace: true });
+      // Check onboarding status to determine redirect
+      const { data: profile } = await supabase
+        .from("profiles")
+        .select("onboarding_completed")
+        .eq("id", data.user.id)
+        .single();
+
+      if (profile && !profile.onboarding_completed) {
+        navigate("/welcome", { replace: true });
+      } else {
+        navigate("/dashboard", { replace: true });
+      }
     } catch (err: any) {
       toast({ title: "Sign in failed", description: err.message, variant: "destructive" });
     } finally {
