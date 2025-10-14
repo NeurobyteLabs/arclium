@@ -2831,16 +2831,36 @@ const resourceContent: Record<string, any> = {
       </div>
 
       <div class="bg-gradient-to-r from-primary/10 via-purple-500/10 to-primary/10 border border-primary/20 p-6 rounded-lg mb-6 mt-8">
-        <h3 class="text-xl font-semibold mb-3">🚀 Skip the Platform Confusion with Arclium's All-in-One Solution</h3>
-        <p class="mb-3">Choosing between NetGalley, BookSprout, and other platforms adds complexity to your launch. <strong>Arclium integrates with all major ARC platforms:</strong></p>
-        <ul class="list-disc pl-6 space-y-2 mb-4">
-          <li><strong>Multi-platform distribution:</strong> Send ARCs to NetGalley, BookSprout, and your personal list from one interface</li>
-          <li><strong>Unified tracking:</strong> Monitor reviews from all platforms in a single dashboard</li>
-          <li><strong>Cost optimization:</strong> Arclium recommends the best platform mix based on your genre, budget, and goals</li>
-          <li><strong>Automated syncing:</strong> Reviews from BookSprout automatically tracked alongside NetGalley responses</li>
-          <li><strong>Best-of-both-worlds:</strong> Use BookSprout's affordability + NetGalley's prestige without managing two separate systems</li>
-        </ul>
-        <p class="text-sm opacity-75">Stop choosing between platforms. Arclium lets you leverage the strengths of NetGalley AND BookSprout in one seamless workflow.</p>
+        <h3 class="text-xl font-semibold mb-3">🚀 Why Arclium Outperforms NetGalley & BookSprout</h3>
+        <p class="mb-4">NetGalley and BookSprout limit you to <em>their</em> pre-existing reviewer pools. <strong>Arclium's AI-powered platform builds custom reviewer lists specifically for your book:</strong></p>
+        
+        <div class="space-y-4">
+          <div class="bg-background/50 p-4 rounded-lg border border-primary/20">
+            <h4 class="font-semibold text-primary mb-2">🎯 AI-Discovered Reviewer Network</h4>
+            <p class="text-sm mb-2">NetGalley/BookSprout: Limited to reviewers who signed up on their platform—often oversaturated in popular genres.</p>
+            <p class="text-sm font-semibold">Arclium: AI actively discovers reviewers across Goodreads, BookBub, thousands of blogs, and social media. Builds a fresh, highly targeted list based on your book's specific genre, keywords, and tropes—reaching reviewers who are a perfect match but may never have heard of traditional ARC platforms.</p>
+          </div>
+
+          <div class="bg-background/50 p-4 rounded-lg border border-primary/20">
+            <h4 class="font-semibold text-primary mb-2">🛡️ Compliance-First Ethical Outreach</h4>
+            <p class="text-sm mb-2">NetGalley/BookSprout: Reviewers opt into their platform, but authors doing outreach outside these systems risk violating anti-spam policies.</p>
+            <p class="text-sm font-semibold">Arclium: Built-in AI Vetting & Compliance Engine actively looks for public opt-in language before recommending contacts. The Opt-in Invitation System provides ethical, automated outreach that protects you from policy violations—professional and safe.</p>
+          </div>
+
+          <div class="bg-background/50 p-4 rounded-lg border border-primary/20">
+            <h4 class="font-semibold text-primary mb-2">📊 Ongoing Post-Launch Review Tracking</h4>
+            <p class="text-sm mb-2">NetGalley/BookSprout: Track reviews during the ARC period, but once launch ends, you're back to manually checking Amazon, Goodreads, and social media daily.</p>
+            <p class="text-sm font-semibold">Arclium: Centralized Cross-Platform Review Tracking continues working post-launch—automatically scraping Amazon, Goodreads, BookBub, and retail sites daily, performing sentiment analysis, and presenting all feedback in one unified dashboard. Long-term brand management, not just a launch tool.</p>
+          </div>
+
+          <div class="bg-background/50 p-4 rounded-lg border border-primary/20">
+            <h4 class="font-semibold text-primary mb-2">🧠 Proprietary Reviewer Intelligence</h4>
+            <p class="text-sm mb-2">NetGalley/BookSprout: Static, shared reviewer database—same pool for all authors.</p>
+            <p class="text-sm font-semibold">Arclium: Creates a proprietary "reviewer graph" that gets smarter with every campaign. Tracks which sources (Goodreads vs. blogs) yield the best reviewers, which leads convert through opt-ins, and builds your personal Reviewer CRM of "Superfans"—an asset you own and leverage for every future launch.</p>
+          </div>
+        </div>
+
+        <p class="text-sm opacity-75 mt-4 pt-4 border-t border-primary/20">Arclium isn't just an ARC platform—it's an AI-powered reviewer discovery engine that builds <em>your</em> network, protects <em>your</em> reputation, and compounds in value with every book launch.</p>
       </div>
 
       <h2 class="text-2xl font-bold mb-4 mt-8">Conclusion</h2>
