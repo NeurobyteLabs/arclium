@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Navigate } from "react-router-dom";
+import { Navigate, useLocation } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { Loader2 } from "lucide-react";
 
@@ -11,6 +11,8 @@ export function ProtectedRoute({ children }: ProtectedRouteProps) {
   const [loading, setLoading] = useState(true);
   const [hasSubscription, setHasSubscription] = useState(false);
   const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const [needsOnboarding, setNeedsOnboarding] = useState(false);
+  const location = useLocation();
 
   useEffect(() => {
     checkAccess();
@@ -28,6 +30,21 @@ export function ProtectedRoute({ children }: ProtectedRouteProps) {
       }
 
       setIsAuthenticated(true);
+      
+      // Check if onboarding is completed (skip if already on welcome page)
+      if (location.pathname !== "/welcome") {
+        const { data: profile } = await supabase
+          .from("profiles")
+          .select("onboarding_completed")
+          .eq("id", session.user.id)
+          .single();
+
+        if (profile && !profile.onboarding_completed) {
+          setNeedsOnboarding(true);
+          setLoading(false);
+          return;
+        }
+      }
       
       // Allow access to dashboard - users can access in demo mode
       setHasSubscription(true);
@@ -49,6 +66,10 @@ export function ProtectedRoute({ children }: ProtectedRouteProps) {
 
   if (!isAuthenticated) {
     return <Navigate to="/auth?mode=signin" replace />;
+  }
+
+  if (needsOnboarding) {
+    return <Navigate to="/welcome" replace />;
   }
 
   if (!hasSubscription) {
