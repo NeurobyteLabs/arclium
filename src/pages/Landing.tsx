@@ -392,7 +392,7 @@ const Landing = () => {
               </div>
             </Card>
 
-            {/* Professional Plan: The Core AI Value Tier - FIXED Wording: Uses "Unlimited" as the differentiator */}
+            {/* Professional Plan: The Core AI Co-Pilot Tier */}
             <Card className="group relative scale-105 overflow-visible border-2 border-primary bg-gradient-card shadow-glow shadow-primary/20 transition-all duration-500 hover:shadow-xl hover:shadow-primary/40 hover:border-primary">
               <Badge className="pointer-events-none absolute left-1/2 top-0 z-20 -translate-x-1/2 -translate-y-1/2 transform rounded-full border-2 border-primary bg-background px-4 py-1.5 text-xs font-semibold text-primary shadow-glow">
                 <span className="inline-flex items-center gap-1">
@@ -406,7 +406,7 @@ const Landing = () => {
                 <CardHeader>
                   <CardTitle>Professional</CardTitle>
                   <CardDescription className="text-muted-foreground">
-                    Unlock full automation and higher conversion.
+                    The complete AI Co-Pilot for serious authors.
                   </CardDescription>
                   <CardDescription className="text-2xl font-bold">
                     $99<span className="text-sm font-normal">/month</span>
@@ -417,32 +417,30 @@ const Landing = () => {
                     <li className="flex items-center gap-2">
                       <CheckCircle className="h-4 w-4 text-green-600" />
                       <span>
-                        <b>Unlimited</b> Secure, Watermarked ARCs
+                        <b>Unlimited Campaigns</b> & ARCs
                       </span>
                     </li>
                     <li className="flex items-center gap-2">
                       <CheckCircle className="h-4 w-4 text-green-600" />
                       <span>
-                        <b>Full AI Auto-Selection</b> (40% Higher Fit)
+                        <b>Full AI Co-Pilot Suite</b> (Unlimited Suggestions)
                       </span>
                     </li>
                     <li className="flex items-center gap-2">
                       <CheckCircle className="h-4 w-4 text-green-600" />
                       <span>
-                        <b>AI-Driven Outreach</b> & Automated Follow-Ups
+                        <b>One-Click Guided Follow-up System</b>
                       </span>
                     </li>
                     <li className="flex items-center gap-2">
                       <CheckCircle className="h-4 w-4 text-green-600" />
                       <span>
-                        <b>Real-Time Review Analytics</b> & Tracking
+                        <b>Post-Launch Review Tracking</b>
                       </span>
                     </li>
                     <li className="flex items-center gap-2">
                       <CheckCircle className="h-4 w-4 text-green-600" />
-                      <span>
-                        <b>Compliance Check</b> & Priority Support
-                      </span>
+                      <span>AI Sentiment & Thematic Analysis</span>
                     </li>
                   </ul>
                   <Button asChild className="mt-6 w-full">
