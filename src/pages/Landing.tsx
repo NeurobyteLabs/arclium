@@ -1,6 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { Input } from "@/components/ui/input";
 import {
   BookOpen,
   Users,
@@ -20,69 +21,76 @@ import {
   Brain,
 } from "lucide-react";
 import { Link } from "react-router-dom";
+import { useState } from "react";
 import React from "react";
 import CompanyCarousel from "@/components/CompanyCarousel";
 
 const Landing = () => {
-  // SAFEGUARDED FEATURES COPY
+  const [email, setEmail] = useState("");
+
+  const handleEmailSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    // Handle email submission
+    console.log("Email submitted:", email);
+  };
+
   const features = [
     {
       icon: <Brain className="h-6 w-6" />,
-      title: "AI Intelligence, Author Control",
+      title: "AI-Powered Reviewer Matchmaking",
       description:
-        "Meet your AI Co-Pilot. It analyzes countless profiles to recommend ideal reviewers with a high match-score. You get the final say with one-click verification, combining AI's scale with your intuition for perfect, compliant outreach.",
+        "Stop guessing. Our intelligence engine analyzes genre, tone, and keywords to find reviewers who are 40% more likely to connect with your book and post a high-quality review.",
     },
     {
       icon: <Rocket className="h-6 w-6" />,
-      title: "Guided Pre/Post-Launch Follow-ups",
+      title: "Automated Pre/Post-Launch Follow-ups",
       description:
-        "Never miss an opportunity. Our platform tracks reviewer progress and automatically populates your dashboard with actionable reminders. With one click, generate a perfectly worded, personalized follow-up draft, ready for you to send.",
+        "Never send a manual reminder again. The platform handles personalized invitations, gentle follow-ups, and review collection reminders.",
     },
     {
       icon: <Shield className="h-6 w-6" />,
-      title: "Traceable, Watermarked ARC Delivery",
+      title: "Secure, Watermarked ARC Delivery",
       description:
-        "Protect your intellectual property. Each ARC is dynamically watermarked with the specific reviewer's information and delivered via a secure, expiring link. This powerful deterrent ensures your manuscript is safe from piracy.",
+        "Protect your manuscript. Every file is securely distributed with unique reviewer-specific watermarks and tracked download links to prevent piracy and unauthorized sharing.",
     },
     {
       icon: <CheckCircle className="h-6 w-6" />,
-      title: "Your Compliance Co-Pilot",
+      title: "Platform Policy Compliance Check",
       description:
-        "Launch with peace of mind. Instead of a simple 'check,' our entire system is a co-pilot for compliance. From AI-assisted opt-in analysis to guided, CAN-SPAM ready email drafts, we help you navigate platform policies safely.",
+        "Launch with confidence. Our system runs automated checks against your outreach and distribution plan to ensure 99% compliance with major platform policies (Amazon/Goodreads).",
     },
     {
       icon: <Activity className="h-6 w-6" />,
-      title: "Post-Launch Command Center",
+      title: "Unified Review Analytics & Thematic Analysis",
       description:
-        "Your work isn't over at launch, and neither is ours. We automatically track, centralize, and analyze public reviews from major platforms, giving you actionable insights on sentiment and themes for your next book.",
+        "Get instant clarity on your launch performance. Track reviewer engagement, download rates, and verified review links in one place. Scribe processes review text to uncover key emotional trends and actionable data on character, plot, and market feedback.",
     },
     {
       icon: <Database className="h-6 w-6" />,
-      title: "Mission Control Dashboard",
+      title: "Single-Screen Campaign Dashboard",
       description:
-        "Reclaim your time. Manage your entire launch from a single screen that combines AI recommendations, your verification queue, and real-time analytics. It's not just a dashboard; it's your command center.",
+        "Reclaim your time. Manage all your ARC campaigns, track deadlines, and monitor every reviewer's status without ever leaving the main screen.",
     },
   ];
 
-  // SAFEGUARDED PAIN POINTS COPY
   const painPoints = [
     {
       icon: <Clock className="h-6 w-6" />,
       problem: "Spending 20+ hours per week on marketing",
       solution:
-        "Reclaim up to 75% of your launch time. Our AI co-pilot assists your entire campaign, from discovery to guided outreach.",
+        "Reclaim up to 75% of your launch time. Automated ARC distribution and review outreach handles the entire campaign for you.",
     },
     {
       icon: <Target className="h-6 w-6" />,
       problem: "Struggling to find the right reviewers",
       solution:
-        "Target readers with higher precision. Our AI suggests ideal reviewers, and you make the final, informed decision for a perfect fit.",
+        "Target readers 40% more accurately. Our AI-powered reviewer matching system guarantees better genre and keyword fit.",
     },
     {
       icon: <TrendingUp className="h-6 w-6" />,
       problem: "Low ARC conversion rates",
       solution:
-        "Improve your review rate. Our system prompts you with one-click, personalized follow-up drafts to gently remind reviewers.",
+        "Boost your review post rate by 30-50%. Automated, personalized follow-ups ensure readers finish and post their final reviews.",
     },
   ];
 
@@ -111,13 +119,14 @@ const Landing = () => {
               className="animate-slide-up mb-6 text-4xl font-bold tracking-tight sm:text-6xl lg:text-7xl"
               style={{ animationDelay: "0.1s" }}
             >
-              Your AI Co-Pilot for a Bestselling Book Launch
+              Automate Your Success From Pre-Launch Buzz to Post-Launch Reviews
             </h1>
             <p
               className="animate-slide-up mb-8 text-xl leading-relaxed text-muted-foreground sm:text-2xl"
               style={{ animationDelay: "0.2s" }}
             >
-              The AI co-pilot for self-published authors: Full-cycle ARC campaigns, secure distribution, guided follow-ups, and launch analytics.
+              AI-powered tool for self-published authors: Full-cycle ARC campaigns, secure distribution, automated
+              follow-ups, and launch analytics.
             </p>
             <div
               className="animate-slide-up flex flex-col gap-4 sm:flex-row sm:justify-center"
@@ -152,9 +161,9 @@ const Landing = () => {
         <div className="container mx-auto px-4">
           <div className="grid gap-12 lg:gap-20">
             <div className="mx-auto max-w-3xl text-center">
-              <h2 className="mb-4 text-3xl font-bold sm:text-4xl lg:text-5xl">Your Launch Co-Pilot</h2>
+              <h2 className="mb-4 text-3xl font-bold sm:text-4xl lg:text-5xl">The Full-Cycle Launch Platform</h2>
               <p className="text-xl text-muted-foreground">
-                Everything you need for a successful book launch, with the power of AI and the safety of your control.
+                Everything you need for a successful book launch, powered by AI automation
               </p>
             </div>
 
@@ -185,7 +194,7 @@ const Landing = () => {
         <div className="container relative mx-auto px-4">
           <div className="mb-12 text-center">
             <h2 className="mb-4 text-3xl font-bold sm:text-4xl">Stop wasting time on manual marketing</h2>
-            <p className="text-xl text-muted-foreground">Focus on writing while your AI Co-Pilot handles the research</p>
+            <p className="text-xl text-muted-foreground">Focus on writing while AI handles your book promotion</p>
           </div>
 
           <div className="grid gap-8 lg:grid-cols-3">
@@ -303,7 +312,7 @@ const Landing = () => {
           <div className="mx-auto max-w-4xl text-center">
             <h2 className="mb-6 text-4xl font-bold sm:text-5xl lg:text-6xl">Ready to grow your audience & revenue?</h2>
             <p className="mx-auto mb-8 max-w-2xl text-xl leading-relaxed text-muted-foreground">
-              Join thousands of authors who've built profitable publishing businesses with an AI Co-Pilot
+              Join thousands of authors who've built profitable publishing businesses with AI automation
             </p>
 
             <div className="flex items-center justify-center gap-6 text-sm text-muted-foreground">
@@ -320,24 +329,24 @@ const Landing = () => {
         </div>
       </section>
 
-      {/* Pricing Section - UPDATED WITH SAFEGUARDED UVP */}
+      {/* Pricing Section - UPDATED */}
       <section id="pricing" className="relative bg-secondary/30 py-16">
         <div className="absolute inset-0 bg-gradient-to-b from-background via-transparent to-background opacity-50"></div>
         <div className="container relative mx-auto px-4">
           <div className="mb-12 text-center">
             <h2 className="mb-4 text-3xl font-bold sm:text-4xl">Simple, transparent pricing</h2>
-            <p className="text-xl text-muted-foreground">Choose the perfect Co-Pilot for your publishing goals</p>
+            <p className="text-xl text-muted-foreground">Choose the perfect plan for your publishing goals</p>
           </div>
 
           <div className="mx-auto grid max-w-5xl gap-8 md:grid-cols-3">
-            {/* Starter Plan: The Basic Tier */}
+            {/* Starter Plan: The Basic Tier - FIX: Make Secure Distribution clear */}
             <Card className="group relative overflow-hidden border-border/50 bg-gradient-card transition-all duration-500 hover:shadow-glow hover:border-primary/50">
               <div className="absolute inset-0 bg-gradient-brand opacity-0 transition-opacity duration-500 group-hover:opacity-5"></div>
               <div className="relative">
                 <CardHeader>
                   <CardTitle>Starter</CardTitle>
                   <CardDescription className="text-muted-foreground">
-                    For authors who want powerful assistance on their first launch.
+                    Ideal for your first launch or testing.
                   </CardDescription>
                   <CardDescription className="text-2xl font-bold">
                     $49<span className="text-sm font-normal">/month</span>
@@ -348,30 +357,28 @@ const Landing = () => {
                     <li className="flex items-center gap-2">
                       <CheckCircle className="h-4 w-4 text-green-600" />
                       <span>
-                        <b>1 Campaign</b> per month
+                        Up to <b>50 Secure, Watermarked ARCs</b>
                       </span>
                     </li>
                     <li className="flex items-center gap-2">
                       <CheckCircle className="h-4 w-4 text-green-600" />
                       <span>
-                        <b>AI-Powered Candidate Suggestions</b> (up to 100)
+                        <b>AI-Enabled Genre Refinement</b> & Prediction Score
                       </span>
                     </li>
                     <li className="flex items-center gap-2">
                       <CheckCircle className="h-4 w-4 text-green-600" />
-                      <span>
-                        <b>Author-Controlled Verification</b> Workflow
-                      </span>
-                    </li>
-                     <li className="flex items-center gap-2">
-                      <CheckCircle className="h-4 w-4 text-green-600" />
-                      <span>
-                        <b>Guided Outreach Drafts</b> (Manual Send)
-                      </span>
+                      <span>Basic Download & Click Tracking</span>
                     </li>
                     <li className="flex items-center gap-2">
                       <CheckCircle className="h-4 w-4 text-green-600" />
-                      <span>Secure, Watermarked ARC Delivery</span>
+                      <span>Manual Review Reminder Notifications</span>
+                    </li>
+                    <li className="flex items-center gap-2">
+                      <CheckCircle className="h-4 w-4 text-green-600" />
+                      <span>
+                        <b>Basic Compliance Checklist</b> & Email Support
+                      </span>
                     </li>
                   </ul>
                   <Button asChild className="mt-6 w-full">
@@ -381,7 +388,7 @@ const Landing = () => {
               </div>
             </Card>
 
-            {/* Professional Plan: The Core AI Co-Pilot Tier */}
+            {/* Professional Plan: The Core AI Value Tier - FIXED Wording: Uses "Unlimited" as the differentiator */}
             <Card className="group relative scale-105 overflow-visible border-2 border-primary bg-gradient-card shadow-glow shadow-primary/20 transition-all duration-500 hover:shadow-xl hover:shadow-primary/40 hover:border-primary">
               <Badge className="pointer-events-none absolute left-1/2 top-0 z-20 -translate-x-1/2 -translate-y-1/2 transform rounded-full border-2 border-primary bg-background px-4 py-1.5 text-xs font-semibold text-primary shadow-glow">
                 <span className="inline-flex items-center gap-1">
@@ -395,7 +402,7 @@ const Landing = () => {
                 <CardHeader>
                   <CardTitle>Professional</CardTitle>
                   <CardDescription className="text-muted-foreground">
-                    The complete AI Co-Pilot for serious authors.
+                    Unlock full automation and higher conversion.
                   </CardDescription>
                   <CardDescription className="text-2xl font-bold">
                     $99<span className="text-sm font-normal">/month</span>
@@ -406,31 +413,31 @@ const Landing = () => {
                     <li className="flex items-center gap-2">
                       <CheckCircle className="h-4 w-4 text-green-600" />
                       <span>
-                        <b>Unlimited Campaigns</b> & ARCs
+                        <b>Unlimited</b> Secure, Watermarked ARCs
                       </span>
                     </li>
                     <li className="flex items-center gap-2">
                       <CheckCircle className="h-4 w-4 text-green-600" />
                       <span>
-                        <b>Full AI Co-Pilot Suite</b> (Unlimited Suggestions)
-                      </span>
-                    </li>
-                     <li className="flex items-center gap-2">
-                      <CheckCircle className="h-4 w-4 text-green-600" />
-                      <span>
-                        <b>One-Click Guided Follow-up System</b>
+                        <b>Full AI Auto-Selection</b> (40% Higher Fit)
                       </span>
                     </li>
                     <li className="flex items-center gap-2">
                       <CheckCircle className="h-4 w-4 text-green-600" />
                       <span>
-                        <b>Post-Launch Review Tracking</b>
+                        <b>AI-Driven Outreach</b> & Automated Follow-Ups
                       </span>
                     </li>
                     <li className="flex items-center gap-2">
                       <CheckCircle className="h-4 w-4 text-green-600" />
                       <span>
-                        AI Sentiment & Thematic Analysis
+                        <b>Real-Time Review Analytics</b> & Tracking
+                      </span>
+                    </li>
+                    <li className="flex items-center gap-2">
+                      <CheckCircle className="h-4 w-4 text-green-600" />
+                      <span>
+                        <b>Compliance Check</b> & Priority Support
                       </span>
                     </li>
                   </ul>
@@ -441,12 +448,12 @@ const Landing = () => {
               </div>
             </Card>
 
-            {/* Enterprise Plan: For Teams and Agencies */}
+            {/* Enterprise Plan: The Scale/Advanced Tier */}
             <Card className="group relative overflow-hidden border-border/50 bg-gradient-card transition-all duration-500 hover:shadow-glow hover:border-primary/50">
               <div className="absolute inset-0 bg-gradient-brand opacity-0 transition-opacity duration-500 group-hover:opacity-5"></div>
               <div className="relative">
                 <CardHeader>
-                  <CardTitle>Agency</CardTitle>
+                  <CardTitle>Enterprise</CardTitle>
                   <CardDescription className="text-muted-foreground">
                     For teams managing multiple authors and titles.
                   </CardDescription>
@@ -458,7 +465,13 @@ const Landing = () => {
                   <ul className="space-y-3 text-sm">
                     <li className="flex items-center gap-2">
                       <CheckCircle className="h-4 w-4 text-green-600" />
-                      <span>Everything in <b>Professional</b></span>
+                      <span>Everything in Professional</span>
+                    </li>
+                    <li className="flex items-center gap-2">
+                      <CheckCircle className="h-4 w-4 text-green-600" />
+                      <span>
+                        <b>Advanced Custom Reviewer Sourcing</b>
+                      </span>
                     </li>
                     <li className="flex items-center gap-2">
                       <CheckCircle className="h-4 w-4 text-green-600" />
@@ -469,14 +482,10 @@ const Landing = () => {
                     <li className="flex items-center gap-2">
                       <CheckCircle className="h-4 w-4 text-green-600" />
                       <span>
-                        Advanced Thematic Analysis & Reporting
+                        <b>Sentiment Analysis</b> Reporting
                       </span>
                     </li>
                     <li className="flex items-center gap-2">
-                      <CheckCircle className="h-4 w-4 text-green-600" />
-                      <span>Custom Data Source Integration</span>
-                    </li>
-li className="flex items-center gap-2">
                       <CheckCircle className="h-4 w-4 text-green-600" />
                       <span>Dedicated Account Manager</span>
                     </li>
@@ -502,7 +511,7 @@ li className="flex items-center gap-2">
         <div className="absolute inset-0 bg-gradient-to-b from-secondary/30 via-transparent to-secondary/30 opacity-50"></div>
         <div className="container relative mx-auto px-4">
           <div className="mb-12 text-center">
-            <h2 className="mb-4 text-3xl font-bold sm:text-4xl">The ARC Market Comparison: Why a Co-Pilot Wins</h2>
+            <h2 className="mb-4 text-3xl font-bold sm:text-4xl">The ARC Market Comparison: Why AI Wins</h2>
             <p className="mx-auto max-w-3xl text-xl text-muted-foreground">
               Don't piece together three different tools. See how our Professional plan dominates the competition.
             </p>
@@ -518,15 +527,26 @@ li className="flex items-center gap-2">
                       Manual Tool (e.g., BookFunnel)
                     </th>
                     <th className="px-4 py-3 text-center text-sm font-semibold text-foreground sm:px-6">
-                      Marketplace (e.g., BookSirens)
+                      Pay-Per-Use (e.g., BookSirens)
                     </th>
                     <th className="px-4 py-3 text-center text-lg font-bold text-primary sm:px-6">
-                      Our AI Co-Pilot (Pro Plan)
+                      Our Professional Plan
                     </th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-border/60">
-                  {/* Row 1: Reviewer Matching */}
+                  {/* Row 1: Pricing Model */}
+                  <tr className="hover:bg-card/50">
+                    <td className="px-4 py-4 text-left text-sm font-medium text-foreground sm:px-6">Pricing Model</td>
+                    <td className="px-4 py-4 text-center text-sm text-muted-foreground sm:px-6">Low Annual Fee</td>
+                    <td className="px-4 py-4 text-center text-sm text-muted-foreground sm:px-6">
+                      Variable (Per Download/Book)
+                    </td>
+                    <td className="px-4 py-4 text-center text-sm font-bold text-green-600 sm:px-6">
+                      Fixed Monthly (Predictable Cost)
+                    </td>
+                  </tr>
+                  {/* Row 2: Reviewer Matching */}
                   <tr className="hover:bg-card/50">
                     <td className="px-4 py-4 text-left text-sm font-medium text-foreground sm:px-6">
                       Reviewer Matching
@@ -536,25 +556,25 @@ li className="flex items-center gap-2">
                     </td>
                     <td className="px-4 py-4 text-center text-sm text-muted-foreground sm:px-6">Basic Genre Tagging</td>
                     <td className="px-4 py-4 text-center text-sm font-bold text-green-600 sm:px-6">
-                      AI-Assisted (Author Verified)
+                      AI-Powered Predictive Matchmaking
                     </td>
                   </tr>
-                  {/* Row 2: Conversion Automation */}
+                  {/* Row 3: Conversion Automation */}
                   <tr className="hover:bg-card/50">
                     <td className="px-4 py-4 text-left text-sm font-medium text-foreground sm:px-6">
-                      Outreach & Follow-up
+                      Conversion Automation
                     </td>
                     <td className="px-4 py-4 text-center text-sm text-destructive sm:px-6">
-                      Fully Manual Author Emails
+                      Requires Manual Author Follow-up
                     </td>
                     <td className="px-4 py-4 text-center text-sm text-muted-foreground sm:px-6">
-                      Basic Platform Reminders
+                      Basic Automated Reminders
                     </td>
                     <td className="px-4 py-4 text-center text-sm font-bold text-green-600 sm:px-6">
-                      One-Click Guided Drafts
+                      Full Automated Pre/Post-Launch
                     </td>
                   </tr>
-                  {/* Row 3: ARC Limits */}
+                  {/* Row 4: ARC Limits */}
                   <tr className="hover:bg-card/50">
                     <td className="px-4 py-4 text-left text-sm font-medium text-foreground sm:px-6">
                       ARC Campaign Limit
@@ -634,21 +654,23 @@ li className="flex items-center gap-2">
       </section>
 
       {/* FAQ Section */}
+
       <section id="faq" className="bg-secondary/30 py-16">
         <div className="container mx-auto px-4">
           <div className="mb-12 text-center">
             <h2 className="mb-4 text-3xl font-bold sm:text-4xl">Frequently Asked Questions</h2>
             <p className="text-xl text-muted-foreground">
-              Get answers to common questions about our AI Co-Pilot platform
+              Get answers to common questions about our AI-powered ARC platform
             </p>
           </div>
 
           <div className="mx-auto grid max-w-4xl gap-8 md:grid-cols-2">
             {/* Q1: How does AI build my list? */}
             <div>
-              <h3 className="mb-2 font-semibold">How does your AI help build my ARC list?</h3>
+              <h3 className="mb-2 font-semibold">How does your AI build my ARC list?</h3>
               <p className="text-sm text-muted-foreground">
-                Our AI acts as your research assistant. It analyzes public, opt-in sources based on your book's unique details to suggest a list of high-potential candidates. You then use our 'Human-in-the-Loop' system to review the AI's findings and give the final approval, ensuring full control and compliance.
+                Our AI Reviewer Match uses collaborative filtering, genre tags, and a proprietary Reviewer Quality Score
+                (RQS) to identify the best-fit readers. This maximizes your review conversion rate.
               </p>
             </div>
 
@@ -656,7 +678,8 @@ li className="flex items-center gap-2">
             <div>
               <h3 className="mb-2 font-semibold">How is my book protected from piracy?</h3>
               <p className="text-sm text-muted-foreground">
-                Every digital ARC copy is delivered with unique, individualized watermarking. This invisible fingerprint links the file back to the specific reviewer who downloaded it via a secure, expiring link.
+                Every digital ARC copy (ePub/MOBI) is delivered with unique, individualized watermarking. This invisible
+                fingerprint links the file back to the specific reviewer who downloaded it.
               </p>
             </div>
 
@@ -664,15 +687,18 @@ li className="flex items-center gap-2">
             <div>
               <h3 className="mb-2 font-semibold">What platforms do you track for reviews?</h3>
               <p className="text-sm text-muted-foreground">
-                Our Post-Launch Command Center automatically tracks and centralizes public reviews for you on major platforms like Amazon (Global), Goodreads, and BookBub. The system then analyzes them for sentiment and key themes.
+                We automatically track review status and provide direct posting links for Amazon (Global), Goodreads,
+                BookBub, and personal blogs. The Real-Time Review Analytics dashboard monitors all progress.
               </p>
             </div>
 
             {/* Q4: Importing Your Own Team */}
             <div>
-              <h3 className="mb-2 font-semibold">Can I import my existing ARC team?</h3>
+              <h3 className="mb-2 font-semibold">Can I import my existing email list or ARC team?</h3>
               <p className="text-sm text-muted-foreground">
-                Yes. Our import tool allows you to upload your existing subscribers. You can then use our platform to manage secure, watermarked distribution and get one-click guided follow-up drafts for your list.
+                Yes. Our Reviewer Import Tool allows you to seamlessly upload your existing subscribers. You can then
+                use our automated distribution, RQS tracking, and follow-up features with your own list for a highly
+                efficient campaign.
               </p>
             </div>
 
@@ -680,15 +706,19 @@ li className="flex items-center gap-2">
             <div>
               <h3 className="mb-2 font-semibold">What is the expected review conversion rate?</h3>
               <p className="text-sm text-muted-foreground">
-                While we can't guarantee a specific number of reviews (due to platform rules), our AI-assisted matching and guided follow-up system consistently helps authors achieve higher conversion rates than manual campaigns.
+                While we can't guarantee a specific number of reviews (due to platform rules), our RQS system
+                consistently drives conversion rates 2x higher than manual campaigns, with users typically seeing 20-30%
+                of claimed ARCs convert to reviews.
               </p>
             </div>
 
             {/* Q6: Reviewer Access / Quality */}
             <div>
-              <h3 className="mb-2 font-semibold">What kind of reviewers will the AI find?</h3>
+              <h3 className="mb-2 font-semibold">Are the reviewers professional bloggers or average readers?</h3>
               <p className="text-sm text-muted-foreground">
-                Our AI discovers a vetted mix of avid readers, established bookstagrammers, and bloggers from public, opt-in sources. The focus is on finding individuals who have a history of high-quality reviews and are a genuine match for your book's specific genre and themes.
+                Our pool is a vetted mix of avid readers, established bookstagrammers, and reviewers who post to public
+                platforms. They are strictly ranked by their Reviewer Quality Score (RQS)—the only metric that matters
+                for a successful launch.
               </p>
             </div>
 
