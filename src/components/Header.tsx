@@ -71,7 +71,7 @@ export const Header = () => {
             <a href="#pricing" className="text-foreground/70 transition-colors hover:text-foreground">
               Pricing
             </a>
-            <Link to="/resources" className="text-foreground/70 transition-colors hover:text-foreground">
+            <Link to="#resources" className="text-foreground/70 transition-colors hover:text-foreground">
               Resources
             </Link>
             <a href="#faq" className="text-foreground/70 transition-colors hover:text-foreground">
