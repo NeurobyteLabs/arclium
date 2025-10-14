@@ -223,7 +223,7 @@ export default function Resources() {
               Ready to Launch Your Next Book?
             </h2>
             <p className="mx-auto mb-8 max-w-2xl text-muted-foreground">
-              Experience how Arclium automates ARC campaigns and helps you launch with 50+ reviews in our interactive sandbox.
+              Experience how Arclium automates ARC campaigns and streamlines your book launch in our interactive sandbox.
             </p>
             <Link to="/auth?mode=signup">
               <Button size="lg" className="group">

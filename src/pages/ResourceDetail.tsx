@@ -834,7 +834,7 @@ export default function ResourceDetail() {
               <CheckCircle className="h-6 w-6 text-primary flex-shrink-0 mt-1" />
               <div>
                 <h3 className="mb-2 text-xl font-bold">
-                  Ready to launch your book with 50+ reviews?
+                  Ready to streamline your book launch?
                 </h3>
                 <p className="mb-4 text-muted-foreground">
                   Arclium automates your ARC campaign from start to finish. Distribute ARCs, track reviews, and launch with confidence.
