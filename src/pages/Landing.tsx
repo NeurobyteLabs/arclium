@@ -340,17 +340,6 @@ const Landing = () => {
             <h2 className="mb-4 text-3xl font-bold sm:text-4xl">Simple, transparent pricing</h2>
             <p className="text-xl text-muted-foreground">Choose the perfect plan for your publishing goals</p>
           </div>
-
-          <div className="mx-auto grid max-w-5xl gap-8 md:grid-cols-3">
-            {/* Starter Plan: The Basic Tier - FIX: Make Secure Distribution clear */}
-            <section id="pricing" className="relative bg-secondary/30 py-16">
-        <div className="absolute inset-0 bg-gradient-to-b from-background via-transparent to-background opacity-50"></div>
-        <div className="container relative mx-auto px-4">
-          <div className="mb-12 text-center">
-            <h2 className="mb-4 text-3xl font-bold sm:text-4xl">Simple, transparent pricing</h2>
-            <p className="text-xl text-muted-foreground">Choose the perfect Co-Pilot for your publishing goals</p>
-          </div>
-
           <div className="mx-auto grid max-w-5xl gap-8 md:grid-cols-3">
             {/* Starter Plan: The Basic Tier */}
             <Card className="group relative overflow-hidden border-border/50 bg-gradient-card transition-all duration-500 hover:shadow-glow hover:border-primary/50">
@@ -385,7 +374,7 @@ const Landing = () => {
                         <b>Author-Controlled Verification</b> Workflow
                       </span>
                     </li>
-                     <li className="flex items-center gap-2">
+                    <li className="flex items-center gap-2">
                       <CheckCircle className="h-4 w-4 text-green-600" />
                       <span>
                         <b>Guided Outreach Drafts</b> (Manual Send)
