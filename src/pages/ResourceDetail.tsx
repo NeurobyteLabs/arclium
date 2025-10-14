@@ -36,132 +36,167 @@ const resourceContent: Record<string, any> = {
         <li><strong>Total Investment:</strong> $2,000-$10,000 upfront</li>
       </ul>
 
-      <h2>Royalty Rates</h2>
-      <h3>Traditional Publishing</h3>
-      <p>Authors typically earn 10-15% of net sales. For a $15 book:</p>
-      <ul>
-        <li>Net price after retailer discount: ~$7.50</li>
-        <li>Author royalty (12%): $0.90 per book</li>
-        <li>After agent fees: $0.77 per book</li>
-      </ul>
-
-      <h3>Self-Publishing (Amazon KDP)</h3>
-      <p>Authors earn 35-70% royalties. For a $15 ebook:</p>
-      <ul>
-        <li>70% royalty option: $10.45 per book</li>
-        <li>35% royalty option: $5.25 per book</li>
-      </ul>
-
-      <h2>Timeline to Publication</h2>
-      <table>
-        <thead>
-          <tr>
-            <th>Stage</th>
-            <th>Traditional</th>
-            <th>Self-Publishing</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>Agent Query</td>
-            <td>3-12 months</td>
-            <td>N/A</td>
-          </tr>
-          <tr>
-            <td>Publisher Acquisition</td>
-            <td>6-18 months</td>
-            <td>N/A</td>
-          </tr>
-          <tr>
-            <td>Editing & Production</td>
-            <td>12-24 months</td>
-            <td>2-6 months</td>
-          </tr>
-          <tr>
-            <td><strong>Total Time</strong></td>
-            <td><strong>2-4 years</strong></td>
-            <td><strong>3-6 months</strong></td>
-          </tr>
-        </tbody>
-      </table>
-
-      <h2>Control & Rights</h2>
-      <h3>Traditional Publishing</h3>
-      <ul>
-        <li>Publisher controls pricing, cover, title, and distribution</li>
-        <li>Publisher may acquire audio, film, and foreign rights</li>
-        <li>Contract terms: 5-7 years or longer</li>
-        <li>Limited ability to make changes after publication</li>
-      </ul>
-
-      <h3>Self-Publishing</h3>
-      <ul>
-        <li>Author controls all creative decisions</li>
-        <li>Author retains 100% of rights</li>
-        <li>Can update content anytime</li>
-        <li>Flexible pricing and promotion strategies</li>
-      </ul>
-
-      <h2>Distribution & Reach</h2>
-      <h3>Traditional Publishing Advantages</h3>
-      <ul>
-        <li>Automatic bookstore placement</li>
-        <li>Library distribution networks</li>
-        <li>Professional marketing team</li>
-        <li>Book reviews from major publications</li>
-        <li>Industry credibility and awards eligibility</li>
-      </ul>
-
-      <h3>Self-Publishing Distribution</h3>
-      <ul>
-        <li>Amazon KDP: 90% of ebook market</li>
-        <li>IngramSpark: 39,000+ retailers worldwide</li>
-        <li>Draft2Digital: Apple Books, Kobo, Barnes & Noble</li>
-        <li>Limited physical bookstore presence (unless hybrid)</li>
-      </ul>
-
-      <h2>Marketing Responsibilities</h2>
-      <h3>Traditional Publishing</h3>
-      <p>Authors must still do 80% of marketing. Publishers provide:</p>
-      <ul>
-        <li>Catalog listing and sales sheet</li>
-        <li>Advance reader copies (ARCs)</li>
-        <li>Some social media promotion</li>
-        <li>Possibly book tour support for major releases</li>
-      </ul>
-
-      <h3>Self-Publishing</h3>
-      <p>100% author responsibility, but with complete control:</p>
-      <ul>
-        <li>Build email list and reader community</li>
-        <li>Run Amazon Ads and BookBub campaigns</li>
-        <li>Manage ARC distribution and reviews</li>
-        <li>Control promotion timing and budget</li>
-      </ul>
-
-      <h2>Which Path is Right for You?</h2>
-      <h3>Choose Traditional Publishing If:</h3>
-      <ul>
-        <li>You want validation from industry gatekeepers</li>
-        <li>You have 2-4 years to wait for publication</li>
-        <li>You're targeting libraries and physical bookstores</li>
-        <li>You don't have $2,000-$10,000 to invest upfront</li>
-        <li>You're willing to accept lower per-book earnings</li>
-      </ul>
-
-      <h3>Choose Self-Publishing If:</h3>
-      <ul>
-        <li>You want to publish quickly (3-6 months)</li>
-        <li>You want higher royalty rates (70% vs 10-15%)</li>
-        <li>You want complete creative control</li>
-        <li>You're willing to invest in professional services</li>
-        <li>You're comfortable with marketing and promotion</li>
-      </ul>
-
-      <h2>Conclusion</h2>
-      <p>In 2024, self-publishing offers faster timelines, higher royalties, and complete creative control, but requires upfront investment and marketing effort. Traditional publishing provides industry validation and bookstore distribution, but takes years longer and offers lower per-book earnings.</p>
+      <h2 class="text-2xl font-bold mb-4 mt-8">Royalty Rates</h2>
       
-      <p>Many successful authors now use a hybrid approach: self-publishing backlist titles while pursuing traditional deals for flagship series. Consider your goals, timeline, and resources to make the best choice for your career.</p>
+      <div class="bg-muted/50 p-6 rounded-lg mb-6">
+        <h3 class="text-xl font-semibold mb-3">Traditional Publishing</h3>
+        <p class="mb-3">Authors typically earn 10-15% of net sales. For a $15 book:</p>
+        <ul class="list-disc pl-6 space-y-2">
+          <li><strong>Net price</strong> after retailer discount: ~$7.50</li>
+          <li><strong>Author royalty (12%):</strong> $0.90 per book</li>
+          <li><strong>After agent fees:</strong> $0.77 per book</li>
+        </ul>
+      </div>
+
+      <div class="bg-muted/50 p-6 rounded-lg mb-6">
+        <h3 class="text-xl font-semibold mb-3">Self-Publishing (Amazon KDP)</h3>
+        <p class="mb-3">Authors earn 35-70% royalties. For a $15 ebook:</p>
+        <ul class="list-disc pl-6 space-y-2">
+          <li><strong>70% royalty option:</strong> $10.45 per book</li>
+          <li><strong>35% royalty option:</strong> $5.25 per book</li>
+        </ul>
+      </div>
+
+      <h2 class="text-2xl font-bold mb-4 mt-8">Timeline to Publication</h2>
+      <div class="overflow-x-auto mb-8">
+        <table class="w-full border-collapse bg-muted/30 rounded-lg overflow-hidden">
+          <thead>
+            <tr class="bg-primary/10">
+              <th class="border border-border/50 px-4 py-3 text-left font-semibold">Stage</th>
+              <th class="border border-border/50 px-4 py-3 text-left font-semibold">Traditional</th>
+              <th class="border border-border/50 px-4 py-3 text-left font-semibold">Self-Publishing</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="border border-border/50 px-4 py-3">Agent Query</td>
+              <td class="border border-border/50 px-4 py-3">3-12 months</td>
+              <td class="border border-border/50 px-4 py-3">N/A</td>
+            </tr>
+            <tr>
+              <td class="border border-border/50 px-4 py-3">Publisher Acquisition</td>
+              <td class="border border-border/50 px-4 py-3">6-18 months</td>
+              <td class="border border-border/50 px-4 py-3">N/A</td>
+            </tr>
+            <tr>
+              <td class="border border-border/50 px-4 py-3">Editing & Production</td>
+              <td class="border border-border/50 px-4 py-3">12-24 months</td>
+              <td class="border border-border/50 px-4 py-3">2-6 months</td>
+            </tr>
+            <tr class="font-bold bg-primary/5">
+              <td class="border border-border/50 px-4 py-3">Total Time</td>
+              <td class="border border-border/50 px-4 py-3">2-4 years</td>
+              <td class="border border-border/50 px-4 py-3">3-6 months</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 class="text-2xl font-bold mb-4 mt-8">Control & Rights</h2>
+      
+      <div class="grid md:grid-cols-2 gap-6 mb-8">
+        <div class="bg-muted/50 p-6 rounded-lg">
+          <h3 class="text-xl font-semibold mb-3">Traditional Publishing</h3>
+          <ul class="list-disc pl-6 space-y-2">
+            <li>Publisher controls pricing, cover, title, and distribution</li>
+            <li>Publisher may acquire audio, film, and foreign rights</li>
+            <li>Contract terms: 5-7 years or longer</li>
+            <li>Limited ability to make changes after publication</li>
+          </ul>
+        </div>
+
+        <div class="bg-muted/50 p-6 rounded-lg">
+          <h3 class="text-xl font-semibold mb-3">Self-Publishing</h3>
+          <ul class="list-disc pl-6 space-y-2">
+            <li>Author controls all creative decisions</li>
+            <li>Author retains 100% of rights</li>
+            <li>Can update content anytime</li>
+            <li>Flexible pricing and promotion strategies</li>
+          </ul>
+        </div>
+      </div>
+
+      <h2 class="text-2xl font-bold mb-4 mt-8">Distribution & Reach</h2>
+      
+      <div class="grid md:grid-cols-2 gap-6 mb-8">
+        <div class="bg-muted/50 p-6 rounded-lg">
+          <h3 class="text-xl font-semibold mb-3">Traditional Publishing Advantages</h3>
+          <ul class="list-disc pl-6 space-y-2">
+            <li>Automatic bookstore placement</li>
+            <li>Library distribution networks</li>
+            <li>Professional marketing team</li>
+            <li>Book reviews from major publications</li>
+            <li>Industry credibility and awards eligibility</li>
+          </ul>
+        </div>
+
+        <div class="bg-muted/50 p-6 rounded-lg">
+          <h3 class="text-xl font-semibold mb-3">Self-Publishing Distribution</h3>
+          <ul class="list-disc pl-6 space-y-2">
+            <li><strong>Amazon KDP:</strong> 90% of ebook market</li>
+            <li><strong>IngramSpark:</strong> 39,000+ retailers worldwide</li>
+            <li><strong>Draft2Digital:</strong> Apple Books, Kobo, Barnes & Noble</li>
+            <li>Limited physical bookstore presence (unless hybrid)</li>
+          </ul>
+        </div>
+      </div>
+
+      <h2 class="text-2xl font-bold mb-4 mt-8">Marketing Responsibilities</h2>
+      
+      <div class="grid md:grid-cols-2 gap-6 mb-8">
+        <div class="bg-muted/50 p-6 rounded-lg">
+          <h3 class="text-xl font-semibold mb-3">Traditional Publishing</h3>
+          <p class="mb-3">Authors must still do 80% of marketing. Publishers provide:</p>
+          <ul class="list-disc pl-6 space-y-2">
+            <li>Catalog listing and sales sheet</li>
+            <li>Advance reader copies (ARCs)</li>
+            <li>Some social media promotion</li>
+            <li>Possibly book tour support for major releases</li>
+          </ul>
+        </div>
+
+        <div class="bg-muted/50 p-6 rounded-lg">
+          <h3 class="text-xl font-semibold mb-3">Self-Publishing</h3>
+          <p class="mb-3">100% author responsibility, but with complete control:</p>
+          <ul class="list-disc pl-6 space-y-2">
+            <li>Build email list and reader community</li>
+            <li>Run Amazon Ads and BookBub campaigns</li>
+            <li>Manage ARC distribution and reviews</li>
+            <li>Control promotion timing and budget</li>
+          </ul>
+        </div>
+      </div>
+
+      <h2 class="text-2xl font-bold mb-4 mt-8">Which Path is Right for You?</h2>
+      
+      <div class="grid md:grid-cols-2 gap-6 mb-8">
+        <div class="bg-green-500/10 border border-green-500/20 p-6 rounded-lg">
+          <h3 class="text-xl font-semibold mb-3 text-green-700 dark:text-green-400">Choose Traditional Publishing If:</h3>
+          <ul class="list-disc pl-6 space-y-2">
+            <li>You want validation from industry gatekeepers</li>
+            <li>You have 2-4 years to wait for publication</li>
+            <li>You're targeting libraries and physical bookstores</li>
+            <li>You don't have $2,000-$10,000 to invest upfront</li>
+            <li>You're willing to accept lower per-book earnings</li>
+          </ul>
+        </div>
+
+        <div class="bg-blue-500/10 border border-blue-500/20 p-6 rounded-lg">
+          <h3 class="text-xl font-semibold mb-3 text-blue-700 dark:text-blue-400">Choose Self-Publishing If:</h3>
+          <ul class="list-disc pl-6 space-y-2">
+            <li>You want to publish quickly (3-6 months)</li>
+            <li>You want higher royalty rates (70% vs 10-15%)</li>
+            <li>You want complete creative control</li>
+            <li>You're willing to invest in professional services</li>
+            <li>You're comfortable with marketing and promotion</li>
+          </ul>
+        </div>
+      </div>
+
+      <h2 class="text-2xl font-bold mb-4 mt-8">Conclusion</h2>
+      <p class="mb-4">In 2024, self-publishing offers faster timelines, higher royalties, and complete creative control, but requires upfront investment and marketing effort. Traditional publishing provides industry validation and bookstore distribution, but takes years longer and offers lower per-book earnings.</p>
+      
+      <p class="mb-4">Many successful authors now use a hybrid approach: self-publishing backlist titles while pursuing traditional deals for flagship series. Consider your goals, timeline, and resources to make the best choice for your career.</p>
     `,
     relatedArticles: [
       "how-to-publish-book-amazon-kdp",
@@ -177,33 +212,37 @@ const resourceContent: Record<string, any> = {
     publishDate: "2024-10-10",
     author: "Arclium Team",
     content: `
-      <h2>What is Amazon KDP?</h2>
-      <p>Amazon Kindle Direct Publishing (KDP) is the world's largest self-publishing platform, giving authors direct access to millions of readers. With KDP, you can publish ebooks and paperbacks at no upfront cost and earn up to 70% royalties.</p>
+      <p class="lead text-lg text-muted-foreground mb-6">Amazon Kindle Direct Publishing (KDP) is the world's largest self-publishing platform, giving authors direct access to millions of readers. With KDP, you can publish ebooks and paperbacks at no upfront cost and earn up to 70% royalties.</p>
 
-      <h2>Step 1: Prepare Your Manuscript</h2>
-      <h3>Formatting Requirements</h3>
-      <ul>
-        <li><strong>File Format:</strong> DOCX, DOC, or EPUB</li>
-        <li><strong>Font:</strong> Standard fonts like Times New Roman, Arial, or Garamond</li>
-        <li><strong>Spacing:</strong> Single or 1.15 line spacing</li>
-        <li><strong>Chapter Headings:</strong> Use heading styles (Heading 1, Heading 2)</li>
-        <li><strong>Table of Contents:</strong> Automatic TOC using Word's built-in feature</li>
-      </ul>
+      <h2 class="text-2xl font-bold mb-4 mt-8">Step 1: Prepare Your Manuscript</h2>
+      
+      <div class="bg-muted/50 p-6 rounded-lg mb-6">
+        <h3 class="text-xl font-semibold mb-3">Formatting Requirements</h3>
+        <ul class="list-disc pl-6 space-y-2">
+          <li><strong>File Format:</strong> DOCX, DOC, or EPUB</li>
+          <li><strong>Font:</strong> Standard fonts like Times New Roman, Arial, or Garamond</li>
+          <li><strong>Spacing:</strong> Single or 1.15 line spacing</li>
+          <li><strong>Chapter Headings:</strong> Use heading styles (Heading 1, Heading 2)</li>
+          <li><strong>Table of Contents:</strong> Automatic TOC using Word's built-in feature</li>
+        </ul>
+      </div>
 
-      <h3>Professional Services</h3>
-      <p>Before publishing, invest in:</p>
-      <ul>
-        <li><strong>Professional Editing:</strong> $1,000-$3,000 (developmental, copy, and proofreading)</li>
-        <li><strong>Cover Design:</strong> $300-$1,500 (must be professionally designed for sales)</li>
-        <li><strong>Formatting:</strong> $100-$500 (or use Vellum software for $250)</li>
-      </ul>
+      <div class="bg-muted/50 p-6 rounded-lg mb-6">
+        <h3 class="text-xl font-semibold mb-3">Professional Services</h3>
+        <p class="mb-3">Before publishing, invest in:</p>
+        <ul class="list-disc pl-6 space-y-2">
+          <li><strong>Professional Editing:</strong> $1,000-$3,000 (developmental, copy, and proofreading)</li>
+          <li><strong>Cover Design:</strong> $300-$1,500 (must be professionally designed for sales)</li>
+          <li><strong>Formatting:</strong> $100-$500 (or use Vellum software for $250)</li>
+        </ul>
+      </div>
 
-      <h2>Step 2: Create Your KDP Account</h2>
-      <ol>
+      <h2 class="text-2xl font-bold mb-4 mt-8">Step 2: Create Your KDP Account</h2>
+      <ol class="list-decimal pl-6 space-y-3 mb-6">
         <li>Go to <strong>kdp.amazon.com</strong></li>
         <li>Click "Sign up" and use your Amazon account</li>
         <li>Complete your author profile with:
-          <ul>
+          <ul class="list-disc pl-6 mt-2 space-y-1">
             <li>Legal name and author pen name</li>
             <li>Tax information (W-9 for US, W-8 for international)</li>
             <li>Bank account for royalty deposits</li>
@@ -802,7 +841,7 @@ export default function ResourceDetail() {
                 </p>
                 <Link to="/auth?mode=signup">
                   <Button className="group">
-                    Start Free Trial
+                    Get Started
                     <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
                   </Button>
                 </Link>
