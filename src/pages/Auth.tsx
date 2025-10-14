@@ -28,6 +28,7 @@ export default function Auth() {
   const [isRedirecting, setIsRedirecting] = useState(verified);
   const [showResetPassword, setShowResetPassword] = useState(false);
   const [newPassword, setNewPassword] = useState("");
+  const [signupSuccess, setSignupSuccess] = useState(false);
 
   useEffect(() => {
     document.title = mode === "signup" ? "Create your account" : "Sign in";
@@ -153,6 +154,9 @@ export default function Auth() {
         title: "Check your email",
         description: "We've sent you a verification link to complete signup.",
       });
+
+      // Show success state
+      setSignupSuccess(true);
     } catch (err: any) {
       toast({ title: "Sign up failed", description: err.message, variant: "destructive" });
     } finally {
@@ -262,6 +266,60 @@ export default function Auth() {
           <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary"></div>
           <p className="text-muted-foreground">Redirecting to dashboard...</p>
         </div>
+      </div>
+    );
+  }
+
+  // Show success state after signup
+  if (signupSuccess) {
+    return (
+      <div className="container mx-auto max-w-md py-10">
+        <Card className="border-border/50 bg-card">
+          <CardContent className="pt-6">
+            <div className="flex flex-col items-center text-center space-y-6 py-8">
+              <div className="rounded-full bg-primary/10 p-6">
+                <svg
+                  className="h-12 w-12 text-primary"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
+                  />
+                </svg>
+              </div>
+              
+              <div className="space-y-2">
+                <h2 className="text-2xl font-semibold tracking-tight">Check your email</h2>
+                <p className="text-muted-foreground max-w-sm">
+                  We've sent a verification link to <span className="font-medium text-foreground">{email}</span>
+                </p>
+              </div>
+
+              <div className="bg-muted/50 rounded-lg p-4 space-y-2 text-sm text-left w-full">
+                <p className="font-medium">Next steps:</p>
+                <ol className="space-y-1 list-decimal list-inside text-muted-foreground">
+                  <li>Open the email we sent you</li>
+                  <li>Click the verification link</li>
+                  <li>You'll be redirected back to complete setup</li>
+                </ol>
+              </div>
+
+              <Button
+                variant="outline"
+                className="w-full"
+                onClick={() => setSignupSuccess(false)}
+              >
+                Back to sign up
+              </Button>
+            </div>
+          </CardContent>
+        </Card>
       </div>
     );
   }
