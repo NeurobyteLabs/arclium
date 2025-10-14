@@ -776,7 +776,9 @@ export default function ResourceDetail() {
           </Button>
         </Link>
 
-        <Badge className="mb-4">{resource.category}</Badge>
+        <div className="mb-4">
+          <Badge>{resource.category}</Badge>
+        </div>
         
         <h1 className="mb-6 text-4xl font-bold tracking-tight md:text-5xl">
           {resource.title}
