@@ -8,7 +8,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Checkbox } from "@/components/ui/checkbox";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
-import { ChevronRight, CheckCircle, BookOpen, User, Sparkles, Target, Info } from "lucide-react";
+import { ChevronRight, CheckCircle, BookOpen, User, Target, Info } from "lucide-react";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 
 const GENRES = [
@@ -37,7 +37,6 @@ export default function Onboarding() {
   // Step 1: Author Profile
   const [authorName, setAuthorName] = useState("");
   const [penName, setPenName] = useState("");
-  const [primaryGenre, setPrimaryGenre] = useState("");
 
   // Step 2: First Book/Campaign
   const [bookTitle, setBookTitle] = useState("");
@@ -82,7 +81,7 @@ export default function Onboarding() {
   };
 
   const handleProfileSubmit = () => {
-    if (!authorName || !primaryGenre) {
+    if (!authorName) {
       toast({
         title: "Missing information",
         description: "Please fill in all required fields",
@@ -132,7 +131,7 @@ export default function Onboarding() {
         .update({
           author_name: authorName,
           pen_name: penName || null,
-          primary_genre: primaryGenre,
+          primary_genre: bookGenre,
           onboarding_completed: true,
         })
         .eq("id", user.id);
@@ -198,12 +197,9 @@ export default function Onboarding() {
           </Alert>
         )}
         
-        <div className="mb-8 text-center">
-          <div className="flex items-center justify-center mb-4">
-            <Sparkles className="h-12 w-12 text-primary" />
-          </div>
-          <h1 className="text-4xl font-bold mb-2">Welcome to Arclium! 🎉</h1>
-          <p className="text-lg text-muted-foreground">Let's set up your author profile to get you started</p>
+        <div className="mb-8">
+          <h1 className="text-3xl font-semibold mb-2 tracking-tight">Welcome to Arclium</h1>
+          <p className="text-muted-foreground">Let's set up your author profile to get you started</p>
         </div>
 
         <Card>
@@ -247,29 +243,6 @@ export default function Onboarding() {
               )}
             </div>
 
-            <div className="space-y-2">
-              <Label htmlFor="genre">
-                Primary Genre <span className="text-destructive">*</span>
-              </Label>
-              <Select value={primaryGenre} onValueChange={setPrimaryGenre}>
-                <SelectTrigger id="genre">
-                  <SelectValue placeholder="Select your primary genre" />
-                </SelectTrigger>
-                <SelectContent>
-                  {GENRES.map((genre) => (
-                    <SelectItem key={genre} value={genre}>
-                      {genre}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-              {isDemoMode && (
-                <p className="text-sm text-muted-foreground">
-                  💡 Tip: Our AI will discover reviewers who specialize in your chosen genre
-                </p>
-              )}
-            </div>
-
             <Button className="w-full gap-2" onClick={handleProfileSubmit} disabled={loading}>
               Continue
               <ChevronRight className="h-4 w-4" />
@@ -293,12 +266,9 @@ export default function Onboarding() {
           </Alert>
         )}
         
-        <div className="mb-8 text-center">
-          <div className="flex items-center justify-center mb-4">
-            <BookOpen className="h-12 w-12 text-primary" />
-          </div>
-          <h1 className="text-4xl font-bold mb-2">Your First Campaign</h1>
-          <p className="text-lg text-muted-foreground">Tell us about the book you want to promote</p>
+        <div className="mb-8">
+          <h1 className="text-3xl font-semibold mb-2 tracking-tight">Your First Campaign</h1>
+          <p className="text-muted-foreground">Tell us about the book you want to promote</p>
         </div>
 
         <Card>
