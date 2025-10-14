@@ -342,8 +342,6 @@ const Landing = () => {
           </div>
           <div className="mx-auto grid max-w-5xl gap-8 md:grid-cols-3">
             {/* Starter Plan: The Basic Tier */}
-                <div className="mx-auto grid max-w-5xl gap-8 md:grid-cols-3">
-            {/* Starter Plan: The Basic Tier */}
             <Card className="group relative overflow-hidden border-border/50 bg-gradient-card transition-all duration-500 hover:shadow-glow hover:border-primary/50">
               <div className="absolute inset-0 bg-gradient-brand opacity-0 transition-opacity duration-500 group-hover:opacity-5"></div>
               <div className="relative">
@@ -376,7 +374,7 @@ const Landing = () => {
                         <b>Author-Controlled Verification</b> Workflow
                       </span>
                     </li>
-                     <li className="flex items-center gap-2">
+                    <li className="flex items-center gap-2">
                       <CheckCircle className="h-4 w-4 text-green-600" />
                       <span>
                         <b>Guided Outreach Drafts</b> (Manual Send)
