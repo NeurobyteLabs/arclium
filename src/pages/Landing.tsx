@@ -37,60 +37,61 @@ const Landing = () => {
   const features = [
     {
       icon: <Brain className="h-6 w-6" />,
-      title: "AI-Powered Reviewer Matchmaking",
+      title: "AI Intelligence, Author Control",
       description:
-        "Stop guessing. Our intelligence engine analyzes genre, tone, and keywords to find reviewers who are 40% more likely to connect with your book and post a high-quality review.",
+        "Meet your AI Co-Pilot. It analyzes countless profiles to recommend ideal reviewers with a high match-score. You get the final say with one-click verification, combining AI's scale with your intuition for perfect, compliant outreach.",
     },
     {
       icon: <Rocket className="h-6 w-6" />,
-      title: "Automated Pre/Post-Launch Follow-ups",
+      title: "Guided Pre/Post-Launch Follow-ups",
       description:
-        "Never send a manual reminder again. The platform handles personalized invitations, gentle follow-ups, and review collection reminders.",
+        "Never miss an opportunity. Our platform tracks reviewer progress and automatically populates your dashboard with actionable reminders. With one click, generate a perfectly worded, personalized follow-up draft, ready for you to send.",
     },
     {
       icon: <Shield className="h-6 w-6" />,
-      title: "Secure, Watermarked ARC Delivery",
+      title: "Traceable, Watermarked ARC Delivery",
       description:
-        "Protect your manuscript. Every file is securely distributed with unique reviewer-specific watermarks and tracked download links to prevent piracy and unauthorized sharing.",
+        "Protect your intellectual property. Each ARC is dynamically watermarked with the specific reviewer's information and delivered via a secure, expiring link. This powerful deterrent ensures your manuscript is safe from piracy.",
     },
     {
       icon: <CheckCircle className="h-6 w-6" />,
-      title: "Platform Policy Compliance Check",
+      title: "Your Compliance Co-Pilot",
       description:
-        "Launch with confidence. Our system runs automated checks against your outreach and distribution plan to ensure 99% compliance with major platform policies (Amazon/Goodreads).",
+        "Launch with peace of mind. Instead of a simple 'check,' our entire system is a co-pilot for compliance. From AI-assisted opt-in analysis to guided, CAN-SPAM ready email drafts, we help you navigate platform policies safely.",
     },
     {
       icon: <Activity className="h-6 w-6" />,
-      title: "Unified Review Analytics & Thematic Analysis",
+      title: "Post-Launch Command Center",
       description:
-        "Get instant clarity on your launch performance. Track reviewer engagement, download rates, and verified review links in one place. Scribe processes review text to uncover key emotional trends and actionable data on character, plot, and market feedback.",
+        "Your work isn't over at launch, and neither is ours. We automatically track, centralize, and analyze public reviews from major platforms, giving you actionable insights on sentiment and themes for your next book.",
     },
     {
       icon: <Database className="h-6 w-6" />,
-      title: "Single-Screen Campaign Dashboard",
+      title: "Mission Control Dashboard",
       description:
-        "Reclaim your time. Manage all your ARC campaigns, track deadlines, and monitor every reviewer's status without ever leaving the main screen.",
+        "Reclaim your time. Manage your entire launch from a single screen that combines AI recommendations, your verification queue, and real-time analytics. It's not just a dashboard; it's your command center.",
     },
   ];
 
+  // SAFEGUARDED PAIN POINTS COPY
   const painPoints = [
     {
       icon: <Clock className="h-6 w-6" />,
       problem: "Spending 20+ hours per week on marketing",
       solution:
-        "Reclaim up to 75% of your launch time. Automated ARC distribution and review outreach handles the entire campaign for you.",
+        "Reclaim up to 75% of your launch time. Our AI co-pilot assists your entire campaign, from discovery to guided outreach.",
     },
     {
       icon: <Target className="h-6 w-6" />,
       problem: "Struggling to find the right reviewers",
       solution:
-        "Target readers 40% more accurately. Our AI-powered reviewer matching system guarantees better genre and keyword fit.",
+        "Target readers with higher precision. Our AI suggests ideal reviewers, and you make the final, informed decision for a perfect fit.",
     },
     {
       icon: <TrendingUp className="h-6 w-6" />,
       problem: "Low ARC conversion rates",
       solution:
-        "Boost your review post rate by 30-50%. Automated, personalized follow-ups ensure readers finish and post their final reviews.",
+        "Improve your review rate. Our system prompts you with one-click, personalized follow-up drafts to gently remind reviewers.",
     },
   ];
 
