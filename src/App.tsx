@@ -13,6 +13,8 @@ import Checkout from "@/pages/Checkout";
 import Subscription from "@/pages/Subscription";
 import Settings from "@/pages/Settings";
 import Onboarding from "@/pages/Onboarding";
+import Resources from "@/pages/Resources";
+import ResourceDetail from "@/pages/ResourceDetail";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -28,6 +30,8 @@ const App = () => (
           <main className="flex-1">
             <Routes>
               <Route path="/" element={<Landing />} />
+              <Route path="/resources" element={<Resources />} />
+              <Route path="/resources/:slug" element={<ResourceDetail />} />
               <Route path="/dashboard" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
               <Route path="/auth" element={<Auth />} />
               <Route path="/checkout" element={<Checkout />} />
