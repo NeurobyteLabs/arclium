@@ -450,12 +450,12 @@ const Landing = () => {
               </div>
             </Card>
 
-            {/* Enterprise Plan: The Scale/Advanced Tier */}
+            {/* Enterprise Plan: For Teams and Agencies */}
             <Card className="group relative overflow-hidden border-border/50 bg-gradient-card transition-all duration-500 hover:shadow-glow hover:border-primary/50">
               <div className="absolute inset-0 bg-gradient-brand opacity-0 transition-opacity duration-500 group-hover:opacity-5"></div>
               <div className="relative">
                 <CardHeader>
-                  <CardTitle>Enterprise</CardTitle>
+                  <CardTitle>Agency</CardTitle>
                   <CardDescription className="text-muted-foreground">
                     For teams managing multiple authors and titles.
                   </CardDescription>
@@ -467,13 +467,7 @@ const Landing = () => {
                   <ul className="space-y-3 text-sm">
                     <li className="flex items-center gap-2">
                       <CheckCircle className="h-4 w-4 text-green-600" />
-                      <span>Everything in Professional</span>
-                    </li>
-                    <li className="flex items-center gap-2">
-                      <CheckCircle className="h-4 w-4 text-green-600" />
-                      <span>
-                        <b>Advanced Custom Reviewer Sourcing</b>
-                      </span>
+                      <span>Everything in <b>Professional</b></span>
                     </li>
                     <li className="flex items-center gap-2">
                       <CheckCircle className="h-4 w-4 text-green-600" />
@@ -484,10 +478,14 @@ const Landing = () => {
                     <li className="flex items-center gap-2">
                       <CheckCircle className="h-4 w-4 text-green-600" />
                       <span>
-                        <b>Sentiment Analysis</b> Reporting
+                        Advanced Thematic Analysis & Reporting
                       </span>
                     </li>
                     <li className="flex items-center gap-2">
+                      <CheckCircle className="h-4 w-4 text-green-600" />
+                      <span>Custom Data Source Integration</span>
+                    </li>
+li className="flex items-center gap-2">
                       <CheckCircle className="h-4 w-4 text-green-600" />
                       <span>Dedicated Account Manager</span>
                     </li>
