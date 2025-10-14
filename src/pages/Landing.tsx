@@ -162,9 +162,9 @@ const Landing = () => {
         <div className="container mx-auto px-4">
           <div className="grid gap-12 lg:gap-20">
             <div className="mx-auto max-w-3xl text-center">
-              <h2 className="mb-4 text-3xl font-bold sm:text-4xl lg:text-5xl">The Full-Cycle Launch Platform</h2>
+              <h2 className="mb-4 text-3xl font-bold sm:text-4xl lg:text-5xl">Your Launch Co-Pilot</h2>
               <p className="text-xl text-muted-foreground">
-                Everything you need for a successful book launch, powered by AI automation
+                Everything you need for a successful book launch, with the power of AI and the safety of your control.
               </p>
             </div>
 
