@@ -120,13 +120,13 @@ const Landing = () => {
               className="animate-slide-up mb-6 text-4xl font-bold tracking-tight sm:text-6xl lg:text-7xl"
               style={{ animationDelay: "0.1s" }}
             >
-              Automate Your Success From Pre-Launch Buzz to Post-Launch Reviews
+              Your AI Co-Pilot for a Bestselling Book Launch
             </h1>
             <p
               className="animate-slide-up mb-8 text-xl leading-relaxed text-muted-foreground sm:text-2xl"
               style={{ animationDelay: "0.2s" }}
             >
-              AI-powered tool for self-published authors: Full-cycle ARC campaigns, secure distribution, automated
+              The AI co-pilot for self-published authors: Full-cycle ARC campaigns, secure distribution, guided
               follow-ups, and launch analytics.
             </p>
             <div
