@@ -769,14 +769,15 @@ export default function ResourceDetail() {
     <div className="min-h-screen bg-background">
       {/* Article Header */}
       <article className="container mx-auto max-w-4xl px-6 py-12">
-        <Link to="/resources">
-          <Button variant="ghost" className="mb-10">
-            <ArrowLeft className="mr-2 h-4 w-4" />
-            Back to Resources
-          </Button>
-        </Link>
-
-        <Badge className="mb-4">{resource.category}</Badge>
+        <div className="mb-8">
+          <Link to="/resources">
+            <Button variant="ghost" className="mb-4">
+              <ArrowLeft className="mr-2 h-4 w-4" />
+              Back to Resources
+            </Button>
+          </Link>
+          <Badge>{resource.category}</Badge>
+        </div>
         
         <h1 className="mb-6 text-4xl font-bold tracking-tight md:text-5xl">
           {resource.title}
