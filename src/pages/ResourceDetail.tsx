@@ -193,19 +193,6 @@ const resourceContent: Record<string, any> = {
         </div>
       </div>
 
-      <div class="bg-gradient-to-r from-primary/10 via-purple-500/10 to-primary/10 border border-primary/20 p-6 rounded-lg mb-6 mt-8">
-        <h3 class="text-xl font-semibold mb-3">📚 Streamline Your Self-Publishing with Arclium</h3>
-        <p class="mb-3">While self-publishing offers incredible opportunities, managing distribution, reviews, and marketing across multiple platforms can be overwhelming. <strong>Arclium</strong> automates these tedious tasks so you can focus on writing:</p>
-        <ul class="list-disc pl-6 space-y-2 mb-4">
-          <li><strong>Automated ARC distribution:</strong> Send review copies to hundreds of readers instantly</li>
-          <li><strong>Multi-platform publishing:</strong> One-click distribution to KDP, IngramSpark, and Draft2Digital</li>
-          <li><strong>Review tracking:</strong> Monitor reviews across Amazon, Goodreads, and BookBub in one dashboard</li>
-          <li><strong>Marketing automation:</strong> Schedule promotions, track ROI, and optimize campaigns</li>
-          <li><strong>Analytics dashboard:</strong> Real-time sales data and royalty tracking across all platforms</li>
-        </ul>
-        <p class="text-sm opacity-75">Unlike manual management or juggling multiple tools, Arclium centralizes everything in one platform—saving you 10+ hours per book launch.</p>
-      </div>
-
       <h2 class="text-2xl font-bold mb-4 mt-8">Conclusion</h2>
       <p class="mb-4">In 2024, self-publishing offers faster timelines, higher royalties, and complete creative control, but requires upfront investment and marketing effort. Traditional publishing provides industry validation and bookstore distribution, but takes years longer and offers lower per-book earnings.</p>
       
@@ -391,19 +378,6 @@ const resourceContent: Record<string, any> = {
         <li><strong>Wrong keywords:</strong> Research competition before choosing keywords</li>
         <li><strong>No marketing plan:</strong> Books don't sell themselves—plan promotions</li>
       </ul>
-
-      <div class="bg-gradient-to-r from-primary/10 via-purple-500/10 to-primary/10 border border-primary/20 p-6 rounded-lg mb-6 mt-8">
-        <h3 class="text-xl font-semibold mb-3">⚡ Simplify Your KDP Publishing with Arclium</h3>
-        <p class="mb-3">Publishing on KDP involves countless steps—manuscript uploads, keyword research, ARC distribution, review tracking, and more. <strong>Arclium</strong> streamlines the entire workflow:</p>
-        <ul class="list-disc pl-6 space-y-2 mb-4">
-          <li><strong>Automated formatting:</strong> Convert your manuscript to KDP-ready formats in seconds</li>
-          <li><strong>Keyword optimization:</strong> AI-powered keyword suggestions based on top-selling books</li>
-          <li><strong>ARC management:</strong> Distribute ARCs and track review progress automatically</li>
-          <li><strong>Sales dashboard:</strong> Real-time KDP sales and KU page reads in one view</li>
-          <li><strong>Price testing:</strong> A/B test pricing strategies and track performance</li>
-        </ul>
-        <p class="text-sm opacity-75">Stop juggling spreadsheets and manual uploads. Arclium handles the technical work while you focus on writing your next bestseller.</p>
-      </div>
 
       <h2>Conclusion</h2>
       <p>Publishing on Amazon KDP is straightforward once you understand the process. The key to success is professional preparation (editing, cover design, formatting) combined with strategic marketing (ARCs, ads, promotions).</p>
@@ -935,19 +909,6 @@ const resourceContent: Record<string, any> = {
         </ul>
       </div>
 
-      <div class="bg-gradient-to-r from-primary/10 via-purple-500/10 to-primary/10 border border-primary/20 p-6 rounded-lg mb-6 mt-8">
-        <h3 class="text-xl font-semibold mb-3">🎯 Publish Everywhere with Arclium's Unified Platform</h3>
-        <p class="mb-3">Managing separate accounts for KDP, IngramSpark, Draft2Digital, and other platforms is time-consuming and confusing. <strong>Arclium eliminates the complexity:</strong></p>
-        <ul class="list-disc pl-6 space-y-2 mb-4">
-          <li><strong>One-click multi-platform publishing:</strong> Upload once, distribute to KDP, IngramSpark, and 10+ other platforms simultaneously</li>
-          <li><strong>Unified royalty dashboard:</strong> See all your earnings from KDP, IngramSpark, and wide distribution in one place</li>
-          <li><strong>Automated ISBN management:</strong> Arclium handles ISBNs for IngramSpark and other platforms</li>
-          <li><strong>Format conversion:</strong> Automatically generate KDP-ready and IngramSpark-ready files from one source</li>
-          <li><strong>Price synchronization:</strong> Update pricing across all platforms with a single click</li>
-        </ul>
-        <p class="text-sm opacity-75">While other authors juggle multiple logins, file formats, and payment portals, Arclium authors publish everywhere in minutes—not hours.</p>
-      </div>
-
       <h2 class="text-2xl font-bold mb-4 mt-8">Conclusion</h2>
       <p class="mb-4">Amazon KDP offers the easiest path to publication with the highest royalties for online sales, while IngramSpark provides professional distribution to physical bookstores and libraries. Most authors benefit from using both platforms strategically: KDP for ebooks and Amazon print sales, IngramSpark for bookstore distribution.</p>
       
@@ -1164,19 +1125,6 @@ const resourceContent: Record<string, any> = {
         </table>
       </div>
 
-      <div class="bg-gradient-to-r from-primary/10 via-purple-500/10 to-primary/10 border border-primary/20 p-6 rounded-lg mb-6 mt-8">
-        <h3 class="text-xl font-semibold mb-3">📋 Automate Your Marketing Workflow with Arclium</h3>
-        <p class="mb-3">Following a 90-day checklist manually means juggling spreadsheets, calendar reminders, and multiple platforms. <strong>Arclium turns your checklist into an automated system:</strong></p>
-        <ul class="list-disc pl-6 space-y-2 mb-4">
-          <li><strong>Launch timeline automation:</strong> Set your launch date and Arclium automatically schedules all 90 days of tasks</li>
-          <li><strong>Integrated ARC management:</strong> Recruit, distribute, and remind ARC readers—all in one workflow</li>
-          <li><strong>Email campaign builder:</strong> Pre-written launch sequence templates you can customize and schedule</li>
-          <li><strong>Social media scheduler:</strong> Plan and auto-post launch announcements across all platforms</li>
-          <li><strong>Analytics dashboard:</strong> Track every metric in this checklist with real-time data</li>
-        </ul>
-        <p class="text-sm opacity-75">While other authors stress over their checklists, Arclium authors simply set their launch date and let the platform handle the execution.</p>
-      </div>
-
       <h2 class="text-2xl font-bold mb-4 mt-8">Conclusion</h2>
       <p class="mb-4">A successful book launch requires planning, consistency, and engagement. Start building your platform 90 days out, focus heavily on ARC reviews, and maintain momentum through strategic promotions and ads. The authors who succeed are those who treat marketing as an ongoing process, not a one-time event.</p>
       
@@ -1389,19 +1337,6 @@ const resourceContent: Record<string, any> = {
             <li>Maximize reach across all channels</li>
           </ol>
         </div>
-      </div>
-
-      <div class="bg-gradient-to-r from-primary/10 via-purple-500/10 to-primary/10 border border-primary/20 p-6 rounded-lg mb-6 mt-8">
-        <h3 class="text-xl font-semibold mb-3">🌐 Publish to All Platforms from One Dashboard with Arclium</h3>
-        <p class="mb-3">Managing KDP, IngramSpark, Draft2Digital, and other platforms means juggling multiple logins, file formats, and dashboards. <strong>Arclium simplifies multi-platform publishing:</strong></p>
-        <ul class="list-disc pl-6 space-y-2 mb-4">
-          <li><strong>One upload, everywhere:</strong> Publish to KDP, IngramSpark, Draft2Digital, and 10+ platforms simultaneously</li>
-          <li><strong>Unified sales tracking:</strong> See royalties from all platforms in one real-time dashboard</li>
-          <li><strong>Automated formatting:</strong> Arclium generates platform-specific files (ePub, MOBI, PDF) from one source</li>
-          <li><strong>Price synchronization:</strong> Update pricing across all retailers with a single click</li>
-          <li><strong>Strategic recommendations:</strong> Arclium analyzes your genre and suggests optimal platform distribution</li>
-        </ul>
-        <p class="text-sm opacity-75">While other authors waste hours managing multiple platforms, Arclium authors publish everywhere in minutes—with better results.</p>
       </div>
 
       <h2 class="text-2xl font-bold mb-4 mt-8">Conclusion</h2>
@@ -1633,19 +1568,6 @@ const resourceContent: Record<string, any> = {
         </table>
       </div>
 
-      <div class="bg-gradient-to-r from-primary/10 via-purple-500/10 to-primary/10 border border-primary/20 p-6 rounded-lg mb-6 mt-8">
-        <h3 class="text-xl font-semibold mb-3">💰 Maximize BookBub ROI with Arclium's Smart Targeting</h3>
-        <p class="mb-3">BookBub Ads require constant monitoring and optimization to stay profitable. <strong>Arclium's AI-powered ad management does the heavy lifting:</strong></p>
-        <ul class="list-disc pl-6 space-y-2 mb-4">
-          <li><strong>Smart bid optimization:</strong> Automatically adjust bids based on your ROAS goals</li>
-          <li><strong>Competitor analysis:</strong> Arclium identifies which comp authors are converting best</li>
-          <li><strong>A/B testing automation:</strong> Test multiple ad creatives and targeting strategies simultaneously</li>
-          <li><strong>Budget protection:</strong> Auto-pause underperforming campaigns before they drain your budget</li>
-          <li><strong>Cross-platform insights:</strong> See how BookBub ads impact Amazon sales, KU reads, and reviews</li>
-        </ul>
-        <p class="text-sm opacity-75">Stop manually tracking spreadsheets and guessing which targets work. Arclium's AI learns from millions of author campaigns to optimize your BookBub spend automatically.</p>
-      </div>
-
       <h2 class="text-2xl font-bold mb-4 mt-8">Conclusion</h2>
       <p class="mb-4">BookBub Ads offer indie authors one of the most cost-effective ways to reach engaged readers. Start with small budgets, test different targeting strategies, and scale what works. The key to success is patience, data tracking, and continuous optimization.</p>
       
@@ -1853,19 +1775,6 @@ const resourceContent: Record<string, any> = {
             <li>Neglect profile after setup</li>
           </ul>
         </div>
-      </div>
-
-      <div class="bg-gradient-to-r from-primary/10 via-purple-500/10 to-primary/10 border border-primary/20 p-6 rounded-lg mb-6 mt-8">
-        <h3 class="text-xl font-semibold mb-3">🌟 Sync Goodreads with Your Full Marketing Stack Using Arclium</h3>
-        <p class="mb-3">Managing Goodreads separately from your other platforms creates fragmented data and missed opportunities. <strong>Arclium integrates Goodreads into your unified author dashboard:</strong></p>
-        <ul class="list-disc pl-6 space-y-2 mb-4">
-          <li><strong>Automated giveaway campaigns:</strong> Schedule Goodreads giveaways coordinated with Amazon launches</li>
-          <li><strong>Review aggregation:</strong> Track Goodreads reviews alongside Amazon, BookBub, and retailer reviews</li>
-          <li><strong>TBR tracking:</strong> Monitor when readers add your books to their to-be-read shelves</li>
-          <li><strong>Author blog automation:</strong> Write once, publish to Goodreads, your website, and newsletter simultaneously</li>
-          <li><strong>Reader engagement alerts:</strong> Get notified when readers ask questions or leave reviews</li>
-        </ul>
-        <p class="text-sm opacity-75">Unlike manually logging into Goodreads separately, Arclium centralizes all your reader engagement and marketing data in one intelligent platform.</p>
       </div>
 
       <h2 class="text-2xl font-bold mb-4 mt-8">Conclusion</h2>
@@ -2080,19 +1989,6 @@ const resourceContent: Record<string, any> = {
             </tr>
           </tbody>
         </table>
-      </div>
-
-      <div class="bg-gradient-to-r from-primary/10 via-purple-500/10 to-primary/10 border border-primary/20 p-6 rounded-lg mb-6 mt-8">
-        <h3 class="text-xl font-semibold mb-3">🎯 Rank Higher with Arclium's Keyword Intelligence</h3>
-        <p class="mb-3">Manually researching keywords, tracking categories, and monitoring rankings is tedious. <strong>Arclium's algorithm optimization tools do the work for you:</strong></p>
-        <ul class="list-disc pl-6 space-y-2 mb-4">
-          <li><strong>AI-powered keyword suggestions:</strong> Arclium analyzes bestsellers in your genre to recommend high-traffic, low-competition keywords</li>
-          <li><strong>Category ranking tracker:</strong> Monitor your book's position across all categories in real-time</li>
-          <li><strong>Competitor analysis:</strong> See which keywords, categories, and strategies are working for similar books</li>
-          <li><strong>Automated A/B testing:</strong> Test different keyword combinations and track which ones drive more sales</li>
-          <li><strong>Review velocity monitoring:</strong> Arclium alerts you when review generation slows and suggests corrective actions</li>
-        </ul>
-        <p class="text-sm opacity-75">While others guess and manually test, Arclium authors leverage data-driven insights to rank higher and sell more—automatically.</p>
       </div>
 
       <h2 class="text-2xl font-bold mb-4 mt-8">Conclusion</h2>
