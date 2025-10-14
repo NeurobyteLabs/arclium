@@ -795,13 +795,9 @@ export default function ResourceDetail() {
 
         <Badge className="mb-4">{resource.category}</Badge>
         
-        <h1 className="mb-4 text-4xl font-bold tracking-tight md:text-5xl">
+        <h1 className="mb-6 text-4xl font-bold tracking-tight md:text-5xl">
           {resource.title}
         </h1>
-        
-        <p className="mb-6 text-xl text-muted-foreground">
-          {resource.description}
-        </p>
 
         <div className="mb-8 flex flex-wrap items-center gap-4 text-sm text-muted-foreground">
           <div className="flex items-center gap-2">
