@@ -696,6 +696,647 @@ const resourceContent: Record<string, any> = {
       "book-marketing-checklist",
     ],
   },
+  "ingramspark-vs-kdp-comparison": {
+    title: "IngramSpark vs KDP: Which Platform is Right for You?",
+    description: "Detailed comparison of distribution, costs, and royalties",
+    category: "Publishing",
+    readTime: "10 min read",
+    publishDate: "2024-10-13",
+    author: "Arclium Team",
+    content: `
+      <p class="lead text-lg text-muted-foreground mb-6">Choosing between IngramSpark and Amazon KDP is crucial for your book's distribution strategy. Each platform offers unique advantages depending on your publishing goals and target markets.</p>
+
+      <h2 class="text-2xl font-bold mb-4 mt-8">Platform Overview</h2>
+      
+      <div class="grid md:grid-cols-2 gap-6 mb-8">
+        <div class="bg-blue-500/10 border border-blue-500/20 p-6 rounded-lg">
+          <h3 class="text-xl font-semibold mb-3">Amazon KDP</h3>
+          <p class="mb-3">Amazon's self-publishing platform with the largest market reach.</p>
+          <ul class="list-disc pl-6 space-y-2">
+            <li>Direct access to Amazon marketplace</li>
+            <li>90% of ebook market share</li>
+            <li>Free to use, no setup fees</li>
+            <li>Kindle Unlimited program access</li>
+          </ul>
+        </div>
+
+        <div class="bg-purple-500/10 border border-purple-500/20 p-6 rounded-lg">
+          <h3 class="text-xl font-semibold mb-3">IngramSpark</h3>
+          <p class="mb-3">Professional distribution to 39,000+ retailers and libraries worldwide.</p>
+          <ul class="list-disc pl-6 space-y-2">
+            <li>Wide distribution network</li>
+            <li>Library and bookstore focus</li>
+            <li>Setup fees required</li>
+            <li>Industry-standard distribution</li>
+          </ul>
+        </div>
+      </div>
+
+      <h2 class="text-2xl font-bold mb-4 mt-8">Cost Comparison</h2>
+      
+      <div class="overflow-x-auto mb-8">
+        <table class="w-full border-collapse bg-muted/30 rounded-lg overflow-hidden">
+          <thead>
+            <tr class="bg-primary/10">
+              <th class="border border-border/50 px-4 py-3 text-left font-semibold">Cost Type</th>
+              <th class="border border-border/50 px-4 py-3 text-left font-semibold">Amazon KDP</th>
+              <th class="border border-border/50 px-4 py-3 text-left font-semibold">IngramSpark</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="border border-border/50 px-4 py-3">Setup Fee</td>
+              <td class="border border-border/50 px-4 py-3 font-bold text-green-600">$0</td>
+              <td class="border border-border/50 px-4 py-3">$49 per format</td>
+            </tr>
+            <tr>
+              <td class="border border-border/50 px-4 py-3">Title Changes</td>
+              <td class="border border-border/50 px-4 py-3 font-bold text-green-600">Free</td>
+              <td class="border border-border/50 px-4 py-3">$25 per change</td>
+            </tr>
+            <tr>
+              <td class="border border-border/50 px-4 py-3">File Updates</td>
+              <td class="border border-border/50 px-4 py-3 font-bold text-green-600">Free</td>
+              <td class="border border-border/50 px-4 py-3">$25 per update</td>
+            </tr>
+            <tr>
+              <td class="border border-border/50 px-4 py-3">ISBN</td>
+              <td class="border border-border/50 px-4 py-3">Free (or use your own)</td>
+              <td class="border border-border/50 px-4 py-3">Required (you provide)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 class="text-2xl font-bold mb-4 mt-8">Royalty Rates</h2>
+      
+      <div class="bg-muted/50 p-6 rounded-lg mb-6">
+        <h3 class="text-xl font-semibold mb-3">Amazon KDP Ebooks</h3>
+        <ul class="list-disc pl-6 space-y-2">
+          <li><strong>70% royalty:</strong> $2.99-$9.99 price range</li>
+          <li><strong>35% royalty:</strong> $0.99-$200 price range</li>
+          <li><strong>Example:</strong> $4.99 book at 70% = $3.49 per sale</li>
+        </ul>
+      </div>
+
+      <div class="bg-muted/50 p-6 rounded-lg mb-6">
+        <h3 class="text-xl font-semibold mb-3">IngramSpark Ebooks</h3>
+        <ul class="list-disc pl-6 space-y-2">
+          <li><strong>Fixed 40% discount:</strong> You set list price minus 40% for retailers</li>
+          <li><strong>Example:</strong> $4.99 book = $2.99 to you after 40% discount</li>
+          <li><strong>Note:</strong> Lower take due to wider distribution costs</li>
+        </ul>
+      </div>
+
+      <div class="bg-muted/50 p-6 rounded-lg mb-6">
+        <h3 class="text-xl font-semibold mb-3">Print Book Royalties</h3>
+        <p class="mb-3"><strong>Both platforms:</strong> List price minus printing costs minus retailer discount</p>
+        <ul class="list-disc pl-6 space-y-2">
+          <li><strong>KDP Print:</strong> Higher royalties for Amazon sales</li>
+          <li><strong>IngramSpark:</strong> Better for bookstore distribution</li>
+        </ul>
+      </div>
+
+      <h2 class="text-2xl font-bold mb-4 mt-8">Distribution Reach</h2>
+      
+      <div class="grid md:grid-cols-2 gap-6 mb-8">
+        <div class="bg-muted/50 p-6 rounded-lg">
+          <h3 class="text-xl font-semibold mb-3">KDP Distribution</h3>
+          <ul class="list-disc pl-6 space-y-2">
+            <li>Amazon.com and international Amazon sites</li>
+            <li>Kindle Unlimited subscribers</li>
+            <li>KDP Print expanded distribution (limited)</li>
+            <li>90% of online book sales</li>
+          </ul>
+        </div>
+
+        <div class="bg-muted/50 p-6 rounded-lg">
+          <h3 class="text-xl font-semibold mb-3">IngramSpark Distribution</h3>
+          <ul class="list-disc pl-6 space-y-2">
+            <li>39,000+ retailers worldwide</li>
+            <li>Major bookstore chains (Barnes & Noble, Books-A-Million)</li>
+            <li>Library systems and academic institutions</li>
+            <li>Independent bookstores</li>
+            <li>International markets</li>
+          </ul>
+        </div>
+      </div>
+
+      <h2 class="text-2xl font-bold mb-4 mt-8">Print Quality & Options</h2>
+      
+      <div class="overflow-x-auto mb-8">
+        <table class="w-full border-collapse bg-muted/30 rounded-lg overflow-hidden">
+          <thead>
+            <tr class="bg-primary/10">
+              <th class="border border-border/50 px-4 py-3 text-left font-semibold">Feature</th>
+              <th class="border border-border/50 px-4 py-3 text-left font-semibold">KDP Print</th>
+              <th class="border border-border/50 px-4 py-3 text-left font-semibold">IngramSpark</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="border border-border/50 px-4 py-3">Trim Sizes</td>
+              <td class="border border-border/50 px-4 py-3">15+ standard sizes</td>
+              <td class="border border-border/50 px-4 py-3">50+ trim sizes</td>
+            </tr>
+            <tr>
+              <td class="border border-border/50 px-4 py-3">Paper Quality</td>
+              <td class="border border-border/50 px-4 py-3">Good (white or cream)</td>
+              <td class="border border-border/50 px-4 py-3">Excellent (premium options)</td>
+            </tr>
+            <tr>
+              <td class="border border-border/50 px-4 py-3">Hardcover</td>
+              <td class="border border-border/50 px-4 py-3">Available</td>
+              <td class="border border-border/50 px-4 py-3">Available with jacket</td>
+            </tr>
+            <tr>
+              <td class="border border-border/50 px-4 py-3">Printing Time</td>
+              <td class="border border-border/50 px-4 py-3">24-72 hours</td>
+              <td class="border border-border/50 px-4 py-3">5-10 business days</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 class="text-2xl font-bold mb-4 mt-8">Which Platform to Choose?</h2>
+      
+      <div class="grid md:grid-cols-2 gap-6 mb-8">
+        <div class="bg-blue-500/10 border border-blue-500/20 p-6 rounded-lg">
+          <h3 class="text-xl font-semibold mb-3 text-blue-700 dark:text-blue-400">Choose Amazon KDP If:</h3>
+          <ul class="list-disc pl-6 space-y-2">
+            <li>You want maximum online visibility</li>
+            <li>You're targeting Kindle Unlimited readers</li>
+            <li>You want zero upfront costs</li>
+            <li>You need flexibility to update content</li>
+            <li>You're a new author building an audience</li>
+          </ul>
+        </div>
+
+        <div class="bg-purple-500/10 border border-purple-500/20 p-6 rounded-lg">
+          <h3 class="text-xl font-semibold mb-3 text-purple-700 dark:text-purple-400">Choose IngramSpark If:</h3>
+          <ul class="list-disc pl-6 space-y-2">
+            <li>You want bookstore and library placement</li>
+            <li>You're targeting educational institutions</li>
+            <li>You want professional distribution credentials</li>
+            <li>You have a finished, polished book (fewer updates)</li>
+            <li>You're pursuing traditional publishing validation</li>
+          </ul>
+        </div>
+      </div>
+
+      <h2 class="text-2xl font-bold mb-4 mt-8">The Hybrid Approach</h2>
+      <p class="mb-4">Many successful indie authors use both platforms:</p>
+      
+      <div class="bg-muted/50 p-6 rounded-lg mb-6">
+        <ul class="list-disc pl-6 space-y-3">
+          <li><strong>Ebooks on KDP:</strong> Take advantage of Kindle Unlimited and 70% royalties</li>
+          <li><strong>Print books on IngramSpark:</strong> Get bookstore and library distribution</li>
+          <li><strong>Also upload to KDP Print:</strong> Capture Amazon print sales with higher royalties</li>
+          <li><strong>Result:</strong> Maximum reach across all channels</li>
+        </ul>
+      </div>
+
+      <h2 class="text-2xl font-bold mb-4 mt-8">Conclusion</h2>
+      <p class="mb-4">Amazon KDP offers the easiest path to publication with the highest royalties for online sales, while IngramSpark provides professional distribution to physical bookstores and libraries. Most authors benefit from using both platforms strategically: KDP for ebooks and Amazon print sales, IngramSpark for bookstore distribution.</p>
+      
+      <p class="mb-4">Consider your goals, target audience, and budget when making your choice. If you're just starting out, begin with KDP to build your audience, then expand to IngramSpark once you have proven sales and a polished backlist.</p>
+    `,
+    relatedArticles: [
+      "how-to-publish-book-amazon-kdp",
+      "self-publishing-vs-traditional-publishing-2024",
+      "best-book-publishing-platforms-2024",
+    ],
+  },
+  "book-marketing-checklist": {
+    title: "Pre-Launch Book Marketing Checklist",
+    description: "90-day marketing plan for successful book launches",
+    category: "Marketing",
+    readTime: "7 min read",
+    publishDate: "2024-10-11",
+    author: "Arclium Team",
+    content: `
+      <p class="lead text-lg text-muted-foreground mb-6">A successful book launch doesn't happen by accident. This 90-day marketing checklist ensures you build momentum, gather reviews, and maximize visibility from day one.</p>
+
+      <h2 class="text-2xl font-bold mb-4 mt-8">Days 90-60: Foundation Building</h2>
+      
+      <div class="bg-muted/50 p-6 rounded-lg mb-6">
+        <h3 class="text-xl font-semibold mb-3">✓ Build Your Author Platform</h3>
+        <ul class="list-disc pl-6 space-y-2">
+          <li>Create author website with email signup form</li>
+          <li>Set up Amazon Author Central profile</li>
+          <li>Establish Goodreads Author account</li>
+          <li>Create social media profiles (Instagram, TikTok, Facebook)</li>
+          <li>Join relevant Facebook reader groups</li>
+        </ul>
+      </div>
+
+      <div class="bg-muted/50 p-6 rounded-lg mb-6">
+        <h3 class="text-xl font-semibold mb-3">✓ Prepare Marketing Materials</h3>
+        <ul class="list-disc pl-6 space-y-2">
+          <li>Write compelling book description (150-300 words)</li>
+          <li>Create shareable graphics (quotes, cover reveals)</li>
+          <li>Design email templates for launch sequence</li>
+          <li>Write press release for media outreach</li>
+          <li>Prepare author bio and headshots</li>
+        </ul>
+      </div>
+
+      <div class="bg-muted/50 p-6 rounded-lg mb-6">
+        <h3 class="text-xl font-semibold mb-3">✓ Grow Your Email List</h3>
+        <ul class="list-disc pl-6 space-y-2">
+          <li>Create lead magnet (free chapter, short story)</li>
+          <li>Set up welcome email sequence</li>
+          <li>Join newsletter swaps with other authors</li>
+          <li>Target: 200-500 subscribers before launch</li>
+        </ul>
+      </div>
+
+      <h2 class="text-2xl font-bold mb-4 mt-8">Days 60-30: ARC Campaign</h2>
+      
+      <div class="bg-blue-500/10 border border-blue-500/20 p-6 rounded-lg mb-6">
+        <h3 class="text-xl font-semibold mb-3">✓ Recruit ARC Readers</h3>
+        <ul class="list-disc pl-6 space-y-2">
+          <li>Email your list with ARC signup opportunity</li>
+          <li>Post ARC callouts on social media</li>
+          <li>Use BookSprout, NetGalley, or Hidden Gems</li>
+          <li>Target: 100-200 ARC signups</li>
+        </ul>
+      </div>
+
+      <div class="bg-blue-500/10 border border-blue-500/20 p-6 rounded-lg mb-6">
+        <h3 class="text-xl font-semibold mb-3">✓ Distribute ARCs</h3>
+        <ul class="list-disc pl-6 space-y-2">
+          <li>Send ARCs 30 days before launch</li>
+          <li>Include clear review instructions</li>
+          <li>Set review posting date (launch day)</li>
+          <li>Create private Facebook group for ARC team</li>
+        </ul>
+      </div>
+
+      <h2 class="text-2xl font-bold mb-4 mt-8">Days 30-14: Pre-Launch Buzz</h2>
+      
+      <div class="bg-muted/50 p-6 rounded-lg mb-6">
+        <h3 class="text-xl font-semibold mb-3">✓ Social Media Strategy</h3>
+        <ul class="list-disc pl-6 space-y-2">
+          <li>Post daily countdown content (30 days to launch)</li>
+          <li>Share behind-the-scenes author journey</li>
+          <li>Reveal cover and blurb</li>
+          <li>Host giveaways for pre-orders or launch day copies</li>
+          <li>Engage with readers in comments and DMs</li>
+        </ul>
+      </div>
+
+      <div class="bg-muted/50 p-6 rounded-lg mb-6">
+        <h3 class="text-xl font-semibold mb-3">✓ Amazon Optimization</h3>
+        <ul class="list-disc pl-6 space-y-2">
+          <li>Set up Amazon pre-order (optional)</li>
+          <li>Optimize book title, subtitle, and description</li>
+          <li>Choose 2 relevant categories</li>
+          <li>Add 7 high-traffic keywords</li>
+          <li>Request additional categories via KDP support</li>
+        </ul>
+      </div>
+
+      <div class="bg-muted/50 p-6 rounded-lg mb-6">
+        <h3 class="text-xl font-semibold mb-3">✓ Promotional Setup</h3>
+        <ul class="list-disc pl-6 space-y-2">
+          <li>Submit to BookBub Featured Deals (3-4 weeks in advance)</li>
+          <li>Book promotional sites (Freebooksy, BargainBooksy)</li>
+          <li>Schedule blog tours or podcast interviews</li>
+          <li>Reach out to book bloggers and influencers</li>
+        </ul>
+      </div>
+
+      <h2 class="text-2xl font-bold mb-4 mt-8">Days 14-7: Final Preparations</h2>
+      
+      <div class="bg-purple-500/10 border border-purple-500/20 p-6 rounded-lg mb-6">
+        <h3 class="text-xl font-semibold mb-3">✓ Email Sequence</h3>
+        <ul class="list-disc pl-6 space-y-2">
+          <li>Day 14: "Two weeks until launch" announcement</li>
+          <li>Day 7: Last chance to join ARC team</li>
+          <li>Day 3: Preview excerpt or first chapter</li>
+          <li>Day 1: Launch day email with buy links</li>
+        </ul>
+      </div>
+
+      <div class="bg-purple-500/10 border border-purple-500/20 p-6 rounded-lg mb-6">
+        <h3 class="text-xl font-semibold mb-3">✓ Amazon Ads Setup</h3>
+        <ul class="list-disc pl-6 space-y-2">
+          <li>Create 3-5 Sponsored Product campaigns</li>
+          <li>Target competitor books and relevant keywords</li>
+          <li>Set budget: $5-$10 per day initially</li>
+          <li>Schedule ads to start on launch day</li>
+        </ul>
+      </div>
+
+      <h2 class="text-2xl font-bold mb-4 mt-8">Launch Day (Day 0)</h2>
+      
+      <div class="bg-green-500/10 border border-green-500/20 p-6 rounded-lg mb-6">
+        <h3 class="text-xl font-semibold mb-3">✓ Launch Day Checklist</h3>
+        <ul class="list-disc pl-6 space-y-2">
+          <li>Send launch email to your list</li>
+          <li>Post on all social media channels</li>
+          <li>ARC team posts reviews on Amazon</li>
+          <li>Share launch post in Facebook reader groups</li>
+          <li>Thank everyone who supports the launch</li>
+          <li>Monitor Amazon ranking and celebrate milestones</li>
+        </ul>
+      </div>
+
+      <h2 class="text-2xl font-bold mb-4 mt-8">Days 1-30: Post-Launch Momentum</h2>
+      
+      <div class="bg-muted/50 p-6 rounded-lg mb-6">
+        <h3 class="text-xl font-semibold mb-3">✓ Week 1</h3>
+        <ul class="list-disc pl-6 space-y-2">
+          <li>Continue daily social media posts</li>
+          <li>Share reader reviews and reactions</li>
+          <li>Run Facebook/Instagram ads (if budget allows)</li>
+          <li>Email subscribers with early sales results</li>
+        </ul>
+      </div>
+
+      <div class="bg-muted/50 p-6 rounded-lg mb-6">
+        <h3 class="text-xl font-semibold mb-3">✓ Weeks 2-4</h3>
+        <ul class="list-disc pl-6 space-y-2">
+          <li>Optimize Amazon Ads based on performance</li>
+          <li>Schedule promotional deals (99¢ sale, BookBub)</li>
+          <li>Guest post on book blogs and author websites</li>
+          <li>Continue engaging with readers on social media</li>
+        </ul>
+      </div>
+
+      <h2 class="text-2xl font-bold mb-4 mt-8">Ongoing Marketing (Days 30+)</h2>
+      
+      <div class="bg-muted/50 p-6 rounded-lg mb-6">
+        <ul class="list-disc pl-6 space-y-3">
+          <li><strong>Monthly promotions:</strong> Run periodic sales or giveaways</li>
+          <li><strong>Email consistency:</strong> Send 2-4 emails per month to your list</li>
+          <li><strong>Social media:</strong> Post 3-5 times per week</li>
+          <li><strong>Amazon Ads:</strong> Monitor and adjust weekly</li>
+          <li><strong>New content:</strong> Start building buzz for your next book</li>
+        </ul>
+      </div>
+
+      <h2 class="text-2xl font-bold mb-4 mt-8">Key Metrics to Track</h2>
+      
+      <div class="overflow-x-auto mb-8">
+        <table class="w-full border-collapse bg-muted/30 rounded-lg overflow-hidden">
+          <thead>
+            <tr class="bg-primary/10">
+              <th class="border border-border/50 px-4 py-3 text-left font-semibold">Metric</th>
+              <th class="border border-border/50 px-4 py-3 text-left font-semibold">Target</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="border border-border/50 px-4 py-3">Email list size</td>
+              <td class="border border-border/50 px-4 py-3">200-500 pre-launch</td>
+            </tr>
+            <tr>
+              <td class="border border-border/50 px-4 py-3">ARC signups</td>
+              <td class="border border-border/50 px-4 py-3">100-200 readers</td>
+            </tr>
+            <tr>
+              <td class="border border-border/50 px-4 py-3">Launch day reviews</td>
+              <td class="border border-border/50 px-4 py-3">30-50+ reviews</td>
+            </tr>
+            <tr>
+              <td class="border border-border/50 px-4 py-3">Amazon Best Seller Rank</td>
+              <td class="border border-border/50 px-4 py-3">Top 10,000 overall</td>
+            </tr>
+            <tr>
+              <td class="border border-border/50 px-4 py-3">Social media engagement</td>
+              <td class="border border-border/50 px-4 py-3">5-10% engagement rate</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 class="text-2xl font-bold mb-4 mt-8">Conclusion</h2>
+      <p class="mb-4">A successful book launch requires planning, consistency, and engagement. Start building your platform 90 days out, focus heavily on ARC reviews, and maintain momentum through strategic promotions and ads. The authors who succeed are those who treat marketing as an ongoing process, not a one-time event.</p>
+      
+      <p class="mb-4">Use this checklist as your roadmap, but adapt it to your genre, audience, and resources. The key is to start early, build relationships with readers, and create genuine buzz around your book.</p>
+    `,
+    relatedArticles: [
+      "arc-strategy-guide-for-authors",
+      "amazon-algorithm-ranking-tips",
+      "how-to-get-amazon-reviews-legally",
+    ],
+  },
+  "amazon-algorithm-ranking-tips": {
+    title: "How to Rank Higher on Amazon's Algorithm",
+    description: "Optimize keywords, categories, and reviews for visibility",
+    category: "Marketing",
+    readTime: "9 min read",
+    publishDate: "2024-10-09",
+    author: "Arclium Team",
+    content: `
+      <p class="lead text-lg text-muted-foreground mb-6">Amazon's algorithm, known as A9, determines which books appear in search results and recommendations. Understanding how it works is the key to maximizing your book's visibility and sales.</p>
+
+      <h2 class="text-2xl font-bold mb-4 mt-8">How Amazon's A9 Algorithm Works</h2>
+      
+      <div class="bg-muted/50 p-6 rounded-lg mb-6">
+        <p class="mb-3">The A9 algorithm prioritizes books most likely to convert into sales. It evaluates:</p>
+        <ul class="list-disc pl-6 space-y-2">
+          <li><strong>Relevance:</strong> How well your keywords match search terms</li>
+          <li><strong>Performance:</strong> Sales velocity, click-through rate, conversion rate</li>
+          <li><strong>Customer satisfaction:</strong> Reviews, ratings, returns</li>
+          <li><strong>Availability:</strong> Stock status, fulfillment speed</li>
+        </ul>
+      </div>
+
+      <h2 class="text-2xl font-bold mb-4 mt-8">Keyword Optimization</h2>
+      
+      <div class="bg-blue-500/10 border border-blue-500/20 p-6 rounded-lg mb-6">
+        <h3 class="text-xl font-semibold mb-3">1. Choose the Right Keywords</h3>
+        <p class="mb-3">Use 7 backend keywords (200 characters each):</p>
+        <ul class="list-disc pl-6 space-y-2">
+          <li><strong>Broad terms:</strong> "romance books", "fantasy novels"</li>
+          <li><strong>Specific phrases:</strong> "enemies to lovers romance", "urban fantasy magic"</li>
+          <li><strong>Reader intent:</strong> "books like Sarah J Maas", "beach reads for women"</li>
+          <li><strong>Avoid:</strong> Repetition, punctuation, common words (the, a, is)</li>
+        </ul>
+      </div>
+
+      <div class="bg-blue-500/10 border border-blue-500/20 p-6 rounded-lg mb-6">
+        <h3 class="text-xl font-semibold mb-3">2. Keyword Research Tools</h3>
+        <ul class="list-disc pl-6 space-y-2">
+          <li><strong>Amazon search bar:</strong> Type your genre and see autocomplete suggestions</li>
+          <li><strong>Publisher Rocket:</strong> Paid tool for keyword and category research</li>
+          <li><strong>KDP Category Search:</strong> Analyze top-ranking books in your niche</li>
+          <li><strong>Google Trends:</strong> Check search volume for keyword phrases</li>
+        </ul>
+      </div>
+
+      <div class="bg-blue-500/10 border border-blue-500/20 p-6 rounded-lg mb-6">
+        <h3 class="text-xl font-semibold mb-3">3. Where to Place Keywords</h3>
+        <ul class="list-disc pl-6 space-y-2">
+          <li><strong>Title and subtitle:</strong> Primary keywords (most weight)</li>
+          <li><strong>Backend keywords:</strong> Secondary and long-tail keywords</li>
+          <li><strong>Book description:</strong> Natural keyword integration</li>
+          <li><strong>Author bio:</strong> Genre and series keywords</li>
+        </ul>
+      </div>
+
+      <h2 class="text-2xl font-bold mb-4 mt-8">Category Selection</h2>
+      
+      <div class="bg-purple-500/10 border border-purple-500/20 p-6 rounded-lg mb-6">
+        <h3 class="text-xl font-semibold mb-3">Choose Strategic Categories</h3>
+        <p class="mb-3">Amazon allows 2 categories at upload, but you can request up to 10 via KDP support:</p>
+        <ul class="list-disc pl-6 space-y-2">
+          <li><strong>Specific > Broad:</strong> Target niche categories with less competition</li>
+          <li><strong>Example:</strong> "Romance > Contemporary > Workplace Romance" instead of just "Romance"</li>
+          <li><strong>Best Seller potential:</strong> Aim for Top 100 in at least one category</li>
+          <li><strong>Orange banner:</strong> "#1 Best Seller" badge boosts conversions significantly</li>
+        </ul>
+      </div>
+
+      <div class="bg-purple-500/10 border border-purple-500/20 p-6 rounded-lg mb-6">
+        <h3 class="text-xl font-semibold mb-3">How to Add More Categories</h3>
+        <ol class="list-decimal pl-6 space-y-2">
+          <li>Research competitor categories using "Look Inside" feature</li>
+          <li>Contact KDP support via "Contact Us" button</li>
+          <li>Provide ASIN and category browse paths</li>
+          <li>Categories update within 24-48 hours</li>
+        </ol>
+      </div>
+
+      <h2 class="text-2xl font-bold mb-4 mt-8">Reviews and Ratings</h2>
+      
+      <div class="bg-muted/50 p-6 rounded-lg mb-6">
+        <h3 class="text-xl font-semibold mb-3">Why Reviews Matter</h3>
+        <ul class="list-disc pl-6 space-y-2">
+          <li><strong>Algorithm boost:</strong> Books with 50+ reviews rank higher</li>
+          <li><strong>Social proof:</strong> 25+ reviews increase conversion by 300%</li>
+          <li><strong>Rating threshold:</strong> 4.0+ stars is critical for visibility</li>
+          <li><strong>Review velocity:</strong> Getting reviews quickly signals popularity</li>
+        </ul>
+      </div>
+
+      <div class="bg-muted/50 p-6 rounded-lg mb-6">
+        <h3 class="text-xl font-semibold mb-3">How to Get More Reviews</h3>
+        <ul class="list-disc pl-6 space-y-2">
+          <li><strong>ARC campaigns:</strong> Distribute advanced copies for honest reviews</li>
+          <li><strong>Email follow-up:</strong> Request reviews from readers who contact you</li>
+          <li><strong>Back matter CTA:</strong> "If you enjoyed this book, please leave a review"</li>
+          <li><strong>Social media:</strong> Remind followers to review (without requiring positive reviews)</li>
+        </ul>
+      </div>
+
+      <h2 class="text-2xl font-bold mb-4 mt-8">Sales Velocity and Momentum</h2>
+      
+      <div class="bg-green-500/10 border border-green-500/20 p-6 rounded-lg mb-6">
+        <h3 class="text-xl font-semibold mb-3">Amazon Rewards Fast Sales</h3>
+        <p class="mb-3">The algorithm heavily weights recent sales performance:</p>
+        <ul class="list-disc pl-6 space-y-2">
+          <li><strong>Launch velocity:</strong> First 30 days are critical for rankings</li>
+          <li><strong>Consistent sales:</strong> 5-10 sales/day > 50 sales one day then nothing</li>
+          <li><strong>KU page reads:</strong> Count as "sales" for ranking purposes</li>
+          <li><strong>Promotions:</strong> BookBub, price drops boost rankings temporarily</li>
+        </ul>
+      </div>
+
+      <div class="bg-green-500/10 border border-green-500/20 p-6 rounded-lg mb-6">
+        <h3 class="text-xl font-semibold mb-3">Strategies to Increase Sales Velocity</h3>
+        <ul class="list-disc pl-6 space-y-2">
+          <li><strong>Amazon Ads:</strong> Drive consistent traffic to your listing</li>
+          <li><strong>Email list launches:</strong> Coordinate subscribers to buy on launch day</li>
+          <li><strong>Series strategy:</strong> Release books 30-60 days apart for sustained momentum</li>
+          <li><strong>Price promotions:</strong> 99¢ or $1.99 sales increase units moved</li>
+        </ul>
+      </div>
+
+      <h2 class="text-2xl font-bold mb-4 mt-8">Book Description and Metadata</h2>
+      
+      <div class="bg-muted/50 p-6 rounded-lg mb-6">
+        <h3 class="text-xl font-semibold mb-3">Optimize Your Book Description</h3>
+        <ul class="list-disc pl-6 space-y-2">
+          <li><strong>First 3 lines:</strong> Hook readers before "Read more" cutoff</li>
+          <li><strong>Formatting:</strong> Use HTML to add bold, italics, bullet points</li>
+          <li><strong>Keywords:</strong> Naturally integrate 2-3 primary keywords</li>
+          <li><strong>Social proof:</strong> Include award wins, review quotes, sales milestones</li>
+          <li><strong>Call to action:</strong> "Scroll up and click 'Buy Now'"</li>
+        </ul>
+      </div>
+
+      <div class="bg-muted/50 p-6 rounded-lg mb-6">
+        <h3 class="text-xl font-semibold mb-3">Cover and Title Optimization</h3>
+        <ul class="list-disc pl-6 space-y-2">
+          <li><strong>Professional cover:</strong> 80% of buying decisions based on cover</li>
+          <li><strong>Thumbnail test:</strong> Cover must be legible at 200x300px size</li>
+          <li><strong>Genre conventions:</strong> Follow visual standards for your niche</li>
+          <li><strong>Title length:</strong> Include keywords without being spammy</li>
+        </ul>
+      </div>
+
+      <h2 class="text-2xl font-bold mb-4 mt-8">Also Boughts and Recommendations</h2>
+      
+      <div class="bg-muted/50 p-6 rounded-lg mb-6">
+        <h3 class="text-xl font-semibold mb-3">How "Also Boughts" Work</h3>
+        <p class="mb-3">Amazon shows your book alongside similar titles based on:</p>
+        <ul class="list-disc pl-6 space-y-2">
+          <li><strong>Shared buyers:</strong> Readers who bought both books</li>
+          <li><strong>Category overlap:</strong> Books in similar categories</li>
+          <li><strong>Keyword matches:</strong> Shared search terms and metadata</li>
+        </ul>
+      </div>
+
+      <div class="bg-muted/50 p-6 rounded-lg mb-6">
+        <h3 class="text-xl font-semibold mb-3">Improve Your Also Boughts</h3>
+        <ul class="list-disc pl-6 space-y-2">
+          <li><strong>Amazon Ads:</strong> Target competitor books to create associations</li>
+          <li><strong>Newsletter swaps:</strong> Cross-promote with similar authors</li>
+          <li><strong>Series stacking:</strong> Release books close together to link them</li>
+          <li><strong>Keyword alignment:</strong> Use same keywords as comp titles</li>
+        </ul>
+      </div>
+
+      <h2 class="text-2xl font-bold mb-4 mt-8">Common Ranking Mistakes</h2>
+      
+      <div class="overflow-x-auto mb-8">
+        <table class="w-full border-collapse bg-muted/30 rounded-lg overflow-hidden">
+          <thead>
+            <tr class="bg-primary/10">
+              <th class="border border-border/50 px-4 py-3 text-left font-semibold">Mistake</th>
+              <th class="border border-border/50 px-4 py-3 text-left font-semibold">Fix</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="border border-border/50 px-4 py-3">Generic keywords</td>
+              <td class="border border-border/50 px-4 py-3">Use specific long-tail phrases</td>
+            </tr>
+            <tr>
+              <td class="border border-border/50 px-4 py-3">Broad categories only</td>
+              <td class="border border-border/50 px-4 py-3">Target niche subcategories</td>
+            </tr>
+            <tr>
+              <td class="border border-border/50 px-4 py-3">Launching without reviews</td>
+              <td class="border border-border/50 px-4 py-3">Run ARC campaign for 30-50 reviews</td>
+            </tr>
+            <tr>
+              <td class="border border-border/50 px-4 py-3">No ongoing marketing</td>
+              <td class="border border-border/50 px-4 py-3">Consistent ads and promotions</td>
+            </tr>
+            <tr>
+              <td class="border border-border/50 px-4 py-3">Ignoring KU readers</td>
+              <td class="border border-border/50 px-4 py-3">Enroll in KDP Select for wider reach</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 class="text-2xl font-bold mb-4 mt-8">Conclusion</h2>
+      <p class="mb-4">Amazon's algorithm rewards books that convert into sales. Focus on strategic keyword placement, targeted categories, strong reviews, and consistent sales velocity. The authors who rank highest aren't necessarily the best writers—they're the ones who understand how to optimize for Amazon's system.</p>
+      
+      <p class="mb-4">Start with keyword research, secure your first 30-50 reviews through an ARC campaign, and maintain momentum through advertising and promotions. With these strategies, you'll dramatically improve your book's visibility and sales potential on Amazon.</p>
+    `,
+    relatedArticles: [
+      "how-to-publish-book-amazon-kdp",
+      "book-marketing-checklist",
+      "arc-strategy-guide-for-authors",
+    ],
+  },
 };
 
 export default function ResourceDetail() {
