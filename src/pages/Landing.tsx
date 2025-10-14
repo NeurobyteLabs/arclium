@@ -450,12 +450,12 @@ const Landing = () => {
               </div>
             </Card>
 
-            {/* Enterprise Plan: For Teams and Agencies */}
+            {/* Enterprise Plan: The Scale/Advanced Tier */}
             <Card className="group relative overflow-hidden border-border/50 bg-gradient-card transition-all duration-500 hover:shadow-glow hover:border-primary/50">
               <div className="absolute inset-0 bg-gradient-brand opacity-0 transition-opacity duration-500 group-hover:opacity-5"></div>
               <div className="relative">
                 <CardHeader>
-                  <CardTitle>Agency</CardTitle>
+                  <CardTitle>Enterprise</CardTitle>
                   <CardDescription className="text-muted-foreground">
                     For teams managing multiple authors and titles.
                   </CardDescription>
@@ -467,7 +467,13 @@ const Landing = () => {
                   <ul className="space-y-3 text-sm">
                     <li className="flex items-center gap-2">
                       <CheckCircle className="h-4 w-4 text-green-600" />
-                      <span>Everything in <b>Professional</b></span>
+                      <span>Everything in Professional</span>
+                    </li>
+                    <li className="flex items-center gap-2">
+                      <CheckCircle className="h-4 w-4 text-green-600" />
+                      <span>
+                        <b>Advanced Custom Reviewer Sourcing</b>
+                      </span>
                     </li>
                     <li className="flex items-center gap-2">
                       <CheckCircle className="h-4 w-4 text-green-600" />
@@ -478,14 +484,10 @@ const Landing = () => {
                     <li className="flex items-center gap-2">
                       <CheckCircle className="h-4 w-4 text-green-600" />
                       <span>
-                        Advanced Thematic Analysis & Reporting
+                        <b>Sentiment Analysis</b> Reporting
                       </span>
                     </li>
                     <li className="flex items-center gap-2">
-                      <CheckCircle className="h-4 w-4 text-green-600" />
-                      <span>Custom Data Source Integration</span>
-                    </li>
-li className="flex items-center gap-2">
                       <CheckCircle className="h-4 w-4 text-green-600" />
                       <span>Dedicated Account Manager</span>
                     </li>
@@ -511,7 +513,7 @@ li className="flex items-center gap-2">
         <div className="absolute inset-0 bg-gradient-to-b from-secondary/30 via-transparent to-secondary/30 opacity-50"></div>
         <div className="container relative mx-auto px-4">
           <div className="mb-12 text-center">
-            <h2 className="mb-4 text-3xl font-bold sm:text-4xl">The ARC Market Comparison: Why AI Wins</h2>
+            <h2 className="mb-4 text-3xl font-bold sm:text-4xl">The ARC Market Comparison: Why a Co-Pilot Wins</h2>
             <p className="mx-auto max-w-3xl text-xl text-muted-foreground">
               Don't piece together three different tools. See how our Professional plan dominates the competition.
             </p>
@@ -527,26 +529,15 @@ li className="flex items-center gap-2">
                       Manual Tool (e.g., BookFunnel)
                     </th>
                     <th className="px-4 py-3 text-center text-sm font-semibold text-foreground sm:px-6">
-                      Pay-Per-Use (e.g., BookSirens)
+                      Marketplace (e.g., BookSirens)
                     </th>
                     <th className="px-4 py-3 text-center text-lg font-bold text-primary sm:px-6">
-                      Our Professional Plan
+                      Our AI Co-Pilot (Pro Plan)
                     </th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-border/60">
-                  {/* Row 1: Pricing Model */}
-                  <tr className="hover:bg-card/50">
-                    <td className="px-4 py-4 text-left text-sm font-medium text-foreground sm:px-6">Pricing Model</td>
-                    <td className="px-4 py-4 text-center text-sm text-muted-foreground sm:px-6">Low Annual Fee</td>
-                    <td className="px-4 py-4 text-center text-sm text-muted-foreground sm:px-6">
-                      Variable (Per Download/Book)
-                    </td>
-                    <td className="px-4 py-4 text-center text-sm font-bold text-green-600 sm:px-6">
-                      Fixed Monthly (Predictable Cost)
-                    </td>
-                  </tr>
-                  {/* Row 2: Reviewer Matching */}
+                  {/* Row 1: Reviewer Matching */}
                   <tr className="hover:bg-card/50">
                     <td className="px-4 py-4 text-left text-sm font-medium text-foreground sm:px-6">
                       Reviewer Matching
@@ -556,25 +547,25 @@ li className="flex items-center gap-2">
                     </td>
                     <td className="px-4 py-4 text-center text-sm text-muted-foreground sm:px-6">Basic Genre Tagging</td>
                     <td className="px-4 py-4 text-center text-sm font-bold text-green-600 sm:px-6">
-                      AI-Powered Predictive Matchmaking
+                      AI-Assisted (Author Verified)
                     </td>
                   </tr>
-                  {/* Row 3: Conversion Automation */}
+                  {/* Row 2: Conversion Automation */}
                   <tr className="hover:bg-card/50">
                     <td className="px-4 py-4 text-left text-sm font-medium text-foreground sm:px-6">
-                      Conversion Automation
+                      Outreach & Follow-up
                     </td>
                     <td className="px-4 py-4 text-center text-sm text-destructive sm:px-6">
-                      Requires Manual Author Follow-up
+                      Fully Manual Author Emails
                     </td>
                     <td className="px-4 py-4 text-center text-sm text-muted-foreground sm:px-6">
-                      Basic Automated Reminders
+                      Basic Platform Reminders
                     </td>
                     <td className="px-4 py-4 text-center text-sm font-bold text-green-600 sm:px-6">
-                      Full Automated Pre/Post-Launch
+                      One-Click Guided Drafts
                     </td>
                   </tr>
-                  {/* Row 4: ARC Limits */}
+                  {/* Row 3: ARC Limits */}
                   <tr className="hover:bg-card/50">
                     <td className="px-4 py-4 text-left text-sm font-medium text-foreground sm:px-6">
                       ARC Campaign Limit
