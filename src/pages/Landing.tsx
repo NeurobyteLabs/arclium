@@ -508,14 +508,15 @@ const Landing = () => {
         </div>
       </section>
 
-      {/* Competitor Comparison Section - UPDATED */}
+      {/* Competitor Comparison Section - REVISED & DETAILED */}
       <section id="comparison" className="relative bg-background py-16">
         <div className="absolute inset-0 bg-gradient-to-b from-secondary/30 via-transparent to-secondary/30 opacity-50"></div>
         <div className="container relative mx-auto px-4">
           <div className="mb-12 text-center">
-            <h2 className="mb-4 text-3xl font-bold sm:text-4xl">The ARC Market Comparison: Why a Co-Pilot Wins</h2>
+            <h2 className="mb-4 text-3xl font-bold sm:text-4xl">The Co-Pilot Advantage</h2>
             <p className="mx-auto max-w-3xl text-xl text-muted-foreground">
-              Don't piece together three different tools. See how our Professional plan dominates the competition.
+              Marketplaces offer a limited pool. Our AI Co-Pilot gives you the tools to build your own professional
+              review team safely.
             </p>
           </div>
 
@@ -524,14 +525,11 @@ const Landing = () => {
               <table className="min-w-full divide-y divide-border">
                 <thead>
                   <tr className="bg-primary/5">
-                    <th className="px-4 py-3 text-left text-sm font-semibold text-foreground sm:px-6">Feature</th>
-                    <th className="px-4 py-3 text-center text-sm font-semibold text-foreground sm:px-6">
-                      Manual Tool (e.g., BookFunnel)
+                    <th className="px-4 py-4 text-left text-sm font-semibold text-foreground sm:px-6">Core Pillar</th>
+                    <th className="px-4 py-4 text-center text-sm font-semibold text-muted-foreground sm:px-6">
+                      Marketplace (e.g., Booksprout)
                     </th>
-                    <th className="px-4 py-3 text-center text-sm font-semibold text-foreground sm:px-6">
-                      Marketplace (e.g., BookSirens)
-                    </th>
-                    <th className="px-4 py-3 text-center text-lg font-bold text-primary sm:px-6">
+                    <th className="px-4 py-4 text-center text-lg font-bold text-primary sm:px-6">
                       Our AI Co-Pilot (Pro Plan)
                     </th>
                   </tr>
@@ -539,16 +537,14 @@ const Landing = () => {
                 <tbody className="divide-y divide-border/60">
                   <tr className="hover:bg-card/50">
                     <td className="px-4 py-4 text-left text-sm font-medium text-foreground sm:px-6">
-                      Reviewer Sourcing & Quality
+                      Reviewer Sourcing
                     </td>
                     <td className="px-4 py-4 text-center text-sm text-muted-foreground sm:px-6">
-                      Requires Manual Discovery
+                      Passive listing in a shared, often-fatigued reviewer pool.
                     </td>
-                    <td className="px-4 py-4 text-center text-sm text-muted-foreground sm:px-6">
-                      Limited to Shared Platform Pool
-                    </td>
-                    <td className="px-4 py-4 text-center text-sm font-bold text-green-600 sm:px-6">
-                      AI-Powered Discovery (Author Verified)
+                    <td className="px-4 py-4 text-center text-sm font-semibold text-foreground sm:px-6">
+                      <span className="font-bold text-green-600">AI-Powered Discovery</span> from ethical, public opt-in
+                      sources across the web.
                     </td>
                   </tr>
                   <tr className="hover:bg-card/50">
@@ -556,39 +552,45 @@ const Landing = () => {
                       Author Control & Safety
                     </td>
                     <td className="px-4 py-4 text-center text-sm text-muted-foreground sm:px-6">
-                      High Risk (Manual Compliance)
+                      Low control over who sees your book. High risk for any outreach outside their platform.
                     </td>
-                    <td className="px-4 py-4 text-center text-sm text-muted-foreground sm:px-6">
-                      Low Control (Passive Listing)
-                    </td>
-                    <td className="px-4 py-4 text-center text-sm font-bold text-green-600 sm:px-6">
-                      Maximum Control & Safety Co-Pilot
+                    <td className="px-4 py-4 text-center text-sm font-semibold text-foreground sm:px-6">
+                      <span className="font-bold text-green-600">Maximum Control</span> with a "Human-in-the-Loop"
+                      system for 100% author-verified outreach.
                     </td>
                   </tr>
                   <tr className="hover:bg-card/50">
                     <td className="px-4 py-4 text-left text-sm font-medium text-foreground sm:px-6">
-                      Outreach & Follow-up
+                      Compliance & Risk
                     </td>
                     <td className="px-4 py-4 text-center text-sm text-destructive sm:px-6">
-                      Fully Manual Author Emails
+                      No protection against TOS violations or spam complaints for external outreach.
                     </td>
-                    <td className="px-4 py-4 text-center text-sm text-muted-foreground sm:px-6">
-                      Basic Platform Reminders
-                    </td>
-                    <td className="px-4 py-4 text-center text-sm font-bold text-green-600 sm:px-6">
-                      One-Click Guided Drafts
+                    <td className="px-4 py-4 text-center text-sm font-semibold text-foreground sm:px-6">
+                      <span className="font-bold text-green-600">Proactive Safeguarding</span> with a built-in
+                      Compliance Co-Pilot that guides every step.
                     </td>
                   </tr>
                   <tr className="hover:bg-card/50">
-                    <td className="px-4 py-4 text-left text-sm font-medium text-foreground sm:px-6">Asset Building</td>
-                    <td className="px-4 py-4 text-center text-sm text-muted-foreground sm:px-6">
-                      Manual List Management
-                    </td>
+                    <td className="px-4 py-4 text-left text-sm font-medium text-foreground sm:px-6">Long-Term Asset</td>
                     <td className="px-4 py-4 text-center text-sm text-destructive sm:px-6">
-                      No Asset (Rented Audience)
+                      None. You are "renting" access to their audience for every launch.
                     </td>
-                    <td className="px-4 py-4 text-center text-sm font-bold text-green-600 sm:px-6">
-                      Builds Your Own Reviewer Database
+                    <td className="px-4 py-4 text-center text-sm font-semibold text-foreground sm:px-6">
+                      <span className="font-bold text-green-600">Build Your Own Asset:</span> A private, reusable
+                      database of your most trusted "Superfan" reviewers.
+                    </td>
+                  </tr>
+                  <tr className="hover:bg-card/50">
+                    <td className="px-4 py-4 text-left text-sm font-medium text-foreground sm:px-6">
+                      Post-Launch Value
+                    </td>
+                    <td className="px-4 py-4 text-center text-sm text-muted-foreground sm:px-6">
+                      Value drops to near zero the day after launch.
+                    </td>
+                    <td className="px-4 py-4 text-center text-sm font-semibold text-foreground sm:px-6">
+                      <span className="font-bold text-green-600">Ongoing Value</span> with automated, cross-platform
+                      review tracking and sentiment analysis.
                     </td>
                   </tr>
                 </tbody>
