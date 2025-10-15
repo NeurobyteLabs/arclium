@@ -47,23 +47,21 @@ export default function Onboarding() {
 
   useEffect(() => {
     document.title = "Welcome to Arclium";
-    
+
     // Check if user is in demo mode
     const checkDemoMode = async () => {
-      const { data: { user } } = await supabase.auth.getUser();
+      const {
+        data: { user },
+      } = await supabase.auth.getUser();
       if (user) {
-        const { data: profile } = await supabase
-          .from("profiles")
-          .select("demo_mode")
-          .eq("id", user.id)
-          .single();
-        
+        const { data: profile } = await supabase.from("profiles").select("demo_mode").eq("id", user.id).single();
+
         if (profile) {
           setIsDemoMode(profile.demo_mode);
         }
       }
     };
-    
+
     checkDemoMode();
   }, []);
 
@@ -98,7 +96,7 @@ export default function Onboarding() {
     const distributed = Math.floor(baseArcGoal * 0.85); // 85% distributed
     const reviewsReceived = Math.floor(distributed * 0.6); // 60% conversion
     const avgRating = (3.8 + Math.random() * 1.0).toFixed(1); // 3.8-4.8 stars
-    
+
     return {
       arcs_distributed: distributed,
       reviews_received: reviewsReceived,
@@ -157,8 +155,8 @@ export default function Onboarding() {
 
       toast({
         title: "Setup complete!",
-        description: isDemoMode 
-          ? "Demo campaign created with sample data" 
+        description: isDemoMode
+          ? "Demo campaign created with sample data"
           : "Your profile and first campaign have been created",
       });
 
@@ -192,19 +190,20 @@ export default function Onboarding() {
           <Alert className="mb-6 border-primary/50 bg-primary/5 animate-slide-in-right">
             <Info className="h-4 w-4" />
             <AlertDescription>
-              <strong>Demo Mode:</strong> You're exploring Arclium with sample data. Feel free to use fake or made-up values for all inputs.
+              <strong>Demo Mode:</strong> You're exploring Arclium with sample data. Feel free to use fake or made-up
+              values for all inputs.
             </AlertDescription>
           </Alert>
         )}
-        
-        <div className="mb-8 text-center animate-fade-in" style={{ animationDelay: '0.1s' }}>
+
+        <div className="mb-8 text-center animate-fade-in" style={{ animationDelay: "0.1s" }}>
           <h1 className="text-4xl font-bold mb-3 tracking-tight bg-gradient-to-r from-primary via-primary/80 to-primary/60 bg-clip-text text-transparent animate-scale-in">
             Welcome to Arclium
           </h1>
           <p className="text-muted-foreground text-lg">Let's set up your author profile to get you started</p>
         </div>
 
-        <Card className="animate-scale-in" style={{ animationDelay: '0.2s' }}>
+        <Card className="animate-scale-in" style={{ animationDelay: "0.2s" }}>
           <CardHeader>
             <div className="flex items-center gap-2">
               <User className="h-5 w-5 text-primary" />
@@ -224,8 +223,8 @@ export default function Onboarding() {
                 onChange={(e) => setAuthorName(e.target.value)}
               />
               <p className="text-sm text-muted-foreground">
-                {isDemoMode 
-                  ? "💡 Tip: Use any name you like - this is just for demo purposes" 
+                {isDemoMode
+                  ? "💡 Tip: Use any name you like - this is just for demo purposes"
                   : "This is the name associated with your account"}
               </p>
             </div>
@@ -239,9 +238,7 @@ export default function Onboarding() {
                 onChange={(e) => setPenName(e.target.value)}
               />
               {isDemoMode && (
-                <p className="text-sm text-muted-foreground">
-                  💡 Tip: Many authors use pen names for different genres
-                </p>
+                <p className="text-sm text-muted-foreground">💡 Tip: Many authors use pen names for different genres</p>
               )}
             </div>
 
@@ -263,27 +260,30 @@ export default function Onboarding() {
           <Alert className="mb-6 border-primary/50 bg-primary/5 animate-slide-in-right">
             <Info className="h-4 w-4" />
             <AlertDescription>
-              <strong>Demo Mode:</strong> Use made-up book details - we'll generate sample campaign data for you to explore!
+              <strong>Demo Mode:</strong> Use made-up book details - we'll generate sample campaign data for you to
+              explore!
             </AlertDescription>
           </Alert>
         )}
-        
-        <div className="mb-8 text-center animate-fade-in" style={{ animationDelay: '0.1s' }}>
-          <h1 className="text-4xl font-bold mb-3 tracking-tight bg-gradient-to-r from-primary via-primary/80 to-primary/60 bg-clip-text text-transparent animate-scale-in">
+
+        <div className="mb-8 text-center animate-fade-in" style={{ animationDelay: "0.1s" }}>
+          <h1 className="text-3xl font-bold mb-3 tracking-tight bg-gradient-to-r from-primary via-primary/80 to-primary/60 bg-clip-text text-transparent animate-scale-in">
             Your First Campaign
           </h1>
-          <p className="text-muted-foreground text-lg">Our AI Co-Pilot will discover perfect reviewers and protect your reputation</p>
+          <p className="text-muted-foreground text-lg">
+            Our AI Co-Pilot will discover perfect reviewers and protect your reputation
+          </p>
         </div>
 
-        <Card className="animate-scale-in" style={{ animationDelay: '0.2s' }}>
+        <Card className="animate-scale-in" style={{ animationDelay: "0.2s" }}>
           <CardHeader>
             <div className="flex items-center gap-2">
               <Target className="h-5 w-5 text-primary" />
               <CardTitle>Campaign Details</CardTitle>
             </div>
             <CardDescription>
-              {isDemoMode 
-                ? "Enter any book details - we'll create a demo campaign with realistic sample data" 
+              {isDemoMode
+                ? "Enter any book details - we'll create a demo campaign with realistic sample data"
                 : "Your AI Co-Pilot uses this to discover high-quality reviewers and build your owned reviewer database"}
             </CardDescription>
           </CardHeader>
@@ -300,7 +300,8 @@ export default function Onboarding() {
               />
               {isDemoMode && (
                 <p className="text-sm text-muted-foreground">
-                  💡 Tip: AI scans the entire internet—Goodreads, BookBub, blogs—to find fresh reviewers you'd never discover alone
+                  💡 Tip: AI scans the entire internet—Goodreads, BookBub, blogs—to find fresh reviewers you'd never
+                  discover alone
                 </p>
               )}
             </div>
@@ -323,7 +324,8 @@ export default function Onboarding() {
               </Select>
               {isDemoMode && (
                 <p className="text-sm text-muted-foreground">
-                  💡 Tip: Our Compliance Co-Pilot ensures all discovered reviewers have ethical opt-in language—protecting you from spam complaints
+                  💡 Tip: Our Compliance Co-Pilot ensures all discovered reviewers have ethical opt-in
+                  language—protecting you from spam complaints
                 </p>
               )}
             </div>
@@ -338,7 +340,8 @@ export default function Onboarding() {
               />
               {isDemoMode && (
                 <p className="text-sm text-muted-foreground">
-                  💡 Tip: Our Post-Launch Command Center tracks reviews daily across all platforms after your book launches
+                  💡 Tip: Our Post-Launch Command Center tracks reviews daily across all platforms after your book
+                  launches
                 </p>
               )}
             </div>
@@ -348,9 +351,7 @@ export default function Onboarding() {
                 Target Review Platforms <span className="text-destructive">*</span>
               </Label>
               <p className="text-sm text-muted-foreground">
-                {isDemoMode 
-                  ? "Where would you want to collect reviews?" 
-                  : "Where do you want to collect reviews?"}
+                {isDemoMode ? "Where would you want to collect reviews?" : "Where do you want to collect reviews?"}
               </p>
               <div className="space-y-3">
                 {platforms.map((platform) => (
@@ -371,7 +372,8 @@ export default function Onboarding() {
               </div>
               {isDemoMode && (
                 <p className="text-sm text-muted-foreground">
-                  💡 Tip: Build your Owned Asset—a private CRM of "Superfan" reviewers that grows with every book you launch
+                  💡 Tip: Build your Owned Asset—a private CRM of "Superfan" reviewers that grows with every book you
+                  launch
                 </p>
               )}
             </div>
@@ -386,8 +388,8 @@ export default function Onboarding() {
                 onChange={(e) => setArcGoal(e.target.value)}
               />
               <p className="text-sm text-muted-foreground">
-                {isDemoMode 
-                  ? "💡 Tip: We'll generate realistic sample metrics based on this goal" 
+                {isDemoMode
+                  ? "💡 Tip: We'll generate realistic sample metrics based on this goal"
                   : "How many ARCs do you plan to distribute?"}
               </p>
             </div>
@@ -416,14 +418,25 @@ export default function Onboarding() {
             <CheckCircle className="h-20 w-20 text-green-600 dark:text-green-400 animate-pulse" />
           </div>
         </div>
-        <h1 className="text-5xl font-bold mb-4 tracking-tight bg-gradient-to-r from-primary via-green-500 to-primary bg-clip-text text-transparent animate-scale-in" style={{ animationDelay: '0.2s' }}>
+        <h1
+          className="text-5xl font-bold mb-4 tracking-tight bg-gradient-to-r from-primary via-green-500 to-primary bg-clip-text text-transparent animate-scale-in"
+          style={{ animationDelay: "0.2s" }}
+        >
           You're All Set!
         </h1>
-        <p className="text-xl text-muted-foreground mb-12 animate-fade-in max-w-lg mx-auto" style={{ animationDelay: '0.3s' }}>
+        <p
+          className="text-xl text-muted-foreground mb-12 animate-fade-in max-w-lg mx-auto"
+          style={{ animationDelay: "0.3s" }}
+        >
           Your AI Co-Pilot is ready to discover reviewers and build your career asset
         </p>
 
-        <Button size="lg" onClick={handleComplete} className="gap-2 animate-fade-in hover-scale text-lg px-8 py-6" style={{ animationDelay: '0.4s' }}>
+        <Button
+          size="lg"
+          onClick={handleComplete}
+          className="gap-2 animate-fade-in hover-scale text-lg px-8 py-6"
+          style={{ animationDelay: "0.4s" }}
+        >
           Go to Dashboard
           <ChevronRight className="h-5 w-5" />
         </Button>
