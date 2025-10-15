@@ -684,16 +684,15 @@ const resourceContent: Record<string, any> = {
       </ul>
 
       <div class="bg-gradient-to-r from-primary/10 via-purple-500/10 to-primary/10 border border-primary/20 p-6 rounded-lg mb-6 mt-8">
-        <h3 class="text-xl font-semibold mb-3">🚀 Automate Your ARC Campaign with Arclium</h3>
-        <p class="mb-3">Managing 100+ ARC readers manually is time-consuming and error-prone. <strong>Arclium's ARC automation</strong> handles everything for you:</p>
+        <h3 class="text-xl font-semibold mb-3">🚀 Build Your Own Review Asset with Arclium</h3>
+        <p class="mb-3">Stop renting access to tired reviewer pools. <strong>Arclium's AI Co-Pilot</strong> helps you build a permanent, professional author business:</p>
         <ul class="list-disc pl-6 space-y-2 mb-4">
-          <li><strong>One-click distribution:</strong> Upload once, send to BookSprout, NetGalley, and your email list simultaneously</li>
-          <li><strong>Automated reminders:</strong> Schedule reminder emails at Day 21, Day 7, and Launch Day</li>
-          <li><strong>Review tracking:</strong> Monitor who's read, who's reviewed, and review sentiment in real-time</li>
-          <li><strong>Template library:</strong> Pre-written email templates for invitations, distribution, and reminders</li>
-          <li><strong>Performance analytics:</strong> Track read rates, review rates, and average ratings per ARC campaign</li>
+          <li><strong>The Open Ocean:</strong> Discover fresh, high-match reviewers from ethical, public sources across the internet—reach quality candidates your competition will never find</li>
+          <li><strong>The Safety Net:</strong> Human-in-the-Loop verification and guided, compliant email drafts protect your reputation from spam complaints and TOS violations</li>
+          <li><strong>The Owned Asset:</strong> Build your own private database of trusted "Superfan" reviewers—a career asset that grows in value with every book you publish</li>
+          <li><strong>The Ongoing Partner:</strong> Post-Launch Command Center automatically tracks and analyzes new public reviews, providing long-term strategic insights for your next book</li>
         </ul>
-        <p class="text-sm opacity-75">Unlike manual tracking in spreadsheets or using 3+ different platforms, Arclium centralizes your entire ARC workflow—saving 15+ hours per launch while achieving higher review rates.</p>
+        <p class="text-sm opacity-75">Unlike walled garden marketplaces (BookSprout, NetGalley, StoryOrigin) that leave you with nothing when you stop paying, Arclium helps you build a permanent asset that works for every launch.</p>
       </div>
 
       <h2>Conclusion</h2>
@@ -2238,16 +2237,15 @@ const resourceContent: Record<string, any> = {
       </div>
 
       <div class="bg-gradient-to-r from-primary/10 via-purple-500/10 to-primary/10 border border-primary/20 p-6 rounded-lg mb-6 mt-8">
-        <h3 class="text-xl font-semibold mb-3">✅ Get Reviews Faster with Arclium's Review Management</h3>
-        <p class="mb-3">Tracking review requests manually means lost opportunities and forgotten follow-ups. <strong>Arclium automates the entire review generation process:</strong></p>
+        <h3 class="text-xl font-semibold mb-3">✅ Escape the Walled Garden: Build Real Review Assets</h3>
+        <p class="mb-3">Tired of competing for the same fatigued reviewers on BookSprout and NetGalley? <strong>Arclium's AI Co-Pilot solves what marketplaces can't:</strong></p>
         <ul class="list-disc pl-6 space-y-2 mb-4">
-          <li><strong>Smart reminder scheduling:</strong> Automatically send follow-up emails based on reader behavior</li>
-          <li><strong>Review request timing:</strong> Arclium waits until readers have finished before requesting reviews</li>
-          <li><strong>Multi-platform tracking:</strong> Monitor reviews on Amazon, Goodreads, and BookBub in one dashboard</li>
-          <li><strong>TOS compliance:</strong> Built-in safeguards ensure all requests follow Amazon's guidelines</li>
-          <li><strong>Response rate analytics:</strong> See which email templates and timing work best for your audience</li>
+          <li><strong>Fresh Reviewers:</strong> Our AI discovers high-match candidates from across the internet—quality reviewers who aren't already drowning in ARC requests</li>
+          <li><strong>Career Protection:</strong> Human-in-the-Loop compliance verification protects you from the spam complaints and TOS violations that marketplaces ignore</li>
+          <li><strong>Permanent Database:</strong> Build your own owned asset of trusted Superfans instead of renting access to someone else's tired list</li>
+          <li><strong>Post-Launch Intelligence:</strong> Our Command Center continues working after launch, tracking and analyzing reviews to inform your next book strategy</li>
         </ul>
-        <p class="text-sm opacity-75">Arclium's legal review generation strategies help authors reach 50+ reviews 2x faster than manual methods—without risking your account.</p>
+        <p class="text-sm opacity-75">Stop paying to access rented audiences. Arclium helps you reach 50+ reviews 2x faster by building a strategic asset you own forever—without risking your Amazon account.</p>
       </div>
 
       <h2 class="text-2xl font-bold mb-4 mt-8">Conclusion</h2>
@@ -2491,16 +2489,15 @@ const resourceContent: Record<string, any> = {
       </div>
 
       <div class="bg-gradient-to-r from-primary/10 via-purple-500/10 to-primary/10 border border-primary/20 p-6 rounded-lg mb-6 mt-8">
-        <h3 class="text-xl font-semibold mb-3">📧 Send Better ARC Emails with Arclium's Template Library</h3>
-        <p class="mb-3">Writing and personalizing dozens of ARC emails is time-consuming. <strong>Arclium provides professionally-crafted templates that you can customize and automate:</strong></p>
+        <h3 class="text-xl font-semibold mb-3">📧 Safe, Strategic Outreach: Your Compliance Co-Pilot</h3>
+        <p class="mb-3">Terrified of spam complaints or breaking TOS? Marketplaces offer zero protection for external outreach. <strong>Arclium's AI Co-Pilot ensures every email is safe and effective:</strong></p>
         <ul class="list-disc pl-6 space-y-2 mb-4">
-          <li><strong>Pre-written templates:</strong> Invitation, distribution, reminder, and thank-you emails tested across thousands of campaigns</li>
-          <li><strong>Smart personalization:</strong> Automatically insert reader names, book titles, and dates</li>
-          <li><strong>Scheduled sending:</strong> Set your campaign dates and Arclium sends all emails automatically</li>
-          <li><strong>A/B testing:</strong> Test different subject lines and content to maximize response rates</li>
-          <li><strong>Response tracking:</strong> See who opened, clicked, and downloaded your ARC</li>
+          <li><strong>Human-in-the-Loop Verification:</strong> You approve every candidate before contact—ensuring ethical, compliant outreach that protects your reputation</li>
+          <li><strong>Guided Email Drafts:</strong> AI-powered templates designed for compliance with spam laws and platform TOS, not just engagement</li>
+          <li><strong>Fresh Discovery Engine:</strong> Reach new, high-quality reviewers from public sources instead of competing for the same tired marketplace pool</li>
+          <li><strong>Career Asset Building:</strong> Every successful contact becomes part of your permanent, proprietary Superfan database</li>
         </ul>
-        <p class="text-sm opacity-75">Stop manually sending individual emails. Arclium's ARC email automation achieves 60%+ participation rates while saving you 10+ hours per launch.</p>
+        <p class="text-sm opacity-75">Unlike walled gardens that trap you in their ecosystem, Arclium's compliance-first approach helps you safely build an owned audience—achieving 60%+ participation rates while protecting your career.</p>
       </div>
 
       <h2 class="text-2xl font-bold mb-4 mt-8">Conclusion</h2>
