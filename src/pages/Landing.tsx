@@ -543,18 +543,22 @@ const Landing = () => {
                     <td className="px-4 py-4 text-center text-sm text-muted-foreground sm:px-6">
                       ❌ <span className="font-semibold">The Grind.</span>
                       <br />
-                      <span className="text-xs">You do 100% of the manual searching.</span>
+                      <span className="text-xs">
+                        You do 100% of the manual searching, filtering, and list building.
+                      </span>
                     </td>
                     <td className="px-4 py-4 text-center text-sm text-muted-foreground sm:px-6">
                       ⚠️ <span className="font-semibold">The Same Limited Pond.</span>
                       <br />
-                      <span className="text-xs">You compete for the same tired reviewers as everyone else.</span>
+                      <span className="text-xs">
+                        You compete for the same tired reviewers as everyone else on one platform.
+                      </span>
                     </td>
                     <td className="px-4 py-4 text-center text-sm font-semibold text-foreground sm:px-6">
                       ✅ <span className="font-bold text-green-600">AI-Powered Discovery.</span>
                       <br />
                       <span className="text-xs">
-                        Finds fresh, high-match reviewers your competition will never see.
+                        Finds fresh, high-match reviewers from ethical sources your competition will never see.
                       </span>
                     </td>
                   </tr>
@@ -563,19 +567,28 @@ const Landing = () => {
                       Career Safety & Compliance
                     </td>
                     <td className="px-4 py-4 text-center text-sm text-destructive sm:px-6">
-                      ❌ <span className="font-semibold">High Risk.</span>
+                      ❌ <span className="font-semibold">High Risk Roulette.</span>
                       <br />
-                      <span className="text-xs">You are 100% liable for costly spam and TOS violations.</span>
+                      <span className="text-xs">
+                        You are solely responsible for interpreting complex spam laws and platform TOS, risking your
+                        accounts and reputation with every email.
+                      </span>
                     </td>
                     <td className="px-4 py-4 text-center text-sm text-muted-foreground sm:px-6">
-                      ⚠️ <span className="font-semibold">False Security.</span>
+                      ⚠️ <span className="font-semibold">A False Sense of Security.</span>
                       <br />
-                      <span className="text-xs">Offers zero protection for any outreach outside their platform.</span>
+                      <span className="text-xs">
+                        They offer safety *inside* their walls, but provide zero protection or guidance for the crucial
+                        outreach you must do externally.
+                      </span>
                     </td>
                     <td className="px-4 py-4 text-center text-sm font-semibold text-foreground sm:px-6">
                       ✅ <span className="font-bold text-green-600">Your Compliance Co-Pilot.</span>
                       <br />
-                      <span className="text-xs">A built-in system to safeguard your reputation and career.</span>
+                      <span className="text-xs">
+                        A built-in system with AI-assisted checks, author verification, and compliant drafts to
+                        safeguard your career.
+                      </span>
                     </td>
                   </tr>
                   <tr className="hover:bg-card/50">
@@ -585,18 +598,25 @@ const Landing = () => {
                     <td className="px-4 py-4 text-center text-sm text-muted-foreground sm:px-6">
                       ❌ <span className="font-semibold">Total Control, Total Effort.</span>
                       <br />
-                      <span className="text-xs">Your time is spent on tedious tasks, not writing.</span>
+                      <span className="text-xs">
+                        You control everything, which means you spend dozens of hours on tedious research and
+                        spreadsheet management instead of writing.
+                      </span>
                     </td>
                     <td className="px-4 py-4 text-center text-sm text-muted-foreground sm:px-6">
                       ⚠️ <span className="font-semibold">Low Control, Low Impact.</span>
                       <br />
-                      <span className="text-xs">A passive "post and pray" model with no strategic input.</span>
+                      <span className="text-xs">
+                        A passive "post and pray" model. You can't choose who sees your book, leading to inconsistent
+                        results in a crowded field.
+                      </span>
                     </td>
                     <td className="px-4 py-4 text-center text-sm font-semibold text-foreground sm:px-6">
                       ✅ <span className="font-bold text-green-600">Maximum Control, Minimum Effort.</span>
                       <br />
                       <span className="text-xs">
-                        The AI does the heavy lifting; you make the final, informed decision.
+                        The AI automates 95% of the drudgery (research & analysis). You execute the final 5% (the
+                        strategic decision), keeping you in command.
                       </span>
                     </td>
                   </tr>
@@ -605,20 +625,27 @@ const Landing = () => {
                       Building a Long-Term Asset
                     </td>
                     <td className="px-4 py-4 text-center text-sm text-muted-foreground sm:px-6">
-                      ⚠️ <span className="font-semibold">Manual Asset.</span>
+                      ⚠️ <span className="font-semibold">A Manual Mess.</span>
                       <br />
-                      <span className="text-xs">Your valuable reviewer list lives in a messy spreadsheet.</span>
+                      <span className="text-xs">
+                        Your valuable reviewer list lives in a disorganized, hard-to-manage spreadsheet that quickly
+                        becomes outdated.
+                      </span>
                     </td>
                     <td className="px-4 py-4 text-center text-sm text-destructive sm:px-6">
-                      ❌ <span className="font-semibold">No Asset.</span>
+                      ❌ <span className="font-semibold">No Asset, Just a Rental.</span>
                       <br />
-                      <span className="text-xs">You are just "renting" their audience and walk away with nothing.</span>
+                      <span className="text-xs">
+                        You are just "renting" their audience. When you leave, you walk away with nothing and have to
+                        start from scratch.
+                      </span>
                     </td>
                     <td className="px-4 py-4 text-center text-sm font-semibold text-foreground sm:px-6">
                       ✅ <span className="font-bold text-green-600">Build Your Career Asset.</span>
                       <br />
                       <span className="text-xs">
-                        Create a private database of your most trusted "Superfan" reviewers.
+                        Our platform helps you create a private, proprietary database of your most trusted "Superfan"
+                        reviewers that grows with you.
                       </span>
                     </td>
                   </tr>
