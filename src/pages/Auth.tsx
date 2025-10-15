@@ -52,8 +52,20 @@ export default function Auth() {
         if (plan) {
           await supabase.from("profiles").update({ selected_tier: plan }).eq("id", session.user.id);
         }
+        
+        // Check onboarding status before redirecting
+        const { data: profile } = await supabase
+          .from("profiles")
+          .select("onboarding_completed")
+          .eq("id", session.user.id)
+          .single();
+        
         setIsRedirecting(true);
-        navigate(returnTo, { replace: true });
+        if (profile && !profile.onboarding_completed) {
+          navigate("/welcome", { replace: true });
+        } else {
+          navigate(returnTo, { replace: true });
+        }
         return;
       }
     });
@@ -66,8 +78,20 @@ export default function Auth() {
           if (plan) {
             await supabase.from("profiles").update({ selected_tier: plan }).eq("id", data.session.user.id);
           }
+          
+          // Check onboarding status before redirecting
+          const { data: profile } = await supabase
+            .from("profiles")
+            .select("onboarding_completed")
+            .eq("id", data.session.user.id)
+            .single();
+          
           setIsRedirecting(true);
-          navigate(returnTo, { replace: true });
+          if (profile && !profile.onboarding_completed) {
+            navigate("/welcome", { replace: true });
+          } else {
+            navigate(returnTo, { replace: true });
+          }
         }
       });
     }

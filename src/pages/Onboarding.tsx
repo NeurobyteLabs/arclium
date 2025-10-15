@@ -187,9 +187,9 @@ export default function Onboarding() {
 
   if (step === 1) {
     return (
-      <div className="container mx-auto max-w-2xl py-14">
+      <div className="container mx-auto max-w-2xl py-14 animate-fade-in">
         {isDemoMode && (
-          <Alert className="mb-6 border-primary/50 bg-primary/5">
+          <Alert className="mb-6 border-primary/50 bg-primary/5 animate-slide-in-right">
             <Info className="h-4 w-4" />
             <AlertDescription>
               <strong>Demo Mode:</strong> You're exploring Arclium with sample data. Feel free to use fake or made-up values for all inputs.
@@ -197,12 +197,12 @@ export default function Onboarding() {
           </Alert>
         )}
         
-        <div className="mb-8">
+        <div className="mb-8 animate-fade-in" style={{ animationDelay: '0.1s' }}>
           <h1 className="text-3xl font-semibold mb-2 tracking-tight">Welcome to Arclium</h1>
           <p className="text-muted-foreground">Let's set up your author profile to get you started</p>
         </div>
 
-        <Card>
+        <Card className="animate-scale-in" style={{ animationDelay: '0.2s' }}>
           <CardHeader>
             <div className="flex items-center gap-2">
               <User className="h-5 w-5 text-primary" />
@@ -256,9 +256,9 @@ export default function Onboarding() {
   // Step 2: First Campaign Setup
   if (step === 2) {
     return (
-      <div className="container mx-auto max-w-2xl py-14">
+      <div className="container mx-auto max-w-2xl py-14 animate-fade-in">
         {isDemoMode && (
-          <Alert className="mb-6 border-primary/50 bg-primary/5">
+          <Alert className="mb-6 border-primary/50 bg-primary/5 animate-slide-in-right">
             <Info className="h-4 w-4" />
             <AlertDescription>
               <strong>Demo Mode:</strong> Use made-up book details - we'll generate sample campaign data for you to explore!
@@ -266,12 +266,12 @@ export default function Onboarding() {
           </Alert>
         )}
         
-        <div className="mb-8">
+        <div className="mb-8 animate-fade-in" style={{ animationDelay: '0.1s' }}>
           <h1 className="text-3xl font-semibold mb-2 tracking-tight">Your First Campaign</h1>
           <p className="text-muted-foreground">Our AI Co-Pilot will discover perfect reviewers and protect your reputation</p>
         </div>
 
-        <Card>
+        <Card className="animate-scale-in" style={{ animationDelay: '0.2s' }}>
           <CardHeader>
             <div className="flex items-center gap-2">
               <Target className="h-5 w-5 text-primary" />
@@ -405,19 +405,19 @@ export default function Onboarding() {
 
   // Step 3: Completion
   return (
-    <div className="container mx-auto max-w-2xl py-14">
+    <div className="container mx-auto max-w-2xl py-14 animate-fade-in">
       <div className="text-center">
-        <div className="flex items-center justify-center mb-6">
+        <div className="flex items-center justify-center mb-6 animate-scale-in">
           <div className="rounded-full bg-green-100 dark:bg-green-900/20 p-4">
-            <CheckCircle className="h-16 w-16 text-green-600 dark:text-green-500" />
+            <CheckCircle className="h-16 w-16 text-green-600 dark:text-green-500 animate-pulse" />
           </div>
         </div>
-        <h1 className="text-4xl font-bold mb-4">You're All Set!</h1>
-        <p className="text-lg text-muted-foreground mb-8">
+        <h1 className="text-4xl font-bold mb-4 animate-fade-in" style={{ animationDelay: '0.2s' }}>You're All Set!</h1>
+        <p className="text-lg text-muted-foreground mb-8 animate-fade-in" style={{ animationDelay: '0.3s' }}>
           Your AI Co-Pilot is ready to discover reviewers and build your career asset
         </p>
 
-        <Card className="text-left mb-8">
+        <Card className="text-left mb-8 animate-scale-in" style={{ animationDelay: '0.4s' }}>
           <CardHeader>
             <div className="flex items-center gap-2">
               <BookOpen className="h-5 w-5 text-primary" />
@@ -466,7 +466,7 @@ export default function Onboarding() {
           </CardContent>
         </Card>
 
-        <Button size="lg" onClick={handleComplete} className="gap-2">
+        <Button size="lg" onClick={handleComplete} className="gap-2 animate-fade-in" style={{ animationDelay: '0.5s' }}>
           Go to Dashboard
           <ChevronRight className="h-4 w-4" />
         </Button>
