@@ -231,7 +231,7 @@ export default function Onboarding() {
                       onChange={(e) => setAuthorName(e.target.value)}
                     />
                   </TooltipTrigger>
-                  <TooltipContent>
+                  <TooltipContent side="right">
                     <p>
                       {isDemoMode
                         ? "💡 Use any name you like - this is just for demo purposes"
@@ -253,7 +253,7 @@ export default function Onboarding() {
                     />
                   </TooltipTrigger>
                   {isDemoMode && (
-                    <TooltipContent>
+                    <TooltipContent side="right">
                       <p>💡 Many authors use pen names for different genres</p>
                     </TooltipContent>
                   )}
@@ -322,7 +322,7 @@ export default function Onboarding() {
                     />
                   </TooltipTrigger>
                   {isDemoMode && (
-                    <TooltipContent>
+                    <TooltipContent side="right">
                       <p>💡 AI scans the entire internet—Goodreads, BookBub, blogs—to find fresh reviewers you'd never discover alone</p>
                     </TooltipContent>
                   )}
@@ -351,7 +351,7 @@ export default function Onboarding() {
                     </div>
                   </TooltipTrigger>
                   {isDemoMode && (
-                    <TooltipContent>
+                    <TooltipContent side="right">
                       <p>💡 Our Compliance Co-Pilot ensures all discovered reviewers have ethical opt-in language—protecting you from spam complaints</p>
                     </TooltipContent>
                   )}
@@ -388,7 +388,7 @@ export default function Onboarding() {
                     </Popover>
                   </TooltipTrigger>
                   {isDemoMode && (
-                    <TooltipContent>
+                    <TooltipContent side="right">
                       <p>💡 Our Post-Launch Command Center tracks reviews daily across all platforms after your book launches</p>
                     </TooltipContent>
                   )}
@@ -425,7 +425,7 @@ export default function Onboarding() {
                     </div>
                   </TooltipTrigger>
                   {isDemoMode && (
-                    <TooltipContent>
+                    <TooltipContent side="right">
                       <p>💡 Build your Owned Asset—a private CRM of "Superfan" reviewers that grows with every book you launch</p>
                     </TooltipContent>
                   )}
@@ -444,7 +444,7 @@ export default function Onboarding() {
                       onChange={(e) => setArcGoal(e.target.value)}
                     />
                   </TooltipTrigger>
-                  <TooltipContent>
+                  <TooltipContent side="right">
                     <p>
                       {isDemoMode
                         ? "💡 We'll generate realistic sample metrics based on this goal"
