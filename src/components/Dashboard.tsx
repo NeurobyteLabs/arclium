@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
+import GuidedTour, { TourStep } from "@/components/GuidedTour";
 import {
   BookOpen,
   MessageSquare,
@@ -196,6 +197,31 @@ const Dashboard = () => {
     }
   };
 
+  const dashboardTourSteps: TourStep[] = demoMode
+    ? [
+        {
+          target: '[data-tour="demo-toggle"]',
+          title: "Demo vs Live Mode",
+          description: "You're currently in demo mode with sample data. Toggle to live mode when you're ready to start your real campaign and access full features.",
+          position: "bottom",
+          offset: { x: 0, y: 10 },
+        },
+        {
+          target: '[data-tour="stats-overview"]',
+          title: "Your Performance Metrics",
+          description: "Track your reviewer discovery, reviews collected, active campaigns, and superfan network growth—all in one place.",
+          position: "bottom",
+          offset: { x: 0, y: 10 },
+        },
+        {
+          target: '[data-tour="quick-actions"]',
+          title: "Quick Actions",
+          description: "Access key features like discovering new reviewers, viewing your superfan CRM, compliance-vetted templates, and post-launch tracking.",
+          position: "left",
+        },
+      ]
+    : [];
+
   const stats = [
     {
       label: "Reviewers Discovered",
@@ -243,9 +269,12 @@ const Dashboard = () => {
   }
 
   return (
-    <div className="flex-1 space-y-4 sm:space-y-6 p-4 sm:p-6">
-      {/* Demo/Live Toggle Banner */}
-      <div className="rounded-lg border-2 border-primary/20 bg-primary/5 p-3 sm:p-4">
+    <>
+      {demoMode && <GuidedTour steps={dashboardTourSteps} tourId="dashboard-intro" />}
+      
+      <div className="flex-1 space-y-4 sm:space-y-6 p-4 sm:p-6">
+        {/* Demo/Live Toggle Banner */}
+        <div className="rounded-lg border-2 border-primary/20 bg-primary/5 p-3 sm:p-4" data-tour="demo-toggle">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 sm:gap-4">
           <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3">
             <Badge variant="outline" className="bg-background w-fit">
@@ -291,7 +320,7 @@ const Dashboard = () => {
       </div>
 
       {/* Stats Overview */}
-      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4" data-tour="stats-overview">
         {stats.map((stat) => (
           <Card key={stat.label} className="transition-shadow hover:shadow-md">
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
@@ -401,7 +430,7 @@ const Dashboard = () => {
             </Card>
 
             {/* Quick Actions */}
-            <Card>
+            <Card data-tour="quick-actions">
               <CardHeader>
                 <CardTitle>Quick Actions</CardTitle>
               </CardHeader>
@@ -1081,7 +1110,8 @@ const Dashboard = () => {
           </div>
         </DialogContent>
       </Dialog>
-    </div>
+      </div>
+    </>
   );
 };
 

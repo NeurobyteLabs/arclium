@@ -12,9 +12,9 @@ import { ChevronRight, CheckCircle, BookOpen, User, Target, Info, CalendarIcon }
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Calendar } from "@/components/ui/calendar";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
-import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { format } from "date-fns";
 import { cn } from "@/lib/utils";
+import GuidedTour, { TourStep } from "@/components/GuidedTour";
 
 const GENRES = [
   "Romance",
@@ -188,285 +188,259 @@ export default function Onboarding() {
     }
   };
 
+  const step1TourSteps: TourStep[] = isDemoMode
+    ? [
+        {
+          target: "#authorName",
+          title: "Enter Your Author Name",
+          description: "In demo mode, feel free to use any name. This helps us personalize your experience throughout the platform.",
+          position: "right",
+        },
+        {
+          target: "#penName",
+          title: "Pen Name (Optional)",
+          description: "Many authors use pen names for different genres or to maintain privacy. You can add yours here.",
+          position: "right",
+        },
+      ]
+    : [];
+
   if (step === 1) {
     return (
-      <div className="container mx-auto max-w-2xl py-14 animate-fade-in">
-        {isDemoMode && (
-          <Alert className="mb-6 border-primary/50 bg-primary/5 animate-slide-in-right">
-            <Info className="h-4 w-4" />
-            <AlertDescription>
-              <strong>Demo Mode:</strong> You're exploring Arclium with sample data. Feel free to use fake or made-up
-              values for all inputs.
-            </AlertDescription>
-          </Alert>
-        )}
+      <>
+        {isDemoMode && <GuidedTour steps={step1TourSteps} tourId="onboarding-step1" />}
+        
+        <div className="container mx-auto max-w-2xl py-14 animate-fade-in">
+          {isDemoMode && (
+            <Alert className="mb-6 border-primary/50 bg-primary/5 animate-slide-in-right">
+              <Info className="h-4 w-4" />
+              <AlertDescription>
+                <strong>Demo Mode:</strong> You're exploring Arclium with sample data. Feel free to use fake or made-up
+                values for all inputs.
+              </AlertDescription>
+            </Alert>
+          )}
 
-        <div className="mb-8 text-center animate-fade-in" style={{ animationDelay: "0.1s" }}>
-          <h1 className="text-4xl font-bold mb-3 tracking-tight bg-gradient-to-r from-primary via-primary/80 to-primary/60 bg-clip-text text-transparent animate-scale-in">
-            Welcome to Arclium
-          </h1>
-          <p className="text-muted-foreground text-lg">Let's set up your author profile to get you started</p>
-        </div>
+          <div className="mb-8 text-center animate-fade-in" style={{ animationDelay: "0.1s" }}>
+            <h1 className="text-4xl font-bold mb-3 tracking-tight bg-gradient-to-r from-primary via-primary/80 to-primary/60 bg-clip-text text-transparent animate-scale-in">
+              Welcome to Arclium
+            </h1>
+            <p className="text-muted-foreground text-lg">Let's set up your author profile to get you started</p>
+          </div>
 
-        <Card className="animate-scale-in" style={{ animationDelay: "0.2s" }}>
-          <CardHeader>
-            <div className="flex items-center gap-2">
-              <User className="h-5 w-5 text-primary" />
-              <CardTitle>Author Profile</CardTitle>
-            </div>
-            <CardDescription>Tell us a bit about yourself so we can personalize your experience</CardDescription>
-          </CardHeader>
-          <CardContent className="space-y-6">
-            <TooltipProvider>
+          <Card className="animate-scale-in" style={{ animationDelay: "0.2s" }}>
+            <CardHeader>
+              <div className="flex items-center gap-2">
+                <User className="h-5 w-5 text-primary" />
+                <CardTitle>Author Profile</CardTitle>
+              </div>
+              <CardDescription>Tell us a bit about yourself so we can personalize your experience</CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-6">
               <div className="space-y-2">
                 <Label htmlFor="authorName">
                   Author Name <span className="text-destructive">*</span>
                 </Label>
-                <Tooltip>
-                  <TooltipTrigger asChild>
-                    <Input
-                      id="authorName"
-                      placeholder={isDemoMode ? "e.g., Jane Smith" : "Your full name"}
-                      value={authorName}
-                      onChange={(e) => setAuthorName(e.target.value)}
-                    />
-                  </TooltipTrigger>
-                  <TooltipContent side="right">
-                    <p>
-                      {isDemoMode
-                        ? "💡 Use any name you like - this is just for demo purposes"
-                        : "This is the name associated with your account"}
-                    </p>
-                  </TooltipContent>
-                </Tooltip>
+                <Input
+                  id="authorName"
+                  placeholder={isDemoMode ? "e.g., Jane Smith" : "Your full name"}
+                  value={authorName}
+                  onChange={(e) => setAuthorName(e.target.value)}
+                />
               </div>
 
               <div className="space-y-2">
                 <Label htmlFor="penName">Pen Name (Optional)</Label>
-                <Tooltip>
-                  <TooltipTrigger asChild>
-                    <Input
-                      id="penName"
-                      placeholder={isDemoMode ? "e.g., J.S. Writer" : "Your pen name if different"}
-                      value={penName}
-                      onChange={(e) => setPenName(e.target.value)}
-                    />
-                  </TooltipTrigger>
-                  {isDemoMode && (
-                    <TooltipContent side="right">
-                      <p>💡 Many authors use pen names for different genres</p>
-                    </TooltipContent>
-                  )}
-                </Tooltip>
+                <Input
+                  id="penName"
+                  placeholder={isDemoMode ? "e.g., J.S. Writer" : "Your pen name if different"}
+                  value={penName}
+                  onChange={(e) => setPenName(e.target.value)}
+                />
               </div>
-            </TooltipProvider>
 
-            <Button className="w-full gap-2" onClick={handleProfileSubmit} disabled={loading}>
-              Continue
-              <ChevronRight className="h-4 w-4" />
-            </Button>
-          </CardContent>
-        </Card>
-      </div>
+              <Button className="w-full gap-2" onClick={handleProfileSubmit} disabled={loading}>
+                Continue
+                <ChevronRight className="h-4 w-4" />
+              </Button>
+            </CardContent>
+          </Card>
+        </div>
+      </>
     );
   }
 
   // Step 2: First Campaign Setup
+  const step2TourSteps: TourStep[] = isDemoMode
+    ? [
+        {
+          target: "#bookTitle",
+          title: "AI-Powered Reviewer Discovery",
+          description: "Our AI scans the entire internet—Goodreads, BookBub, blogs—to find fresh reviewers you'd never discover alone.",
+          position: "right",
+        },
+        {
+          target: "#bookGenre",
+          title: "Compliance Protection",
+          description: "Our Compliance Co-Pilot ensures all discovered reviewers have ethical opt-in language—protecting you from spam complaints.",
+          position: "right",
+        },
+        {
+          target: '[data-tour="target-platforms"]',
+          title: "Build Your Reviewer Network",
+          description: "Track reviews across all major platforms and build your owned asset—a private CRM of 'Superfan' reviewers.",
+          position: "top",
+          offset: { x: 0, y: 20 },
+        },
+      ]
+    : [];
+
   if (step === 2) {
     return (
-      <div className="container mx-auto max-w-2xl py-14 animate-fade-in">
-        {isDemoMode && (
-          <Alert className="mb-6 border-primary/50 bg-primary/5 animate-slide-in-right">
-            <Info className="h-4 w-4" />
-            <AlertDescription>
-              <strong>Demo Mode:</strong> Use made-up book details - we'll generate sample campaign data for you to
-              explore!
-            </AlertDescription>
-          </Alert>
-        )}
+      <>
+        {isDemoMode && <GuidedTour steps={step2TourSteps} tourId="onboarding-step2" />}
+        
+        <div className="container mx-auto max-w-2xl py-14 animate-fade-in">
+          {isDemoMode && (
+            <Alert className="mb-6 border-primary/50 bg-primary/5 animate-slide-in-right">
+              <Info className="h-4 w-4" />
+              <AlertDescription>
+                <strong>Demo Mode:</strong> Use made-up book details - we'll generate sample campaign data for you to
+                explore!
+              </AlertDescription>
+            </Alert>
+          )}
 
-        <div className="mb-8 text-center animate-fade-in" style={{ animationDelay: "0.1s" }}>
-          <h1 className="text-4xl font-bold mb-3 tracking-tight bg-gradient-to-r from-primary via-primary/80 to-primary/60 bg-clip-text text-transparent animate-scale-in">
-            Your First Campaign
-          </h1>
-          <p className="text-muted-foreground text-lg">
-            Our AI Co-Pilot will discover perfect reviewers and protect your reputation
-          </p>
-        </div>
+          <div className="mb-8 text-center animate-fade-in" style={{ animationDelay: "0.1s" }}>
+            <h1 className="text-4xl font-bold mb-3 tracking-tight bg-gradient-to-r from-primary via-primary/80 to-primary/60 bg-clip-text text-transparent animate-scale-in">
+              Your First Campaign
+            </h1>
+            <p className="text-muted-foreground text-lg">
+              Our AI Co-Pilot will discover perfect reviewers and protect your reputation
+            </p>
+          </div>
 
-        <Card className="animate-scale-in" style={{ animationDelay: "0.2s" }}>
-          <CardHeader>
-            <div className="flex items-center gap-2">
-              <Target className="h-5 w-5 text-primary" />
-              <CardTitle>Campaign Details</CardTitle>
-            </div>
-            <CardDescription>
-              {isDemoMode
-                ? "Enter any book details - we'll create a demo campaign with realistic sample data"
-                : "Your AI Co-Pilot uses this to discover high-quality reviewers and build your owned reviewer database"}
-            </CardDescription>
-          </CardHeader>
-          <CardContent className="space-y-6">
-            <TooltipProvider>
+          <Card className="animate-scale-in" style={{ animationDelay: "0.2s" }}>
+            <CardHeader>
+              <div className="flex items-center gap-2">
+                <Target className="h-5 w-5 text-primary" />
+                <CardTitle>Campaign Details</CardTitle>
+              </div>
+              <CardDescription>
+                {isDemoMode
+                  ? "Enter any book details - we'll create a demo campaign with realistic sample data"
+                  : "Your AI Co-Pilot uses this to discover high-quality reviewers and build your owned reviewer database"}
+              </CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-6">
               <div className="space-y-2">
                 <Label htmlFor="bookTitle">
                   Book Title <span className="text-destructive">*</span>
                 </Label>
-                <Tooltip>
-                  <TooltipTrigger asChild>
-                    <Input
-                      id="bookTitle"
-                      placeholder={isDemoMode ? "e.g., The Midnight Garden" : "Enter your book title"}
-                      value={bookTitle}
-                      onChange={(e) => setBookTitle(e.target.value)}
-                    />
-                  </TooltipTrigger>
-                  {isDemoMode && (
-                    <TooltipContent side="right">
-                      <p>💡 AI scans the entire internet—Goodreads, BookBub, blogs—to find fresh reviewers you'd never discover alone</p>
-                    </TooltipContent>
-                  )}
-                </Tooltip>
+                <Input
+                  id="bookTitle"
+                  placeholder={isDemoMode ? "e.g., The Midnight Garden" : "Enter your book title"}
+                  value={bookTitle}
+                  onChange={(e) => setBookTitle(e.target.value)}
+                />
               </div>
 
               <div className="space-y-2">
                 <Label htmlFor="bookGenre">
                   Book Genre <span className="text-destructive">*</span>
                 </Label>
-                <Tooltip>
-                  <TooltipTrigger asChild>
-                    <div>
-                      <Select value={bookGenre} onValueChange={setBookGenre}>
-                        <SelectTrigger id="bookGenre">
-                          <SelectValue placeholder="Select book genre" />
-                        </SelectTrigger>
-                        <SelectContent>
-                          {GENRES.map((genre) => (
-                            <SelectItem key={genre} value={genre}>
-                              {genre}
-                            </SelectItem>
-                          ))}
-                        </SelectContent>
-                      </Select>
-                    </div>
-                  </TooltipTrigger>
-                  {isDemoMode && (
-                    <TooltipContent side="right">
-                      <p>💡 Our Compliance Co-Pilot ensures all discovered reviewers have ethical opt-in language—protecting you from spam complaints</p>
-                    </TooltipContent>
-                  )}
-                </Tooltip>
+                <Select value={bookGenre} onValueChange={setBookGenre}>
+                  <SelectTrigger id="bookGenre">
+                    <SelectValue placeholder="Select book genre" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {GENRES.map((genre) => (
+                      <SelectItem key={genre} value={genre}>
+                        {genre}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
               </div>
 
               <div className="space-y-2">
                 <Label htmlFor="releaseDate">Release/Launch Date (Optional)</Label>
-                <Tooltip>
-                  <TooltipTrigger asChild>
-                    <Popover>
-                      <PopoverTrigger asChild>
-                        <Button
-                          id="releaseDate"
-                          variant="outline"
-                          className={cn(
-                            "w-full justify-start text-left font-normal",
-                            !releaseDate && "text-muted-foreground"
-                          )}
-                        >
-                          <CalendarIcon className="mr-2 h-4 w-4" />
-                          {releaseDate ? format(releaseDate, "PPP") : <span>Pick a date</span>}
-                        </Button>
-                      </PopoverTrigger>
-                      <PopoverContent className="w-auto p-0" align="start">
-                        <Calendar
-                          mode="single"
-                          selected={releaseDate}
-                          onSelect={setReleaseDate}
-                          initialFocus
-                          className="pointer-events-auto"
-                        />
-                      </PopoverContent>
-                    </Popover>
-                  </TooltipTrigger>
-                  {isDemoMode && (
-                    <TooltipContent side="right">
-                      <p>💡 Our Post-Launch Command Center tracks reviews daily across all platforms after your book launches</p>
-                    </TooltipContent>
-                  )}
-                </Tooltip>
+                <Popover>
+                  <PopoverTrigger asChild>
+                    <Button
+                      id="releaseDate"
+                      variant="outline"
+                      className={cn(
+                        "w-full justify-start text-left font-normal",
+                        !releaseDate && "text-muted-foreground"
+                      )}
+                    >
+                      <CalendarIcon className="mr-2 h-4 w-4" />
+                      {releaseDate ? format(releaseDate, "PPP") : <span>Pick a date</span>}
+                    </Button>
+                  </PopoverTrigger>
+                  <PopoverContent className="w-auto p-0" align="start">
+                    <Calendar
+                      mode="single"
+                      selected={releaseDate}
+                      onSelect={setReleaseDate}
+                      initialFocus
+                      className="pointer-events-auto"
+                    />
+                  </PopoverContent>
+                </Popover>
               </div>
-            </TooltipProvider>
 
-            <TooltipProvider>
-              <div className="space-y-3">
+              <div className="space-y-3" data-tour="target-platforms">
                 <Label>
                   Target Review Platforms <span className="text-destructive">*</span>
                 </Label>
                 <p className="text-sm text-muted-foreground">
                   {isDemoMode ? "Where would you want to collect reviews?" : "Where do you want to collect reviews?"}
                 </p>
-                <Tooltip>
-                  <TooltipTrigger asChild>
-                    <div className="space-y-3">
-                      {platforms.map((platform) => (
-                        <div key={platform.id} className="flex items-center space-x-2">
-                          <Checkbox
-                            id={platform.id}
-                            checked={targetPlatforms.includes(platform.id)}
-                            onCheckedChange={() => togglePlatform(platform.id)}
-                          />
-                          <label
-                            htmlFor={platform.id}
-                            className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
-                          >
-                            {platform.label}
-                          </label>
-                        </div>
-                      ))}
+                <div className="space-y-3">
+                  {platforms.map((platform) => (
+                    <div key={platform.id} className="flex items-center space-x-2">
+                      <Checkbox
+                        id={platform.id}
+                        checked={targetPlatforms.includes(platform.id)}
+                        onCheckedChange={() => togglePlatform(platform.id)}
+                      />
+                      <label
+                        htmlFor={platform.id}
+                        className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
+                      >
+                        {platform.label}
+                      </label>
                     </div>
-                  </TooltipTrigger>
-                  {isDemoMode && (
-                    <TooltipContent side="right">
-                      <p>💡 Build your Owned Asset—a private CRM of "Superfan" reviewers that grows with every book you launch</p>
-                    </TooltipContent>
-                  )}
-                </Tooltip>
+                  ))}
+                </div>
               </div>
 
               <div className="space-y-2">
                 <Label htmlFor="arcGoal">ARC Distribution Goal (Optional)</Label>
-                <Tooltip>
-                  <TooltipTrigger asChild>
-                    <Input
-                      id="arcGoal"
-                      type="number"
-                      placeholder="e.g., 50"
-                      value={arcGoal}
-                      onChange={(e) => setArcGoal(e.target.value)}
-                    />
-                  </TooltipTrigger>
-                  <TooltipContent side="right">
-                    <p>
-                      {isDemoMode
-                        ? "💡 We'll generate realistic sample metrics based on this goal"
-                        : "How many ARCs do you plan to distribute?"}
-                    </p>
-                  </TooltipContent>
-                </Tooltip>
+                <Input
+                  id="arcGoal"
+                  type="number"
+                  placeholder="e.g., 50"
+                  value={arcGoal}
+                  onChange={(e) => setArcGoal(e.target.value)}
+                />
               </div>
-            </TooltipProvider>
 
-            <div className="flex gap-3">
-              <Button variant="outline" className="w-full" onClick={() => setStep(1)} disabled={loading}>
-                Back
-              </Button>
-              <Button className="w-full gap-2" onClick={handleCampaignSubmit} disabled={loading}>
-                {loading ? "Creating Campaign..." : "Complete Setup"}
-                <ChevronRight className="h-4 w-4" />
-              </Button>
-            </div>
-          </CardContent>
-        </Card>
-      </div>
+              <div className="flex gap-3">
+                <Button variant="outline" className="w-full" onClick={() => setStep(1)} disabled={loading}>
+                  Back
+                </Button>
+                <Button className="w-full gap-2" onClick={handleCampaignSubmit} disabled={loading}>
+                  {loading ? "Creating Campaign..." : "Complete Setup"}
+                  <ChevronRight className="h-4 w-4" />
+                </Button>
+              </div>
+            </CardContent>
+          </Card>
+        </div>
+      </>
     );
   }
 
