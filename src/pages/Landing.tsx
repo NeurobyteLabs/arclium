@@ -508,7 +508,7 @@ const Landing = () => {
         </div>
       </section>
 
-      {/* Competitor Comparison Section */}
+      {/* Competitor Comparison Section - UPDATED */}
       <section id="comparison" className="relative bg-background py-16">
         <div className="absolute inset-0 bg-gradient-to-b from-secondary/30 via-transparent to-secondary/30 opacity-50"></div>
         <div className="container relative mx-auto px-4">
@@ -537,20 +537,34 @@ const Landing = () => {
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-border/60">
-                  {/* Row 1: Reviewer Matching */}
                   <tr className="hover:bg-card/50">
                     <td className="px-4 py-4 text-left text-sm font-medium text-foreground sm:px-6">
-                      Reviewer Matching
+                      Reviewer Sourcing & Quality
                     </td>
                     <td className="px-4 py-4 text-center text-sm text-muted-foreground sm:px-6">
-                      Manual List Curation
+                      Requires Manual Discovery
                     </td>
-                    <td className="px-4 py-4 text-center text-sm text-muted-foreground sm:px-6">Basic Genre Tagging</td>
+                    <td className="px-4 py-4 text-center text-sm text-muted-foreground sm:px-6">
+                      Limited to Shared Platform Pool
+                    </td>
                     <td className="px-4 py-4 text-center text-sm font-bold text-green-600 sm:px-6">
-                      AI-Assisted (Author Verified)
+                      AI-Powered Discovery (Author Verified)
                     </td>
                   </tr>
-                  {/* Row 2: Conversion Automation */}
+                  <tr className="hover:bg-card/50">
+                    <td className="px-4 py-4 text-left text-sm font-medium text-foreground sm:px-6">
+                      Author Control & Safety
+                    </td>
+                    <td className="px-4 py-4 text-center text-sm text-muted-foreground sm:px-6">
+                      High Risk (Manual Compliance)
+                    </td>
+                    <td className="px-4 py-4 text-center text-sm text-muted-foreground sm:px-6">
+                      Low Control (Passive Listing)
+                    </td>
+                    <td className="px-4 py-4 text-center text-sm font-bold text-green-600 sm:px-6">
+                      Maximum Control & Safety Co-Pilot
+                    </td>
+                  </tr>
                   <tr className="hover:bg-card/50">
                     <td className="px-4 py-4 text-left text-sm font-medium text-foreground sm:px-6">
                       Outreach & Follow-up
@@ -565,19 +579,16 @@ const Landing = () => {
                       One-Click Guided Drafts
                     </td>
                   </tr>
-                  {/* Row 3: ARC Limits */}
                   <tr className="hover:bg-card/50">
-                    <td className="px-4 py-4 text-left text-sm font-medium text-foreground sm:px-6">
-                      ARC Campaign Limit
-                    </td>
+                    <td className="px-4 py-4 text-left text-sm font-medium text-foreground sm:px-6">Asset Building</td>
                     <td className="px-4 py-4 text-center text-sm text-muted-foreground sm:px-6">
-                      Capped by plan tier/Downloads
+                      Manual List Management
                     </td>
-                    <td className="px-4 py-4 text-center text-sm text-muted-foreground sm:px-6">
-                      Capped by budget/Fees
+                    <td className="px-4 py-4 text-center text-sm text-destructive sm:px-6">
+                      No Asset (Rented Audience)
                     </td>
                     <td className="px-4 py-4 text-center text-sm font-bold text-green-600 sm:px-6">
-                      Unlimited for Books/ARCs
+                      Builds Your Own Reviewer Database
                     </td>
                   </tr>
                 </tbody>
