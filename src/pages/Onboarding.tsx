@@ -197,9 +197,11 @@ export default function Onboarding() {
           </Alert>
         )}
         
-        <div className="mb-8 animate-fade-in" style={{ animationDelay: '0.1s' }}>
-          <h1 className="text-3xl font-semibold mb-2 tracking-tight">Welcome to Arclium</h1>
-          <p className="text-muted-foreground">Let's set up your author profile to get you started</p>
+        <div className="mb-8 text-center animate-fade-in" style={{ animationDelay: '0.1s' }}>
+          <h1 className="text-4xl font-bold mb-3 tracking-tight bg-gradient-to-r from-primary via-primary/80 to-primary/60 bg-clip-text text-transparent animate-scale-in">
+            Welcome to Arclium
+          </h1>
+          <p className="text-muted-foreground text-lg">Let's set up your author profile to get you started</p>
         </div>
 
         <Card className="animate-scale-in" style={{ animationDelay: '0.2s' }}>
@@ -266,9 +268,11 @@ export default function Onboarding() {
           </Alert>
         )}
         
-        <div className="mb-8 animate-fade-in" style={{ animationDelay: '0.1s' }}>
-          <h1 className="text-3xl font-semibold mb-2 tracking-tight">Your First Campaign</h1>
-          <p className="text-muted-foreground">Our AI Co-Pilot will discover perfect reviewers and protect your reputation</p>
+        <div className="mb-8 text-center animate-fade-in" style={{ animationDelay: '0.1s' }}>
+          <h1 className="text-4xl font-bold mb-3 tracking-tight bg-gradient-to-r from-primary via-primary/80 to-primary/60 bg-clip-text text-transparent animate-scale-in">
+            Your First Campaign
+          </h1>
+          <p className="text-muted-foreground text-lg">Our AI Co-Pilot will discover perfect reviewers and protect your reputation</p>
         </div>
 
         <Card className="animate-scale-in" style={{ animationDelay: '0.2s' }}>
@@ -407,68 +411,21 @@ export default function Onboarding() {
   return (
     <div className="container mx-auto max-w-2xl py-14 animate-fade-in">
       <div className="text-center">
-        <div className="flex items-center justify-center mb-6 animate-scale-in">
-          <div className="rounded-full bg-green-100 dark:bg-green-900/20 p-4">
-            <CheckCircle className="h-16 w-16 text-green-600 dark:text-green-500 animate-pulse" />
+        <div className="flex items-center justify-center mb-8 animate-scale-in">
+          <div className="rounded-full bg-gradient-to-br from-green-500/20 to-emerald-500/20 p-6 backdrop-blur-sm border border-green-500/30">
+            <CheckCircle className="h-20 w-20 text-green-600 dark:text-green-400 animate-pulse" />
           </div>
         </div>
-        <h1 className="text-4xl font-bold mb-4 animate-fade-in" style={{ animationDelay: '0.2s' }}>You're All Set!</h1>
-        <p className="text-lg text-muted-foreground mb-8 animate-fade-in" style={{ animationDelay: '0.3s' }}>
+        <h1 className="text-5xl font-bold mb-4 tracking-tight bg-gradient-to-r from-primary via-green-500 to-primary bg-clip-text text-transparent animate-scale-in" style={{ animationDelay: '0.2s' }}>
+          You're All Set!
+        </h1>
+        <p className="text-xl text-muted-foreground mb-12 animate-fade-in max-w-lg mx-auto" style={{ animationDelay: '0.3s' }}>
           Your AI Co-Pilot is ready to discover reviewers and build your career asset
         </p>
 
-        <Card className="text-left mb-8 animate-scale-in" style={{ animationDelay: '0.4s' }}>
-          <CardHeader>
-            <div className="flex items-center gap-2">
-              <BookOpen className="h-5 w-5 text-primary" />
-              <CardTitle>What's Next?</CardTitle>
-            </div>
-          </CardHeader>
-          <CardContent className="space-y-4">
-            <div className="flex items-start gap-3">
-              <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary/10 text-sm font-medium text-primary">
-                1
-              </div>
-              <div>
-                <h3 className="font-medium">The Open Ocean: AI Reviewer Discovery</h3>
-                <p className="text-sm text-muted-foreground">
-                  Unlike marketplace platforms, our AI scans the entire internet—Goodreads, BookBub, blogs—finding fresh, high-match reviewers your competition will never reach
-                </p>
-              </div>
-            </div>
-            <div className="flex items-start gap-3">
-              <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary/10 text-sm font-medium text-primary">
-                2
-              </div>
-              <div>
-                <h3 className="font-medium">The Safety Net: Compliance Co-Pilot</h3>
-                <p className="text-sm text-muted-foreground">Human-in-the-loop verification and guided compliant email drafts protect your reputation from spam complaints and Amazon TOS violations</p>
-              </div>
-            </div>
-            <div className="flex items-start gap-3">
-              <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary/10 text-sm font-medium text-primary">
-                3
-              </div>
-              <div>
-                <h3 className="font-medium">The Ongoing Partner: Post-Launch Command Center</h3>
-                <p className="text-sm text-muted-foreground">Automatic daily review tracking and sentiment analysis across all platforms—providing strategic insights long after launch day</p>
-              </div>
-            </div>
-            <div className="flex items-start gap-3">
-              <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary/10 text-sm font-medium text-primary">
-                4
-              </div>
-              <div>
-                <h3 className="font-medium">The Owned Asset: Your Superfan CRM</h3>
-                <p className="text-sm text-muted-foreground">Build your proprietary database of trusted reviewers—a career asset that compounds in value with every launch, not rented marketplace access</p>
-              </div>
-            </div>
-          </CardContent>
-        </Card>
-
-        <Button size="lg" onClick={handleComplete} className="gap-2 animate-fade-in" style={{ animationDelay: '0.5s' }}>
+        <Button size="lg" onClick={handleComplete} className="gap-2 animate-fade-in hover-scale text-lg px-8 py-6" style={{ animationDelay: '0.4s' }}>
           Go to Dashboard
-          <ChevronRight className="h-4 w-4" />
+          <ChevronRight className="h-5 w-5" />
         </Button>
       </div>
     </div>
