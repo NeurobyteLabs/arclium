@@ -267,7 +267,7 @@ export default function Onboarding() {
         )}
 
         <div className="mb-8 text-center animate-fade-in" style={{ animationDelay: "0.1s" }}>
-          <h1 className="text-3xl font-bold mb-3 tracking-tight bg-gradient-to-r from-primary via-primary/80 to-primary/60 bg-clip-text text-transparent animate-scale-in">
+          <h1 className="text-4xl font-bold mb-3 tracking-tight bg-gradient-to-r from-primary via-primary/80 to-primary/60 bg-clip-text text-transparent animate-scale-in">
             Your First Campaign
           </h1>
           <p className="text-muted-foreground text-lg">
