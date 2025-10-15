@@ -315,7 +315,7 @@ const Landing = () => {
           <div className="mx-auto max-w-4xl text-center">
             <h2 className="mb-6 text-4xl font-bold sm:text-5xl lg:text-6xl">Ready to grow your audience & revenue?</h2>
             <p className="mx-auto mb-8 max-w-2xl text-xl leading-relaxed text-muted-foreground">
-              Join thousands of authors who've built profitable publishing businesses with AI automation
+              Join thousands of authors who've built profitable publishing businesses with an AI Co-Pilot
             </p>
 
             <div className="flex items-center justify-center gap-6 text-sm text-muted-foreground">
@@ -508,14 +508,14 @@ const Landing = () => {
       </section>
 
       {/* Competitor Comparison Section - REVISED & DETAILED */}
-      {/* Competitor Comparison Section - REVISED FOR MAXIMUM IMPACT */}
       <section id="comparison" className="relative bg-background py-16">
         <div className="absolute inset-0 bg-gradient-to-b from-secondary/30 via-transparent to-secondary/30 opacity-50"></div>
         <div className="container relative mx-auto px-4">
           <div className="mb-12 text-center">
             <h2 className="mb-4 text-3xl font-bold sm:text-4xl">The Co-Pilot Advantage</h2>
             <p className="mx-auto max-w-3xl text-xl text-muted-foreground">
-              Don't settle for a crowded marketplace. See why a dedicated AI Co-Pilot is the professional choice.
+              Marketplaces offer a limited pool. Our AI Co-Pilot gives you the tools to build your own professional
+              review team safely.
             </p>
           </div>
 
@@ -524,103 +524,93 @@ const Landing = () => {
               <table className="min-w-full divide-y divide-border">
                 <thead>
                   <tr className="bg-primary/5">
-                    <th className="px-4 py-4 text-left text-sm font-semibold text-foreground sm:px-6">
-                      Core Author Need
-                    </th>
+                    <th className="px-4 py-4 text-left text-sm font-semibold text-foreground sm:px-6">Core Pillar</th>
                     <th className="px-4 py-4 text-center text-sm font-semibold text-muted-foreground sm:px-6">
                       Manual Tools (e.g., BookFunnel)
                     </th>
                     <th className="px-4 py-4 text-center text-sm font-semibold text-muted-foreground sm:px-6">
                       Marketplaces (e.g., Booksprout)
                     </th>
-                    <th className="px-4 py-4 text-center text-lg font-bold text-primary sm:px-6">Our AI Co-Pilot</th>
+                    <th className="px-4 py-4 text-center text-lg font-bold text-primary sm:px-6">
+                      Our AI Co-Pilot (Pro Plan)
+                    </th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-border/60">
                   <tr className="hover:bg-card/50">
                     <td className="px-4 py-4 text-left text-sm font-medium text-foreground sm:px-6">
-                      Finding Quality Reviewers
+                      Reviewer Sourcing
                     </td>
                     <td className="px-4 py-4 text-center text-sm text-muted-foreground sm:px-6">
-                      ❌ <span className="font-semibold">The Grind.</span>
+                      Fully Manual
                       <br />
-                      <span className="text-xs">You do 100% of the manual searching.</span>
+                      <span className="text-xs">(Author does 100% of the work)</span>
                     </td>
                     <td className="px-4 py-4 text-center text-sm text-muted-foreground sm:px-6">
-                      ⚠️ <span className="font-semibold">The Same Limited Pond.</span>
+                      Shared, Fatigued Pool
                       <br />
-                      <span className="text-xs">You compete for the same tired reviewers as everyone else.</span>
+                      <span className="text-xs">(Limited to on-platform users)</span>
                     </td>
                     <td className="px-4 py-4 text-center text-sm font-semibold text-foreground sm:px-6">
-                      ✅ <span className="font-bold text-green-600">AI-Powered Discovery.</span>
+                      <span className="font-bold text-green-600">AI-Powered Discovery</span>
                       <br />
-                      <span className="text-xs">
-                        Finds fresh, high-match reviewers your competition will never see.
-                      </span>
+                      <span className="text-xs">(Finds fresh reviewers across the web)</span>
                     </td>
                   </tr>
                   <tr className="hover:bg-card/50">
                     <td className="px-4 py-4 text-left text-sm font-medium text-foreground sm:px-6">
-                      Career Safety & Compliance
+                      Compliance & Safety
                     </td>
                     <td className="px-4 py-4 text-center text-sm text-destructive sm:px-6">
-                      ❌ <span className="font-semibold">High Risk.</span>
+                      High Risk
                       <br />
-                      <span className="text-xs">You are 100% liable for costly spam and TOS violations.</span>
+                      <span className="text-xs">(Author assumes all liability)</span>
                     </td>
                     <td className="px-4 py-4 text-center text-sm text-muted-foreground sm:px-6">
-                      ⚠️ <span className="font-semibold">False Security.</span>
+                      Platform-Level Only
                       <br />
-                      <span className="text-xs">Offers zero protection for any outreach outside their platform.</span>
+                      <span className="text-xs">(No protection for external outreach)</span>
                     </td>
                     <td className="px-4 py-4 text-center text-sm font-semibold text-foreground sm:px-6">
-                      ✅ <span className="font-bold text-green-600">Your Compliance Co-Pilot.</span>
+                      <span className="font-bold text-green-600">Proactive Compliance Co-Pilot</span>
                       <br />
-                      <span className="text-xs">A built-in system to safeguard your reputation and career.</span>
+                      <span className="text-xs">(Safeguards your author career)</span>
                     </td>
                   </tr>
                   <tr className="hover:bg-card/50">
-                    <td className="px-4 py-4 text-left text-sm font-medium text-foreground sm:px-6">
-                      Control vs. Effort
+                    <td className="px-4 py-4 text-left text-sm font-medium text-foreground sm:px-6">Author Control</td>
+                    <td className="px-4 py-4 text-center text-sm text-muted-foreground sm:px-6">
+                      Total Control, Total Effort
+                      <br />
+                      <span className="text-xs">(Time-intensive and manual)</span>
                     </td>
                     <td className="px-4 py-4 text-center text-sm text-muted-foreground sm:px-6">
-                      ❌ <span className="font-semibold">Total Control, Total Effort.</span>
+                      Low Control
                       <br />
-                      <span className="text-xs">Your time is spent on tedious tasks, not writing.</span>
-                    </td>
-                    <td className="px-4 py-4 text-center text-sm text-muted-foreground sm:px-6">
-                      ⚠️ <span className="font-semibold">Low Control, Low Impact.</span>
-                      <br />
-                      <span className="text-xs">A passive "post and pray" model with no strategic input.</span>
+                      <span className="text-xs">(Passive "post and pray" model)</span>
                     </td>
                     <td className="px-4 py-4 text-center text-sm font-semibold text-foreground sm:px-6">
-                      ✅ <span className="font-bold text-green-600">Maximum Control, Minimum Effort.</span>
+                      <span className="font-bold text-green-600">Maximum Control, Minimum Effort</span>
                       <br />
-                      <span className="text-xs">
-                        The AI does the heavy lifting; you make the final, informed decision.
-                      </span>
+                      <span className="text-xs">(AI assists, author decides)</span>
                     </td>
                   </tr>
                   <tr className="hover:bg-card/50">
-                    <td className="px-4 py-4 text-left text-sm font-medium text-foreground sm:px-6">
-                      Building a Long-Term Asset
-                    </td>
+                    <td className="px-4 py-4 text-left text-sm font-medium text-foreground sm:px-6">Long-Term Asset</td>
                     <td className="px-4 py-4 text-center text-sm text-muted-foreground sm:px-6">
-                      ⚠️ <span className="font-semibold">Manual Asset.</span>
+                      Manual Asset
                       <br />
-                      <span className="text-xs">Your valuable reviewer list lives in a messy spreadsheet.</span>
+                      <span className="text-xs">(Requires a separate spreadsheet)</span>
                     </td>
                     <td className="px-4 py-4 text-center text-sm text-destructive sm:px-6">
-                      ❌ <span className="font-semibold">No Asset.</span>
+                      No Asset
                       <br />
-                      <span className="text-xs">You are just "renting" their audience and walk away with nothing.</span>
+                      <span className="text-xs">(You are renting their audience)</span>
                     </td>
                     <td className="px-4 py-4 text-center text-sm font-semibold text-foreground sm:px-6">
-                      ✅ <span className="font-bold text-green-600">Build Your Career Asset.</span>
+                      <span className="font-bold text-green-600">Builds Your Own Asset</span>
                       <br />
-                      <span className="text-xs">
-                        Create a private database of your most trusted "Superfan" reviewers.
-                      </span>
+                      <span className="text-xs">(Creates a private "Superfan" database)</span>
                     </td>
                   </tr>
                 </tbody>
