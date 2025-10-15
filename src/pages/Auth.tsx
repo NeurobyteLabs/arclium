@@ -30,6 +30,7 @@ export default function Auth() {
   const [showResetPassword, setShowResetPassword] = useState(false);
   const [newPassword, setNewPassword] = useState("");
   const [signupSuccess, setSignupSuccess] = useState(false);
+  const [authEventReceived, setAuthEventReceived] = useState(false);
 
   useEffect(() => {
     document.title = mode === "signup" ? "Create your account" : "Sign in";
@@ -44,99 +45,74 @@ export default function Auth() {
     }
   }, []);
 
+  // Surface OAuth errors from provider redirect
+  useEffect(() => {
+    const err = params.get("error");
+    const desc = params.get("error_description");
+    if (err) {
+      const decoded = desc ? decodeURIComponent(desc) : "Unexpected sign-in error.";
+      toast({
+        title: "Google sign-in failed",
+        description: decoded,
+        variant: "destructive",
+      });
+      setLoading(false);
+    }
+  }, [params, toast]);
+
   // Handle OAuth redirect and email verification
   useEffect(() => {
-    const { data: listener } = supabase.auth.onAuthStateChange(async (_event, session) => {
-      // Handle OAuth callback
-      if (oauth && session?.user) {
-        // Get plan from sessionStorage if it was stored
-        const storedPlan = sessionStorage.getItem("pendingPlan");
-        const planToUse = storedPlan || plan;
-        
-        if (planToUse) {
-          await supabase.from("profiles").update({ selected_tier: planToUse }).eq("id", session.user.id);
-          sessionStorage.removeItem("pendingPlan");
-        }
-        
-        // Check onboarding status before redirecting
-        const { data: profile } = await supabase
-          .from("profiles")
-          .select("onboarding_completed")
-          .eq("id", session.user.id)
-          .single();
-        
-        setIsRedirecting(true);
-        if (profile && !profile.onboarding_completed) {
-          navigate("/welcome", { replace: true });
-        } else {
-          navigate(returnTo, { replace: true });
-        }
-        return;
-      }
-      
-      // Handle email verification redirect (email/password flow)
-      if (verified && session?.user) {
-        // Save plan to profile if it exists in URL
-        if (plan) {
-          await supabase.from("profiles").update({ selected_tier: plan }).eq("id", session.user.id);
-        }
-        
-        // Check onboarding status before redirecting
-        const { data: profile } = await supabase
-          .from("profiles")
-          .select("onboarding_completed")
-          .eq("id", session.user.id)
-          .single();
-        
-        setIsRedirecting(true);
-        if (profile && !profile.onboarding_completed) {
-          navigate("/welcome", { replace: true });
-        } else {
-          navigate(returnTo, { replace: true });
-        }
-        return;
+    const { data: listener } = supabase.auth.onAuthStateChange((_event, session) => {
+      if ((oauth || verified) && session?.user) {
+        // Defer any Supabase calls to avoid deadlocks
+        setAuthEventReceived(true);
       }
     });
 
-    // Also check immediately in case session already exists
-    if (oauth || verified) {
-      supabase.auth.getSession().then(async ({ data }) => {
-        if (data.session?.user) {
-          // Handle OAuth
-          if (oauth) {
-            const storedPlan = sessionStorage.getItem("pendingPlan");
-            const planToUse = storedPlan || plan;
-            
-            if (planToUse) {
-              await supabase.from("profiles").update({ selected_tier: planToUse }).eq("id", data.session.user.id);
-              sessionStorage.removeItem("pendingPlan");
-            }
-          }
-          
-          // Handle email verification
-          if (verified && plan) {
-            await supabase.from("profiles").update({ selected_tier: plan }).eq("id", data.session.user.id);
-          }
-          
-          // Check onboarding status before redirecting
-          const { data: profile } = await supabase
-            .from("profiles")
-            .select("onboarding_completed")
-            .eq("id", data.session.user.id)
-            .single();
-          
-          setIsRedirecting(true);
-          if (profile && !profile.onboarding_completed) {
-            navigate("/welcome", { replace: true });
-          } else {
-            navigate(returnTo, { replace: true });
-          }
-        }
-      });
-    }
-
     return () => listener.subscription.unsubscribe();
-  }, [navigate, returnTo, verified, oauth, plan]);
+  }, [oauth, verified]);
+
+  // Process session after OAuth/email verification
+  useEffect(() => {
+    const run = async () => {
+      if (!(oauth || verified || authEventReceived)) return;
+      const { data } = await supabase.auth.getSession();
+      const user = data.session?.user;
+      if (!user) return;
+
+      try {
+        setIsRedirecting(true);
+        const storedPlan = sessionStorage.getItem("pendingPlan");
+        const planToUse = storedPlan || plan;
+
+        if (planToUse) {
+          await supabase.from("profiles").update({ selected_tier: planToUse }).eq("id", user.id);
+          sessionStorage.removeItem("pendingPlan");
+        }
+
+        const { data: profile } = await supabase
+          .from("profiles")
+          .select("onboarding_completed")
+          .eq("id", user.id)
+          .single();
+
+        if (profile && !profile.onboarding_completed) {
+          navigate("/welcome", { replace: true });
+        } else {
+          navigate(returnTo, { replace: true });
+        }
+      } catch (e: any) {
+        console.error("Post-auth processing failed:", e);
+        setIsRedirecting(false);
+        toast({
+          title: "Sign-in error",
+          description: e?.message || "Unexpected error after sign-in.",
+          variant: "destructive",
+        });
+      }
+    };
+    run();
+  }, [oauth, verified, authEventReceived, plan, navigate, returnTo, toast]);
 
   const activeTab = useMemo(() => (mode === "signup" ? "signup" : "signin"), [mode]);
 
