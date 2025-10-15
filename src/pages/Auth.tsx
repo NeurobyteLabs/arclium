@@ -43,61 +43,51 @@ export default function Auth() {
     }
   }, []);
 
-  // Handle OAuth redirect and email verification
+  // Handle OAuth/email redirects and any existing session
   useEffect(() => {
-    const { data: listener } = supabase.auth.onAuthStateChange(async (_event, session) => {
-      // Handle email verification redirect (email/password flow)
-      if (verified && session?.user) {
-        // Save plan to profile if it exists in URL
-        if (plan) {
-          await supabase.from("profiles").update({ selected_tier: plan }).eq("id", session.user.id);
+    const postAuthRedirect = async (userId: string) => {
+      try {
+        // Apply plan from URL or sessionStorage if present
+        const pendingPlan = plan || sessionStorage.getItem("pendingPlan");
+        if (pendingPlan) {
+          await supabase.from("profiles").update({ selected_tier: pendingPlan }).eq("id", userId);
+          sessionStorage.removeItem("pendingPlan");
         }
-        
-        // Check onboarding status before redirecting
+
+        // Check onboarding status
         const { data: profile } = await supabase
           .from("profiles")
           .select("onboarding_completed")
-          .eq("id", session.user.id)
+          .eq("id", userId)
           .single();
-        
+
         setIsRedirecting(true);
         if (profile && !profile.onboarding_completed) {
           navigate("/welcome", { replace: true });
         } else {
           navigate(returnTo, { replace: true });
         }
-        return;
+      } catch (e) {
+        console.error("Post-auth redirect error:", e);
+      }
+    };
+
+    // Listen for any auth state changes (covers OAuth and email flows)
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
+      if (session?.user) {
+        postAuthRedirect(session.user.id);
       }
     });
 
-    // Also check immediately in case session already exists
-    if (verified) {
-      supabase.auth.getSession().then(async ({ data }) => {
-        if (data.session?.user) {
-          // Save plan to profile if it exists in URL
-          if (plan) {
-            await supabase.from("profiles").update({ selected_tier: plan }).eq("id", data.session.user.id);
-          }
-          
-          // Check onboarding status before redirecting
-          const { data: profile } = await supabase
-            .from("profiles")
-            .select("onboarding_completed")
-            .eq("id", data.session.user.id)
-            .single();
-          
-          setIsRedirecting(true);
-          if (profile && !profile.onboarding_completed) {
-            navigate("/welcome", { replace: true });
-          } else {
-            navigate(returnTo, { replace: true });
-          }
-        }
-      });
-    }
+    // Also check immediately (covers refresh or direct hits to /auth)
+    supabase.auth.getSession().then(({ data: { session } }) => {
+      if (session?.user) {
+        postAuthRedirect(session.user.id);
+      }
+    });
 
-    return () => listener.subscription.unsubscribe();
-  }, [navigate, returnTo, verified, plan]);
+    return () => subscription.unsubscribe();
+  }, [navigate, returnTo, plan]);
 
   const activeTab = useMemo(() => (mode === "signup" ? "signup" : "signin"), [mode]);
 
@@ -259,8 +249,10 @@ export default function Auth() {
         sessionStorage.setItem("pendingPlan", plan);
       }
 
-      // Redirect directly to dashboard to avoid flash
-      const redirectUrl = `${window.location.origin}/dashboard`;
+      // Redirect back to auth so we can handle onboarding + plan consistently
+      const redirectUrl = plan
+        ? `${window.location.origin}/auth?oauth=1&plan=${plan}`
+        : `${window.location.origin}/auth?oauth=1`;
 
       const { error } = await supabase.auth.signInWithOAuth({
         provider: "google",
