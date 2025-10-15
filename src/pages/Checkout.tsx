@@ -4,7 +4,8 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
-import { CheckCircle, X, Loader2 } from "lucide-react";
+import { CheckCircle, X, Loader2, Sparkles } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
 
 export default function Checkout() {
   const [params] = useSearchParams();
@@ -96,119 +97,187 @@ export default function Checkout() {
   }
 
   return (
-    <div className="container mx-auto max-w-4xl py-10">
-      <div className="mb-8 text-center">
-        <h1 className="text-3xl font-bold">Choose your plan</h1>
-        <p className="text-muted-foreground">Select a plan to continue to secure payment.</p>
+    <div className="container mx-auto max-w-6xl py-10">
+      <div className="mb-12 text-center">
+        <h1 className="mb-4 text-3xl font-bold sm:text-4xl">Simple, transparent pricing</h1>
+        <p className="text-xl text-muted-foreground">Choose the perfect Co-Pilot for your publishing goals</p>
       </div>
 
-      <div className="grid gap-6 md:grid-cols-2">
-        <Card className={`border-border/50 bg-card ${plan === "starter" ? "ring-2 ring-primary" : ""}`}>
-          <CardHeader>
-            <CardTitle>Starter</CardTitle>
-            <CardDescription className="text-muted-foreground">
-              Ideal for your first launch or testing.
-            </CardDescription>
-            <CardDescription className="text-2xl font-bold">
-              $49<span className="text-sm font-normal">/month</span>
-            </CardDescription>
-          </CardHeader>
-          <CardContent>
-            <ul className="space-y-3 text-sm mb-6">
-              <li className="flex items-center gap-2">
-                <CheckCircle className="h-4 w-4 text-green-600" />
-                <span>
-                  Up to <b>50 Secure, Watermarked ARCs</b>
-                </span>
-              </li>
-              <li className="flex items-center gap-2">
-                <CheckCircle className="h-4 w-4 text-green-600" />
-                <span>
-                  <b>AI-Enabled Genre Refinement</b> & Prediction Score
-                </span>
-              </li>
-              <li className="flex items-center gap-2">
-                <CheckCircle className="h-4 w-4 text-green-600" />
-                <span>Basic Download & Click Tracking</span>
-              </li>
-              <li className="flex items-center gap-2">
-                <CheckCircle className="h-4 w-4 text-green-600" />
-                <span>Manual Review Reminder Notifications</span>
-              </li>
-              <li className="flex items-center gap-2">
-                <CheckCircle className="h-4 w-4 text-green-600" />
-                <span>
-                  <b>Basic Compliance Checklist</b> & Email Support
-                </span>
-              </li>
-            </ul>
-            <Button className="w-full" disabled={loading} onClick={() => startCheckout("starter")}>
-              {loading ? (
-                <>
-                  <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                  Processing...
-                </>
-              ) : (
-                "Continue with Starter"
-              )}
-            </Button>
-          </CardContent>
+      <div className="mx-auto grid max-w-5xl gap-8 md:grid-cols-3">
+        {/* Starter Plan */}
+        <Card className="group relative overflow-hidden border-border/50 bg-gradient-card transition-all duration-500 hover:shadow-glow hover:border-primary/50">
+          <div className="absolute inset-0 bg-gradient-brand opacity-0 transition-opacity duration-500 group-hover:opacity-5"></div>
+          <div className="relative">
+            <CardHeader>
+              <CardTitle>Starter</CardTitle>
+              <CardDescription className="text-muted-foreground">
+                The essential toolkit for a successful and safe launch.
+              </CardDescription>
+              <CardDescription className="text-2xl font-bold">
+                $49<span className="text-sm font-normal">/month</span>
+              </CardDescription>
+            </CardHeader>
+            <CardContent>
+              <ul className="space-y-3 text-sm mb-6">
+                <li className="flex items-center gap-2">
+                  <CheckCircle className="h-4 w-4 text-green-600" />
+                  <span>
+                    Up to <b>3 Active Campaigns</b>
+                  </span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <CheckCircle className="h-4 w-4 text-green-600" />
+                  <span>
+                    <b>AI-Assisted List Building</b> (150 candidates/mo)
+                  </span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <CheckCircle className="h-4 w-4 text-green-600" />
+                  <span>
+                    <b>Author-Controlled Verification</b> Workflow
+                  </span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <CheckCircle className="h-4 w-4 text-green-600" />
+                  <span>
+                    <b>Guided Outreach Drafts</b> (Manual Send)
+                  </span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <CheckCircle className="h-4 w-4 text-green-600" />
+                  <span>Traceable, Watermarked ARCs</span>
+                </li>
+              </ul>
+              <Button className="w-full" disabled={loading} onClick={() => startCheckout("starter")}>
+                {loading ? (
+                  <>
+                    <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                    Processing...
+                  </>
+                ) : (
+                  "Get Started"
+                )}
+              </Button>
+            </CardContent>
+          </div>
         </Card>
 
-        <Card className={`border-border/50 bg-card ${plan === "professional" ? "ring-2 ring-primary" : ""}`}>
-          <CardHeader>
-            <CardTitle>Professional</CardTitle>
-            <CardDescription className="text-muted-foreground">
-              Unlock full automation and higher conversion.
-            </CardDescription>
-            <CardDescription className="text-2xl font-bold">
-              $99<span className="text-sm font-normal">/month</span>
-            </CardDescription>
-          </CardHeader>
-          <CardContent>
-            <ul className="space-y-3 text-sm mb-6">
-              <li className="flex items-center gap-2">
-                <CheckCircle className="h-4 w-4 text-green-600" />
-                <span>
-                  <b>Unlimited</b> Secure, Watermarked ARCs
-                </span>
-              </li>
-              <li className="flex items-center gap-2">
-                <CheckCircle className="h-4 w-4 text-green-600" />
-                <span>
-                  <b>Full AI Auto-Selection</b> (40% Higher Fit)
-                </span>
-              </li>
-              <li className="flex items-center gap-2">
-                <CheckCircle className="h-4 w-4 text-green-600" />
-                <span>
-                  <b>AI-Driven Outreach</b> & Automated Follow-Ups
-                </span>
-              </li>
-              <li className="flex items-center gap-2">
-                <CheckCircle className="h-4 w-4 text-green-600" />
-                <span>
-                  <b>Real-Time Review Analytics</b> & Tracking
-                </span>
-              </li>
-              <li className="flex items-center gap-2">
-                <CheckCircle className="h-4 w-4 text-green-600" />
-                <span>
-                  <b>Compliance Check</b> & Priority Support
-                </span>
-              </li>
-            </ul>
-            <Button className="w-full" disabled={loading} onClick={() => startCheckout("professional")}>
-              {loading ? (
-                <>
-                  <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                  Processing...
-                </>
-              ) : (
-                "Continue with Professional"
-              )}
-            </Button>
-          </CardContent>
+        {/* Professional Plan */}
+        <Card className="group relative scale-105 overflow-visible border-2 border-primary bg-gradient-card shadow-glow shadow-primary/20 transition-all duration-500 hover:shadow-xl hover:shadow-primary/40 hover:border-primary">
+          <Badge className="pointer-events-none absolute left-1/2 top-0 z-20 -translate-x-1/2 -translate-y-1/2 transform rounded-full border-2 border-primary bg-background px-4 py-1.5 text-xs font-semibold text-primary shadow-glow">
+            <span className="inline-flex items-center gap-1">
+              <Sparkles className="h-3 w-3" />
+              Most Popular
+            </span>
+          </Badge>
+          <div className="absolute inset-0 bg-gradient-brand opacity-10"></div>
+          <div className="absolute inset-0 bg-gradient-to-br from-primary/20 via-transparent to-accent/20 opacity-50"></div>
+          <div className="relative">
+            <CardHeader>
+              <CardTitle>Professional</CardTitle>
+              <CardDescription className="text-muted-foreground">
+                The complete AI Co-Pilot for career authors.
+              </CardDescription>
+              <CardDescription className="text-2xl font-bold">
+                $99<span className="text-sm font-normal">/month</span>
+              </CardDescription>
+            </CardHeader>
+            <CardContent>
+              <ul className="space-y-3 text-sm mb-6">
+                <li className="flex items-center gap-2">
+                  <CheckCircle className="h-4 w-4 text-green-600" />
+                  <span>
+                    <b>Unlimited Active Campaigns</b>
+                  </span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <CheckCircle className="h-4 w-4 text-green-600" />
+                  <span>
+                    <b>Full AI Co-Pilot Suite</b> (Unlimited Candidates)
+                  </span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <CheckCircle className="h-4 w-4 text-green-600" />
+                  <span>
+                    <b>One-Click Guided Follow-up System</b>
+                  </span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <CheckCircle className="h-4 w-4 text-green-600" />
+                  <span>
+                    <b>Post-Launch Review Tracking</b>
+                  </span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <CheckCircle className="h-4 w-4 text-green-600" />
+                  <span>Reviewer Relationship Manager (CRM)</span>
+                </li>
+              </ul>
+              <Button className="w-full" disabled={loading} onClick={() => startCheckout("professional")}>
+                {loading ? (
+                  <>
+                    <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                    Processing...
+                  </>
+                ) : (
+                  "Start My AI-Powered Launch"
+                )}
+              </Button>
+            </CardContent>
+          </div>
+        </Card>
+
+        {/* Agency Plan */}
+        <Card className="group relative overflow-hidden border-border/50 bg-gradient-card transition-all duration-500 hover:shadow-glow hover:border-primary/50">
+          <div className="absolute inset-0 bg-gradient-brand opacity-0 transition-opacity duration-500 group-hover:opacity-5"></div>
+          <div className="relative">
+            <CardHeader>
+              <CardTitle>Agency</CardTitle>
+              <CardDescription className="text-muted-foreground">
+                For teams managing multiple authors and titles.
+              </CardDescription>
+              <CardDescription className="text-2xl font-bold">
+                Contact Sales<span className="text-sm font-normal"></span>
+              </CardDescription>
+            </CardHeader>
+            <CardContent>
+              <ul className="space-y-3 text-sm mb-6">
+                <li className="flex items-center gap-2">
+                  <CheckCircle className="h-4 w-4 text-green-600" />
+                  <span>
+                    Everything in <b>Professional</b>
+                  </span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <CheckCircle className="h-4 w-4 text-green-600" />
+                  <span>
+                    <b>Multi-User Access</b> & Team Management
+                  </span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <CheckCircle className="h-4 w-4 text-green-600" />
+                  <span>AI Sentiment & Thematic Analysis</span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <CheckCircle className="h-4 w-4 text-green-600" />
+                  <span>Custom Data Source Integration</span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <CheckCircle className="h-4 w-4 text-green-600" />
+                  <span>Dedicated Account Manager</span>
+                </li>
+              </ul>
+              <Button asChild className="w-full">
+                <a
+                  href="https://calendly.com/admin-neurobytelabs/arclium"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Book a Consultation
+                </a>
+              </Button>
+            </CardContent>
+          </div>
         </Card>
       </div>
     </div>
