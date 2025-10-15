@@ -205,6 +205,7 @@ const Dashboard = () => {
           description: "You're currently in demo mode with sample data. Toggle to live mode when you're ready to start your real campaign and access full features.",
           position: "bottom",
           offset: { x: 0, y: 10 },
+          tab: "overview",
         },
         {
           target: '[data-tour="stats-overview"]',
@@ -212,12 +213,78 @@ const Dashboard = () => {
           description: "Track your reviewer discovery, reviews collected, active campaigns, and superfan network growth—all in one place.",
           position: "bottom",
           offset: { x: 0, y: 10 },
+          tab: "overview",
+        },
+        {
+          target: '[data-tour="tabs"]',
+          title: "Navigation Tabs",
+          description: "Explore three main sections: Overview for metrics, ARC Distribution for managing campaigns, and Review Management for tracking reviews. The tour will automatically guide you through each tab.",
+          position: "bottom",
+          offset: { x: 0, y: 10 },
+          tab: "overview",
+        },
+        {
+          target: '[data-tour="recent-activity"]',
+          title: "Overview: Recent Activity",
+          description: "See your latest reviews, ARC distributions, and campaign activities in real-time.",
+          position: "right",
+          offset: { x: 10, y: 0 },
+          tab: "overview",
         },
         {
           target: '[data-tour="quick-actions"]',
-          title: "Quick Actions",
+          title: "Overview: Quick Actions",
           description: "Access key features like discovering new reviewers, viewing your superfan CRM, compliance-vetted templates, and post-launch tracking.",
           position: "left",
+          tab: "overview",
+        },
+        {
+          target: '[data-tour="active-campaigns"]',
+          title: "ARC Distribution: Active Campaigns",
+          description: "Manage your Advanced Reader Copy campaigns. Track sent, opened, and review metrics for each book.",
+          position: "top",
+          offset: { x: 0, y: -10 },
+          tab: "arc-distribution",
+        },
+        {
+          target: '[data-tour="reviewer-network"]',
+          title: "ARC Distribution: Superfan CRM",
+          description: "Your proprietary reviewer database—a career asset that grows with you, not a rented marketplace.",
+          position: "top",
+          offset: { x: 0, y: -10 },
+          tab: "arc-distribution",
+        },
+        {
+          target: '[data-tour="compliance"]',
+          title: "ARC Distribution: Compliance Co-Pilot",
+          description: "Human-in-the-loop verification protects you from spam complaints and TOS violations with opt-in systems and vetted templates.",
+          position: "top",
+          offset: { x: 0, y: -10 },
+          tab: "arc-distribution",
+        },
+        {
+          target: '[data-tour="review-tracking"]',
+          title: "Review Management: Command Center",
+          description: "Automatic daily review tracking and AI sentiment analysis across all platforms keeps you informed post-launch.",
+          position: "bottom",
+          offset: { x: 0, y: 10 },
+          tab: "review-management",
+        },
+        {
+          target: '[data-tour="recent-reviews"]',
+          title: "Review Management: Recent Reviews",
+          description: "View the latest reviews from Amazon, Goodreads, and BookBub with AI-powered sentiment analysis.",
+          position: "top",
+          offset: { x: 0, y: -10 },
+          tab: "review-management",
+        },
+        {
+          target: '[data-tour="sentiment-analytics"]',
+          title: "Review Management: Sentiment Analytics",
+          description: "Track positive, neutral, and negative review trends in real-time with AI analysis. Your value doesn't end on launch day.",
+          position: "top",
+          offset: { x: 0, y: -10 },
+          tab: "review-management",
         },
       ]
     : [];
@@ -270,7 +337,13 @@ const Dashboard = () => {
 
   return (
     <>
-      {demoMode && <GuidedTour steps={dashboardTourSteps} tourId="dashboard-intro" />}
+      {demoMode && (
+        <GuidedTour 
+          steps={dashboardTourSteps} 
+          tourId="dashboard-intro"
+          onTabChange={setActiveTab}
+        />
+      )}
       
       <div className="flex-1 space-y-4 sm:space-y-6 p-4 sm:p-6">
         {/* Demo/Live Toggle Banner */}
@@ -343,7 +416,7 @@ const Dashboard = () => {
 
       {/* Main Dashboard Tabs */}
       <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-4 sm:space-y-6">
-        <TabsList className="grid w-full max-w-md grid-cols-3 bg-secondary h-auto">
+        <TabsList className="grid w-full max-w-md grid-cols-3 bg-secondary h-auto" data-tour="tabs">
           <TabsTrigger value="overview" className="flex-col sm:flex-row gap-1 sm:gap-2 py-2 text-xs sm:text-sm">
             <BarChart3 className="h-4 w-4" />
             <span className="hidden sm:inline">Overview</span>
@@ -365,7 +438,7 @@ const Dashboard = () => {
         <TabsContent value="overview" className="space-y-6">
           <div className="grid gap-6 lg:grid-cols-3">
             {/* Recent Activity */}
-            <Card className="lg:col-span-2">
+            <Card className="lg:col-span-2" data-tour="recent-activity">
               <CardHeader>
                 <div className="flex items-center justify-between">
                   <CardTitle>Recent Activity</CardTitle>
@@ -554,7 +627,7 @@ const Dashboard = () => {
           </Card>
 
           {/* Active Campaigns */}
-          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 sm:gap-4">
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 sm:gap-4" data-tour="active-campaigns">
             <div>
               <h2 className="text-xl sm:text-2xl font-bold">Active Campaigns</h2>
               <p className="text-sm sm:text-base text-muted-foreground">Manage your Advanced Reader Copy campaigns</p>
@@ -655,7 +728,7 @@ const Dashboard = () => {
 
           {/* Reviewer Network & Compliance */}
           <div className="grid gap-6 md:grid-cols-2">
-            <Card>
+            <Card data-tour="reviewer-network">
               <CardHeader>
                 <CardTitle>The Owned Asset: Your Superfan CRM</CardTitle>
                 <CardDescription>Your proprietary reviewer database—not rented marketplace access, but a career asset that compounds in value</CardDescription>
@@ -680,7 +753,7 @@ const Dashboard = () => {
               </CardContent>
             </Card>
 
-            <Card>
+            <Card data-tour="compliance">
               <CardHeader>
                 <CardTitle>The Safety Net: Compliance Co-Pilot</CardTitle>
                 <CardDescription>Human-in-the-loop verification protects you from spam complaints and TOS violations</CardDescription>
@@ -710,7 +783,7 @@ const Dashboard = () => {
         {/* Review Management Tab */}
         <TabsContent value="review-management" className="space-y-4 sm:space-y-6">
           {/* Centralized Cross-Platform Tracking Hero */}
-          <Card className="border-primary/20 bg-gradient-to-br from-primary/5 to-purple-500/5">
+          <Card className="border-primary/20 bg-gradient-to-br from-primary/5 to-purple-500/5" data-tour="review-tracking">
             <CardHeader>
               <div className="flex items-center gap-2 mb-2">
                 <Activity className="h-5 w-5 text-primary" />
@@ -748,7 +821,7 @@ const Dashboard = () => {
             </CardContent>
           </Card>
 
-          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 sm:gap-4">
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 sm:gap-4" data-tour="recent-reviews">
             <div>
               <h2 className="text-xl sm:text-2xl font-bold">Recent Reviews</h2>
               <p className="text-sm sm:text-base text-muted-foreground">
@@ -877,7 +950,7 @@ const Dashboard = () => {
               </CardContent>
             </Card>
 
-            <Card>
+            <Card data-tour="sentiment-analytics">
               <CardHeader>
                 <CardTitle>AI Sentiment Analytics</CardTitle>
                 <CardDescription>Real-time sentiment trends</CardDescription>

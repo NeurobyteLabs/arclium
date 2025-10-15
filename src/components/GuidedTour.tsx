@@ -9,6 +9,7 @@ export interface TourStep {
   description: string;
   position?: "top" | "bottom" | "left" | "right";
   offset?: { x: number; y: number };
+  tab?: string; // Optional tab value to switch to before showing this step
 }
 
 interface GuidedTourProps {
@@ -17,6 +18,7 @@ interface GuidedTourProps {
   onComplete?: () => void;
   onSkip?: () => void;
   autoStart?: boolean;
+  onTabChange?: (tab: string) => void; // Callback for tab switching
 }
 
 export default function GuidedTour({
@@ -25,6 +27,7 @@ export default function GuidedTour({
   onComplete,
   onSkip,
   autoStart = true,
+  onTabChange,
 }: GuidedTourProps) {
   const [isActive, setIsActive] = useState(false);
   const [currentStep, setCurrentStep] = useState(0);
@@ -43,8 +46,18 @@ export default function GuidedTour({
   useEffect(() => {
     if (!isActive) return;
 
+    const step = steps[currentStep];
+    
+    // Handle tab switching if needed
+    if (step.tab && onTabChange) {
+      onTabChange(step.tab);
+      // Wait for tab content to render before positioning tooltip
+      setTimeout(() => {
+        updatePosition();
+      }, 100);
+    }
+
     const updatePosition = () => {
-      const step = steps[currentStep];
       const targetElement = document.querySelector(step.target);
       
       if (!targetElement || !tooltipRef.current) return;
