@@ -198,21 +198,21 @@ const Dashboard = () => {
 
   const stats = [
     {
-      label: "ARCs Distributed",
-      value: "1,247",
-      icon: BookOpen,
-      change: "+12%",
+      label: "Reviewers Discovered",
+      value: "1,847",
+      icon: Users,
+      change: "+156",
       changeType: "positive",
     },
     {
-      label: "Reviews Generated",
+      label: "Reviews Tracked",
       value: "834",
       icon: Star,
-      change: "+24%",
+      change: "+47",
       changeType: "positive",
     },
     { label: "Active Campaigns", value: "8", icon: Activity, change: "+2", changeType: "neutral" },
-    { label: "Response Rate", value: "67%", icon: Target, change: "+5%", changeType: "positive" },
+    { label: "Superfan Network", value: "47", icon: Target, change: "+12", changeType: "positive" },
   ];
 
   const recentActivity = [
@@ -274,7 +274,7 @@ const Dashboard = () => {
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
           <h1 className="text-2xl sm:text-3xl font-bold">Dashboard</h1>
-          <p className="text-sm sm:text-base text-muted-foreground">Manage your ARC distribution and review campaigns</p>
+          <p className="text-sm sm:text-base text-muted-foreground">Your AI Co-Pilot for reviewer discovery, compliance protection, and career asset building</p>
         </div>
         <div className="flex gap-2 sm:gap-3">
           <Button variant="outline" size="sm" className="flex-1 sm:flex-none">
@@ -407,20 +407,20 @@ const Dashboard = () => {
               </CardHeader>
               <CardContent className="space-y-3">
                 <Button className="w-full justify-start" variant="outline">
-                  <Upload className="mr-2 h-4 w-4" />
-                  Upload New Book
+                  <Sparkles className="mr-2 h-4 w-4" />
+                  Discover New Reviewers
                 </Button>
                 <Button className="w-full justify-start" variant="outline">
-                  <Send className="mr-2 h-4 w-4" />
-                  Start ARC Campaign
+                  <Users className="mr-2 h-4 w-4" />
+                  View Superfan CRM
                 </Button>
                 <Button className="w-full justify-start" variant="outline">
                   <MessageSquare className="mr-2 h-4 w-4" />
-                  Create Review Campaign
+                  Compliance-Vetted Templates
                 </Button>
                 <Button className="w-full justify-start" variant="outline">
-                  <BarChart3 className="mr-2 h-4 w-4" />
-                  View Analytics
+                  <Activity className="mr-2 h-4 w-4" />
+                  Post-Launch Tracking
                 </Button>
               </CardContent>
             </Card>
@@ -495,9 +495,9 @@ const Dashboard = () => {
             <CardHeader>
               <div className="flex items-center gap-2 mb-2">
                 <Sparkles className="h-5 w-5 text-primary" />
-                <CardTitle>AI Reviewer Discovery</CardTitle>
+                <CardTitle>The Open Ocean: AI Reviewer Discovery</CardTitle>
               </div>
-              <CardDescription>AI actively discovers reviewers across Goodreads, BookBub, and thousands of blogs</CardDescription>
+              <CardDescription>Unlike marketplace platforms, our AI scans the entire internet—finding fresh, high-match reviewers your competition will never reach</CardDescription>
             </CardHeader>
             <CardContent>
               <div className="grid gap-4 md:grid-cols-3 mb-4">
@@ -628,8 +628,8 @@ const Dashboard = () => {
           <div className="grid gap-6 md:grid-cols-2">
             <Card>
               <CardHeader>
-                <CardTitle>Your Reviewer Network</CardTitle>
-                <CardDescription>Proprietary reviewer asset that grows with every launch</CardDescription>
+                <CardTitle>The Owned Asset: Your Superfan CRM</CardTitle>
+                <CardDescription>Your proprietary reviewer database—not rented marketplace access, but a career asset that compounds in value</CardDescription>
               </CardHeader>
               <CardContent className="space-y-4">
                 <div className="flex items-center justify-between">
@@ -653,8 +653,8 @@ const Dashboard = () => {
 
             <Card>
               <CardHeader>
-                <CardTitle>Ethical Compliance Tools</CardTitle>
-                <CardDescription>AI-vetted, policy-safe outreach</CardDescription>
+                <CardTitle>The Safety Net: Compliance Co-Pilot</CardTitle>
+                <CardDescription>Human-in-the-loop verification protects you from spam complaints and TOS violations</CardDescription>
               </CardHeader>
               <CardContent className="space-y-3">
                 <Button className="w-full justify-start" variant="outline" size="sm">
@@ -685,9 +685,9 @@ const Dashboard = () => {
             <CardHeader>
               <div className="flex items-center gap-2 mb-2">
                 <Activity className="h-5 w-5 text-primary" />
-                <CardTitle>Centralized Cross-Platform Review Tracking</CardTitle>
+                <CardTitle>The Ongoing Partner: Post-Launch Command Center</CardTitle>
               </div>
-              <CardDescription>Automatic daily scraping of Amazon, Goodreads, BookBub with AI sentiment analysis</CardDescription>
+              <CardDescription>Automatic daily review tracking and sentiment analysis—your value doesn't end on launch day</CardDescription>
             </CardHeader>
             <CardContent>
               <div className="grid gap-4 md:grid-cols-4 mb-4">

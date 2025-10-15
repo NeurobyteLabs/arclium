@@ -268,7 +268,7 @@ export default function Onboarding() {
         
         <div className="mb-8">
           <h1 className="text-3xl font-semibold mb-2 tracking-tight">Your First Campaign</h1>
-          <p className="text-muted-foreground">Tell us about the book you want to promote</p>
+          <p className="text-muted-foreground">Our AI Co-Pilot will discover perfect reviewers and protect your reputation</p>
         </div>
 
         <Card>
@@ -280,7 +280,7 @@ export default function Onboarding() {
             <CardDescription>
               {isDemoMode 
                 ? "Enter any book details - we'll create a demo campaign with realistic sample data" 
-                : "This information will help us track your campaign performance"}
+                : "Your AI Co-Pilot uses this to discover high-quality reviewers and build your owned reviewer database"}
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-6">
@@ -296,7 +296,7 @@ export default function Onboarding() {
               />
               {isDemoMode && (
                 <p className="text-sm text-muted-foreground">
-                  💡 Tip: In live mode, our AI will use this to find reviewers who love similar books
+                  💡 Tip: AI scans the entire internet—Goodreads, BookBub, blogs—to find fresh reviewers you'd never discover alone
                 </p>
               )}
             </div>
@@ -319,7 +319,7 @@ export default function Onboarding() {
               </Select>
               {isDemoMode && (
                 <p className="text-sm text-muted-foreground">
-                  💡 Tip: Genre helps our AI discover the most relevant reviewers across Goodreads, BookBub, and blogs
+                  💡 Tip: Our Compliance Co-Pilot ensures all discovered reviewers have ethical opt-in language—protecting you from spam complaints
                 </p>
               )}
             </div>
@@ -334,7 +334,7 @@ export default function Onboarding() {
               />
               {isDemoMode && (
                 <p className="text-sm text-muted-foreground">
-                  💡 Tip: We'll send automated follow-ups and track reviews post-launch
+                  💡 Tip: Our Post-Launch Command Center tracks reviews daily across all platforms after your book launches
                 </p>
               )}
             </div>
@@ -367,7 +367,7 @@ export default function Onboarding() {
               </div>
               {isDemoMode && (
                 <p className="text-sm text-muted-foreground">
-                  💡 Tip: We centralize and track all reviews across these platforms automatically
+                  💡 Tip: Build your Owned Asset—a private CRM of "Superfan" reviewers that grows with every book you launch
                 </p>
               )}
             </div>
@@ -414,7 +414,7 @@ export default function Onboarding() {
         </div>
         <h1 className="text-4xl font-bold mb-4">You're All Set!</h1>
         <p className="text-lg text-muted-foreground mb-8">
-          Your account is ready. Let's start your first ARC campaign!
+          Your AI Co-Pilot is ready to discover reviewers and build your career asset
         </p>
 
         <Card className="text-left mb-8">
@@ -430,9 +430,9 @@ export default function Onboarding() {
                 1
               </div>
               <div>
-                <h3 className="font-medium">AI Discovers Your Perfect Reviewers</h3>
+                <h3 className="font-medium">The Open Ocean: AI Reviewer Discovery</h3>
                 <p className="text-sm text-muted-foreground">
-                  Our AI scans Goodreads, BookBub, and thousands of blogs to build a custom reviewer list for your book's genre
+                  Unlike marketplace platforms, our AI scans the entire internet—Goodreads, BookBub, blogs—finding fresh, high-match reviewers your competition will never reach
                 </p>
               </div>
             </div>
@@ -441,8 +441,8 @@ export default function Onboarding() {
                 2
               </div>
               <div>
-                <h3 className="font-medium">Ethical, Compliant Outreach</h3>
-                <p className="text-sm text-muted-foreground">AI vetting ensures all contacts have public opt-in language—protecting you from policy violations</p>
+                <h3 className="font-medium">The Safety Net: Compliance Co-Pilot</h3>
+                <p className="text-sm text-muted-foreground">Human-in-the-loop verification and guided compliant email drafts protect your reputation from spam complaints and Amazon TOS violations</p>
               </div>
             </div>
             <div className="flex items-start gap-3">
@@ -450,8 +450,8 @@ export default function Onboarding() {
                 3
               </div>
               <div>
-                <h3 className="font-medium">Ongoing Post-Launch Tracking</h3>
-                <p className="text-sm text-muted-foreground">Automatic daily review tracking across Amazon, Goodreads, BookBub with sentiment analysis</p>
+                <h3 className="font-medium">The Ongoing Partner: Post-Launch Command Center</h3>
+                <p className="text-sm text-muted-foreground">Automatic daily review tracking and sentiment analysis across all platforms—providing strategic insights long after launch day</p>
               </div>
             </div>
             <div className="flex items-start gap-3">
@@ -459,8 +459,8 @@ export default function Onboarding() {
                 4
               </div>
               <div>
-                <h3 className="font-medium">Build Your Reviewer Network</h3>
-                <p className="text-sm text-muted-foreground">Create your personal Reviewer CRM of "Superfans"—an asset that grows with every launch</p>
+                <h3 className="font-medium">The Owned Asset: Your Superfan CRM</h3>
+                <p className="text-sm text-muted-foreground">Build your proprietary database of trusted reviewers—a career asset that compounds in value with every launch, not rented marketplace access</p>
               </div>
             </div>
           </CardContent>
