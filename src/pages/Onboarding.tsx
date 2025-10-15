@@ -35,7 +35,8 @@ const GENRES = [
 export default function Onboarding() {
   const [step, setStep] = useState(1);
   const [loading, setLoading] = useState(false);
-  const [isDemoMode, setIsDemoMode] = useState(true);
+  const [isDemoMode, setIsDemoMode] = useState(false);
+  const [demoChecked, setDemoChecked] = useState(false);
   const navigate = useNavigate();
   const { toast } = useToast();
 
@@ -55,15 +56,23 @@ export default function Onboarding() {
 
     // Check if user is in demo mode
     const checkDemoMode = async () => {
-      const {
-        data: { user },
-      } = await supabase.auth.getUser();
-      if (user) {
-        const { data: profile } = await supabase.from("profiles").select("demo_mode").eq("id", user.id).single();
+      try {
+        const {
+          data: { user },
+        } = await supabase.auth.getUser();
+        if (user) {
+          const { data: profile } = await supabase
+            .from("profiles")
+            .select("demo_mode")
+            .eq("id", user.id)
+            .single();
 
-        if (profile) {
-          setIsDemoMode(profile.demo_mode);
+          if (profile && typeof profile.demo_mode === "boolean") {
+            setIsDemoMode(profile.demo_mode);
+          }
         }
+      } finally {
+        setDemoChecked(true);
       }
     };
 
@@ -208,7 +217,7 @@ export default function Onboarding() {
   if (step === 1) {
     return (
       <>
-        {isDemoMode && <GuidedTour steps={step1TourSteps} tourId="onboarding-step1" />}
+        {demoChecked && isDemoMode && <GuidedTour steps={step1TourSteps} tourId="onboarding-step1" />}
         
         <div className="container mx-auto max-w-2xl py-14 animate-fade-in">
           {isDemoMode && (
@@ -298,7 +307,7 @@ export default function Onboarding() {
   if (step === 2) {
     return (
       <>
-        {isDemoMode && <GuidedTour steps={step2TourSteps} tourId="onboarding-step2" />}
+        {demoChecked && isDemoMode && <GuidedTour steps={step2TourSteps} tourId="onboarding-step2" />}
         
         <div className="container mx-auto max-w-2xl py-14 animate-fade-in">
           {isDemoMode && (
