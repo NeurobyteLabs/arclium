@@ -297,13 +297,13 @@ export default function Auth() {
   // Show success state after signup
   if (signupSuccess) {
     return (
-      <div className="container mx-auto max-w-md py-10">
-        <Card className="border-border/50 bg-card">
+      <div className="container mx-auto max-w-md py-10 animate-fade-in">
+        <Card className="border-border/50 bg-card animate-scale-in">
           <CardContent className="pt-6">
             <div className="flex flex-col items-center text-center space-y-6 py-8">
-              <div className="rounded-full bg-primary/10 p-6">
+              <div className="rounded-full bg-gradient-to-br from-primary/20 to-primary/10 p-6 backdrop-blur-sm border border-primary/30 animate-scale-in" style={{ animationDelay: '0.1s' }}>
                 <svg
-                  className="h-12 w-12 text-primary"
+                  className="h-12 w-12 text-primary animate-pulse"
                   fill="none"
                   stroke="currentColor"
                   viewBox="0 0 24 24"
@@ -318,25 +318,19 @@ export default function Auth() {
                 </svg>
               </div>
               
-              <div className="space-y-2">
-                <h2 className="text-2xl font-semibold tracking-tight">Check your email</h2>
-                <p className="text-muted-foreground max-w-sm">
+              <div className="space-y-2 animate-fade-in" style={{ animationDelay: '0.2s' }}>
+                <h2 className="text-3xl font-bold tracking-tight bg-gradient-to-r from-primary via-primary/80 to-primary/60 bg-clip-text text-transparent">
+                  Check your email
+                </h2>
+                <p className="text-muted-foreground max-w-sm text-lg">
                   We've sent a verification link to <span className="font-medium text-foreground">{email}</span>
                 </p>
               </div>
 
-              <div className="bg-muted/50 rounded-lg p-4 space-y-2 text-sm text-left w-full">
-                <p className="font-medium">Next steps:</p>
-                <ol className="space-y-1 list-decimal list-inside text-muted-foreground">
-                  <li>Open the email we sent you</li>
-                  <li>Click the verification link</li>
-                  <li>You'll be redirected back to complete setup</li>
-                </ol>
-              </div>
-
               <Button
                 variant="outline"
-                className="w-full"
+                className="w-full hover-scale animate-fade-in"
+                style={{ animationDelay: '0.3s' }}
                 onClick={() => setSignupSuccess(false)}
               >
                 Back to sign up
@@ -351,10 +345,12 @@ export default function Auth() {
   // Show password reset form if this is a recovery redirect
   if (showResetPassword) {
     return (
-      <div className="container mx-auto max-w-md py-10">
-        <Card className="border-border/50 bg-card">
+      <div className="container mx-auto max-w-md py-10 animate-fade-in">
+        <Card className="border-border/50 bg-card animate-scale-in">
           <CardHeader>
-            <CardTitle className="text-center">Reset Your Password</CardTitle>
+            <CardTitle className="text-center text-3xl font-bold tracking-tight bg-gradient-to-r from-primary via-primary/80 to-primary/60 bg-clip-text text-transparent">
+              Reset Your Password
+            </CardTitle>
           </CardHeader>
           <CardContent>
             <div className="space-y-4">
@@ -375,10 +371,12 @@ export default function Auth() {
   }
 
   return (
-    <div className="container mx-auto max-w-md py-10">
-      <Card className="border-border/50 bg-card">
+    <div className="container mx-auto max-w-md py-10 animate-fade-in">
+      <Card className="border-border/50 bg-card animate-scale-in">
         <CardHeader>
-          <CardTitle className="text-center">{activeTab === "signup" ? "Create Account" : "Sign In"}</CardTitle>
+          <CardTitle className="text-center text-3xl font-bold tracking-tight bg-gradient-to-r from-primary via-primary/80 to-primary/60 bg-clip-text text-transparent">
+            {activeTab === "signup" ? "Create Account" : "Sign In"}
+          </CardTitle>
         </CardHeader>
         <CardContent>
           <Tabs value={activeTab} onValueChange={handleTabChange} className="w-full">
