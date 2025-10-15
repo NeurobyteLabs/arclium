@@ -20,6 +20,7 @@ export default function Auth() {
   const mode = (params.get("mode") || "signin").toLowerCase();
   const plan = params.get("plan") || undefined;
   const verified = params.get("verified") === "1";
+  const oauth = params.get("oauth") === "1";
   const returnTo = "/dashboard"; // Always redirect to dashboard after verification
 
   const [email, setEmail] = useState("");
@@ -46,6 +47,33 @@ export default function Auth() {
   // Handle OAuth redirect and email verification
   useEffect(() => {
     const { data: listener } = supabase.auth.onAuthStateChange(async (_event, session) => {
+      // Handle OAuth callback
+      if (oauth && session?.user) {
+        // Get plan from sessionStorage if it was stored
+        const storedPlan = sessionStorage.getItem("pendingPlan");
+        const planToUse = storedPlan || plan;
+        
+        if (planToUse) {
+          await supabase.from("profiles").update({ selected_tier: planToUse }).eq("id", session.user.id);
+          sessionStorage.removeItem("pendingPlan");
+        }
+        
+        // Check onboarding status before redirecting
+        const { data: profile } = await supabase
+          .from("profiles")
+          .select("onboarding_completed")
+          .eq("id", session.user.id)
+          .single();
+        
+        setIsRedirecting(true);
+        if (profile && !profile.onboarding_completed) {
+          navigate("/welcome", { replace: true });
+        } else {
+          navigate(returnTo, { replace: true });
+        }
+        return;
+      }
+      
       // Handle email verification redirect (email/password flow)
       if (verified && session?.user) {
         // Save plan to profile if it exists in URL
@@ -71,11 +99,22 @@ export default function Auth() {
     });
 
     // Also check immediately in case session already exists
-    if (verified) {
+    if (oauth || verified) {
       supabase.auth.getSession().then(async ({ data }) => {
         if (data.session?.user) {
-          // Save plan to profile if it exists in URL
-          if (plan) {
+          // Handle OAuth
+          if (oauth) {
+            const storedPlan = sessionStorage.getItem("pendingPlan");
+            const planToUse = storedPlan || plan;
+            
+            if (planToUse) {
+              await supabase.from("profiles").update({ selected_tier: planToUse }).eq("id", data.session.user.id);
+              sessionStorage.removeItem("pendingPlan");
+            }
+          }
+          
+          // Handle email verification
+          if (verified && plan) {
             await supabase.from("profiles").update({ selected_tier: plan }).eq("id", data.session.user.id);
           }
           
@@ -97,7 +136,7 @@ export default function Auth() {
     }
 
     return () => listener.subscription.unsubscribe();
-  }, [navigate, returnTo, verified, plan]);
+  }, [navigate, returnTo, verified, oauth, plan]);
 
   const activeTab = useMemo(() => (mode === "signup" ? "signup" : "signin"), [mode]);
 
@@ -259,8 +298,10 @@ export default function Auth() {
         sessionStorage.setItem("pendingPlan", plan);
       }
 
-      // Redirect directly to dashboard to avoid flash
-      const redirectUrl = `${window.location.origin}/dashboard`;
+      // Redirect back to auth page with oauth flag to handle properly
+      const redirectUrl = plan 
+        ? `${window.location.origin}/auth?oauth=1&plan=${plan}`
+        : `${window.location.origin}/auth?oauth=1`;
 
       const { error } = await supabase.auth.signInWithOAuth({
         provider: "google",
