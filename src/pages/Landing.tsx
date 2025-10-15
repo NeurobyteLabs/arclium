@@ -315,7 +315,7 @@ const Landing = () => {
           <div className="mx-auto max-w-4xl text-center">
             <h2 className="mb-6 text-4xl font-bold sm:text-5xl lg:text-6xl">Ready to grow your audience & revenue?</h2>
             <p className="mx-auto mb-8 max-w-2xl text-xl leading-relaxed text-muted-foreground">
-              Join thousands of authors who've built profitable publishing businesses with an AI Co-Pilot
+              Join thousands of authors who've built profitable publishing businesses with AI automation
             </p>
 
             <div className="flex items-center justify-center gap-6 text-sm text-muted-foreground">
@@ -678,23 +678,23 @@ const Landing = () => {
       </section>
 
       {/* FAQ Section */}
-
       <section id="faq" className="bg-secondary/30 py-16">
         <div className="container mx-auto px-4">
           <div className="mb-12 text-center">
             <h2 className="mb-4 text-3xl font-bold sm:text-4xl">Frequently Asked Questions</h2>
             <p className="text-xl text-muted-foreground">
-              Get answers to common questions about our AI-powered ARC platform
+              Get answers to common questions about our AI Co-Pilot platform
             </p>
           </div>
 
           <div className="mx-auto grid max-w-4xl gap-8 md:grid-cols-2">
             {/* Q1: How does AI build my list? */}
             <div>
-              <h3 className="mb-2 font-semibold">How does your AI build my ARC list?</h3>
+              <h3 className="mb-2 font-semibold">How does your AI help build my ARC list?</h3>
               <p className="text-sm text-muted-foreground">
-                Our AI Reviewer Match uses collaborative filtering, genre tags, and a proprietary Reviewer Quality Score
-                (RQS) to identify the best-fit readers. This maximizes your review conversion rate.
+                Our AI acts as your research assistant. It analyzes public, opt-in sources based on your book's unique
+                details to suggest a list of high-potential candidates. You then use our 'Human-in-the-Loop' system to
+                review the AI's findings and give the final approval, ensuring full control and compliance.
               </p>
             </div>
 
@@ -702,8 +702,8 @@ const Landing = () => {
             <div>
               <h3 className="mb-2 font-semibold">How is my book protected from piracy?</h3>
               <p className="text-sm text-muted-foreground">
-                Every digital ARC copy (ePub/MOBI) is delivered with unique, individualized watermarking. This invisible
-                fingerprint links the file back to the specific reviewer who downloaded it.
+                Every digital ARC copy is delivered with unique, individualized watermarking. This invisible fingerprint
+                links the file back to the specific reviewer who downloaded it via a secure, expiring link.
               </p>
             </div>
 
@@ -711,18 +711,18 @@ const Landing = () => {
             <div>
               <h3 className="mb-2 font-semibold">What platforms do you track for reviews?</h3>
               <p className="text-sm text-muted-foreground">
-                We automatically track review status and provide direct posting links for Amazon (Global), Goodreads,
-                BookBub, and personal blogs. The Real-Time Review Analytics dashboard monitors all progress.
+                Our Post-Launch Command Center automatically tracks and centralizes public reviews for you on major
+                platforms like Amazon (Global), Goodreads, and BookBub. The system then analyzes them for sentiment and
+                key themes.
               </p>
             </div>
 
             {/* Q4: Importing Your Own Team */}
             <div>
-              <h3 className="mb-2 font-semibold">Can I import my existing email list or ARC team?</h3>
+              <h3 className="mb-2 font-semibold">Can I import my existing ARC team?</h3>
               <p className="text-sm text-muted-foreground">
-                Yes. Our Reviewer Import Tool allows you to seamlessly upload your existing subscribers. You can then
-                use our automated distribution, RQS tracking, and follow-up features with your own list for a highly
-                efficient campaign.
+                Yes. Our import tool allows you to upload your existing subscribers. You can then use our platform to
+                manage secure, watermarked distribution and get one-click guided follow-up drafts for your list.
               </p>
             </div>
 
@@ -730,19 +730,19 @@ const Landing = () => {
             <div>
               <h3 className="mb-2 font-semibold">What is the expected review conversion rate?</h3>
               <p className="text-sm text-muted-foreground">
-                While we can't guarantee a specific number of reviews (due to platform rules), our RQS system
-                consistently drives conversion rates 2x higher than manual campaigns, with users typically seeing 20-30%
-                of claimed ARCs convert to reviews.
+                While we can't guarantee a specific number of reviews (due to platform rules), our AI-assisted matching
+                and guided follow-up system consistently helps authors achieve higher conversion rates than manual
+                campaigns.
               </p>
             </div>
 
             {/* Q6: Reviewer Access / Quality */}
             <div>
-              <h3 className="mb-2 font-semibold">Are the reviewers professional bloggers or average readers?</h3>
+              <h3 className="mb-2 font-semibold">What kind of reviewers will the AI find?</h3>
               <p className="text-sm text-muted-foreground">
-                Our pool is a vetted mix of avid readers, established bookstagrammers, and reviewers who post to public
-                platforms. They are strictly ranked by their Reviewer Quality Score (RQS)—the only metric that matters
-                for a successful launch.
+                Our AI discovers a vetted mix of avid readers, established bookstagrammers, and bloggers from public,
+                opt-in sources. The focus is on finding individuals who have a history of high-quality reviews and are a
+                genuine match for your book's specific genre and themes.
               </p>
             </div>
 
