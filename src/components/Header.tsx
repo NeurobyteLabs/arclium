@@ -13,9 +13,11 @@ import arcliumLogo from "@/assets/arcliumLogo.png";
 import { Link, useNavigate } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import type { User as SupabaseUser } from "@supabase/supabase-js";
+import { ProfileDialog } from "./ProfileDialog";
 
 export const Header = () => {
   const [user, setUser] = useState<SupabaseUser | null>(null);
+  const [profileDialogOpen, setProfileDialogOpen] = useState(false);
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -111,6 +113,13 @@ export const Header = () => {
                 </div>
               </div>
               <DropdownMenuSeparator className="bg-border" />
+              <DropdownMenuItem 
+                className="cursor-pointer text-foreground hover:bg-secondary" 
+                onClick={() => setProfileDialogOpen(true)}
+              >
+                <User className="mr-2 h-4 w-4" />
+                Profile
+              </DropdownMenuItem>
               <DropdownMenuItem className="cursor-pointer text-foreground hover:bg-secondary" asChild>
                 <Link to="/dashboard">
                   <User className="mr-2 h-4 w-4" />
@@ -140,6 +149,7 @@ export const Header = () => {
             </DropdownMenuContent>
           </DropdownMenu>
         )}
+        <ProfileDialog open={profileDialogOpen} onOpenChange={setProfileDialogOpen} />
       </div>
     </header>
   );

@@ -146,8 +146,10 @@ export default function Settings() {
     }
   };
 
-  const handleNotificationsSave = async () => {
-    setSaving(true);
+  const handleNotificationToggle = async (key: keyof NotificationPreferences, value: boolean) => {
+    const updatedNotifications = { ...notifications, [key]: value };
+    setNotifications(updatedNotifications);
+    
     try {
       const { data: { user } } = await supabase.auth.getUser();
       if (!user) throw new Error("Not authenticated");
@@ -156,23 +158,23 @@ export default function Settings() {
         .from("notification_preferences")
         .upsert({
           user_id: user.id,
-          ...notifications,
+          ...updatedNotifications,
         });
 
       if (error) throw error;
 
       toast({
-        title: "Preferences updated",
-        description: "Your notification preferences have been saved.",
+        title: "Preference updated",
+        description: "Your notification preference has been saved.",
       });
     } catch (error: any) {
+      // Revert on error
+      setNotifications(notifications);
       toast({
-        title: "Error saving preferences",
+        title: "Error saving preference",
         description: error.message,
         variant: "destructive",
       });
-    } finally {
-      setSaving(false);
     }
   };
 
@@ -244,12 +246,8 @@ export default function Settings() {
         <p className="text-muted-foreground">Manage your account settings and preferences</p>
       </div>
 
-      <Tabs defaultValue="profile" className="w-full">
-        <TabsList className="grid w-full grid-cols-3 mb-8">
-          <TabsTrigger value="profile" className="flex items-center gap-2">
-            <User className="h-4 w-4" />
-            Profile
-          </TabsTrigger>
+      <Tabs defaultValue="notifications" className="w-full">
+        <TabsList className="grid w-full grid-cols-2 mb-8">
           <TabsTrigger value="notifications" className="flex items-center gap-2">
             <Bell className="h-4 w-4" />
             Notifications
@@ -259,78 +257,6 @@ export default function Settings() {
             Security
           </TabsTrigger>
         </TabsList>
-
-        <TabsContent value="profile" className="space-y-6">
-          <Card>
-            <CardHeader>
-              <CardTitle>Author Information</CardTitle>
-              <CardDescription>
-                Update your author profile details that will be displayed in your campaigns
-              </CardDescription>
-            </CardHeader>
-            <CardContent className="space-y-4">
-              <div className="space-y-2">
-                <Label htmlFor="author_name">Author Name</Label>
-                <Input
-                  id="author_name"
-                  value={profileData.author_name || ""}
-                  onChange={(e) => setProfileData({ ...profileData, author_name: e.target.value })}
-                  placeholder="Your full name"
-                />
-              </div>
-
-              <div className="space-y-2">
-                <Label htmlFor="pen_name">Pen Name</Label>
-                <Input
-                  id="pen_name"
-                  value={profileData.pen_name || ""}
-                  onChange={(e) => setProfileData({ ...profileData, pen_name: e.target.value })}
-                  placeholder="Your pen name (optional)"
-                />
-              </div>
-
-              <div className="space-y-2">
-                <Label htmlFor="primary_genre">Primary Genre</Label>
-                <Input
-                  id="primary_genre"
-                  value={profileData.primary_genre || ""}
-                  onChange={(e) => setProfileData({ ...profileData, primary_genre: e.target.value })}
-                  placeholder="e.g., Fantasy, Romance, Thriller"
-                />
-              </div>
-
-              <div className="space-y-2">
-                <Label htmlFor="email">Email</Label>
-                <Input
-                  id="email"
-                  type="email"
-                  value={profileData.email}
-                  disabled
-                  className="bg-muted"
-                />
-                <p className="text-sm text-muted-foreground">
-                  Email address cannot be changed
-                </p>
-              </div>
-
-              <Separator />
-
-              <Button onClick={handleProfileSave} disabled={saving}>
-                {saving ? (
-                  <>
-                    <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                    Saving...
-                  </>
-                ) : (
-                  <>
-                    <Save className="mr-2 h-4 w-4" />
-                    Save Changes
-                  </>
-                )}
-              </Button>
-            </CardContent>
-          </Card>
-        </TabsContent>
 
         <TabsContent value="notifications" className="space-y-6">
           <Card>
@@ -353,9 +279,7 @@ export default function Settings() {
                 <Switch
                   id="campaign_updates"
                   checked={notifications.email_campaign_updates}
-                  onCheckedChange={(checked) =>
-                    setNotifications({ ...notifications, email_campaign_updates: checked })
-                  }
+                  onCheckedChange={(checked) => handleNotificationToggle('email_campaign_updates', checked)}
                 />
               </div>
 
@@ -373,9 +297,7 @@ export default function Settings() {
                 <Switch
                   id="review_notifications"
                   checked={notifications.email_review_notifications}
-                  onCheckedChange={(checked) =>
-                    setNotifications({ ...notifications, email_review_notifications: checked })
-                  }
+                  onCheckedChange={(checked) => handleNotificationToggle('email_review_notifications', checked)}
                 />
               </div>
 
@@ -393,9 +315,7 @@ export default function Settings() {
                 <Switch
                   id="weekly_reports"
                   checked={notifications.email_weekly_reports}
-                  onCheckedChange={(checked) =>
-                    setNotifications({ ...notifications, email_weekly_reports: checked })
-                  }
+                  onCheckedChange={(checked) => handleNotificationToggle('email_weekly_reports', checked)}
                 />
               </div>
 
@@ -413,27 +333,10 @@ export default function Settings() {
                 <Switch
                   id="marketing"
                   checked={notifications.email_marketing}
-                  onCheckedChange={(checked) =>
-                    setNotifications({ ...notifications, email_marketing: checked })
-                  }
+                  onCheckedChange={(checked) => handleNotificationToggle('email_marketing', checked)}
                 />
               </div>
 
-              <Separator />
-
-              <Button onClick={handleNotificationsSave} disabled={saving}>
-                {saving ? (
-                  <>
-                    <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                    Saving...
-                  </>
-                ) : (
-                  <>
-                    <Save className="mr-2 h-4 w-4" />
-                    Save Preferences
-                  </>
-                )}
-              </Button>
             </CardContent>
           </Card>
         </TabsContent>
