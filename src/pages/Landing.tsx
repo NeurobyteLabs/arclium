@@ -338,17 +338,18 @@ const Landing = () => {
         <div className="container relative mx-auto px-4">
           <div className="mb-12 text-center">
             <h2 className="mb-4 text-3xl font-bold sm:text-4xl">Simple, transparent pricing</h2>
-            <p className="text-xl text-muted-foreground">Choose the perfect plan for your publishing goals</p>
+            <p className="text-xl text-muted-foreground">Choose the perfect Co-Pilot for your publishing goals</p>
           </div>
+
           <div className="mx-auto grid max-w-5xl gap-8 md:grid-cols-3">
-            {/* Starter Plan: The Basic Tier */}
+            {/* Starter Plan: The Launch Toolkit */}
             <Card className="group relative overflow-hidden border-border/50 bg-gradient-card transition-all duration-500 hover:shadow-glow hover:border-primary/50">
               <div className="absolute inset-0 bg-gradient-brand opacity-0 transition-opacity duration-500 group-hover:opacity-5"></div>
               <div className="relative">
                 <CardHeader>
                   <CardTitle>Starter</CardTitle>
                   <CardDescription className="text-muted-foreground">
-                    For authors who want powerful assistance on their first launch.
+                    The essential toolkit for a successful and safe launch.
                   </CardDescription>
                   <CardDescription className="text-2xl font-bold">
                     $49<span className="text-sm font-normal">/month</span>
@@ -359,13 +360,13 @@ const Landing = () => {
                     <li className="flex items-center gap-2">
                       <CheckCircle className="h-4 w-4 text-green-600" />
                       <span>
-                        <b>1 Campaign</b> per month
+                        Up to <b>3 Active Campaigns</b>
                       </span>
                     </li>
                     <li className="flex items-center gap-2">
                       <CheckCircle className="h-4 w-4 text-green-600" />
                       <span>
-                        <b>AI-Powered Candidate Suggestions</b> (up to 100)
+                        <b>AI-Assisted List Building</b> (150 candidates/mo)
                       </span>
                     </li>
                     <li className="flex items-center gap-2">
@@ -382,7 +383,7 @@ const Landing = () => {
                     </li>
                     <li className="flex items-center gap-2">
                       <CheckCircle className="h-4 w-4 text-green-600" />
-                      <span>Secure, Watermarked ARC Delivery</span>
+                      <span>Traceable, Watermarked ARCs</span>
                     </li>
                   </ul>
                   <Button asChild className="mt-6 w-full">
@@ -392,7 +393,7 @@ const Landing = () => {
               </div>
             </Card>
 
-            {/* Professional Plan: The Core AI Co-Pilot Tier */}
+            {/* Professional Plan: The Career Co-Pilot */}
             <Card className="group relative scale-105 overflow-visible border-2 border-primary bg-gradient-card shadow-glow shadow-primary/20 transition-all duration-500 hover:shadow-xl hover:shadow-primary/40 hover:border-primary">
               <Badge className="pointer-events-none absolute left-1/2 top-0 z-20 -translate-x-1/2 -translate-y-1/2 transform rounded-full border-2 border-primary bg-background px-4 py-1.5 text-xs font-semibold text-primary shadow-glow">
                 <span className="inline-flex items-center gap-1">
@@ -406,7 +407,7 @@ const Landing = () => {
                 <CardHeader>
                   <CardTitle>Professional</CardTitle>
                   <CardDescription className="text-muted-foreground">
-                    The complete AI Co-Pilot for serious authors.
+                    The complete AI Co-Pilot for career authors.
                   </CardDescription>
                   <CardDescription className="text-2xl font-bold">
                     $99<span className="text-sm font-normal">/month</span>
@@ -417,13 +418,13 @@ const Landing = () => {
                     <li className="flex items-center gap-2">
                       <CheckCircle className="h-4 w-4 text-green-600" />
                       <span>
-                        <b>Unlimited Campaigns</b> & ARCs
+                        <b>Unlimited Active Campaigns</b>
                       </span>
                     </li>
                     <li className="flex items-center gap-2">
                       <CheckCircle className="h-4 w-4 text-green-600" />
                       <span>
-                        <b>Full AI Co-Pilot Suite</b> (Unlimited Suggestions)
+                        <b>Full AI Co-Pilot Suite</b> (Unlimited Candidates)
                       </span>
                     </li>
                     <li className="flex items-center gap-2">
@@ -440,7 +441,7 @@ const Landing = () => {
                     </li>
                     <li className="flex items-center gap-2">
                       <CheckCircle className="h-4 w-4 text-green-600" />
-                      <span>AI Sentiment & Thematic Analysis</span>
+                      <span>Reviewer Relationship Manager (CRM)</span>
                     </li>
                   </ul>
                   <Button asChild className="mt-6 w-full">
@@ -450,12 +451,12 @@ const Landing = () => {
               </div>
             </Card>
 
-            {/* Enterprise Plan: The Scale/Advanced Tier */}
+            {/* Agency Plan: For Teams and Agencies */}
             <Card className="group relative overflow-hidden border-border/50 bg-gradient-card transition-all duration-500 hover:shadow-glow hover:border-primary/50">
               <div className="absolute inset-0 bg-gradient-brand opacity-0 transition-opacity duration-500 group-hover:opacity-5"></div>
               <div className="relative">
                 <CardHeader>
-                  <CardTitle>Enterprise</CardTitle>
+                  <CardTitle>Agency</CardTitle>
                   <CardDescription className="text-muted-foreground">
                     For teams managing multiple authors and titles.
                   </CardDescription>
@@ -467,12 +468,8 @@ const Landing = () => {
                   <ul className="space-y-3 text-sm">
                     <li className="flex items-center gap-2">
                       <CheckCircle className="h-4 w-4 text-green-600" />
-                      <span>Everything in Professional</span>
-                    </li>
-                    <li className="flex items-center gap-2">
-                      <CheckCircle className="h-4 w-4 text-green-600" />
                       <span>
-                        <b>Advanced Custom Reviewer Sourcing</b>
+                        Everything in <b>Professional</b>
                       </span>
                     </li>
                     <li className="flex items-center gap-2">
@@ -483,9 +480,11 @@ const Landing = () => {
                     </li>
                     <li className="flex items-center gap-2">
                       <CheckCircle className="h-4 w-4 text-green-600" />
-                      <span>
-                        <b>Sentiment Analysis</b> Reporting
-                      </span>
+                      <span>AI Sentiment & Thematic Analysis</span>
+                    </li>
+                    <li className="flex items-center gap-2">
+                      <CheckCircle className="h-4 w-4 text-green-600" />
+                      <span>Custom Data Source Integration</span>
                     </li>
                     <li className="flex items-center gap-2">
                       <CheckCircle className="h-4 w-4 text-green-600" />
@@ -508,6 +507,7 @@ const Landing = () => {
         </div>
       </section>
 
+      {/* Competitor Comparison Section - REVISED & DETAILED */}
       <section id="comparison" className="relative bg-background py-16">
         <div className="absolute inset-0 bg-gradient-to-b from-secondary/30 via-transparent to-secondary/30 opacity-50"></div>
         <div className="container relative mx-auto px-4">
@@ -611,6 +611,85 @@ const Landing = () => {
                       <span className="font-bold text-green-600">Builds Your Own Asset</span>
                       <br />
                       <span className="text-xs">(Creates a private "Superfan" database)</span>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </Card>
+        </div>
+      </section>
+
+      {/* Competitor Comparison Section */}
+      <section id="comparison" className="relative bg-background py-16">
+        <div className="absolute inset-0 bg-gradient-to-b from-secondary/30 via-transparent to-secondary/30 opacity-50"></div>
+        <div className="container relative mx-auto px-4">
+          <div className="mb-12 text-center">
+            <h2 className="mb-4 text-3xl font-bold sm:text-4xl">The ARC Market Comparison: Why a Co-Pilot Wins</h2>
+            <p className="mx-auto max-w-3xl text-xl text-muted-foreground">
+              Don't piece together three different tools. See how our Professional plan dominates the competition.
+            </p>
+          </div>
+
+          <Card className="mx-auto max-w-6xl border-2 border-primary/20 shadow-xl">
+            <div className="overflow-x-auto">
+              <table className="min-w-full divide-y divide-border">
+                <thead>
+                  <tr className="bg-primary/5">
+                    <th className="px-4 py-3 text-left text-sm font-semibold text-foreground sm:px-6">Feature</th>
+                    <th className="px-4 py-3 text-center text-sm font-semibold text-foreground sm:px-6">
+                      Manual Tool (e.g., BookFunnel)
+                    </th>
+                    <th className="px-4 py-3 text-center text-sm font-semibold text-foreground sm:px-6">
+                      Marketplace (e.g., BookSirens)
+                    </th>
+                    <th className="px-4 py-3 text-center text-lg font-bold text-primary sm:px-6">
+                      Our AI Co-Pilot (Pro Plan)
+                    </th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-border/60">
+                  {/* Row 1: Reviewer Matching */}
+                  <tr className="hover:bg-card/50">
+                    <td className="px-4 py-4 text-left text-sm font-medium text-foreground sm:px-6">
+                      Reviewer Matching
+                    </td>
+                    <td className="px-4 py-4 text-center text-sm text-muted-foreground sm:px-6">
+                      Manual List Curation
+                    </td>
+                    <td className="px-4 py-4 text-center text-sm text-muted-foreground sm:px-6">Basic Genre Tagging</td>
+                    <td className="px-4 py-4 text-center text-sm font-bold text-green-600 sm:px-6">
+                      AI-Assisted (Author Verified)
+                    </td>
+                  </tr>
+                  {/* Row 2: Conversion Automation */}
+                  <tr className="hover:bg-card/50">
+                    <td className="px-4 py-4 text-left text-sm font-medium text-foreground sm:px-6">
+                      Outreach & Follow-up
+                    </td>
+                    <td className="px-4 py-4 text-center text-sm text-destructive sm:px-6">
+                      Fully Manual Author Emails
+                    </td>
+                    <td className="px-4 py-4 text-center text-sm text-muted-foreground sm:px-6">
+                      Basic Platform Reminders
+                    </td>
+                    <td className="px-4 py-4 text-center text-sm font-bold text-green-600 sm:px-6">
+                      One-Click Guided Drafts
+                    </td>
+                  </tr>
+                  {/* Row 3: ARC Limits */}
+                  <tr className="hover:bg-card/50">
+                    <td className="px-4 py-4 text-left text-sm font-medium text-foreground sm:px-6">
+                      ARC Campaign Limit
+                    </td>
+                    <td className="px-4 py-4 text-center text-sm text-muted-foreground sm:px-6">
+                      Capped by plan tier/Downloads
+                    </td>
+                    <td className="px-4 py-4 text-center text-sm text-muted-foreground sm:px-6">
+                      Capped by budget/Fees
+                    </td>
+                    <td className="px-4 py-4 text-center text-sm font-bold text-green-600 sm:px-6">
+                      Unlimited for Books/ARCs
                     </td>
                   </tr>
                 </tbody>
