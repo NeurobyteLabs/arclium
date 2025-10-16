@@ -1,12 +1,43 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Mail, MessageSquare, Send } from "lucide-react";
+import { z } from "zod";
+import { useToast } from "@/hooks/use-toast";
+
+// Validation schema
+const contactSchema = z.object({
+  name: z.string()
+    .trim()
+    .min(1, "Name is required")
+    .max(100, "Name must be less than 100 characters"),
+  email: z.string()
+    .trim()
+    .email("Please enter a valid email address")
+    .max(255, "Email must be less than 255 characters"),
+  subject: z.string()
+    .trim()
+    .min(1, "Subject is required")
+    .max(200, "Subject must be less than 200 characters"),
+  message: z.string()
+    .trim()
+    .min(1, "Message is required")
+    .max(2000, "Message must be less than 2000 characters"),
+});
 
 export default function Contact() {
+  const { toast } = useToast();
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    subject: "",
+    message: "",
+  });
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
   useEffect(() => {
     document.title = "Contact Us | Arclium - Get in Touch with Our Team";
     
@@ -26,8 +57,36 @@ export default function Contact() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    // Handle form submission
-    console.log("Form submitted");
+    setIsSubmitting(true);
+
+    // Validate form data
+    const validation = contactSchema.safeParse(formData);
+    
+    if (!validation.success) {
+      const firstError = validation.error.errors[0];
+      toast({
+        title: "Validation error",
+        description: firstError.message,
+        variant: "destructive",
+      });
+      setIsSubmitting(false);
+      return;
+    }
+
+    // TODO: Implement actual form submission (e.g., send to backend or email service)
+    toast({
+      title: "Message received!",
+      description: "Thank you for contacting us. We'll get back to you within 24 hours.",
+    });
+
+    // Reset form
+    setFormData({
+      name: "",
+      email: "",
+      subject: "",
+      message: "",
+    });
+    setIsSubmitting(false);
   };
 
   return (
@@ -63,6 +122,9 @@ export default function Contact() {
                     <Input
                       id="name"
                       placeholder="Your full name"
+                      value={formData.name}
+                      onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                      maxLength={100}
                       required
                     />
                   </div>
@@ -73,6 +135,9 @@ export default function Contact() {
                       id="email"
                       type="email"
                       placeholder="your.email@example.com"
+                      value={formData.email}
+                      onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                      maxLength={255}
                       required
                     />
                   </div>
@@ -82,6 +147,9 @@ export default function Contact() {
                     <Input
                       id="subject"
                       placeholder="How can we help?"
+                      value={formData.subject}
+                      onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
+                      maxLength={200}
                       required
                     />
                   </div>
@@ -92,13 +160,19 @@ export default function Contact() {
                       id="message"
                       placeholder="Tell us more about your question or feedback..."
                       rows={6}
+                      value={formData.message}
+                      onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                      maxLength={2000}
                       required
                     />
+                    <p className="text-xs text-muted-foreground">
+                      {formData.message.length}/2000 characters
+                    </p>
                   </div>
 
-                  <Button type="submit" className="w-full group">
+                  <Button type="submit" className="w-full group" disabled={isSubmitting}>
                     <Send className="mr-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
-                    Send Message
+                    {isSubmitting ? "Sending..." : "Send Message"}
                   </Button>
                 </form>
               </CardContent>

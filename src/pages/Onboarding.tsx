@@ -15,6 +15,33 @@ import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover
 import { format } from "date-fns";
 import { cn } from "@/lib/utils";
 import GuidedTour, { TourStep } from "@/components/GuidedTour";
+import { z } from "zod";
+
+// Validation schemas
+const authorProfileSchema = z.object({
+  authorName: z.string()
+    .trim()
+    .min(1, "Author name is required")
+    .max(100, "Author name must be less than 100 characters"),
+  penName: z.string()
+    .trim()
+    .max(100, "Pen name must be less than 100 characters")
+    .optional(),
+});
+
+const campaignSchema = z.object({
+  bookTitle: z.string()
+    .trim()
+    .min(1, "Book title is required")
+    .max(200, "Book title must be less than 200 characters"),
+  arcGoal: z.string()
+    .optional()
+    .refine((val) => {
+      if (!val || val === "") return true;
+      const num = parseInt(val);
+      return !isNaN(num) && num >= 1 && num <= 10000;
+    }, "ARC goal must be between 1 and 10,000"),
+});
 
 const GENRES = [
   "Romance",
@@ -84,10 +111,16 @@ export default function Onboarding() {
   };
 
   const handleProfileSubmit = () => {
-    if (!authorName) {
+    const validation = authorProfileSchema.safeParse({
+      authorName,
+      penName,
+    });
+
+    if (!validation.success) {
+      const firstError = validation.error.errors[0];
       toast({
-        title: "Missing information",
-        description: "Please fill in all required fields",
+        title: "Validation error",
+        description: firstError.message,
         variant: "destructive",
       });
       return;
@@ -112,6 +145,22 @@ export default function Onboarding() {
   };
 
   const handleCampaignSubmit = async () => {
+    // Validate campaign data
+    const validation = campaignSchema.safeParse({
+      bookTitle,
+      arcGoal,
+    });
+
+    if (!validation.success) {
+      const firstError = validation.error.errors[0];
+      toast({
+        title: "Validation error",
+        description: firstError.message,
+        variant: "destructive",
+      });
+      return;
+    }
+
     if (!bookTitle || !bookGenre || targetPlatforms.length === 0) {
       toast({
         title: "Missing information",

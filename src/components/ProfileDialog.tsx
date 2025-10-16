@@ -12,6 +12,23 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import { z } from "zod";
+
+// Validation schema
+const profileSchema = z.object({
+  author_name: z.string()
+    .trim()
+    .max(100, "Author name must be less than 100 characters")
+    .optional(),
+  pen_name: z.string()
+    .trim()
+    .max(100, "Pen name must be less than 100 characters")
+    .optional(),
+  primary_genre: z.string()
+    .trim()
+    .max(100, "Primary genre must be less than 100 characters")
+    .optional(),
+});
 
 interface ProfileData {
   author_name: string | null;
@@ -72,6 +89,23 @@ export function ProfileDialog({ open, onOpenChange }: ProfileDialogProps) {
   };
 
   const handleProfileSave = async () => {
+    // Validate profile data
+    const validation = profileSchema.safeParse({
+      author_name: profileData.author_name,
+      pen_name: profileData.pen_name,
+      primary_genre: profileData.primary_genre,
+    });
+
+    if (!validation.success) {
+      const firstError = validation.error.errors[0];
+      toast({
+        title: "Validation error",
+        description: firstError.message,
+        variant: "destructive",
+      });
+      return;
+    }
+
     setSaving(true);
     try {
       const { data: { user } } = await supabase.auth.getUser();
@@ -80,9 +114,9 @@ export function ProfileDialog({ open, onOpenChange }: ProfileDialogProps) {
       const { error } = await supabase
         .from("profiles")
         .update({
-          author_name: profileData.author_name,
-          pen_name: profileData.pen_name,
-          primary_genre: profileData.primary_genre,
+          author_name: profileData.author_name?.trim() || null,
+          pen_name: profileData.pen_name?.trim() || null,
+          primary_genre: profileData.primary_genre?.trim() || null,
         })
         .eq("id", user.id);
 
