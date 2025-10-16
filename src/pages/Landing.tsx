@@ -332,177 +332,209 @@ const Landing = () => {
         </div>
       </section>
 
-      {/* Pricing Section - UPDATED */}
+      {/* Pricing Section - REVISED WITH ONE-TIME PAYMENT TIER */}
       <section id="pricing" className="relative bg-secondary/30 py-16">
         <div className="absolute inset-0 bg-gradient-to-b from-background via-transparent to-background opacity-50"></div>
         <div className="container relative mx-auto px-4">
           <div className="mb-12 text-center">
             <h2 className="mb-4 text-3xl font-bold sm:text-4xl">Simple, transparent pricing</h2>
-            <p className="text-xl text-muted-foreground">Choose the perfect Co-Pilot for your publishing goals</p>
+            <p className="text-xl text-muted-foreground">Start with a single campaign or choose a plan to grow.</p>
           </div>
 
-          <div className="mx-auto grid max-w-5xl gap-8 md:grid-cols-3">
-            {/* Starter Plan: The Launch Toolkit */}
-            <Card className="group relative overflow-hidden border-border/50 bg-gradient-card transition-all duration-500 hover:shadow-glow hover:border-primary/50">
+          <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-4">
+            {/* ONE-TIME PAYMENT TIER */}
+            <Card className="group relative flex flex-col overflow-hidden border-border/50 bg-gradient-card transition-all duration-500 hover:shadow-glow hover:border-primary/50 lg:col-span-1">
               <div className="absolute inset-0 bg-gradient-brand opacity-0 transition-opacity duration-500 group-hover:opacity-5"></div>
-              <div className="relative">
+              <div className="relative flex flex-grow flex-col">
                 <CardHeader>
-                  <CardTitle>Starter</CardTitle>
+                  <CardTitle>Secure Campaign</CardTitle>
                   <CardDescription className="text-muted-foreground">
-                    The essential toolkit for a successful and safe launch.
+                    Perfect for a single launch with your own list.
                   </CardDescription>
                   <CardDescription className="text-2xl font-bold">
-                    $49<span className="text-sm font-normal">/month</span>
+                    $29<span className="text-sm font-normal">/one-time</span>
                   </CardDescription>
                 </CardHeader>
-                <CardContent>
+                <CardContent className="flex flex-grow flex-col">
                   <ul className="space-y-3 text-sm">
                     <li className="flex items-center gap-2">
                       <CheckCircle className="h-4 w-4 text-green-600" />
                       <span>
-                        Up to <b>3 Active Campaigns</b>
+                        <b>1 Campaign</b> (up to 200 reviewers)
                       </span>
+                    </li>
+                    <li className="flex items-center gap-2">
+                      <CheckCircle className="h-4 w-4 text-green-600" />
+                      <span>Bring Your Own Reviewer List</span>
                     </li>
                     <li className="flex items-center gap-2">
                       <CheckCircle className="h-4 w-4 text-green-600" />
                       <span>
-                        <b>AI-Assisted List Building</b> (150 candidates/mo)
+                        <b>Traceable, Watermarked ARCs</b>
                       </span>
                     </li>
                     <li className="flex items-center gap-2">
                       <CheckCircle className="h-4 w-4 text-green-600" />
-                      <span>
-                        <b>Author-Controlled Verification</b> Workflow
-                      </span>
-                    </li>
-                    <li className="flex items-center gap-2">
-                      <CheckCircle className="h-4 w-4 text-green-600" />
-                      <span>
-                        <b>Guided Outreach Drafts</b> (Manual Send)
-                      </span>
-                    </li>
-                    <li className="flex items-center gap-2">
-                      <CheckCircle className="h-4 w-4 text-green-600" />
-                      <span>Traceable, Watermarked ARCs</span>
+                      <span>Guided Outreach Drafts</span>
                     </li>
                   </ul>
-                  <Button asChild className="mt-6 w-full">
-                    <Link to="/auth?mode=signup&plan=starter">Get Started</Link>
+                  <Button asChild className="mt-6 w-full mt-auto">
+                    <Link to="/auth?mode=signup&plan=one-time">Launch a Campaign</Link>
                   </Button>
                 </CardContent>
               </div>
             </Card>
 
-            {/* Professional Plan: The Career Co-Pilot */}
-            <Card className="group relative scale-105 overflow-visible border-2 border-primary bg-gradient-card shadow-glow shadow-primary/20 transition-all duration-500 hover:shadow-xl hover:shadow-primary/40 hover:border-primary">
-              <Badge className="pointer-events-none absolute left-1/2 top-0 z-20 -translate-x-1/2 -translate-y-1/2 transform rounded-full border-2 border-primary bg-background px-4 py-1.5 text-xs font-semibold text-primary shadow-glow">
-                <span className="inline-flex items-center gap-1">
-                  <Sparkles className="h-3 w-3" />
-                  Most Popular
-                </span>
-              </Badge>
-              <div className="absolute inset-0 bg-gradient-brand opacity-10"></div>
-              <div className="absolute inset-0 bg-gradient-to-br from-primary/20 via-transparent to-accent/20 opacity-50"></div>
-              <div className="relative">
-                <CardHeader>
-                  <CardTitle>Professional</CardTitle>
-                  <CardDescription className="text-muted-foreground">
-                    The complete AI Co-Pilot for career authors.
-                  </CardDescription>
-                  <CardDescription className="text-2xl font-bold">
-                    $99<span className="text-sm font-normal">/month</span>
-                  </CardDescription>
-                </CardHeader>
-                <CardContent>
-                  <ul className="space-y-3 text-sm">
-                    <li className="flex items-center gap-2">
-                      <CheckCircle className="h-4 w-4 text-green-600" />
-                      <span>
-                        <b>Unlimited Active Campaigns</b>
-                      </span>
-                    </li>
-                    <li className="flex items-center gap-2">
-                      <CheckCircle className="h-4 w-4 text-green-600" />
-                      <span>
-                        <b>Full AI Co-Pilot Suite</b> (Unlimited Candidates)
-                      </span>
-                    </li>
-                    <li className="flex items-center gap-2">
-                      <CheckCircle className="h-4 w-4 text-green-600" />
-                      <span>
-                        <b>One-Click Guided Follow-up System</b>
-                      </span>
-                    </li>
-                    <li className="flex items-center gap-2">
-                      <CheckCircle className="h-4 w-4 text-green-600" />
-                      <span>
-                        <b>Post-Launch Review Tracking</b>
-                      </span>
-                    </li>
-                    <li className="flex items-center gap-2">
-                      <CheckCircle className="h-4 w-4 text-green-600" />
-                      <span>Reviewer Relationship Manager (CRM)</span>
-                    </li>
-                  </ul>
-                  <Button asChild className="mt-6 w-full">
-                    <Link to="/auth?mode=signup&plan=professional">Start My AI-Powered Launch</Link>
-                  </Button>
-                </CardContent>
-              </div>
-            </Card>
+            {/* SUBSCRIPTION TIERS */}
+            <div className="lg:col-span-3">
+              <div className="grid gap-8 md:grid-cols-3">
+                {/* Starter Plan */}
+                <Card className="group relative overflow-hidden border-border/50 bg-gradient-card transition-all duration-500 hover:shadow-glow hover:border-primary/50">
+                  <div className="relative">
+                    <CardHeader>
+                      <CardTitle>Starter</CardTitle>
+                      <CardDescription className="text-muted-foreground">
+                        The essential toolkit for a successful and safe launch.
+                      </CardDescription>
+                      <CardDescription className="text-2xl font-bold">
+                        $49<span className="text-sm font-normal">/month</span>
+                      </CardDescription>
+                    </CardHeader>
+                    <CardContent>
+                      <ul className="space-y-3 text-sm">
+                        <li className="flex items-center gap-2">
+                          <CheckCircle className="h-4 w-4 text-green-600" />
+                          <span>
+                            Up to <b>3 Active Campaigns</b>
+                          </span>
+                        </li>
+                        <li className="flex items-center gap-2">
+                          <CheckCircle className="h-4 w-4 text-green-600" />
+                          <span>
+                            <b>AI-Assisted List Building</b> (150 candidates/mo)
+                          </span>
+                        </li>
+                        <li className="flex items-center gap-2">
+                          <CheckCircle className="h-4 w-4 text-green-600" />
+                          <span>Author-Controlled Verification</span>
+                        </li>
+                        <li className="flex items-center gap-2">
+                          <CheckCircle className="h-4 w-4 text-green-600" />
+                          <span>Traceable, Watermarked ARCs</span>
+                        </li>
+                      </ul>
+                      <Button asChild className="mt-6 w-full">
+                        <Link to="/auth?mode=signup&plan=starter">Get Started</Link>
+                      </Button>
+                    </CardContent>
+                  </div>
+                </Card>
 
-            {/* Agency Plan: For Teams and Agencies */}
-            <Card className="group relative overflow-hidden border-border/50 bg-gradient-card transition-all duration-500 hover:shadow-glow hover:border-primary/50">
-              <div className="absolute inset-0 bg-gradient-brand opacity-0 transition-opacity duration-500 group-hover:opacity-5"></div>
-              <div className="relative">
-                <CardHeader>
-                  <CardTitle>Agency</CardTitle>
-                  <CardDescription className="text-muted-foreground">
-                    For teams managing multiple authors and titles.
-                  </CardDescription>
-                  <CardDescription className="text-2xl font-bold">
-                    Contact Sales<span className="text-sm font-normal"></span>
-                  </CardDescription>
-                </CardHeader>
-                <CardContent>
-                  <ul className="space-y-3 text-sm">
-                    <li className="flex items-center gap-2">
-                      <CheckCircle className="h-4 w-4 text-green-600" />
-                      <span>
-                        Everything in <b>Professional</b>
-                      </span>
-                    </li>
-                    <li className="flex items-center gap-2">
-                      <CheckCircle className="h-4 w-4 text-green-600" />
-                      <span>
-                        <b>Multi-User Access</b> & Team Management
-                      </span>
-                    </li>
-                    <li className="flex items-center gap-2">
-                      <CheckCircle className="h-4 w-4 text-green-600" />
-                      <span>AI Sentiment & Thematic Analysis</span>
-                    </li>
-                    <li className="flex items-center gap-2">
-                      <CheckCircle className="h-4 w-4 text-green-600" />
-                      <span>Custom Data Source Integration</span>
-                    </li>
-                    <li className="flex items-center gap-2">
-                      <CheckCircle className="h-4 w-4 text-green-600" />
-                      <span>Dedicated Account Manager</span>
-                    </li>
-                  </ul>
-                  <Button asChild className="mt-6 w-full">
-                    <a
-                      href="https://calendly.com/admin-neurobytelabs/arclium"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      Book a Consultation
-                    </a>
-                  </Button>
-                </CardContent>
+                {/* Professional Plan */}
+                <Card className="group relative scale-105 overflow-visible border-2 border-primary bg-gradient-card shadow-glow shadow-primary/20 transition-all duration-500 hover:shadow-xl hover:shadow-primary/40 hover:border-primary">
+                  <Badge className="pointer-events-none absolute left-1/2 top-0 z-20 -translate-x-1/2 -translate-y-1/2 transform rounded-full border-2 border-primary bg-background px-4 py-1.5 text-xs font-semibold text-primary shadow-glow">
+                    <span className="inline-flex items-center gap-1">
+                      <Sparkles className="h-3 w-3" />
+                      Most Popular
+                    </span>
+                  </Badge>
+                  <div className="relative">
+                    <CardHeader>
+                      <CardTitle>Professional</CardTitle>
+                      <CardDescription className="text-muted-foreground">
+                        The complete AI Co-Pilot for career authors.
+                      </CardDescription>
+                      <CardDescription className="text-2xl font-bold">
+                        $99<span className="text-sm font-normal">/month</span>
+                      </CardDescription>
+                    </CardHeader>
+                    <CardContent>
+                      <ul className="space-y-3 text-sm">
+                        <li className="flex items-center gap-2">
+                          <CheckCircle className="h-4 w-4 text-green-600" />
+                          <span>
+                            <b>Unlimited Active Campaigns</b>
+                          </span>
+                        </li>
+                        <li className="flex items-center gap-2">
+                          <CheckCircle className="h-4 w-4 text-green-600" />
+                          <span>
+                            <b>Full AI Co-Pilot Suite</b>
+                          </span>
+                        </li>
+                        <li className="flex items-center gap-2">
+                          <CheckCircle className="h-4 w-4 text-green-600" />
+                          <span>One-Click Guided Follow-ups</span>
+                        </li>
+                        <li className="flex items-center gap-2">
+                          <CheckCircle className="h-4 w-4 text-green-600" />
+                          <span>
+                            <b>Post-Launch Review Tracking</b>
+                          </span>
+                        </li>
+                        <li className="flex items-center gap-2">
+                          <CheckCircle className="h-4 w-4 text-green-600" />
+                          <span>Reviewer Relationship Manager (CRM)</span>
+                        </li>
+                      </ul>
+                      <Button asChild className="mt-6 w-full">
+                        <Link to="/auth?mode=signup&plan=professional">Start My AI-Powered Launch</Link>
+                      </Button>
+                    </CardContent>
+                  </div>
+                </Card>
+
+                {/* Agency Plan */}
+                <Card className="group relative overflow-hidden border-border/50 bg-gradient-card transition-all duration-500 hover:shadow-glow hover:border-primary/50">
+                  <div className="relative">
+                    <CardHeader>
+                      <CardTitle>Agency</CardTitle>
+                      <CardDescription className="text-muted-foreground">
+                        For teams managing multiple authors.
+                      </CardDescription>
+                      <CardDescription className="text-2xl font-bold">Contact Sales</CardDescription>
+                    </CardHeader>
+                    <CardContent>
+                      <ul className="space-y-3 text-sm">
+                        <li className="flex items-center gap-2">
+                          <CheckCircle className="h-4 w-4 text-green-600" />
+                          <span>
+                            Everything in <b>Professional</b>
+                          </span>
+                        </li>
+                        <li className="flex items-center gap-2">
+                          <CheckCircle className="h-4 w-4 text-green-600" />
+                          <span>
+                            <b>Multi-User Access</b>
+                          </span>
+                        </li>
+                        <li className="flex items-center gap-2">
+                          <CheckCircle className="h-4 w-4 text-green-600" />
+                          <span>Advanced Reporting</span>
+                        </li>
+                        <li className="flex items-center gap-2">
+                          <CheckCircle className="h-4 w-4 text-green-600" />
+                          <span>Custom Integrations</span>
+                        </li>
+                        <li className="flex items-center gap-2">
+                          <CheckCircle className="h-4 w-4 text-green-600" />
+                          <span>Dedicated Support</span>
+                        </li>
+                      </ul>
+                      <Button asChild className="mt-6 w-full">
+                        <a
+                          href="https://calendly.com/admin-neurobytelabs/arclium"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          Book a Consultation
+                        </a>
+                      </Button>
+                    </CardContent>
+                  </div>
+                </Card>
               </div>
-            </Card>
+            </div>
           </div>
         </div>
       </section>
