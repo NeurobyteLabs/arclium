@@ -39,7 +39,7 @@ serve(async (req) => {
       .from('profiles')
       .select('demo_mode')
       .eq('id', user.id)
-      .single();
+      .maybeSingle();
     
     if (profileError) {
       log("Error fetching profile", { error: profileError.message });
