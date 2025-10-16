@@ -162,18 +162,6 @@ export default function Auth() {
         await supabase.from("profiles").update({ selected_tier: plan }).eq("id", data.user.id);
       }
 
-      // Send verification email via edge function
-      const { error: emailError } = await supabase.functions.invoke("send-verification-email", {
-        body: {
-          email,
-          verificationLink: redirectUrl,
-        },
-      });
-
-      if (emailError) {
-        console.error("Error sending verification email:", emailError);
-      }
-
       toast({
         title: "Check your email",
         description: "We've sent you a verification link to complete signup.",

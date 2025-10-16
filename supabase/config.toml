@@ -3,8 +3,5 @@ project_id = "chpxucvbnzvlepppldkp"
 [functions.create-checkout]
 verify_jwt = true
 
-[functions.send-verification-email]
-verify_jwt = false
-
 [functions.reset-password]
 verify_jwt = true
