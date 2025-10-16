@@ -35,6 +35,35 @@ serve(async (req) => {
       });
     }
     const userEmail = userData.user.email!;
+    const userId = userData.user.id;
+
+    // Validate demo mode status before allowing checkout
+    const { data: profile, error: profileError } = await supabase
+      .from('profiles')
+      .select('demo_mode')
+      .eq('id', userId)
+      .single();
+    
+    if (profileError) {
+      console.log("Error fetching profile:", profileError.message);
+      return new Response(JSON.stringify({ error: "Failed to verify user profile" }), {
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+        status: 500,
+      });
+    }
+    
+    if (profile?.demo_mode === true) {
+      console.log("Checkout blocked: user in demo mode");
+      return new Response(
+        JSON.stringify({ 
+          error: "Cannot create checkout while in demo mode. Please disable demo mode to access paid features." 
+        }), 
+        {
+          headers: { ...corsHeaders, "Content-Type": "application/json" },
+          status: 403,
+        }
+      );
+    }
 
     const { plan, priceId } = await req.json().catch(() => ({ }));
 

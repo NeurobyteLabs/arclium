@@ -38,6 +38,32 @@ serve(async (req) => {
     if (!user?.email) throw new Error("User not authenticated or email not available");
     log("User authenticated", { userId: user.id, email: user.email });
 
+    // Validate demo mode status before allowing portal access
+    const { data: profile, error: profileError } = await supabase
+      .from('profiles')
+      .select('demo_mode')
+      .eq('id', user.id)
+      .single();
+    
+    if (profileError) {
+      log("Error fetching profile", { error: profileError.message });
+      throw new Error("Failed to verify user profile");
+    }
+    
+    if (profile?.demo_mode === true) {
+      log("Portal access blocked: user in demo mode");
+      return new Response(
+        JSON.stringify({ 
+          error: "Cannot access customer portal while in demo mode. Please upgrade to manage subscriptions." 
+        }), 
+        {
+          headers: { ...corsHeaders, "Content-Type": "application/json" },
+          status: 403,
+        }
+      );
+    }
+    log("Demo mode check passed, creating portal session");
+
     const stripe = new Stripe(stripeKey, { apiVersion: "2025-08-27.basil" });
     const customers = await stripe.customers.list({ email: user.email, limit: 1 });
     

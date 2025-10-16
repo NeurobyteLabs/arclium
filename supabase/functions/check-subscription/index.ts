@@ -34,6 +34,27 @@ serve(async (req) => {
     if (!user?.email) throw new Error("User not authenticated or email not available");
     log("User authenticated", { userId: user.id, email: user.email });
 
+    // Check demo mode status from database
+    const { data: profile, error: profileError } = await supabase
+      .from('profiles')
+      .select('demo_mode')
+      .eq('id', user.id)
+      .single();
+    
+    if (profileError) {
+      log("Error fetching profile", { error: profileError.message });
+      throw new Error("Failed to verify user profile");
+    }
+    
+    if (profile?.demo_mode === true) {
+      log("User in demo mode, returning demo status");
+      return new Response(JSON.stringify({ subscribed: false, demo_mode: true }), {
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+        status: 200,
+      });
+    }
+    log("User not in demo mode, checking Stripe subscription");
+
     const stripeKey = Deno.env.get("STRIPE_SECRET_KEY");
     if (!stripeKey) throw new Error("STRIPE_SECRET_KEY is not set");
     const stripe = new Stripe(stripeKey, { apiVersion: "2025-08-27.basil" });
