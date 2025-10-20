@@ -149,6 +149,47 @@ const Landing = () => {
         </div>
       </section>
 
+      {/* NEW: ARC Education Section - RIGHT AFTER HERO */}
+      <section className="bg-muted/30 py-12 border-y border-border/50">
+        <div className="container mx-auto px-4">
+          <div className="max-w-4xl mx-auto text-center">
+            <Badge className="mb-4">New to ARC Campaigns?</Badge>
+            <h2 className="text-2xl font-bold mb-4">Why Reviews Are The #1 Factor in Your Book's Success</h2>
+            <p className="text-lg text-muted-foreground mb-6">
+              Books with just 5 reviews sell 270% more on Amazon . But 74% of indie authors struggle to get reviews.
+              Here's the secret:
+              <strong> Advanced Review Copies (ARCs)</strong>.
+            </p>
+            <div className="grid md:grid-cols-3 gap-6 text-left">
+              <Card className="p-6">
+                <h3 className="font-semibold mb-2">1. What Are ARCs?</h3>
+                <p className="text-sm text-muted-foreground">
+                  Free early copies sent to readers who review your book before launch day. Professional authors get
+                  50-100+ reviews at launch using ARCs.
+                </p>
+              </Card>
+              <Card className="p-6">
+                <h3 className="font-semibold mb-2">2. The Problem</h3>
+                <p className="text-sm text-muted-foreground">
+                  Finding quality reviewers takes 20+ hours of manual searching on Goodreads, BookTok, and blogs. Most
+                  authors give up.
+                </p>
+              </Card>
+              <Card className="p-6">
+                <h3 className="font-semibold mb-2">3. Our Solution</h3>
+                <p className="text-sm text-muted-foreground">
+                  Our AI searches the entire web for ideal reviewers. You approve with one click. They review your book.
+                  Done.
+                </p>
+              </Card>
+            </div>
+            <Button asChild size="lg" className="mt-8">
+              <Link to="/resources#what-are-arcs">Learn More About ARC Campaigns</Link>
+            </Button>
+          </div>
+        </div>
+      </section>
+
       {/* Social Proof */}
       <section className="border-y border-border/50 bg-secondary/30 py-8 backdrop-blur-sm">
         <div className="container mx-auto px-4">
