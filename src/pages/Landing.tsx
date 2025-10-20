@@ -21,7 +21,7 @@ import {
   Globe,
   XCircle,
   Star,
-  PlayCircle
+  PlayCircle,
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import React from "react";
@@ -126,7 +126,8 @@ const Landing = () => {
               className="animate-slide-up mb-8 text-xl leading-relaxed text-muted-foreground sm:text-2xl"
               style={{ animationDelay: "0.2s" }}
             >
-              Our AI discovers fresh book reviewers across YouTube, Instagram, podcasts, and 3,000+ blog directories. Find reviewers your competition will never see. Build relationships you own forever.
+              Our AI discovers fresh book reviewers across YouTube, Instagram, podcasts, and 3,000+ blog directories.
+              Find reviewers your competition will never see. Build relationships you own forever.
             </p>
             <div
               className="animate-slide-up flex flex-col gap-4 sm:flex-row sm:justify-center"
@@ -143,12 +144,7 @@ const Landing = () => {
                   <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-1000"></div>
                 </Link>
               </Button>
-              <Button
-                asChild
-                size="lg"
-                variant="outline"
-                className="px-8 py-6 text-lg"
-              >
+              <Button asChild size="lg" variant="outline" className="px-8 py-6 text-lg">
                 <Link to="/demo">
                   <PlayCircle className="mr-2 h-5 w-5" />
                   Watch 2-Min Demo
@@ -167,7 +163,10 @@ const Landing = () => {
           </p>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-3xl mx-auto">
             {reviewerSources.map((source, i) => (
-              <Card key={i} className="p-4 text-center border-border/50 bg-gradient-card hover:shadow-glow transition-all">
+              <Card
+                key={i}
+                className="p-4 text-center border-border/50 bg-gradient-card hover:shadow-glow transition-all"
+              >
                 <div className="flex justify-center mb-2 text-primary">{source.icon}</div>
                 <div className="font-semibold text-sm">{source.name}</div>
                 <div className="text-xs text-muted-foreground">{source.count} reviewers</div>
@@ -184,8 +183,8 @@ const Landing = () => {
             <Badge className="mb-4">New to ARC Campaigns?</Badge>
             <h2 className="text-2xl font-bold mb-4">Why Reviews Are The #1 Factor in Your Book's Success</h2>
             <p className="text-lg text-muted-foreground mb-6">
-              Books with just 5 reviews sell <strong>270% more on Amazon</strong>. But 74% of indie authors struggle to get reviews.
-              Here's the secret: <strong>Advanced Review Copies (ARCs)</strong>.
+              Books with just 5 reviews sell <strong>270% more on Amazon</strong>. But 74% of indie authors struggle to
+              get reviews. Here's the secret: <strong>Advanced Review Copies (ARCs)</strong>.
             </p>
             <div className="grid md:grid-cols-3 gap-6 text-left">
               <Card className="p-6">
@@ -198,13 +197,15 @@ const Landing = () => {
               <Card className="p-6">
                 <h3 className="font-semibold mb-2">2. The Problem</h3>
                 <p className="text-sm text-muted-foreground">
-                  Finding quality reviewers takes 20+ hours of manual searching on Goodreads, BookTok, and blogs. Most authors give up or use BookSprout where 500+ authors compete for the same reviewers.
+                  Finding quality reviewers takes 20+ hours of manual searching on Goodreads, BookTok, and blogs. Most
+                  authors give up or use BookSprout where 500+ authors compete for the same reviewers.
                 </p>
               </Card>
               <Card className="p-6">
                 <h3 className="font-semibold mb-2">3. Our Solution</h3>
                 <p className="text-sm text-muted-foreground">
-                  Our AI discovers 100K+ fresh reviewers across YouTube, Instagram, podcasts, and blog directories. You approve matches. They review your book.
+                  Our AI discovers 100K+ fresh reviewers across YouTube, Instagram, podcasts, and blog directories. You
+                  approve matches. They review your book.
                 </p>
               </Card>
             </div>
@@ -370,7 +371,8 @@ const Landing = () => {
                 <Star className="h-4 w-4 fill-yellow-400 text-yellow-400" />
               </div>
               <p className="text-sm italic mb-3">
-                "I spent 20 hours manually searching Goodreads. This AI found 85 perfect BookTube matches in 10 minutes. Got 63 reviews at launch—my best ever."
+                "I spent 20 hours manually searching Goodreads. This AI found 85 perfect BookTube matches in 10 minutes.
+                Got 63 reviews at launch—my best ever."
               </p>
               <p className="text-xs font-semibold">— Sarah M., Romance Author (8 books)</p>
             </Card>
@@ -383,7 +385,8 @@ const Landing = () => {
                 <Star className="h-4 w-4 fill-yellow-400 text-yellow-400" />
               </div>
               <p className="text-sm italic mb-3">
-                "BookSprout got me 4 reviews. Using this AI, I got 41 reviews from fresh BookTokers and podcasters who'd never heard of BookSprout."
+                "BookSprout got me 4 reviews. Using this AI, I got 41 reviews from fresh BookTokers and podcasters who'd
+                never heard of BookSprout."
               </p>
               <p className="text-xs font-semibold">— James T., Thriller Author (3 books)</p>
             </Card>
@@ -403,9 +406,12 @@ const Landing = () => {
             <Badge className="mb-6 bg-primary/10 text-primary">
               🔥 Limited Time: 50% Off First 3 Months for First 100 Users
             </Badge>
-            <h2 className="mb-6 text-4xl font-bold sm:text-5xl lg:text-6xl">Ready to Find Reviewers BookSprout Doesn't Have?</h2>
+            <h2 className="mb-6 text-4xl font-bold sm:text-5xl lg:text-6xl">
+              Ready to Find Reviewers BookSprout Doesn't Have?
+            </h2>
             <p className="mx-auto mb-8 max-w-2xl text-xl leading-relaxed text-muted-foreground">
-              Join authors discovering fresh BookTubers, Bookstagrammers, and bloggers across 100K+ reviewers. Build reviewer relationships you own forever.
+              Join authors discovering fresh BookTubers, Bookstagrammers, and bloggers across 100K+ reviewers. Build
+              reviewer relationships you own forever.
             </p>
 
             <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-8">
@@ -453,7 +459,9 @@ const Landing = () => {
         <div className="container relative mx-auto px-4">
           <div className="mb-12 text-center">
             <h2 className="mb-4 text-3xl font-bold sm:text-4xl">Choose Your Growth Stage</h2>
-            <p className="text-xl text-muted-foreground">Start organizing your list, or unlock AI to discover fresh reviewers</p>
+            <p className="text-xl text-muted-foreground">
+              Start organizing your list, or unlock AI to discover fresh reviewers
+            </p>
           </div>
 
           <div className="mx-auto grid max-w-6xl gap-8 lg:grid-cols-3">
@@ -511,9 +519,7 @@ const Landing = () => {
               <div className="relative">
                 <CardHeader>
                   <CardTitle>Professional</CardTitle>
-                  <CardDescription className="text-muted-foreground">
-                    Discover fresh reviewers with AI
-                  </CardDescription>
+                  <CardDescription className="text-muted-foreground">Discover fresh reviewers with AI</CardDescription>
                   <CardDescription className="text-2xl font-bold">
                     $49.99<span className="text-sm font-normal">/month</span>
                   </CardDescription>
@@ -522,12 +528,329 @@ const Landing = () => {
                   <ul className="space-y-3 text-sm mb-6">
                     <li className="flex items-center gap-2">
                       <CheckCircle className="h-4 w-4 text-green-600" />
-                      <span><b>Everything in Essentials</b></span>
+                      <span>
+                        <b>Everything in Essentials</b>
+                      </span>
                     </li>
                     <li className="flex items-center gap-2">
                       <CheckCircle className="h-4 w-4 text-green-600" />
-                      <span><b>AI Reviewer Finder: 100/month</b></span>
+                      <span>
+                        <b>AI Reviewer Finder: 100/month</b>
+                      </span>
                     </li>
                     <li className="flex items-center gap-2">
                       <CheckCircle className="h-4 w-4 text-green-600" />
-                      <span>Discover BookTube, Bookstagram, podc
+                      <span>Discover BookTube, Bookstagram, podcasts, blogs</span>
+                    </li>
+                    <li className="flex items-center gap-2">
+                      <CheckCircle className="h-4 w-4 text-green-600" />
+                      <span>AI compatibility scoring & personalization</span>
+                    </li>
+                    <li className="flex items-center gap-2">
+                      <CheckCircle className="h-4 w-4 text-green-600" />
+                      <span>Advanced analytics & review tracking</span>
+                    </li>
+                  </ul>
+                  <Button asChild className="mt-6 w-full">
+                    <Link to="/auth?mode=signup&plan=professional">Start Discovering →</Link>
+                  </Button>
+                  <p className="text-xs text-center mt-3 text-muted-foreground">14-day money-back guarantee</p>
+                </CardContent>
+              </div>
+            </Card>
+
+            {/* Business Plan */}
+            <Card className="group relative overflow-hidden border-border/50 bg-gradient-card transition-all duration-500 hover:shadow-glow hover:border-primary/50">
+              <div className="relative">
+                <CardHeader>
+                  <CardTitle>Business</CardTitle>
+                  <CardDescription className="text-muted-foreground">Scale your launches like a pro</CardDescription>
+                  <CardDescription className="text-2xl font-bold">
+                    $99<span className="text-sm font-normal">/month</span>
+                  </CardDescription>
+                </CardHeader>
+                <CardContent>
+                  <ul className="space-y-3 text-sm mb-6">
+                    <li className="flex items-center gap-2">
+                      <CheckCircle className="h-4 w-4 text-green-600" />
+                      <span>
+                        <b>Everything in Professional</b>
+                      </span>
+                    </li>
+                    <li className="flex items-center gap-2">
+                      <CheckCircle className="h-4 w-4 text-green-600" />
+                      <span>
+                        <b>AI Reviewer Finder: 300/month</b>
+                      </span>
+                    </li>
+                    <li className="flex items-center gap-2">
+                      <CheckCircle className="h-4 w-4 text-green-600" />
+                      <span>Watermarked ARCs (piracy protection)</span>
+                    </li>
+                    <li className="flex items-center gap-2">
+                      <CheckCircle className="h-4 w-4 text-green-600" />
+                      <span>Launch planning dashboard</span>
+                    </li>
+                    <li className="flex items-center gap-2">
+                      <CheckCircle className="h-4 w-4 text-green-600" />
+                      <span>Deep sentiment analysis & priority support</span>
+                    </li>
+                  </ul>
+                  <Button asChild className="mt-6 w-full">
+                    <Link to="/auth?mode=signup&plan=business">Scale Your Launches</Link>
+                  </Button>
+                </CardContent>
+              </div>
+            </Card>
+          </div>
+
+          <div className="text-center mt-12">
+            <p className="text-sm text-muted-foreground mb-4">
+              Need to manage 5+ authors? Enterprise plans start at $249/month
+            </p>
+            <Button asChild variant="link">
+              <a href="https://calendly.com/admin-neurobytelabs/arclium" target="_blank" rel="noopener noreferrer">
+                View Enterprise Pricing →
+              </a>
+            </Button>
+          </div>
+        </div>
+      </section>
+
+      {/* Competitor Comparison Section - ENHANCED */}
+      <section id="comparison" className="relative bg-background py-16">
+        <div className="absolute inset-0 bg-gradient-to-b from-secondary/30 via-transparent to-secondary/30 opacity-50"></div>
+        <div className="container relative mx-auto px-4">
+          <div className="mb-12 text-center">
+            <h2 className="mb-4 text-3xl font-bold sm:text-4xl">Why Authors Choose Us Over BookSprout</h2>
+            <p className="mx-auto max-w-3xl text-xl text-muted-foreground">
+              More reviewers. Better matches. Relationships you own. AI that actually works.
+            </p>
+          </div>
+
+          <Card className="mx-auto max-w-6xl border-2 border-primary/20 shadow-xl">
+            <div className="overflow-x-auto">
+              <table className="min-w-full divide-y divide-border">
+                <thead>
+                  <tr className="bg-primary/5">
+                    <th className="px-4 py-4 text-left text-sm font-semibold text-foreground sm:px-6">
+                      Core Author Need
+                    </th>
+                    <th className="px-4 py-4 text-center text-sm font-semibold text-muted-foreground sm:px-6">
+                      BookSprout
+                    </th>
+                    <th className="px-4 py-4 text-center text-lg font-bold text-primary sm:px-6">Our AI Co-Pilot</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-border/60">
+                  <tr className="hover:bg-card/50">
+                    <td className="px-4 py-4 text-left text-sm font-medium text-foreground sm:px-6">
+                      Finding Quality Reviewers
+                    </td>
+                    <td className="px-4 py-4 text-center text-sm text-muted-foreground sm:px-6">
+                      ⚠️ <span className="font-semibold">Same 50K saturated pool.</span>
+                      <br />
+                      <span className="text-xs">500+ authors competing for each reviewer.</span>
+                    </td>
+                    <td className="px-4 py-4 text-center text-sm font-semibold text-foreground sm:px-6">
+                      ✅ <span className="font-bold text-green-600">100K+ Fresh Reviewers.</span>
+                      <br />
+                      <span className="text-xs">YouTube, Instagram, podcasts, blogs. Zero competition.</span>
+                    </td>
+                  </tr>
+                  <tr className="hover:bg-card/50">
+                    <td className="px-4 py-4 text-left text-sm font-medium text-foreground sm:px-6">
+                      Ownership & Portability
+                    </td>
+                    <td className="px-4 py-4 text-center text-sm text-destructive sm:px-6">
+                      ❌ <span className="font-semibold">Rental Model.</span>
+                      <br />
+                      <span className="text-xs">Leave = lose everything. Start from scratch.</span>
+                    </td>
+                    <td className="px-4 py-4 text-center text-sm font-semibold text-foreground sm:px-6">
+                      ✅ <span className="font-bold text-green-600">Build Your Career Asset.</span>
+                      <br />
+                      <span className="text-xs">Own your CRM. Export anytime. Relationships you own forever.</span>
+                    </td>
+                  </tr>
+                  <tr className="hover:bg-card/50">
+                    <td className="px-4 py-4 text-left text-sm font-medium text-foreground sm:px-6">
+                      Personalization & Response
+                    </td>
+                    <td className="px-4 py-4 text-center text-sm text-muted-foreground sm:px-6">
+                      ⚠️ <span className="font-semibold">Generic Blasts.</span>
+                      <br />
+                      <span className="text-xs">5-10% response rate. Reviewers ignore most requests.</span>
+                    </td>
+                    <td className="px-4 py-4 text-center text-sm font-semibold text-foreground sm:px-6">
+                      ✅ <span className="font-bold text-green-600">AI Personalization.</span>
+                      <br />
+                      <span className="text-xs">30-40% response (3x better). Mentions books they loved.</span>
+                    </td>
+                  </tr>
+                  <tr className="hover:bg-card/50">
+                    <td className="px-4 py-4 text-left text-sm font-medium text-foreground sm:px-6">
+                      Piracy Protection
+                    </td>
+                    <td className="px-4 py-4 text-center text-sm text-destructive sm:px-6">
+                      ❌ <span className="font-semibold">No Protection.</span>
+                      <br />
+                      <span className="text-xs">No watermarking. No tracking. Hope for the best.</span>
+                    </td>
+                    <td className="px-4 py-4 text-center text-sm font-semibold text-foreground sm:px-6">
+                      ✅ <span className="font-bold text-green-600">Watermarked ARCs.</span>
+                      <br />
+                      <span className="text-xs">Every ARC tracked. Expiring secure links. Real protection.</span>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </Card>
+        </div>
+      </section>
+
+      {/* Resources Section */}
+      <section id="resources" className="py-16">
+        <div className="container mx-auto px-4">
+          <div className="mb-12 text-center">
+            <h2 className="mb-4 text-3xl font-bold sm:text-4xl">Resources for authors</h2>
+            <p className="text-xl text-muted-foreground">Everything you need to succeed in self-publishing</p>
+          </div>
+
+          <div className="grid gap-8 md:grid-cols-3">
+            <Link to="/resources#publishing-guides">
+              <Card className="h-full border-border/50 bg-card transition-all duration-300 hover:shadow-lg hover:border-primary/50 cursor-pointer group">
+                <CardHeader>
+                  <BookOpen className="mb-2 h-8 w-8 text-primary transition-transform group-hover:scale-110" />
+                  <CardTitle className="group-hover:text-primary transition-colors">Publishing Guides</CardTitle>
+                  <CardDescription>
+                    Complete guides to self-publishing, KDP, IngramSpark, and platform comparisons
+                  </CardDescription>
+                </CardHeader>
+              </Card>
+            </Link>
+
+            <Link to="/resources#marketing-strategies">
+              <Card className="h-full border-border/50 bg-card transition-all duration-300 hover:shadow-lg hover:border-primary/50 cursor-pointer group">
+                <CardHeader>
+                  <TrendingUp className="mb-2 h-8 w-8 text-primary transition-transform group-hover:scale-110" />
+                  <CardTitle className="group-hover:text-primary transition-colors">Marketing Strategies</CardTitle>
+                  <CardDescription>
+                    Proven tactics for book launches, ARC campaigns, and Amazon algorithm optimization
+                  </CardDescription>
+                </CardHeader>
+              </Card>
+            </Link>
+
+            <Link to="/resources#review-strategies">
+              <Card className="h-full border-border/50 bg-card transition-all duration-300 hover:shadow-lg hover:border-primary/50 cursor-pointer group">
+                <CardHeader>
+                  <Users className="mb-2 h-8 w-8 text-primary transition-transform group-hover:scale-110" />
+                  <CardTitle className="group-hover:text-primary transition-colors">Review Acquisition</CardTitle>
+                  <CardDescription>
+                    Ethical strategies to get more reviews, ARC reader templates, and platform comparisons
+                  </CardDescription>
+                </CardHeader>
+              </Card>
+            </Link>
+          </div>
+
+          <div className="mt-12 text-center">
+            <Button asChild size="lg" variant="outline" className="group">
+              <Link to="/resources">
+                View All Resources
+                <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
+              </Link>
+            </Button>
+          </div>
+        </div>
+      </section>
+
+      {/* FAQ Section - ENHANCED */}
+      <section id="faq" className="bg-secondary/30 py-16">
+        <div className="container mx-auto px-4">
+          <div className="mb-12 text-center">
+            <h2 className="mb-4 text-3xl font-bold sm:text-4xl">Frequently Asked Questions</h2>
+            <p className="text-xl text-muted-foreground">
+              Get answers to common questions about our AI Co-Pilot platform
+            </p>
+          </div>
+
+          <div className="mx-auto grid max-w-4xl gap-8 md:grid-cols-2">
+            <div>
+              <h3 className="mb-2 font-semibold">How does your AI find reviewers BookSprout doesn't have?</h3>
+              <p className="text-sm text-muted-foreground">
+                Our AI searches public reviewer directories (3,000+ blogs), YouTube BookTube channels (10,000+),
+                Instagram Bookstagram accounts (20,000+), and book podcasts (1,000+). These reviewers aren't on
+                BookSprout's platform—you're often the first author to contact them.
+              </p>
+            </div>
+
+            <div>
+              <h3 className="mb-2 font-semibold">Is this legal and compliant?</h3>
+              <p className="text-sm text-muted-foreground">
+                Yes. We only surface publicly available contact information (emails in bios, contact forms on blogs).
+                You send personalized outreach from YOUR email—not automated spam. This is standard author-to-reviewer
+                communication, fully CAN-SPAM compliant.
+              </p>
+            </div>
+
+            <div>
+              <h3 className="mb-2 font-semibold">What if I already use BookSprout?</h3>
+              <p className="text-sm text-muted-foreground">
+                Perfect! Use both. BookSprout for their pool, us for discovering fresh reviewers they don't have. Our
+                Professional tier ($49.99) finds 100 new matches/month—reviewers who've never heard of BookSprout and
+                aren't buried under 500 other requests.
+              </p>
+            </div>
+
+            <div>
+              <h3 className="mb-2 font-semibold">Does this work for all genres?</h3>
+              <p className="text-sm text-muted-foreground">
+                Best for Romance, Fantasy, Thriller, Sci-Fi, and YA (excellent coverage). Good for Mystery and
+                Contemporary. Harder for Literary Fiction and Non-Fiction but still better than competing for
+                BookSprout's saturated pool.
+              </p>
+            </div>
+
+            <div>
+              <h3 className="mb-2 font-semibold">How is my book protected from piracy?</h3>
+              <p className="text-sm text-muted-foreground">
+                Every digital ARC copy is delivered with unique, individualized watermarking. This invisible fingerprint
+                links the file back to the specific reviewer who downloaded it via a secure, expiring link.
+              </p>
+            </div>
+
+            <div>
+              <h3 className="mb-2 font-semibold">What's the expected response rate?</h3>
+              <p className="text-sm text-muted-foreground">
+                30-40% respond positively to personalized AI outreach (vs. 5-10% on BookSprout). Why? You're contacting
+                fresh reviewers who aren't drowning in 50 ARC requests/week. Plus AI mentions specific books they
+                loved—feels personal, not spammy.
+              </p>
+            </div>
+
+            <div>
+              <h3 className="mb-2 font-semibold">Can I import my existing ARC team?</h3>
+              <p className="text-sm text-muted-foreground">
+                Yes. Our import tool allows you to upload your existing subscribers. You can then use our platform to
+                manage secure, watermarked distribution and get one-click guided follow-up drafts for your list.
+              </p>
+            </div>
+
+            <div>
+              <h3 className="mb-2 font-semibold">Can I export my reviewer data?</h3>
+              <p className="text-sm text-muted-foreground">
+                Yes! Unlike BookSprout's rental model, you OWN your reviewer database. Export to CSV anytime. By book 5,
+                you'll have 200+ proven superfan reviewers—a career asset worth more than your subscription cost.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  );
+};
+
+export default Landing;
