@@ -359,7 +359,7 @@ const Landing = () => {
               </div>
             </Card>
           </div>
-
+      </section>
 
       {/* Final CTA - ENHANCED */}
       <section className="relative overflow-hidden bg-gradient-to-br from-primary/10 via-background to-accent/10 py-16">
