@@ -114,7 +114,7 @@ const Landing = () => {
           <div className="mx-auto max-w-4xl text-center">
             <Badge className="animate-slide-up mb-6 border-primary/50 bg-primary/10 px-6 py-3 text-sm font-semibold backdrop-blur-sm">
               <Sparkles className="mr-2 h-4 w-4" />
-              Discover 100K+ Reviewers BookSprout Doesn't Have
+              Built for Indie Authors
             </Badge>
             <h1
               className="animate-slide-up mb-6 text-4xl font-bold tracking-tight sm:text-6xl lg:text-7xl"
@@ -454,7 +454,6 @@ const Landing = () => {
       </section>
 
       {/* Pricing Section - REVISED */}
-      {/* Pricing Section - REVISED */}
       <section id="pricing" className="relative bg-secondary/30 py-16">
         <div className="absolute inset-0 bg-gradient-to-b from-background via-transparent to-background opacity-50"></div>
         <div className="container relative mx-auto px-4">
@@ -488,12 +487,6 @@ const Landing = () => {
                     <li className="flex items-center gap-2">
                       <CheckCircle className="h-4 w-4 text-green-600" />
                       <span>Import your existing reviewer lists</span>
-                    </li>
-                    <li className="flex items-center gap-2">
-                      <CheckCircle className="h-4 w-4 text-green-600" />
-                      <span>
-                        <b>Watermarked ARCs</b> (piracy protection)
-                      </span>
                     </li>
                     <li className="flex items-center gap-2">
                       <CheckCircle className="h-4 w-4 text-green-600" />
@@ -613,11 +606,11 @@ const Landing = () => {
 
           <div className="text-center mt-12">
             <p className="text-sm text-muted-foreground mb-4">
-              Need to manage 5+ authors? Explore our Enterprise plans.
+              Need to manage 5+ authors? Enterprise plans start at $249/month
             </p>
             <Button asChild variant="link">
               <a href="https://calendly.com/admin-neurobytelabs/arclium" target="_blank" rel="noopener noreferrer">
-                Contact Sales for Enterprise →
+                View Enterprise Pricing →
               </a>
             </Button>
           </div>
