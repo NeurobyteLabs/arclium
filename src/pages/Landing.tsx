@@ -454,6 +454,7 @@ const Landing = () => {
       </section>
 
       {/* Pricing Section - REVISED */}
+      {/* Pricing Section - REVISED */}
       <section id="pricing" className="relative bg-secondary/30 py-16">
         <div className="absolute inset-0 bg-gradient-to-b from-background via-transparent to-background opacity-50"></div>
         <div className="container relative mx-auto px-4">
@@ -487,6 +488,12 @@ const Landing = () => {
                     <li className="flex items-center gap-2">
                       <CheckCircle className="h-4 w-4 text-green-600" />
                       <span>Import your existing reviewer lists</span>
+                    </li>
+                    <li className="flex items-center gap-2">
+                      <CheckCircle className="h-4 w-4 text-green-600" />
+                      <span>
+                        <b>Watermarked ARCs</b> (piracy protection)
+                      </span>
                     </li>
                     <li className="flex items-center gap-2">
                       <CheckCircle className="h-4 w-4 text-green-600" />
@@ -606,11 +613,11 @@ const Landing = () => {
 
           <div className="text-center mt-12">
             <p className="text-sm text-muted-foreground mb-4">
-              Need to manage 5+ authors? Enterprise plans start at $249/month
+              Need to manage 5+ authors? Explore our Enterprise plans.
             </p>
             <Button asChild variant="link">
               <a href="https://calendly.com/admin-neurobytelabs/arclium" target="_blank" rel="noopener noreferrer">
-                View Enterprise Pricing →
+                Contact Sales for Enterprise →
               </a>
             </Button>
           </div>
