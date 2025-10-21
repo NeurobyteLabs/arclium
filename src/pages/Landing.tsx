@@ -359,6 +359,7 @@ const Landing = () => {
               </div>
             </Card>
           </div>
+        </div>
       </section>
 
       {/* Final CTA - ENHANCED */}
