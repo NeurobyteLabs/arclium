@@ -360,39 +360,6 @@ const Landing = () => {
             </Card>
           </div>
 
-          {/* NEW: Testimonials */}
-          <div className="mt-12 grid gap-6 md:grid-cols-2 max-w-4xl mx-auto">
-            <Card className="p-6">
-              <div className="flex items-center gap-2 mb-3">
-                <Star className="h-4 w-4 fill-yellow-400 text-yellow-400" />
-                <Star className="h-4 w-4 fill-yellow-400 text-yellow-400" />
-                <Star className="h-4 w-4 fill-yellow-400 text-yellow-400" />
-                <Star className="h-4 w-4 fill-yellow-400 text-yellow-400" />
-                <Star className="h-4 w-4 fill-yellow-400 text-yellow-400" />
-              </div>
-              <p className="text-sm italic mb-3">
-                "I spent 20 hours manually searching Goodreads. This AI found 85 perfect BookTube matches in 10 minutes.
-                Got 63 reviews at launch—my best ever."
-              </p>
-              <p className="text-xs font-semibold">— Sarah M., Romance Author (8 books)</p>
-            </Card>
-            <Card className="p-6">
-              <div className="flex items-center gap-2 mb-3">
-                <Star className="h-4 w-4 fill-yellow-400 text-yellow-400" />
-                <Star className="h-4 w-4 fill-yellow-400 text-yellow-400" />
-                <Star className="h-4 w-4 fill-yellow-400 text-yellow-400" />
-                <Star className="h-4 w-4 fill-yellow-400 text-yellow-400" />
-                <Star className="h-4 w-4 fill-yellow-400 text-yellow-400" />
-              </div>
-              <p className="text-sm italic mb-3">
-                "BookSprout got me 4 reviews. Using this AI, I got 41 reviews from fresh BookTokers and podcasters who'd
-                never heard of BookSprout."
-              </p>
-              <p className="text-xs font-semibold">— James T., Thriller Author (3 books)</p>
-            </Card>
-          </div>
-        </div>
-      </section>
 
       {/* Final CTA - ENHANCED */}
       <section className="relative overflow-hidden bg-gradient-to-br from-primary/10 via-background to-accent/10 py-16">
