@@ -19,13 +19,11 @@ export default {
     },
     extend: {
       fontFamily: {
-        // PRIMARY FONT: ELEGANT SERIF for SCRIBE
-        // Use an elegant serif like Playfair Display or Lora
-        "serif-elegant": ["Playfair Display", "Lora", "serif"],
-
-        // SECONDARY FONT: CLEAN SANS-SERIF for copyright text
-        // Use a functional sans-serif like Inter or Roboto
-        "sans-functional": ["Inter", "Roboto", "sans-serif"],
+        // PRIMARY FONT: Distinctive Literary Serif
+        sans: ["Plus Jakarta Sans", "system-ui", "sans-serif"],
+        serif: ["Cormorant Garamond", "Georgia", "serif"],
+        heading: ["Cormorant Garamond", "Georgia", "serif"],
+        body: ["Plus Jakarta Sans", "system-ui", "sans-serif"],
       },
       colors: {
         border: "hsl(var(--border))",
