@@ -191,20 +191,20 @@ const Landing = () => {
           <div className="mx-auto max-w-4xl text-center">
             <Badge className="animate-slide-up mb-6 border-primary/50 bg-primary/10 px-6 py-3 text-sm font-semibold backdrop-blur-sm">
               <Sparkles className="mr-2 h-4 w-4" />
-              Built for Indie Authors
+              The Only Platform That Scores Reviewer Quality
             </Badge>
             <h1
               className="animate-slide-up mb-6 text-4xl font-bold tracking-tight sm:text-6xl lg:text-7xl"
               style={{ animationDelay: "0.1s" }}
             >
-              Stop Guessing. See Which Reviewers Will Actually Review.
+              Know Which Reviewers Will Actually Review
             </h1>
             <p
               className="animate-slide-up mb-8 text-xl leading-relaxed text-muted-foreground sm:text-2xl"
               style={{ animationDelay: "0.2s" }}
             >
-              AI scores every reviewer 0-100. Track ARC downloads. Monitor campaign performance. Manage everything in
-              one dashboard—from discovery to reviews.
+              Stop wasting time on reviewers who ghost. Our AI scores every reviewer on 8 factors: review frequency,
+              quality, genre fit, rating patterns. See "Success Probability: 78%" before you send a single email.
             </p>
             <div
               className="animate-slide-up flex flex-col gap-4 sm:flex-row sm:justify-center"
@@ -339,7 +339,6 @@ const Landing = () => {
               >
                 <div className="flex justify-center mb-2 text-primary">{source.icon}</div>
                 <div className="font-semibold text-sm">{source.name}</div>
-                <div className="text-xs text-muted-foreground">{source.count} scored</div>
               </Card>
             ))}
           </div>
