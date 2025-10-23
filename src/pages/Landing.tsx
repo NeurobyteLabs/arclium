@@ -529,7 +529,7 @@ const Landing = () => {
               <Badge className="pointer-events-none absolute left-1/2 top-0 z-20 -translate-x-1/2 -translate-y-1/2 transform rounded-full border-2 border-primary bg-background px-4 py-1.5 text-xs font-semibold text-primary shadow-glow">
                 <span className="inline-flex items-center gap-1">
                   <Sparkles className="h-3 w-3" />
-                  Best for New Authors
+                  Most Popular
                 </span>
               </Badge>
               <div className="relative">
