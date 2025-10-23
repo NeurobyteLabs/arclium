@@ -191,7 +191,7 @@ const Landing = () => {
           <div className="mx-auto max-w-4xl text-center">
             <Badge className="animate-slide-up mb-6 border-primary/50 bg-primary/10 px-6 py-3 text-sm font-semibold backdrop-blur-sm">
               <Sparkles className="mr-2 h-4 w-4" />
-              Built for Indie Authors
+              The Only Platform That Scores Reviewer Quality
             </Badge>
             <h1
               className="animate-slide-up mb-6 text-4xl font-bold tracking-tight sm:text-6xl lg:text-7xl"
@@ -451,6 +451,16 @@ const Landing = () => {
               See quality scores before you contact anyone. Track campaign performance in real-time. Know what's
               working. Optimize on the fly.
             </p>
+
+            <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-8">
+              <Button asChild size="lg" className="group bg-primary hover:bg-primary/90 px-8 py-6">
+                <Link to="/auth?mode=signup&plan=professional">
+                  <Star className="mr-2 h-5 w-5" />
+                  See Reviewer Scores
+                  <ArrowRight className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" />
+                </Link>
+              </Button>
+            </div>
           </div>
         </div>
       </section>
@@ -881,31 +891,10 @@ const Landing = () => {
               <Button asChild size="lg" className="group bg-primary hover:bg-primary/90 px-8 py-6">
                 <Link to="/auth?mode=signup&plan=professional">
                   <Star className="mr-2 h-5 w-5" />
-                  Get Your First Scores
+                  Get Started
                   <ArrowRight className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" />
                 </Link>
               </Button>
-              <Button asChild size="lg" variant="outline" className="px-8 py-6">
-                <Link to="/demo">
-                  <PlayCircle className="mr-2 h-5 w-5" />
-                  Watch Scoring Demo
-                </Link>
-              </Button>
-            </div>
-
-            <div className="flex items-center justify-center gap-6 text-sm text-muted-foreground flex-wrap">
-              <div className="flex items-center gap-2">
-                <CheckCircle className="h-4 w-4 text-green-500" />
-                <span>See scores instantly</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <CheckCircle className="h-4 w-4 text-green-500" />
-                <span>14-day money-back guarantee</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <CheckCircle className="h-4 w-4 text-green-500" />
-                <span>Cancel anytime</span>
-              </div>
             </div>
           </div>
         </div>
