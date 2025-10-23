@@ -216,29 +216,11 @@ const Landing = () => {
                 className="group relative overflow-hidden bg-gradient-brand px-8 py-6 text-lg shadow-glow transition-all hover:shadow-xl hover:scale-105"
               >
                 <Link to="./auth?mode=signup">
-                  <span className="relative z-10">See Your First Reviewer Score</span>
+                  <span className="relative z-10">Get Started</span>
                   <ArrowRight className="relative z-10 ml-2 h-5 w-5 transition-transform group-hover:translate-x-1" />
                   <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-1000"></div>
                 </Link>
               </Button>
-            </div>
-            <div className="flex items-center justify-center gap-6 text-sm text-muted-foreground flex-wrap">
-              <div className="flex items-center gap-2">
-                <CheckCircle className="h-4 w-4 text-green-500" />
-                <span>AI scores quality</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <CheckCircle className="h-4 w-4 text-green-500" />
-                <span>Track performance</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <CheckCircle className="h-4 w-4 text-green-500" />
-                <span>Optimize campaigns</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <CheckCircle className="h-4 w-4 text-green-500" />
-                <span>Own your data</span>
-              </div>
             </div>
           </div>
         </div>
@@ -299,10 +281,23 @@ const Landing = () => {
               </div>
             </Card>
 
-            <div className="mt-8 text-center">
-              <p className="text-sm text-muted-foreground mb-4">
-                BookSprout shows you reviewer names. We show you who's actually worth your time.
-              </p>
+            <div className="flex items-center justify-center gap-6 text-sm text-muted-foreground flex-wrap">
+              <div className="flex items-center gap-2">
+                <CheckCircle className="h-4 w-4 text-green-500" />
+                <span>AI scores quality</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <CheckCircle className="h-4 w-4 text-green-500" />
+                <span>Track performance</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <CheckCircle className="h-4 w-4 text-green-500" />
+                <span>Optimize campaigns</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <CheckCircle className="h-4 w-4 text-green-500" />
+                <span>Own your data</span>
+              </div>
             </div>
           </div>
         </div>
