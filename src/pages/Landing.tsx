@@ -177,30 +177,30 @@ const Landing = () => {
   return (
     <main className="min-h-screen bg-background">
       {/* Hero Section */}
-      <section className="relative overflow-hidden py-12 sm:py-16 md:py-20 lg:py-32">
+      <section className="relative overflow-hidden py-20 lg:py-32">
         <div className="absolute inset-0 bg-gradient-hero opacity-50" />
         <div className="absolute inset-0">
           <div className="absolute inset-0 bg-gradient-to-b from-transparent via-primary/5 to-background"></div>
-          <div className="animate-glow-pulse absolute left-1/4 top-1/4 h-64 w-64 sm:h-96 sm:w-96 rounded-full bg-primary/20 blur-3xl"></div>
+          <div className="animate-glow-pulse absolute left-1/4 top-1/4 h-96 w-96 rounded-full bg-primary/20 blur-3xl"></div>
           <div
-            className="animate-glow-pulse absolute bottom-1/4 right-1/4 h-64 w-64 sm:h-96 sm:w-96 rounded-full bg-accent/20 blur-3xl"
+            className="animate-glow-pulse absolute bottom-1/4 right-1/4 h-96 w-96 rounded-full bg-accent/20 blur-3xl"
             style={{ animationDelay: "1.5s" }}
           ></div>
         </div>
         <div className="container relative mx-auto px-4">
           <div className="mx-auto max-w-4xl text-center">
-            <Badge className="animate-slide-up mb-4 sm:mb-6 border-primary/50 bg-primary/10 px-4 sm:px-6 py-2 sm:py-3 text-xs sm:text-sm font-semibold backdrop-blur-sm">
-              <Sparkles className="mr-1 sm:mr-2 h-3 w-3 sm:h-4 sm:w-4" />
+            <Badge className="animate-slide-up mb-6 border-primary/50 bg-primary/10 px-6 py-3 text-sm font-semibold backdrop-blur-sm">
+              <Sparkles className="mr-2 h-4 w-4" />
               Built for Indie Authors
             </Badge>
             <h1
-              className="animate-slide-up mb-4 sm:mb-6 text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold tracking-tight"
+              className="animate-slide-up mb-6 text-4xl font-bold tracking-tight sm:text-6xl lg:text-7xl"
               style={{ animationDelay: "0.1s" }}
             >
               Know Which Reviewers Will Actually Review
             </h1>
             <p
-              className="animate-slide-up mb-6 sm:mb-8 text-base sm:text-lg md:text-xl lg:text-2xl leading-relaxed text-muted-foreground px-2"
+              className="animate-slide-up mb-8 text-xl leading-relaxed text-muted-foreground sm:text-2xl"
               style={{ animationDelay: "0.2s" }}
             >
               Stop wasting time on reviewers who ghost. Our AI scores every reviewer on 8 factors: review frequency,
@@ -213,11 +213,11 @@ const Landing = () => {
               <Button
                 asChild
                 size="lg"
-                className="group relative overflow-hidden bg-gradient-brand px-6 sm:px-8 py-5 sm:py-6 text-base sm:text-lg shadow-glow transition-all hover:shadow-xl hover:scale-105"
+                className="group relative overflow-hidden bg-gradient-brand px-8 py-6 text-lg shadow-glow transition-all hover:shadow-xl hover:scale-105"
               >
                 <Link to="./auth?mode=signup">
                   <span className="relative z-10">Get Started</span>
-                  <ArrowRight className="relative z-10 ml-2 h-4 w-4 sm:h-5 sm:w-5 transition-transform group-hover:translate-x-1" />
+                  <ArrowRight className="relative z-10 ml-2 h-5 w-5 transition-transform group-hover:translate-x-1" />
                   <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-1000"></div>
                 </Link>
               </Button>
@@ -227,39 +227,39 @@ const Landing = () => {
       </section>
 
       {/* Scoring Example Section */}
-      <section className="bg-muted/30 py-8 sm:py-12 md:py-16 border-y border-border/50">
+      <section className="bg-muted/30 py-16 border-y border-border/50">
         <div className="container mx-auto px-4">
           <div className="max-w-5xl mx-auto">
-            <Badge className="mb-4 bg-primary/10 text-primary mx-auto block w-fit text-xs sm:text-sm">
+            <Badge className="mb-4 bg-primary/10 text-primary mx-auto block w-fit">
               Live Example: Reviewer Scoring
             </Badge>
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-6 sm:mb-8 text-center">See the Score BEFORE You Reach Out</h2>
+            <h2 className="text-3xl font-bold mb-8 text-center sm:text-4xl">See the Score BEFORE You Reach Out</h2>
 
-            <Card className="p-4 sm:p-6 md:p-8 border-2 border-primary/30 shadow-xl">
-              <div className="flex flex-col sm:flex-row items-start gap-4 sm:gap-6 mb-6">
-                <div className="flex-shrink-0 mx-auto sm:mx-0">
-                  <div className="h-16 w-16 sm:h-20 sm:w-20 rounded-full bg-primary/10 flex items-center justify-center">
-                    <Star className="h-8 w-8 sm:h-10 sm:w-10 text-primary" />
+            <Card className="p-8 border-2 border-primary/30 shadow-xl">
+              <div className="flex items-start gap-6 mb-6">
+                <div className="flex-shrink-0">
+                  <div className="h-20 w-20 rounded-full bg-primary/10 flex items-center justify-center">
+                    <Star className="h-10 w-10 text-primary" />
                   </div>
                 </div>
-                <div className="flex-1 w-full">
-                  <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-2">
-                    <h3 className="text-xl sm:text-2xl font-bold">Sarah BookLover</h3>
-                    <Badge className="bg-green-500/10 text-green-600 border-green-500/20 text-xs sm:text-sm w-fit">HIGH PRIORITY</Badge>
+                <div className="flex-1">
+                  <div className="flex items-center justify-between mb-2">
+                    <h3 className="text-2xl font-bold">Sarah BookLover</h3>
+                    <Badge className="bg-green-500/10 text-green-600 border-green-500/20">HIGH PRIORITY</Badge>
                   </div>
-                  <p className="text-sm sm:text-base text-muted-foreground mb-4">BookTube Reviewer • Romance Focus</p>
+                  <p className="text-muted-foreground mb-4">BookTube Reviewer • Romance Focus</p>
 
                   <div className="mb-6">
                     <div className="flex items-center justify-between mb-2">
-                      <span className="text-xs sm:text-sm font-semibold">Overall Score</span>
-                      <span className="text-2xl sm:text-3xl font-bold text-primary">87/100</span>
+                      <span className="text-sm font-semibold">Overall Score</span>
+                      <span className="text-3xl font-bold text-primary">87/100</span>
                     </div>
-                    <div className="h-2 sm:h-3 bg-muted rounded-full overflow-hidden">
+                    <div className="h-3 bg-muted rounded-full overflow-hidden">
                       <div className="h-full bg-primary w-[87%]"></div>
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 sm:gap-4 mb-6">
+                  <div className="grid md:grid-cols-3 gap-4 mb-6">
                     {scoringFactors.map((factor, i) => (
                       <div key={i} className="flex items-start gap-2">
                         <div className="mt-0.5 text-primary">{factor.icon}</div>
@@ -271,9 +271,9 @@ const Landing = () => {
                     ))}
                   </div>
 
-                  <div className="bg-success/10 border border-success/20 rounded-lg p-3 sm:p-4">
-                    <p className="text-xs sm:text-sm font-semibold text-success mb-1">✓ AI Recommendation</p>
-                    <p className="text-xs sm:text-sm text-muted-foreground">
+                  <div className="bg-success/10 border border-success/20 rounded-lg p-4">
+                    <p className="text-sm font-semibold text-success mb-1">✓ AI Recommendation</p>
+                    <p className="text-sm text-muted-foreground">
                       Success Probability: <strong>78%</strong> (will likely review + leave 4-5 stars). Contact ASAP.
                     </p>
                   </div>
@@ -285,37 +285,37 @@ const Landing = () => {
       </section>
 
       {/* How It Works */}
-      <section className="py-8 sm:py-12 md:py-16 bg-background">
+      <section className="py-16 bg-background">
         <div className="container mx-auto px-4">
-          <div className="mb-8 sm:mb-12 text-center">
-            <Badge className="mb-3 sm:mb-4 text-xs sm:text-sm">Simple 5-Step Process</Badge>
-            <h2 className="mb-3 sm:mb-4 text-2xl sm:text-3xl md:text-4xl font-bold px-2">From Zero Reviews to Scored Reviewers in Minutes</h2>
-            <p className="text-base sm:text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto px-4">
+          <div className="mb-12 text-center">
+            <Badge className="mb-4">Simple 5-Step Process</Badge>
+            <h2 className="mb-4 text-3xl font-bold sm:text-4xl">From Zero Reviews to Scored Reviewers in Minutes</h2>
+            <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
               No guesswork. No spreadsheets. Just data-driven reviewer selection.
             </p>
           </div>
-          <div className="max-w-5xl mx-auto space-y-4 sm:space-y-6 md:space-y-8">
+          <div className="max-w-5xl mx-auto space-y-8">
             {howItWorksSteps.map((step, index) => (
               <Card
                 key={index}
                 className="group relative overflow-hidden border-border/50 bg-gradient-card transition-all duration-500 hover:shadow-glow hover:border-primary/50"
               >
                 <div className="absolute inset-0 bg-gradient-brand opacity-0 transition-opacity duration-500 group-hover:opacity-5"></div>
-                <CardContent className="relative p-4 sm:p-6 md:p-8">
-                  <div className="flex flex-col sm:flex-row gap-4 sm:gap-6 items-start">
-                    <div className="flex-shrink-0 mx-auto sm:mx-0">
+                <CardContent className="relative p-8">
+                  <div className="flex flex-col md:flex-row gap-6 items-start">
+                    <div className="flex-shrink-0">
                       <div className="relative">
-                        <div className="h-12 w-12 sm:h-14 sm:w-14 md:h-16 md:w-16 rounded-xl sm:rounded-2xl bg-primary/10 text-primary flex items-center justify-center transition-all duration-500 group-hover:scale-110 group-hover:bg-primary/20 group-hover:shadow-glow">
+                        <div className="h-16 w-16 rounded-2xl bg-primary/10 text-primary flex items-center justify-center transition-all duration-500 group-hover:scale-110 group-hover:bg-primary/20 group-hover:shadow-glow">
                           {step.icon}
                         </div>
-                        <div className="absolute -top-1 -right-1 sm:-top-2 sm:-right-2 h-6 w-6 sm:h-8 sm:w-8 rounded-full bg-primary text-primary-foreground flex items-center justify-center text-xs sm:text-sm font-bold">
+                        <div className="absolute -top-2 -right-2 h-8 w-8 rounded-full bg-primary text-primary-foreground flex items-center justify-center text-sm font-bold">
                           {step.step}
                         </div>
                       </div>
                     </div>
-                    <div className="flex-1 text-center sm:text-left">
-                      <h3 className="text-lg sm:text-xl font-semibold mb-2 text-foreground">{step.title}</h3>
-                      <p className="text-sm sm:text-base text-muted-foreground">{step.description}</p>
+                    <div className="flex-1">
+                      <h3 className="text-xl font-semibold mb-2 text-foreground">{step.title}</h3>
+                      <p className="text-muted-foreground">{step.description}</p>
                     </div>
                   </div>
                 </CardContent>
@@ -326,19 +326,19 @@ const Landing = () => {
       </section>
 
       {/* Reviewer Sources Visual */}
-      <section className="border-y border-border/50 bg-secondary/30 py-8 sm:py-10 md:py-12">
+      <section className="border-y border-border/50 bg-secondary/30 py-12">
         <div className="container mx-auto px-4">
-          <p className="mb-4 sm:mb-6 text-center text-xs sm:text-sm font-medium text-muted-foreground px-2">
+          <p className="mb-6 text-center text-sm font-medium text-muted-foreground">
             AI searches & scores reviewers across all major platforms
           </p>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 md:gap-6 max-w-3xl mx-auto">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-3xl mx-auto">
             {reviewerSources.map((source, i) => (
               <Card
                 key={i}
-                className="p-3 sm:p-4 text-center border-border/50 bg-gradient-card hover:shadow-glow transition-all"
+                className="p-4 text-center border-border/50 bg-gradient-card hover:shadow-glow transition-all"
               >
-                <div className="flex justify-center mb-1 sm:mb-2 text-primary">{source.icon}</div>
-                <div className="font-semibold text-xs sm:text-sm">{source.name}</div>
+                <div className="flex justify-center mb-2 text-primary">{source.icon}</div>
+                <div className="font-semibold text-sm">{source.name}</div>
               </Card>
             ))}
           </div>
@@ -354,14 +354,14 @@ const Landing = () => {
       </section>
 
       {/* Pain Points */}
-      <section className="relative bg-background py-8 sm:py-12 md:py-16">
+      <section className="relative bg-background py-16">
         <div className="container relative mx-auto px-4">
-          <div className="mb-8 sm:mb-12 text-center">
-            <h2 className="mb-3 sm:mb-4 text-2xl sm:text-3xl md:text-4xl font-bold px-2">Stop Guessing. Start Knowing.</h2>
-            <p className="text-base sm:text-lg md:text-xl text-muted-foreground">The problems scoring solves</p>
+          <div className="mb-12 text-center">
+            <h2 className="mb-4 text-3xl font-bold sm:text-4xl">Stop Guessing. Start Knowing.</h2>
+            <p className="text-xl text-muted-foreground">The problems scoring solves</p>
           </div>
 
-          <div className="grid grid-cols-1 gap-6 sm:gap-8 md:grid-cols-3">
+          <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
             {painPoints.map((point, index) => (
               <Card
                 key={index}
@@ -402,17 +402,17 @@ const Landing = () => {
       </section>
 
       {/* Features Section */}
-      <section id="features" className="py-8 sm:py-12 md:py-16 bg-muted/30">
+      <section id="features" className="py-16 bg-muted/30">
         <div className="container mx-auto px-4">
-          <div className="grid gap-8 sm:gap-10 md:gap-12">
-            <div className="mx-auto max-w-3xl text-center px-2">
-              <h2 className="mb-3 sm:mb-4 text-2xl sm:text-3xl md:text-4xl font-bold">Why Scoring Beats Guessing</h2>
-              <p className="text-base sm:text-lg md:text-xl text-muted-foreground">
+          <div className="grid gap-12">
+            <div className="mx-auto max-w-3xl text-center">
+              <h2 className="mb-4 text-3xl font-bold sm:text-4xl">Why Scoring Beats Guessing</h2>
+              <p className="text-xl text-muted-foreground">
                 The only platform that turns reviewer selection into science
               </p>
             </div>
 
-            <div className="grid gap-6 sm:gap-8 md:grid-cols-2 lg:grid-cols-3">
+            <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
               {features.map((feature, index) => (
                 <Card
                   key={index}
@@ -434,29 +434,29 @@ const Landing = () => {
       </section>
 
       {/* CTA Before Pricing */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-primary/10 via-background to-accent/10 py-8 sm:py-12 md:py-16">
-        <div className="animate-glow-pulse absolute left-1/3 top-1/2 h-64 w-64 sm:h-96 sm:w-96 rounded-full bg-primary/10 blur-3xl"></div>
+      <section className="relative overflow-hidden bg-gradient-to-br from-primary/10 via-background to-accent/10 py-16">
+        <div className="animate-glow-pulse absolute left-1/3 top-1/2 h-96 w-96 rounded-full bg-primary/10 blur-3xl"></div>
         <div
-          className="animate-glow-pulse absolute right-1/3 bottom-1/2 h-64 w-64 sm:h-96 sm:w-96 rounded-full bg-accent/10 blur-3xl"
+          className="animate-glow-pulse absolute right-1/3 bottom-1/2 h-96 w-96 rounded-full bg-accent/10 blur-3xl"
           style={{ animationDelay: "2s" }}
         ></div>
         <div className="container relative mx-auto px-4">
           <div className="mx-auto max-w-4xl text-center">
-            <Badge className="mb-4 sm:mb-6 bg-primary/10 text-primary text-xs sm:text-sm px-3 sm:px-4 py-1.5 sm:py-2">
+            <Badge className="mb-6 bg-primary/10 text-primary">
               🎯 Score Reviewers. Track Performance. Optimize Campaigns.
             </Badge>
-            <h2 className="mb-4 sm:mb-6 text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-bold px-2">Stop Wasting Time on Bad Reviewers</h2>
-            <p className="mx-auto mb-6 sm:mb-8 max-w-2xl text-base sm:text-lg md:text-xl leading-relaxed text-muted-foreground px-4">
+            <h2 className="mb-6 text-4xl font-bold sm:text-5xl lg:text-6xl">Stop Wasting Time on Bad Reviewers</h2>
+            <p className="mx-auto mb-8 max-w-2xl text-xl leading-relaxed text-muted-foreground">
               See quality scores before you contact anyone. Track campaign performance in real-time. Know what's
               working. Optimize on the fly.
             </p>
 
             <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-8">
-              <Button asChild size="lg" className="group bg-primary hover:bg-primary/90 px-6 sm:px-8 py-5 sm:py-6 text-base sm:text-lg w-full sm:w-auto">
-                <Link to="/auth?mode=signup">
-                  <Star className="mr-2 h-4 w-4 sm:h-5 sm:w-5" />
-                  Get Started
-                  <ArrowRight className="ml-2 h-4 w-4 sm:h-5 sm:w-5 group-hover:translate-x-1 transition-transform" />
+              <Button asChild size="lg" className="group bg-primary hover:bg-primary/90 px-8 py-6">
+                <Link to="/auth?mode=signup&plan=professional">
+                  <Star className="mr-2 h-5 w-5" />
+                  See Reviewer Scores
+                  <ArrowRight className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" />
                 </Link>
               </Button>
             </div>
@@ -465,12 +465,12 @@ const Landing = () => {
       </section>
 
       {/* Pricing Section */}
-      <section id="pricing" className="relative bg-secondary/30 py-8 sm:py-12 md:py-16">
+      <section id="pricing" className="relative bg-secondary/30 py-16">
         <div className="absolute inset-0 bg-gradient-to-b from-background via-transparent to-background opacity-50"></div>
         <div className="container relative mx-auto px-4">
-          <div className="mb-6 sm:mb-8 text-center">
-            <h2 className="mb-3 sm:mb-4 text-2xl sm:text-3xl md:text-4xl font-bold px-2">Simple, Transparent Pricing</h2>
-            <p className="text-base sm:text-lg md:text-xl text-muted-foreground px-4">Choose based on how you want to find reviewers</p>
+          <div className="mb-8 text-center">
+            <h2 className="mb-4 text-3xl font-bold sm:text-4xl">Simple, Transparent Pricing</h2>
+            <p className="text-xl text-muted-foreground">Choose based on how you want to find reviewers</p>
           </div>
 
           <div className="mx-auto grid max-w-6xl gap-8 lg:grid-cols-3">
@@ -899,6 +899,7 @@ const Landing = () => {
                   <Star className="mr-2 h-5 w-5" />
                   Get Started
                   <ArrowRight className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" />
+                  <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-1000"></div>
                 </Link>
               </Button>
             </div>
