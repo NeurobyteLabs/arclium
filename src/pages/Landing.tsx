@@ -370,7 +370,7 @@ const Landing = () => {
       {/* Social Proof */}
       <section className="border-y border-border/50 bg-secondary/30 py-8 backdrop-blur-sm">
         <div className="container mx-auto px-4">
-          <p className="mb-6 text-center text-sm font-medium text-muted-foreground">Authors publish on</p>
+          <p className="mb-6 text-center text-sm font-medium text-muted-foreground">Trusted by authors publishing on</p>
           <CompanyCarousel companies={companies} className="opacity-60" />
         </div>
       </section>
