@@ -1,4 +1,3 @@
-
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -57,15 +56,15 @@ const Landing = () => {
     },
     {
       icon: <Shield className="h-6 w-6" />,
-      title: "Secure ARC Delivery & Tracking",
+      title: "Legitimacy Red Flag Detection",
       description:
-        "Track every ARC download with secure links. Know exactly who accessed your manuscript and when. Optional watermarking adds an extra layer of accountability for reviewers.",
+        "Avoid sketchy reviewers. AI spots patterns humans miss: brand new accounts, generic bios, suspicious request-to-review ratios. Focus on proven, legitimate reviewers only.",
     },
     {
       icon: <Activity className="h-6 w-6" />,
-      title: "Campaign Progress Dashboard",
+      title: "Predictive Review Forecasting",
       description:
-        "Monitor who you've contacted, who responded, who downloaded ARCs, and who reviewed. Predictive forecasting shows expected outcomes before launch. Adjust strategy mid-campaign.",
+        "See expected outcomes before launch. Based on who downloaded your ARC, AI predicts average rating, review length, and sentiment. Adjust strategy mid-campaign.",
     },
     {
       icon: <Database className="h-6 w-6" />,
@@ -147,7 +146,8 @@ const Landing = () => {
       icon: <Search className="h-6 w-6" />,
       step: "2",
       title: "AI Finds & Scores Matches",
-      description: "Our AI searches platforms and returns reviewers with quality scores (0-100). See 'Success Probability: 78%' for each.",
+      description:
+        "Our AI searches platforms and returns reviewers with quality scores (0-100). See 'Success Probability: 78%' for each.",
     },
     {
       icon: <MousePointerClick className="h-6 w-6" />,
@@ -191,19 +191,20 @@ const Landing = () => {
           <div className="mx-auto max-w-4xl text-center">
             <Badge className="animate-slide-up mb-6 border-primary/50 bg-primary/10 px-6 py-3 text-sm font-semibold backdrop-blur-sm">
               <Sparkles className="mr-2 h-4 w-4" />
-              AI Scores Reviewer Quality Before You Reach Out
+              Built for Indie Authors
             </Badge>
             <h1
               className="animate-slide-up mb-6 text-4xl font-bold tracking-tight sm:text-6xl lg:text-7xl"
               style={{ animationDelay: "0.1s" }}
             >
-              Stop Guessing. See Which Reviewers Will Actually Review.
+              Know Which Reviewers Will Actually Review
             </h1>
             <p
               className="animate-slide-up mb-8 text-xl leading-relaxed text-muted-foreground sm:text-2xl"
               style={{ animationDelay: "0.2s" }}
             >
-              AI scores every reviewer 0-100. Track ARC downloads. Monitor campaign performance. Manage everything in one dashboard—from discovery to reviews.
+              Stop wasting time on reviewers who ghost. Our AI scores every reviewer on 8 factors: review frequency,
+              quality, genre fit, rating patterns. See "Success Probability: 78%" before you send a single email.
             </p>
             <div
               className="animate-slide-up flex flex-col gap-4 sm:flex-row sm:justify-center"
@@ -215,7 +216,7 @@ const Landing = () => {
                 className="group relative overflow-hidden bg-gradient-brand px-8 py-6 text-lg shadow-glow transition-all hover:shadow-xl hover:scale-105"
               >
                 <Link to="./auth?mode=signup">
-                  <span className="relative z-10">See Reviewer Scores</span>
+                  <span className="relative z-10">Get Started</span>
                   <ArrowRight className="relative z-10 ml-2 h-5 w-5 transition-transform group-hover:translate-x-1" />
                   <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-1000"></div>
                 </Link>
@@ -229,9 +230,11 @@ const Landing = () => {
       <section className="bg-muted/30 py-16 border-y border-border/50">
         <div className="container mx-auto px-4">
           <div className="max-w-5xl mx-auto">
-            <Badge className="mb-4 bg-primary/10 text-primary mx-auto block w-fit">Live Example: Reviewer Scoring</Badge>
+            <Badge className="mb-4 bg-primary/10 text-primary mx-auto block w-fit">
+              Live Example: Reviewer Scoring
+            </Badge>
             <h2 className="text-3xl font-bold mb-8 text-center sm:text-4xl">See the Score BEFORE You Reach Out</h2>
-            
+
             <Card className="p-8 border-2 border-primary/30 shadow-xl">
               <div className="flex items-start gap-6 mb-6">
                 <div className="flex-shrink-0">
@@ -245,7 +248,7 @@ const Landing = () => {
                     <Badge className="bg-green-500/10 text-green-600 border-green-500/20">HIGH PRIORITY</Badge>
                   </div>
                   <p className="text-muted-foreground mb-4">BookTube Reviewer • Romance Focus</p>
-                  
+
                   <div className="mb-6">
                     <div className="flex items-center justify-between mb-2">
                       <span className="text-sm font-semibold">Overall Score</span>
@@ -346,7 +349,7 @@ const Landing = () => {
       {/* Social Proof */}
       <section className="border-y border-border/50 bg-secondary/30 py-8 backdrop-blur-sm">
         <div className="container mx-auto px-4">
-          <p className="mb-6 text-center text-sm font-medium text-muted-foreground">Authors publish on</p>
+          <p className="mb-6 text-center text-sm font-medium text-muted-foreground">Trusted by authors publishing on</p>
           <CompanyCarousel companies={companies} className="opacity-60" />
         </div>
       </section>
@@ -445,18 +448,9 @@ const Landing = () => {
             </Badge>
             <h2 className="mb-6 text-4xl font-bold sm:text-5xl lg:text-6xl">Stop Wasting Time on Bad Reviewers</h2>
             <p className="mx-auto mb-8 max-w-2xl text-xl leading-relaxed text-muted-foreground">
-              See quality scores before you contact anyone. Track campaign performance in real-time. Know what's working. Optimize on the fly.
+              See quality scores before you contact anyone. Track campaign performance in real-time. Know what's
+              working. Optimize on the fly.
             </p>
-
-            <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-8">
-              <Button asChild size="lg" className="group bg-primary hover:bg-primary/90 px-8 py-6">
-                <Link to="/auth?mode=signup&plan=professional">
-                  <Star className="mr-2 h-5 w-5" />
-                  See Reviewer Scores
-                  <ArrowRight className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" />
-                </Link>
-              </Button>
-            </div>
           </div>
         </div>
       </section>
@@ -488,15 +482,13 @@ const Landing = () => {
                   <ul className="space-y-3 text-sm mb-6">
                     <li className="flex items-center gap-2">
                       <CheckCircle className="h-4 w-4 text-green-600" />
-                      <span><b>Basic reviewer scoring</b> (7 factors)</span>
+                      <span>
+                        <b>Basic reviewer scoring</b> (7 factors)
+                      </span>
                     </li>
                     <li className="flex items-center gap-2">
                       <CheckCircle className="h-4 w-4 text-green-600" />
                       <span>Reviewer CRM & campaign tracker</span>
-                    </li>
-                    <li className="flex items-center gap-2">
-                      <CheckCircle className="h-4 w-4 text-green-600" />
-                      <span>ARC download tracking</span>
                     </li>
                     <li className="flex items-center gap-2">
                       <CheckCircle className="h-4 w-4 text-green-600" />
@@ -506,6 +498,10 @@ const Landing = () => {
                       <CheckCircle className="h-4 w-4 text-green-600" />
                       <span>AI email templates (10/month)</span>
                     </li>
+                    <li className="flex items-center gap-2">
+                      <CheckCircle className="h-4 w-4 text-green-600" />
+                      <span>Campaign progress tracking</span>
+                    </li>
                     <li className="flex items-center gap-2 opacity-50">
                       <XCircle className="h-4 w-4" />
                       <span>NO AI reviewer discovery</span>
@@ -514,9 +510,7 @@ const Landing = () => {
                   <Button asChild variant="outline" className="w-full">
                     <Link to="/auth?mode=signup&plan=essentials">Start Organizing</Link>
                   </Button>
-                  <p className="text-xs text-center mt-3 text-muted-foreground">
-                    Best if you want to do the searching
-                  </p>
+                  <p className="text-xs text-center mt-3 text-muted-foreground">Best if you want to do the searching</p>
                 </CardContent>
               </div>
             </Card>
@@ -543,19 +537,21 @@ const Landing = () => {
                   <ul className="space-y-3 text-sm mb-6">
                     <li className="flex items-center gap-2">
                       <CheckCircle className="h-4 w-4 text-green-600" />
-                      <span><b>Everything in Essentials</b></span>
+                      <span>
+                        <b>Everything in Essentials</b>
+                      </span>
                     </li>
                     <li className="flex items-center gap-2">
                       <CheckCircle className="h-4 w-4 text-green-600" />
-                      <span><b>Advanced scoring: 8 factors + success probability</b></span>
+                      <span>
+                        <b>Advanced scoring: 8 factors + success probability</b>
+                      </span>
                     </li>
                     <li className="flex items-center gap-2">
                       <CheckCircle className="h-4 w-4 text-green-600" />
-                      <span><b>AI discovers 100 scored matches/month</b></span>
-                    </li>
-                    <li className="flex items-center gap-2">
-                      <CheckCircle className="h-4 w-4 text-green-600" />
-                      <span>Secure ARC links with download tracking</span>
+                      <span>
+                        <b>AI discovers 100 scored matches/month</b>
+                      </span>
                     </li>
                     <li className="flex items-center gap-2">
                       <CheckCircle className="h-4 w-4 text-green-600" />
@@ -577,6 +573,7 @@ const Landing = () => {
                   <Button asChild className="mt-6 w-full">
                     <Link to="/auth?mode=signup&plan=professional">Get Scored Matches →</Link>
                   </Button>
+                  <p className="text-xs text-center mt-3 text-muted-foreground">14-day money-back • Cancel anytime</p>
                 </CardContent>
               </div>
             </Card>
@@ -597,15 +594,15 @@ const Landing = () => {
                   <ul className="space-y-3 text-sm mb-6">
                     <li className="flex items-center gap-2">
                       <CheckCircle className="h-4 w-4 text-green-600" />
-                      <span><b>Everything in Professional</b></span>
+                      <span>
+                        <b>Everything in Professional</b>
+                      </span>
                     </li>
                     <li className="flex items-center gap-2">
                       <CheckCircle className="h-4 w-4 text-green-600" />
-                      <span><b>AI discovers 300 scored matches/month</b></span>
-                    </li>
-                    <li className="flex items-center gap-2">
-                      <CheckCircle className="h-4 w-4 text-green-600" />
-                      <span>Optional watermarking for ARCs</span>
+                      <span>
+                        <b>AI discovers 300 scored matches/month</b>
+                      </span>
                     </li>
                     <li className="flex items-center gap-2">
                       <CheckCircle className="h-4 w-4 text-green-600" />
@@ -676,7 +673,8 @@ const Landing = () => {
                   <div className="flex-1">
                     <p className="font-semibold mb-2">Do you want to know what's working in your campaigns?</p>
                     <p className="text-sm text-muted-foreground">
-                      Real-time analytics show you: open rates, click rates, which platforms perform best. Optimize mid-campaign.
+                      Real-time analytics show you: open rates, click rates, which platforms perform best. Optimize
+                      mid-campaign.
                     </p>
                   </div>
                 </div>
@@ -698,7 +696,9 @@ const Landing = () => {
 
               <div className="mt-8 p-6 bg-success/10 border border-success/20 rounded-lg">
                 <p className="text-sm font-semibold text-success mb-2">✓ Answered yes to all 3?</p>
-                <p className="text-sm text-muted-foreground mb-4">Scoring will transform your campaigns. Get started now.</p>
+                <p className="text-sm text-muted-foreground mb-4">
+                  Scoring will transform your campaigns. Get started now.
+                </p>
                 <Button asChild className="w-full sm:w-auto">
                   <Link to="/auth?mode=signup&plan=professional">See Your First Scores</Link>
                 </Button>
@@ -787,56 +787,68 @@ const Landing = () => {
             <div>
               <h3 className="mb-2 font-semibold">How accurate is the AI scoring?</h3>
               <p className="text-sm text-muted-foreground">
-                Our AI analyzes 8 public data points: review frequency, quality, genre focus, rating patterns, account age, recent activity, and red flags. Scoring accuracy is approximately 75-80%. Not perfect, but far better than guessing.
+                Our AI analyzes 8 public data points: review frequency, quality, genre focus, rating patterns, account
+                age, recent activity, and red flags. Scoring accuracy is approximately 75-80%. Not perfect, but far
+                better than guessing.
               </p>
             </div>
 
             <div>
               <h3 className="mb-2 font-semibold">What does "Success Probability: 78%" mean?</h3>
               <p className="text-sm text-muted-foreground">
-                Based on the reviewer's history, AI predicts a 78% chance they'll actually review your book (vs. ghosting). It also predicts likely rating range and review quality. This helps you prioritize high-probability reviewers.
+                Based on the reviewer's history, AI predicts a 78% chance they'll actually review your book (vs.
+                ghosting). It also predicts likely rating range and review quality. This helps you prioritize
+                high-probability reviewers.
               </p>
             </div>
 
             <div>
               <h3 className="mb-2 font-semibold">How does campaign analytics help me?</h3>
               <p className="text-sm text-muted-foreground">
-                See real-time performance: 44% clicked your link (industry avg: 30%). BookTube reviewers respond 58%, Instagram 35%. You can optimize mid-campaign: "Focus more on BookTube, pause Instagram outreach."
+                See real-time performance: 44% clicked your link (industry avg: 30%). BookTube reviewers respond 58%,
+                Instagram 35%. You can optimize mid-campaign: "Focus more on BookTube, pause Instagram outreach."
               </p>
             </div>
 
             <div>
               <h3 className="mb-2 font-semibold">Can scoring prevent all bad reviewers?</h3>
               <p className="text-sm text-muted-foreground">
-                No. Scoring reduces risk, it doesn't eliminate it. Even high-scoring reviewers (87/100) sometimes don't review. But you'll waste far less time than contacting random reviewers with no quality data.
+                No. Scoring reduces risk, it doesn't eliminate it. Even high-scoring reviewers (87/100) sometimes don't
+                review. But you'll waste far less time than contacting random reviewers with no quality data.
               </p>
             </div>
 
             <div>
               <h3 className="mb-2 font-semibold">Does this work for all book genres?</h3>
               <p className="text-sm text-muted-foreground">
-                Best for Romance, Fantasy, Thriller, Sci-Fi, Mystery, and YA. Good coverage for Contemporary Fiction. More limited for Literary Fiction and Non-Fiction. Scoring works for any genre, but reviewer availability varies.
+                Best for Romance, Fantasy, Thriller, Sci-Fi, Mystery, and YA. Good coverage for Contemporary Fiction.
+                More limited for Literary Fiction and Non-Fiction. Scoring works for any genre, but reviewer
+                availability varies.
               </p>
             </div>
 
             <div>
               <h3 className="mb-2 font-semibold">What if I already have reviewers?</h3>
               <p className="text-sm text-muted-foreground">
-                Perfect! Import them into Essentials tier ($24.99) and get scoring on your existing contacts. See which of your current reviewers are high-quality (keep using them) vs. low-quality (deprioritize).
+                Perfect! Import them into Essentials tier ($24.99) and get scoring on your existing contacts. See which
+                of your current reviewers are high-quality (keep using them) vs. low-quality (deprioritize).
               </p>
             </div>
 
             <div>
               <h3 className="mb-2 font-semibold">How long until I see results?</h3>
               <p className="text-sm text-muted-foreground">
-                Professional tier: Get 20 scored matches in under 10 minutes. Send outreach same day. Start seeing responses within 48-72 hours. Full campaign results in 3-4 weeks before launch.
+                Professional tier: Get 20 scored matches in under 10 minutes. Send outreach same day. Start seeing
+                responses within 48-72 hours. Full campaign results in 3-4 weeks before launch.
               </p>
             </div>
 
             <div>
               <h3 className="mb-2 font-semibold">Is this better than BookSprout?</h3>
               <p className="text-sm text-muted-foreground">
-                Different approach. BookSprout has a reviewer marketplace. We have scoring + discovery. You can use both: BookSprout for their pool, us for fresh scored reviewers from YouTube/Instagram/blogs they don't have.
+                Different approach. BookSprout has a reviewer marketplace. We have scoring + discovery. You can use
+                both: BookSprout for their pool, us for fresh scored reviewers from YouTube/Instagram/blogs they don't
+                have.
               </p>
             </div>
           </div>
@@ -861,7 +873,8 @@ const Landing = () => {
           <div className="mx-auto max-w-4xl text-center">
             <h2 className="mb-6 text-4xl font-bold sm:text-5xl lg:text-6xl">Ready to Score Your Reviewers?</h2>
             <p className="mx-auto mb-8 max-w-2xl text-xl leading-relaxed text-muted-foreground">
-              Stop guessing which reviewers will actually review. See quality scores, track campaign performance, optimize on the fly. Launch with data, not hope.
+              Stop guessing which reviewers will actually review. See quality scores, track campaign performance,
+              optimize on the fly. Launch with data, not hope.
             </p>
 
             <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-8">
@@ -872,6 +885,27 @@ const Landing = () => {
                   <ArrowRight className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" />
                 </Link>
               </Button>
+              <Button asChild size="lg" variant="outline" className="px-8 py-6">
+                <Link to="/demo">
+                  <PlayCircle className="mr-2 h-5 w-5" />
+                  Watch Scoring Demo
+                </Link>
+              </Button>
+            </div>
+
+            <div className="flex items-center justify-center gap-6 text-sm text-muted-foreground flex-wrap">
+              <div className="flex items-center gap-2">
+                <CheckCircle className="h-4 w-4 text-green-500" />
+                <span>See scores instantly</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <CheckCircle className="h-4 w-4 text-green-500" />
+                <span>14-day money-back guarantee</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <CheckCircle className="h-4 w-4 text-green-500" />
+                <span>Cancel anytime</span>
+              </div>
             </div>
           </div>
         </div>
