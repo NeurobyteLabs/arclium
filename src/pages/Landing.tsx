@@ -502,15 +502,15 @@ const Landing = () => {
                     </li>
                     <li className="flex items-center gap-2">
                       <CheckCircle className="h-4 w-4 text-green-600" />
+                      <span>ARC download tracking</span>
+                    </li>
+                    <li className="flex items-center gap-2">
+                      <CheckCircle className="h-4 w-4 text-green-600" />
                       <span>Import contacts (CSV)</span>
                     </li>
                     <li className="flex items-center gap-2">
                       <CheckCircle className="h-4 w-4 text-green-600" />
                       <span>AI email templates (10/month)</span>
-                    </li>
-                    <li className="flex items-center gap-2">
-                      <CheckCircle className="h-4 w-4 text-green-600" />
-                      <span>Campaign progress tracking</span>
                     </li>
                     <li className="flex items-center gap-2 opacity-50">
                       <XCircle className="h-4 w-4" />
@@ -530,7 +530,7 @@ const Landing = () => {
               <Badge className="pointer-events-none absolute left-1/2 top-0 z-20 -translate-x-1/2 -translate-y-1/2 transform rounded-full border-2 border-primary bg-background px-4 py-1.5 text-xs font-semibold text-primary shadow-glow">
                 <span className="inline-flex items-center gap-1">
                   <Sparkles className="h-3 w-3" />
-                  Most Popular
+                  Best for New Authors
                 </span>
               </Badge>
               <div className="relative">
@@ -562,6 +562,10 @@ const Landing = () => {
                       <span>
                         <b>AI discovers 100 scored matches/month</b>
                       </span>
+                    </li>
+                    <li className="flex items-center gap-2">
+                      <CheckCircle className="h-4 w-4 text-green-600" />
+                      <span>Secure ARC links with download tracking</span>
                     </li>
                     <li className="flex items-center gap-2">
                       <CheckCircle className="h-4 w-4 text-green-600" />
@@ -613,6 +617,10 @@ const Landing = () => {
                       <span>
                         <b>AI discovers 300 scored matches/month</b>
                       </span>
+                    </li>
+                    <li className="flex items-center gap-2">
+                      <CheckCircle className="h-4 w-4 text-green-600" />
+                      <span>Optional watermarking for ARCs</span>
                     </li>
                     <li className="flex items-center gap-2">
                       <CheckCircle className="h-4 w-4 text-green-600" />
@@ -891,10 +899,31 @@ const Landing = () => {
               <Button asChild size="lg" className="group bg-primary hover:bg-primary/90 px-8 py-6">
                 <Link to="/auth?mode=signup&plan=professional">
                   <Star className="mr-2 h-5 w-5" />
-                  Get Started
+                  Get Your First Scores
                   <ArrowRight className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" />
                 </Link>
               </Button>
+              <Button asChild size="lg" variant="outline" className="px-8 py-6">
+                <Link to="/demo">
+                  <PlayCircle className="mr-2 h-5 w-5" />
+                  Watch Scoring Demo
+                </Link>
+              </Button>
+            </div>
+
+            <div className="flex items-center justify-center gap-6 text-sm text-muted-foreground flex-wrap">
+              <div className="flex items-center gap-2">
+                <CheckCircle className="h-4 w-4 text-green-500" />
+                <span>See scores instantly</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <CheckCircle className="h-4 w-4 text-green-500" />
+                <span>14-day money-back guarantee</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <CheckCircle className="h-4 w-4 text-green-500" />
+                <span>Cancel anytime</span>
+              </div>
             </div>
           </div>
         </div>
