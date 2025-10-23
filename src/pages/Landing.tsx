@@ -197,7 +197,7 @@ const Landing = () => {
               className="animate-slide-up mb-6 text-4xl font-bold tracking-tight sm:text-6xl lg:text-7xl"
               style={{ animationDelay: "0.1s" }}
             >
-              Know Which Reviewers Will Actually Review (Before You Contact Them)
+              Know Which Reviewers Will Actually Review
             </h1>
             <p
               className="animate-slide-up mb-8 text-xl leading-relaxed text-muted-foreground sm:text-2xl"
@@ -280,24 +280,6 @@ const Landing = () => {
                 </div>
               </div>
             </Card>
-
-            <div className="flex items-center justify-center gap-6 text-sm text-muted-foreground flex-wrap">
-              <div className="flex items-center gap-2">
-                <CheckCircle className="h-4 w-4 text-green-500" />
-                <span>AI scores quality</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <CheckCircle className="h-4 w-4 text-green-500" />
-                <span>Track performance</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <CheckCircle className="h-4 w-4 text-green-500" />
-                <span>Optimize campaigns</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <CheckCircle className="h-4 w-4 text-green-500" />
-                <span>Own your data</span>
-              </div>
             </div>
           </div>
         </div>
@@ -479,12 +461,6 @@ const Landing = () => {
                   <ArrowRight className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" />
                 </Link>
               </Button>
-              <Button asChild size="lg" variant="outline" className="px-8 py-6">
-                <Link to="/demo">
-                  <PlayCircle className="mr-2 h-5 w-5" />
-                  Watch Scoring Demo
-                </Link>
-              </Button>
             </div>
           </div>
         </div>
@@ -495,13 +471,6 @@ const Landing = () => {
         <div className="absolute inset-0 bg-gradient-to-b from-background via-transparent to-background opacity-50"></div>
         <div className="container relative mx-auto px-4">
           <div className="mb-8 text-center">
-            <div className="bg-primary/5 border border-primary/20 rounded-lg p-4 max-w-2xl mx-auto mb-8">
-              <p className="text-sm font-semibold text-primary mb-1">✓ Risk-Free Guarantee</p>
-              <p className="text-sm text-muted-foreground">
-                Try it for 14 days. If scoring doesn't help you find better reviewers, we'll refund 100%—no questions
-                asked.
-              </p>
-            </div>
             <h2 className="mb-4 text-3xl font-bold sm:text-4xl">Simple, Transparent Pricing</h2>
             <p className="text-xl text-muted-foreground">Choose based on how you want to find reviewers</p>
           </div>
@@ -562,7 +531,7 @@ const Landing = () => {
               <Badge className="pointer-events-none absolute left-1/2 top-0 z-20 -translate-x-1/2 -translate-y-1/2 transform rounded-full border-2 border-primary bg-background px-4 py-1.5 text-xs font-semibold text-primary shadow-glow">
                 <span className="inline-flex items-center gap-1">
                   <Sparkles className="h-3 w-3" />
-                  Best for New Authors
+                  Most Popular
                 </span>
               </Badge>
               <div className="relative">
@@ -677,7 +646,7 @@ const Landing = () => {
             </p>
             <Button asChild variant="link">
               <a href="https://calendly.com/admin-neurobytelabs/arclium" target="_blank" rel="noopener noreferrer">
-                Schedule Enterprise Demo →
+                Contact Sales →
               </a>
             </Button>
           </div>
