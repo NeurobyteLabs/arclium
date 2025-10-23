@@ -229,7 +229,7 @@ const Landing = () => {
               </Button>
             </div>
             <p className="mt-6 text-sm text-muted-foreground">
-              ✓ AI scores quality • ✓ Track performance • ✓ Optimize campaigns • ✓ Own your data
+              ✓ AI scores quality ✓ Track performance ✓ Optimize campaigns ✓ Own your data
             </p>
           </div>
         </div>
