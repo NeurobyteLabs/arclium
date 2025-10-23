@@ -221,16 +221,25 @@ const Landing = () => {
                   <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-1000"></div>
                 </Link>
               </Button>
-              <Button asChild size="lg" variant="outline" className="px-8 py-6 text-lg">
-                <Link to="/demo">
-                  <PlayCircle className="mr-2 h-5 w-5" />
-                  Watch 2-Min Demo
-                </Link>
-              </Button>
             </div>
-            <p className="mt-6 text-sm text-muted-foreground">
-              ✓ AI scores quality ✓ Track performance ✓ Optimize campaigns ✓ Own your data
-            </p>
+            <div className="flex items-center justify-center gap-6 text-sm text-muted-foreground flex-wrap">
+              <div className="flex items-center gap-2">
+                <CheckCircle className="h-4 w-4 text-green-500" />
+                <span>AI scores quality</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <CheckCircle className="h-4 w-4 text-green-500" />
+                <span>Track performance</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <CheckCircle className="h-4 w-4 text-green-500" />
+                <span>Optimize campaigns</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <CheckCircle className="h-4 w-4 text-green-500" />
+                <span>Own your data</span>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -336,12 +345,6 @@ const Landing = () => {
                 </CardContent>
               </Card>
             ))}
-          </div>
-          <div className="mt-12 text-center">
-            <div className="inline-flex items-center gap-2 bg-success/10 border border-success/20 rounded-lg px-6 py-3 text-sm">
-              <Zap className="h-4 w-4 text-success" />
-              <span className="font-semibold text-success">Get your first 20 scored matches in under 10 minutes.</span>
-            </div>
           </div>
         </div>
       </section>
@@ -487,21 +490,6 @@ const Landing = () => {
                   Watch Scoring Demo
                 </Link>
               </Button>
-            </div>
-
-            <div className="flex items-center justify-center gap-6 text-sm text-muted-foreground flex-wrap">
-              <div className="flex items-center gap-2">
-                <CheckCircle className="h-4 w-4 text-green-500" />
-                <span>AI does the scoring</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <CheckCircle className="h-4 w-4 text-green-500" />
-                <span>14-day money-back guarantee</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <CheckCircle className="h-4 w-4 text-green-500" />
-                <span>Cancel anytime</span>
-              </div>
             </div>
           </div>
         </div>
