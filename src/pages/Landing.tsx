@@ -339,7 +339,6 @@ const Landing = () => {
               >
                 <div className="flex justify-center mb-2 text-primary">{source.icon}</div>
                 <div className="font-semibold text-sm">{source.name}</div>
-                <div className="text-xs text-muted-foreground">{source.count} scored</div>
               </Card>
             ))}
           </div>
