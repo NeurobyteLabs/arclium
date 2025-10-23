@@ -501,15 +501,15 @@ const Landing = () => {
                     </li>
                     <li className="flex items-center gap-2">
                       <CheckCircle className="h-4 w-4 text-green-600" />
+                      <span>ARC download tracking</span>
+                    </li>
+                    <li className="flex items-center gap-2">
+                      <CheckCircle className="h-4 w-4 text-green-600" />
                       <span>Import contacts (CSV)</span>
                     </li>
                     <li className="flex items-center gap-2">
                       <CheckCircle className="h-4 w-4 text-green-600" />
                       <span>AI email templates (10/month)</span>
-                    </li>
-                    <li className="flex items-center gap-2">
-                      <CheckCircle className="h-4 w-4 text-green-600" />
-                      <span>Campaign progress tracking</span>
                     </li>
                     <li className="flex items-center gap-2 opacity-50">
                       <XCircle className="h-4 w-4" />
@@ -529,7 +529,7 @@ const Landing = () => {
               <Badge className="pointer-events-none absolute left-1/2 top-0 z-20 -translate-x-1/2 -translate-y-1/2 transform rounded-full border-2 border-primary bg-background px-4 py-1.5 text-xs font-semibold text-primary shadow-glow">
                 <span className="inline-flex items-center gap-1">
                   <Sparkles className="h-3 w-3" />
-                  Most Popular
+                  Best for New Authors
                 </span>
               </Badge>
               <div className="relative">
@@ -564,6 +564,10 @@ const Landing = () => {
                     </li>
                     <li className="flex items-center gap-2">
                       <CheckCircle className="h-4 w-4 text-green-600" />
+                      <span>Secure ARC links with download tracking</span>
+                    </li>
+                    <li className="flex items-center gap-2">
+                      <CheckCircle className="h-4 w-4 text-green-600" />
                       <span>Real-time campaign analytics dashboard</span>
                     </li>
                     <li className="flex items-center gap-2">
@@ -582,7 +586,6 @@ const Landing = () => {
                   <Button asChild className="mt-6 w-full">
                     <Link to="/auth?mode=signup&plan=professional">Get Scored Matches →</Link>
                   </Button>
-                  <p className="text-xs text-center mt-3 text-muted-foreground">14-day money-back • Cancel anytime</p>
                 </CardContent>
               </div>
             </Card>
@@ -612,6 +615,10 @@ const Landing = () => {
                       <span>
                         <b>AI discovers 300 scored matches/month</b>
                       </span>
+                    </li>
+                    <li className="flex items-center gap-2">
+                      <CheckCircle className="h-4 w-4 text-green-600" />
+                      <span>Optional watermarking for ARCs</span>
                     </li>
                     <li className="flex items-center gap-2">
                       <CheckCircle className="h-4 w-4 text-green-600" />
