@@ -191,20 +191,20 @@ const Landing = () => {
           <div className="mx-auto max-w-4xl text-center">
             <Badge className="animate-slide-up mb-6 border-primary/50 bg-primary/10 px-6 py-3 text-sm font-semibold backdrop-blur-sm">
               <Sparkles className="mr-2 h-4 w-4" />
-              Made for Indie Authors
+              The Only Platform That Scores Reviewer Quality
             </Badge>
             <h1
               className="animate-slide-up mb-6 text-4xl font-bold tracking-tight sm:text-6xl lg:text-7xl"
               style={{ animationDelay: "0.1s" }}
             >
-              Know Which Reviewers Will Actually Review
+              Stop Guessing. See Which Reviewers Will Actually Review.
             </h1>
             <p
               className="animate-slide-up mb-8 text-xl leading-relaxed text-muted-foreground sm:text-2xl"
               style={{ animationDelay: "0.2s" }}
             >
-              Stop wasting time on reviewers who ghost. Our AI scores every reviewer on 8 factors: review frequency,
-              quality, genre fit, rating patterns. See "Success Probability: 78%" before you send a single email.
+              AI scores every reviewer 0-100. Track ARC downloads. Monitor campaign performance. Manage everything in
+              one dashboard—from discovery to reviews.
             </p>
             <div
               className="animate-slide-up flex flex-col gap-4 sm:flex-row sm:justify-center"
@@ -641,7 +641,7 @@ const Landing = () => {
 
           <div className="text-center mt-12">
             <p className="text-sm text-muted-foreground mb-4">
-              Managing 5+ authors or need white-label? Explore our Enterprise Plans.
+              Managing 5+ authors or need white-label? Enterprise plans available.
             </p>
             <Button asChild variant="link">
               <a href="https://calendly.com/admin-neurobytelabs/arclium" target="_blank" rel="noopener noreferrer">
@@ -891,10 +891,31 @@ const Landing = () => {
               <Button asChild size="lg" className="group bg-primary hover:bg-primary/90 px-8 py-6">
                 <Link to="/auth?mode=signup&plan=professional">
                   <Star className="mr-2 h-5 w-5" />
-                  Get Started
+                  Get Your First Scores
                   <ArrowRight className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" />
                 </Link>
               </Button>
+              <Button asChild size="lg" variant="outline" className="px-8 py-6">
+                <Link to="/demo">
+                  <PlayCircle className="mr-2 h-5 w-5" />
+                  Watch Scoring Demo
+                </Link>
+              </Button>
+            </div>
+
+            <div className="flex items-center justify-center gap-6 text-sm text-muted-foreground flex-wrap">
+              <div className="flex items-center gap-2">
+                <CheckCircle className="h-4 w-4 text-green-500" />
+                <span>See scores instantly</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <CheckCircle className="h-4 w-4 text-green-500" />
+                <span>14-day money-back guarantee</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <CheckCircle className="h-4 w-4 text-green-500" />
+                <span>Cancel anytime</span>
+              </div>
             </div>
           </div>
         </div>
