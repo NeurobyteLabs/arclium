@@ -280,7 +280,6 @@ const Landing = () => {
                 </div>
               </div>
             </Card>
-            </div>
           </div>
         </div>
       </section>
