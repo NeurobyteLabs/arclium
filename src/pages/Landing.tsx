@@ -490,25 +490,35 @@ const Landing = () => {
                 <CardContent>
                   <ul className="space-y-3 text-sm mb-6">
                     <li className="flex items-center gap-2">
-                      <CheckCircle className="h-4 w-4 text-green-600" />
+                      <div className="flex-shrink-0 w-5 h-5 rounded-full bg-gradient-to-br from-blue-500 to-cyan-500 flex items-center justify-center">
+                        <Shield className="h-3 w-3 text-white" />
+                      </div>
                       <span>
                         <b>Basic reviewer scoring</b> (7 factors)
                       </span>
                     </li>
                     <li className="flex items-center gap-2">
-                      <CheckCircle className="h-4 w-4 text-green-600" />
+                      <div className="flex-shrink-0 w-5 h-5 rounded-full bg-gradient-to-br from-blue-500 to-cyan-500 flex items-center justify-center">
+                        <Shield className="h-3 w-3 text-white" />
+                      </div>
                       <span>Reviewer CRM & campaign tracker</span>
                     </li>
                     <li className="flex items-center gap-2">
-                      <CheckCircle className="h-4 w-4 text-green-600" />
+                      <div className="flex-shrink-0 w-5 h-5 rounded-full bg-gradient-to-br from-blue-500 to-cyan-500 flex items-center justify-center">
+                        <Shield className="h-3 w-3 text-white" />
+                      </div>
                       <span>ARC download tracking</span>
                     </li>
                     <li className="flex items-center gap-2">
-                      <CheckCircle className="h-4 w-4 text-green-600" />
+                      <div className="flex-shrink-0 w-5 h-5 rounded-full bg-gradient-to-br from-blue-500 to-cyan-500 flex items-center justify-center">
+                        <Shield className="h-3 w-3 text-white" />
+                      </div>
                       <span>Import contacts (CSV)</span>
                     </li>
                     <li className="flex items-center gap-2">
-                      <CheckCircle className="h-4 w-4 text-green-600" />
+                      <div className="flex-shrink-0 w-5 h-5 rounded-full bg-gradient-to-br from-blue-500 to-cyan-500 flex items-center justify-center">
+                        <Shield className="h-3 w-3 text-white" />
+                      </div>
                       <span>AI email templates (10/month)</span>
                     </li>
                     <li className="flex items-center gap-2 opacity-50">
@@ -545,41 +555,57 @@ const Landing = () => {
                 <CardContent>
                   <ul className="space-y-3 text-sm mb-6">
                     <li className="flex items-center gap-2">
-                      <CheckCircle className="h-4 w-4 text-green-600" />
+                      <div className="flex-shrink-0 w-5 h-5 rounded-full bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center animate-pulse">
+                        <Sparkles className="h-3 w-3 text-white" />
+                      </div>
                       <span>
                         <b>Everything in Essentials</b>
                       </span>
                     </li>
                     <li className="flex items-center gap-2">
-                      <CheckCircle className="h-4 w-4 text-green-600" />
+                      <div className="flex-shrink-0 w-5 h-5 rounded-full bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center animate-pulse">
+                        <Sparkles className="h-3 w-3 text-white" />
+                      </div>
                       <span>
                         <b>Advanced scoring: 8 factors + success probability</b>
                       </span>
                     </li>
                     <li className="flex items-center gap-2">
-                      <CheckCircle className="h-4 w-4 text-green-600" />
+                      <div className="flex-shrink-0 w-5 h-5 rounded-full bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center animate-pulse">
+                        <Sparkles className="h-3 w-3 text-white" />
+                      </div>
                       <span>
                         <b>AI discovers 100 scored matches/month</b>
                       </span>
                     </li>
                     <li className="flex items-center gap-2">
-                      <CheckCircle className="h-4 w-4 text-green-600" />
+                      <div className="flex-shrink-0 w-5 h-5 rounded-full bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center animate-pulse">
+                        <Sparkles className="h-3 w-3 text-white" />
+                      </div>
                       <span>Secure ARC links with download tracking</span>
                     </li>
                     <li className="flex items-center gap-2">
-                      <CheckCircle className="h-4 w-4 text-green-600" />
+                      <div className="flex-shrink-0 w-5 h-5 rounded-full bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center animate-pulse">
+                        <Sparkles className="h-3 w-3 text-white" />
+                      </div>
                       <span>Real-time campaign analytics dashboard</span>
                     </li>
                     <li className="flex items-center gap-2">
-                      <CheckCircle className="h-4 w-4 text-green-600" />
+                      <div className="flex-shrink-0 w-5 h-5 rounded-full bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center animate-pulse">
+                        <Sparkles className="h-3 w-3 text-white" />
+                      </div>
                       <span>Benchmark comparisons (you vs. industry)</span>
                     </li>
                     <li className="flex items-center gap-2">
-                      <CheckCircle className="h-4 w-4 text-green-600" />
+                      <div className="flex-shrink-0 w-5 h-5 rounded-full bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center animate-pulse">
+                        <Sparkles className="h-3 w-3 text-white" />
+                      </div>
                       <span>Unlimited AI email templates</span>
                     </li>
                     <li className="flex items-center gap-2">
-                      <CheckCircle className="h-4 w-4 text-green-600" />
+                      <div className="flex-shrink-0 w-5 h-5 rounded-full bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center animate-pulse">
+                        <Sparkles className="h-3 w-3 text-white" />
+                      </div>
                       <span>Export your data (CSV)</span>
                     </li>
                   </ul>
@@ -605,35 +631,49 @@ const Landing = () => {
                 <CardContent>
                   <ul className="space-y-3 text-sm mb-6">
                     <li className="flex items-center gap-2">
-                      <CheckCircle className="h-4 w-4 text-green-600" />
+                      <div className="flex-shrink-0 w-5 h-5 rounded-full bg-gradient-to-br from-orange-500 to-red-500 flex items-center justify-center">
+                        <Rocket className="h-3 w-3 text-white" />
+                      </div>
                       <span>
                         <b>Everything in Professional</b>
                       </span>
                     </li>
                     <li className="flex items-center gap-2">
-                      <CheckCircle className="h-4 w-4 text-green-600" />
+                      <div className="flex-shrink-0 w-5 h-5 rounded-full bg-gradient-to-br from-orange-500 to-red-500 flex items-center justify-center">
+                        <Rocket className="h-3 w-3 text-white" />
+                      </div>
                       <span>
                         <b>AI discovers 300 scored matches/month</b>
                       </span>
                     </li>
                     <li className="flex items-center gap-2">
-                      <CheckCircle className="h-4 w-4 text-green-600" />
+                      <div className="flex-shrink-0 w-5 h-5 rounded-full bg-gradient-to-br from-orange-500 to-red-500 flex items-center justify-center">
+                        <Rocket className="h-3 w-3 text-white" />
+                      </div>
                       <span>Optional watermarking for ARCs</span>
                     </li>
                     <li className="flex items-center gap-2">
-                      <CheckCircle className="h-4 w-4 text-green-600" />
+                      <div className="flex-shrink-0 w-5 h-5 rounded-full bg-gradient-to-br from-orange-500 to-red-500 flex items-center justify-center">
+                        <Rocket className="h-3 w-3 text-white" />
+                      </div>
                       <span>Multi-campaign comparison analytics</span>
                     </li>
                     <li className="flex items-center gap-2">
-                      <CheckCircle className="h-4 w-4 text-green-600" />
+                      <div className="flex-shrink-0 w-5 h-5 rounded-full bg-gradient-to-br from-orange-500 to-red-500 flex items-center justify-center">
+                        <Rocket className="h-3 w-3 text-white" />
+                      </div>
                       <span>Predictive review forecasting</span>
                     </li>
                     <li className="flex items-center gap-2">
-                      <CheckCircle className="h-4 w-4 text-green-600" />
+                      <div className="flex-shrink-0 w-5 h-5 rounded-full bg-gradient-to-br from-orange-500 to-red-500 flex items-center justify-center">
+                        <Rocket className="h-3 w-3 text-white" />
+                      </div>
                       <span>Priority AI processing</span>
                     </li>
                     <li className="flex items-center gap-2">
-                      <CheckCircle className="h-4 w-4 text-green-600" />
+                      <div className="flex-shrink-0 w-5 h-5 rounded-full bg-gradient-to-br from-orange-500 to-red-500 flex items-center justify-center">
+                        <Rocket className="h-3 w-3 text-white" />
+                      </div>
                       <span>Priority support</span>
                     </li>
                   </ul>
