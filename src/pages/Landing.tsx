@@ -490,25 +490,25 @@ const Landing = () => {
                 <CardContent>
                   <ul className="space-y-3 text-sm mb-6">
                     <li className="flex items-center gap-2">
-                      <Star className="h-4 w-4 text-green-600 fill-green-600" />
+                      <CheckCircle className="h-4 w-4 text-green-600" />
                       <span>
                         <b>Basic reviewer scoring</b> (7 factors)
                       </span>
                     </li>
                     <li className="flex items-center gap-2">
-                      <Star className="h-4 w-4 text-green-600 fill-green-600" />
+                      <CheckCircle className="h-4 w-4 text-green-600" />
                       <span>Reviewer CRM & campaign tracker</span>
                     </li>
                     <li className="flex items-center gap-2">
-                      <Star className="h-4 w-4 text-green-600 fill-green-600" />
+                      <CheckCircle className="h-4 w-4 text-green-600" />
                       <span>ARC download tracking</span>
                     </li>
                     <li className="flex items-center gap-2">
-                      <Star className="h-4 w-4 text-green-600 fill-green-600" />
+                      <CheckCircle className="h-4 w-4 text-green-600" />
                       <span>Import contacts (CSV)</span>
                     </li>
                     <li className="flex items-center gap-2">
-                      <Star className="h-4 w-4 text-green-600 fill-green-600" />
+                      <CheckCircle className="h-4 w-4 text-green-600" />
                       <span>AI email templates (10/month)</span>
                     </li>
                     <li className="flex items-center gap-2 opacity-50">
@@ -545,41 +545,41 @@ const Landing = () => {
                 <CardContent>
                   <ul className="space-y-3 text-sm mb-6">
                     <li className="flex items-center gap-2">
-                      <Sparkles className="h-4 w-4 text-green-600" />
+                      <CheckCircle className="h-4 w-4 text-green-600" />
                       <span>
                         <b>Everything in Essentials</b>
                       </span>
                     </li>
                     <li className="flex items-center gap-2">
-                      <Sparkles className="h-4 w-4 text-green-600" />
+                      <CheckCircle className="h-4 w-4 text-green-600" />
                       <span>
                         <b>Advanced scoring: 8 factors + success probability</b>
                       </span>
                     </li>
                     <li className="flex items-center gap-2">
-                      <Sparkles className="h-4 w-4 text-green-600" />
+                      <CheckCircle className="h-4 w-4 text-green-600" />
                       <span>
                         <b>AI discovers 100 scored matches/month</b>
                       </span>
                     </li>
                     <li className="flex items-center gap-2">
-                      <Sparkles className="h-4 w-4 text-green-600" />
+                      <CheckCircle className="h-4 w-4 text-green-600" />
                       <span>Secure ARC links with download tracking</span>
                     </li>
                     <li className="flex items-center gap-2">
-                      <Sparkles className="h-4 w-4 text-green-600" />
+                      <CheckCircle className="h-4 w-4 text-green-600" />
                       <span>Real-time campaign analytics dashboard</span>
                     </li>
                     <li className="flex items-center gap-2">
-                      <Sparkles className="h-4 w-4 text-green-600" />
+                      <CheckCircle className="h-4 w-4 text-green-600" />
                       <span>Benchmark comparisons (you vs. industry)</span>
                     </li>
                     <li className="flex items-center gap-2">
-                      <Sparkles className="h-4 w-4 text-green-600" />
+                      <CheckCircle className="h-4 w-4 text-green-600" />
                       <span>Unlimited AI email templates</span>
                     </li>
                     <li className="flex items-center gap-2">
-                      <Sparkles className="h-4 w-4 text-green-600" />
+                      <CheckCircle className="h-4 w-4 text-green-600" />
                       <span>Export your data (CSV)</span>
                     </li>
                   </ul>
@@ -605,35 +605,35 @@ const Landing = () => {
                 <CardContent>
                   <ul className="space-y-3 text-sm mb-6">
                     <li className="flex items-center gap-2">
-                      <Zap className="h-4 w-4 text-green-600" />
+                      <CheckCircle className="h-4 w-4 text-green-600" />
                       <span>
                         <b>Everything in Professional</b>
                       </span>
                     </li>
                     <li className="flex items-center gap-2">
-                      <Zap className="h-4 w-4 text-green-600" />
+                      <CheckCircle className="h-4 w-4 text-green-600" />
                       <span>
                         <b>AI discovers 300 scored matches/month</b>
                       </span>
                     </li>
                     <li className="flex items-center gap-2">
-                      <Zap className="h-4 w-4 text-green-600" />
+                      <CheckCircle className="h-4 w-4 text-green-600" />
                       <span>Optional watermarking for ARCs</span>
                     </li>
                     <li className="flex items-center gap-2">
-                      <Zap className="h-4 w-4 text-green-600" />
+                      <CheckCircle className="h-4 w-4 text-green-600" />
                       <span>Multi-campaign comparison analytics</span>
                     </li>
                     <li className="flex items-center gap-2">
-                      <Zap className="h-4 w-4 text-green-600" />
+                      <CheckCircle className="h-4 w-4 text-green-600" />
                       <span>Predictive review forecasting</span>
                     </li>
                     <li className="flex items-center gap-2">
-                      <Zap className="h-4 w-4 text-green-600" />
+                      <CheckCircle className="h-4 w-4 text-green-600" />
                       <span>Priority AI processing</span>
                     </li>
                     <li className="flex items-center gap-2">
-                      <Zap className="h-4 w-4 text-green-600" />
+                      <CheckCircle className="h-4 w-4 text-green-600" />
                       <span>Priority support</span>
                     </li>
                   </ul>
