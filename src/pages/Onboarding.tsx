@@ -19,18 +19,22 @@ import { z } from "zod";
 
 // Validation schemas
 const authorProfileSchema = z.object({
-  authorName: z
-    .string()
+  authorName: z.string()
     .trim()
     .min(1, "Author name is required")
     .max(100, "Author name must be less than 100 characters"),
-  penName: z.string().trim().max(100, "Pen name must be less than 100 characters").optional(),
+  penName: z.string()
+    .trim()
+    .max(100, "Pen name must be less than 100 characters")
+    .optional(),
 });
 
 const campaignSchema = z.object({
-  bookTitle: z.string().trim().min(1, "Book title is required").max(200, "Book title must be less than 200 characters"),
-  arcGoal: z
-    .string()
+  bookTitle: z.string()
+    .trim()
+    .min(1, "Book title is required")
+    .max(200, "Book title must be less than 200 characters"),
+  arcGoal: z.string()
     .optional()
     .refine((val) => {
       if (!val || val === "") return true;
@@ -194,7 +198,7 @@ export default function Onboarding() {
         user_id: user.id,
         book_title: bookTitle,
         book_genre: bookGenre,
-        release_date: releaseDate ? releaseDate.toISOString().split("T")[0] : null,
+        release_date: releaseDate ? releaseDate.toISOString().split('T')[0] : null,
         target_platforms: targetPlatforms,
         arc_goal: arcGoal ? parseInt(arcGoal) : null,
         status: "active",
@@ -238,15 +242,13 @@ export default function Onboarding() {
         {
           target: "#authorName",
           title: "Enter Your Author Name",
-          description:
-            "In demo mode, feel free to use any name. This helps us personalize your experience throughout the platform.",
+          description: "In demo mode, feel free to use any name. This helps us personalize your experience throughout the platform.",
           position: "right",
         },
         {
           target: "#penName",
           title: "Pen Name (Optional)",
-          description:
-            "Many authors use pen names for different genres or to maintain privacy. You can add yours here.",
+          description: "Many authors use pen names for different genres or to maintain privacy. You can add yours here.",
           position: "right",
         },
       ]
@@ -256,7 +258,7 @@ export default function Onboarding() {
     return (
       <>
         {isDemoMode && <GuidedTour steps={step1TourSteps} tourId="onboarding-step1" />}
-
+        
         <div className="container mx-auto max-w-2xl py-14 animate-fade-in">
           {isDemoMode && (
             <Alert className="mb-6 border-primary/50 bg-primary/5 animate-slide-in-right">
@@ -323,50 +325,19 @@ export default function Onboarding() {
         {
           target: "#bookTitle",
           title: "AI-Powered Reviewer Discovery",
-          description:
-            "Our AI scans the entire internet—Goodreads, BookBub, blogs—to find fresh reviewers you'd never discover alone.",
+          description: "Our AI scans the entire internet—Goodreads, BookBub, blogs—to find fresh reviewers you'd never discover alone.",
           position: "right",
         },
         {
           target: "#bookGenre",
           title: "Compliance Protection",
-          description:
-            "Our Compliance Co-Pilot ensures all discovered reviewers have ethical opt-in language—protecting you from spam complaints.",
+          description: "Our Compliance Co-Pilot ensures all discovered reviewers have ethical opt-in language—protecting you from spam complaints.",
           position: "right",
         },
         {
           target: '[data-tour="target-platforms"]',
           title: "Build Your Reviewer Network",
-          description:
-            "Track reviews across all major platforms and build your owned asset—a private CRM of 'Superfan' reviewers.",
-          position: "top",
-          offset: { x: 0, y: 20 },
-        },
-      ]
-    : [];
-
-  // Step 2: First Campaign Setup
-  const step2TourSteps: TourStep[] = isDemoMode
-    ? [
-        {
-          target: "#bookTitle",
-          title: "AI Reviewer Profiling",
-          description:
-            "Our AI won't just *find* reviewers; it will *profile* them, identifying their pet peeves, style, and predicted rating for this specific book.",
-          position: "right",
-        },
-        {
-          target: "#bookGenre",
-          title: "AI Campaign Strategy",
-          description:
-            "Based on this genre, our AI will generate a day-by-day action plan (in the 'Strategist' tier) based on thousands of successful launches.",
-          position: "right",
-        },
-        {
-          target: '[data-tour="target-platforms"]',
-          title: "AI-Powered Prediction",
-          description:
-            "We'll not only track reviews from these platforms but *predict* your success on each, helping you focus your efforts.",
+          description: "Track reviews across all major platforms and build your owned asset—a private CRM of 'Superfan' reviewers.",
           position: "top",
           offset: { x: 0, y: 20 },
         },
@@ -377,25 +348,24 @@ export default function Onboarding() {
     return (
       <>
         {isDemoMode && <GuidedTour steps={step2TourSteps} tourId="onboarding-step2" />}
-
+        
         <div className="container mx-auto max-w-2xl py-14 animate-fade-in">
           {isDemoMode && (
             <Alert className="mb-6 border-primary/50 bg-primary/5 animate-slide-in-right">
               <Info className="h-4 w-4" />
               <AlertDescription>
-                <strong>Demo Mode:</strong> Use made-up book details - we'll generate a sample campaign with
-                AI-predicted outcomes!
+                <strong>Demo Mode:</strong> Use made-up book details - we'll generate sample campaign data for you to
+                explore!
               </AlertDescription>
             </Alert>
           )}
 
           <div className="mb-8 text-center animate-fade-in" style={{ animationDelay: "0.1s" }}>
             <h1 className="text-4xl font-bold mb-3 tracking-tight bg-gradient-to-r from-primary via-primary/80 to-primary/60 bg-clip-text text-transparent animate-scale-in">
-              Let's Build Your AI Strategy
+              Your First Campaign
             </h1>
             <p className="text-muted-foreground text-lg">
-              Your AI Co-Pilot will use these details to *profile* reviewers, *predict* their ratings, and build your
-              launch strategy
+              Our AI Co-Pilot will discover perfect reviewers and protect your reputation
             </p>
           </div>
 
@@ -407,8 +377,8 @@ export default function Onboarding() {
               </div>
               <CardDescription>
                 {isDemoMode
-                  ? "Enter any book details - we'll create a demo campaign with realistic AI profiles and predictions"
-                  : "Your AI Co-Pilot uses this to profile high-quality reviewers and build your campaign strategy"}
+                  ? "Enter any book details - we'll create a demo campaign with realistic sample data"
+                  : "Your AI Co-Pilot uses this to discover high-quality reviewers and build your owned reviewer database"}
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-6">
@@ -451,7 +421,7 @@ export default function Onboarding() {
                       variant="outline"
                       className={cn(
                         "w-full justify-start text-left font-normal",
-                        !releaseDate && "text-muted-foreground",
+                        !releaseDate && "text-muted-foreground"
                       )}
                     >
                       <CalendarIcon className="mr-2 h-4 w-4" />
@@ -475,7 +445,7 @@ export default function Onboarding() {
                   Target Review Platforms <span className="text-destructive">*</span>
                 </Label>
                 <p className="text-sm text-muted-foreground">
-                  Where do you want our AI to track and predict review success?
+                  {isDemoMode ? "Where would you want to collect reviews?" : "Where do you want to collect reviews?"}
                 </p>
                 <div className="space-y-3">
                   {platforms.map((platform) => (
