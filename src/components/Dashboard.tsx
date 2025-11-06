@@ -1079,7 +1079,6 @@ const Dashboard = () => {
               </Card>
 
               {/* Strategist Plan */}
-              <br></br>
               <Card className="group relative scale-105 overflow-visible border-2 border-primary bg-gradient-card shadow-glow shadow-primary/20 transition-all duration-500 hover:shadow-xl hover:shadow-primary/40 hover:border-primary">
                 <Badge className="pointer-events-none absolute left-1/2 top-0 z-20 -translate-x-1/2 -translate-y-1/2 transform rounded-full border-2 border-primary bg-background px-4 py-1.5 text-xs font-semibold text-primary shadow-glow">
                   <span className="inline-flex items-center gap-1">
