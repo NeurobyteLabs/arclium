@@ -558,7 +558,7 @@ const Landing = () => {
                 </span>
               </Badge>
               <div className="relative">
-                <CardHeader>
+                <CardHeader className="pt-8">
                   <CardTitle>Strategist</CardTitle>
                   <CardDescription className="text-muted-foreground">
                     The complete AI Co-Pilot to build and run your campaign.
