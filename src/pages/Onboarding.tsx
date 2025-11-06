@@ -322,34 +322,6 @@ export default function Onboarding() {
     ? [
         {
           target: "#bookTitle",
-          title: "AI-Powered Reviewer Discovery",
-          description:
-            "Our AI scans the entire internet—Goodreads, BookBub, blogs—to find fresh reviewers you'd never discover alone.",
-          position: "right",
-        },
-        {
-          target: "#bookGenre",
-          title: "Compliance Protection",
-          description:
-            "Our Compliance Co-Pilot ensures all discovered reviewers have ethical opt-in language—protecting you from spam complaints.",
-          position: "right",
-        },
-        {
-          target: '[data-tour="target-platforms"]',
-          title: "Build Your Reviewer Network",
-          description:
-            "Track reviews across all major platforms and build your owned asset—a private CRM of 'Superfan' reviewers.",
-          position: "top",
-          offset: { x: 0, y: 20 },
-        },
-      ]
-    : [];
-
-  // Step 2: First Campaign Setup
-  const step2TourSteps: TourStep[] = isDemoMode
-    ? [
-        {
-          target: "#bookTitle",
           title: "AI Reviewer Profiling",
           description:
             "Our AI won't just *find* reviewers; it will *profile* them, identifying their pet peeves, style, and predicted rating for this specific book.",
