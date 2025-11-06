@@ -37,34 +37,34 @@ import CompanyCarousel from "@/components/CompanyCarousel";
 const Landing = () => {
   const features = [
     {
-      icon: <Star className="h-6 w-6" />,
-      title: "AI Reviewer Quality Scoring",
-      description:
-        "Know BEFORE you contact them. Our AI scores every reviewer on 8 factors: review frequency, quality, genre fit, rating patterns, and more. See who's likely to actually review your book with a fair rating.",
-    },
-    {
-      icon: <BarChart3 className="h-6 w-6" />,
-      title: "Real-Time Campaign Analytics",
-      description:
-        "Track performance vs. benchmarks. See open rates, click rates, download rates in real-time. Get optimization insights like 'BookTube reviewers respond 2x better—focus there.'",
-    },
-    {
       icon: <Brain className="h-6 w-6" />,
-      title: "AI-Powered Reviewer Discovery",
+      title: "AI Reviewer Profiling",
       description:
-        "Search thousands of BookTube channels, Bookstagram accounts, podcasts, and blog directories. AI finds matches you'd never discover manually. You review scores and approve with one click.",
+        "Go beyond numbers. Our AI profiles reviewers on their style, pet peeves, and preferred genres based on their past reviews. Know who they are, not just their score.",
     },
     {
-      icon: <Shield className="h-6 w-6" />,
-      title: "Legitimacy Red Flag Detection",
+      icon: <Rocket className="h-6 w-6" />,
+      title: "AI Campaign Strategy Generator",
       description:
-        "Avoid sketchy reviewers. AI spots patterns humans miss: brand new accounts, generic bios, suspicious request-to-review ratios. Focus on proven, legitimate reviewers only.",
+        "Get a day-by-day action plan. Based on your book and data from similar successful launches, our AI generates a complete campaign strategy, from timeline to reviewer mix.",
+    },
+    {
+      icon: <Sparkles className="h-6 w-6" />,
+      title: "AI Email Optimization Engine",
+      description:
+        "Stop using generic templates. Our AI rewrites your outreach emails to resonate with each *specific* reviewer, referencing their known preferences and pet peeves.",
     },
     {
       icon: <Activity className="h-6 w-6" />,
-      title: "Predictive Review Forecasting",
+      title: "AI Review Prediction Engine",
       description:
-        "See expected outcomes before launch. Based on who downloaded your ARC, AI predicts average rating, review length, and sentiment. Adjust strategy mid-campaign.",
+        "See the likely outcome. For each reviewer, our AI predicts the 'Likelihood to Review,' 'Expected Rating' (e.g., 4-4.5 stars), and 'Review Sentiment' (Positive/Mixed).",
+    },
+    {
+      icon: <BarChart3 className="h-6 w-6" />,
+      title: "Real-Time Campaign Intelligence",
+      description:
+        "Track performance with an AI data analyst. See daily AI recommendations, open rates, download rates, and discover patterns like 'BookTube reviewers respond 2x better on Tuesdays.'",
     },
     {
       icon: <Database className="h-6 w-6" />,
@@ -74,36 +74,36 @@ const Landing = () => {
     },
   ];
 
-  const scoringFactors = [
+  const aiProfileFactors = [
     {
       icon: <Activity className="h-5 w-5" />,
-      factor: "Review Frequency",
-      description: "247 reviews posted = Prolific (95/100)",
+      factor: "AI Profile: Style",
+      description: "Detailed, analytical, prefers 1st-person POV",
     },
     {
       icon: <Target className="h-5 w-5" />,
-      factor: "Genre Focus",
-      description: "93% Romance reviews = Perfect Match (95/100)",
+      factor: "AI Profile: Pet Peeves",
+      description: "Weak female characters, info-dumping",
     },
     {
       icon: <Star className="h-5 w-5" />,
-      factor: "Review Quality",
-      description: "Avg 180 words = Detailed (90/100)",
+      factor: "AI Prediction: Rating",
+      description: "Expected 4.0-4.5 Stars",
     },
     {
       icon: <Clock className="h-5 w-5" />,
-      factor: "Recent Activity",
-      description: "Last review: 2 days ago = Active (95/100)",
+      factor: "AI Prediction: Time",
+      description: "Reviews in 7-10 days",
     },
     {
       icon: <TrendingUp className="h-5 w-5" />,
-      factor: "Rating Patterns",
-      description: "Avg 4.2 stars = Fair but Positive (85/100)",
+      factor: "AI Prediction: Likelihood",
+      description: "85% likely to review this book",
     },
     {
       icon: <Shield className="h-5 w-5" />,
-      factor: "Account Age",
-      description: "Active 4 years = Established (100/100)",
+      factor: "Platform Focus",
+      description: "90% YouTube, 10% Goodreads",
     },
   ];
 
@@ -112,19 +112,19 @@ const Landing = () => {
       icon: <AlertCircle className="h-6 w-6" />,
       problem: "You send 50 ARCs. Only 5 actually review. You have no idea why.",
       solution:
-        "Our AI scores reviewers BEFORE you contact them. See 'Success Probability: 78%' for each reviewer. Focus on high-scorers, avoid time-wasters.",
+        "Our AI predicts 'Success Probability: 85%' for each reviewer. More importantly, it tells you *why*—'Pet Peeve: Hates info-dumping.' You avoid time-wasters.",
     },
     {
       icon: <Target className="h-6 w-6" />,
-      problem: "You waste hours finding reviewers who never respond or ghost you",
+      problem: "You waste hours finding reviewers who never respond or ghost you.",
       solution:
-        "AI finds thousands of reviewers across YouTube, Instagram, blogs, podcasts. Shows legitimacy scores. Red flags sketchy accounts. You only contact proven reviewers.",
+        "AI finds and profiles reviewers across YouTube, Instagram, blogs, and podcasts. See their *pet peeves* and *best approach* *before* you ever contact them.",
     },
     {
       icon: <BarChart3 className="h-6 w-6" />,
       problem: "Your campaign feels like a black box. No idea what's working.",
       solution:
-        "Real-time dashboard shows: 44% clicked your link (vs 30% industry avg). BookTube = 58% response. Instagram = 35%. Optimize mid-campaign.",
+        "A real-time AI analyst shows you: 'BookTube = 58% response. Instagram = 35%.' Get daily 'todos' like 'Follow up with these 3 high-impact reviewers.'",
     },
   ];
 
@@ -145,30 +145,30 @@ const Landing = () => {
     {
       icon: <Search className="h-6 w-6" />,
       step: "2",
-      title: "AI Finds & Scores Matches",
+      title: "AI Finds & Profiles Matches",
       description:
-        "Our AI searches platforms and returns reviewers with quality scores (0-100). See 'Success Probability: 78%' for each.",
+        "Our AI searches platforms and returns full reviewer profiles. See their 'Pet Peeves' and 'Predicted Rating' for your book.",
     },
     {
       icon: <MousePointerClick className="h-6 w-6" />,
       step: "3",
-      title: "Review Scores & Approve",
+      title: "Review Your AI Strategy",
       description:
-        "See detailed scoring breakdown: review frequency, genre fit, rating patterns, red flags. Approve high-scorers with one click.",
+        "Approve your AI-generated, day-by-day action plan. See which reviewers to contact, when, and what to say.",
     },
     {
       icon: <Send className="h-6 w-6" />,
       step: "4",
-      title: "Send Personalized Emails",
+      title: "Send AI-Optimized Emails",
       description:
-        "AI generates custom outreach for each reviewer. You review, edit if needed, and send from your email.",
+        "Our AI rewrites your outreach for each reviewer, highlighting things they'll love and avoiding their known pet peeves.",
     },
     {
       icon: <BarChart3 className="h-6 w-6" />,
       step: "5",
-      title: "Track Performance & Optimize",
+      title: "Track Your AI Co-Pilot",
       description:
-        "Real-time analytics: open rates, click rates, downloads vs. benchmarks. AI recommends: 'Focus more on BookTube—they respond 2x better.'",
+        "Real-time analytics & AI insights: 'Campaign is on track for 45 reviews.' 'Risk detected: Low response from Instagram.'",
     },
   ];
 
@@ -191,20 +191,21 @@ const Landing = () => {
           <div className="mx-auto max-w-4xl text-center">
             <Badge className="animate-slide-up mb-4 sm:mb-6 border-primary/50 bg-primary/10 px-4 sm:px-6 py-2 sm:py-3 text-xs sm:text-sm font-semibold backdrop-blur-sm">
               <Sparkles className="mr-1 sm:mr-2 h-3 w-3 sm:h-4 sm:w-4" />
-              Built for Indie Authors
+              Your AI Campaign Strategist
             </Badge>
             <h1
               className="animate-slide-up mb-4 sm:mb-6 text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold tracking-tight"
               style={{ animationDelay: "0.1s" }}
             >
-              Know Which Reviewers Will Actually Review
+              Stop Guessing. Let AI Profile, Predict, and Optimize Your ARC Campaign.
             </h1>
             <p
               className="animate-slide-up mb-6 sm:mb-8 text-base sm:text-lg md:text-xl lg:text-2xl leading-relaxed text-muted-foreground px-2"
               style={{ animationDelay: "0.2s" }}
             >
-              Stop wasting time on reviewers who ghost. Our AI scores every reviewer on 8 factors: review frequency,
-              quality, genre fit, rating patterns. See "Success Probability: 78%" before you send a single email.
+              Stop wasting time on reviewers who ghost. Our AI profiles reviewers, predicts their ratings, and generates
+              a custom campaign strategy for your book. See their *pet peeves* and *best approach* before you send a
+              single email.
             </p>
             <div
               className="animate-slide-up flex flex-col gap-4 sm:flex-row sm:justify-center"
@@ -216,7 +217,7 @@ const Landing = () => {
                 className="group relative overflow-hidden bg-gradient-brand px-6 sm:px-8 py-5 sm:py-6 text-base sm:text-lg shadow-glow transition-all hover:shadow-xl hover:scale-105"
               >
                 <Link to="./auth?mode=signup">
-                  <span className="relative z-10">Get Started</span>
+                  <span className="relative z-10">Start Your AI-Powered Launch</span>
                   <ArrowRight className="relative z-10 ml-2 h-4 w-4 sm:h-5 sm:w-5 transition-transform group-hover:translate-x-1" />
                   <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-1000"></div>
                 </Link>
@@ -226,41 +227,45 @@ const Landing = () => {
         </div>
       </section>
 
-      {/* Scoring Example Section */}
+      {/* AI Profile Example Section */}
       <section className="bg-muted/30 py-8 sm:py-12 md:py-16 border-y border-border/50">
         <div className="container mx-auto px-4">
           <div className="max-w-5xl mx-auto">
             <Badge className="mb-4 bg-primary/10 text-primary mx-auto block w-fit text-xs sm:text-sm">
-              Live Example: Reviewer Scoring
+              Live Example: AI Reviewer Profile
             </Badge>
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-6 sm:mb-8 text-center">See the Score BEFORE You Reach Out</h2>
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-6 sm:mb-8 text-center">
+              See the AI Profile BEFORE You Reach Out
+            </h2>
 
             <Card className="p-4 sm:p-6 md:p-8 border-2 border-primary/30 shadow-xl">
               <div className="flex flex-col sm:flex-row items-start gap-4 sm:gap-6 mb-6">
                 <div className="flex-shrink-0 mx-auto sm:mx-0">
                   <div className="h-16 w-16 sm:h-20 sm:w-20 rounded-full bg-primary/10 flex items-center justify-center">
-                    <Star className="h-8 w-8 sm:h-10 sm:w-10 text-primary" />
+                    <Brain className="h-8 w-8 sm:h-10 sm:w-10 text-primary" />
                   </div>
                 </div>
                 <div className="flex-1 w-full">
                   <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-2">
                     <h3 className="text-xl sm:text-2xl font-bold">Sarah BookLover</h3>
-                    <Badge className="bg-green-500/10 text-green-600 border-green-500/20 text-xs sm:text-sm w-fit">HIGH PRIORITY</Badge>
+                    <Badge className="bg-green-500/10 text-green-600 border-green-500/20 text-xs sm:text-sm w-fit">
+                      HIGH PRIORITY
+                    </Badge>
                   </div>
                   <p className="text-sm sm:text-base text-muted-foreground mb-4">BookTube Reviewer • Romance Focus</p>
 
                   <div className="mb-6">
                     <div className="flex items-center justify-between mb-2">
-                      <span className="text-xs sm:text-sm font-semibold">Overall Score</span>
-                      <span className="text-2xl sm:text-3xl font-bold text-primary">87/100</span>
+                      <span className="text-xs sm:text-sm font-semibold">AI Prediction: Likelihood to Review</span>
+                      <span className="text-2xl sm:text-3xl font-bold text-primary">85%</span>
                     </div>
                     <div className="h-2 sm:h-3 bg-muted rounded-full overflow-hidden">
-                      <div className="h-full bg-primary w-[87%]"></div>
+                      <div className="h-full bg-primary w-[85%]"></div>
                     </div>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 sm:gap-4 mb-6">
-                    {scoringFactors.map((factor, i) => (
+                    {aiProfileFactors.map((factor, i) => (
                       <div key={i} className="flex items-start gap-2">
                         <div className="mt-0.5 text-primary">{factor.icon}</div>
                         <div>
@@ -274,7 +279,10 @@ const Landing = () => {
                   <div className="bg-success/10 border border-success/20 rounded-lg p-3 sm:p-4">
                     <p className="text-xs sm:text-sm font-semibold text-success mb-1">✓ AI Recommendation</p>
                     <p className="text-xs sm:text-sm text-muted-foreground">
-                      Success Probability: <strong>78%</strong> (will likely review + leave 4-5 stars). Contact ASAP.
+                      <strong>DO:</strong> Mention her detailed analysis of 'The Digital Dawn.'
+                    </p>
+                    <p className="text-xs sm:text-sm text-muted-foreground mt-1">
+                      <strong>DON'T:</strong> Use a generic template or mention 'weak female characters.'
                     </p>
                   </div>
                 </div>
@@ -289,9 +297,11 @@ const Landing = () => {
         <div className="container mx-auto px-4">
           <div className="mb-8 sm:mb-12 text-center">
             <Badge className="mb-3 sm:mb-4 text-xs sm:text-sm">Simple 5-Step Process</Badge>
-            <h2 className="mb-3 sm:mb-4 text-2xl sm:text-3xl md:text-4xl font-bold px-2">From Zero Reviews to Scored Reviewers in Minutes</h2>
+            <h2 className="mb-3 sm:mb-4 text-2xl sm:text-3xl md:text-4xl font-bold px-2">
+              From Zero Reviews to AI-Powered Campaign in Minutes
+            </h2>
             <p className="text-base sm:text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto px-4">
-              No guesswork. No spreadsheets. Just data-driven reviewer selection.
+              No guesswork. No spreadsheets. Just data-driven, AI-assisted outreach.
             </p>
           </div>
           <div className="max-w-5xl mx-auto space-y-4 sm:space-y-6 md:space-y-8">
@@ -329,7 +339,7 @@ const Landing = () => {
       <section className="border-y border-border/50 bg-secondary/30 py-8 sm:py-10 md:py-12">
         <div className="container mx-auto px-4">
           <p className="mb-4 sm:mb-6 text-center text-xs sm:text-sm font-medium text-muted-foreground px-2">
-            AI searches & scores reviewers across all major platforms
+            AI finds & profiles reviewers across all major platforms
           </p>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 md:gap-6 max-w-3xl mx-auto">
             {reviewerSources.map((source, i) => (
@@ -357,8 +367,10 @@ const Landing = () => {
       <section className="relative bg-background py-8 sm:py-12 md:py-16">
         <div className="container relative mx-auto px-4">
           <div className="mb-8 sm:mb-12 text-center">
-            <h2 className="mb-3 sm:mb-4 text-2xl sm:text-3xl md:text-4xl font-bold px-2">Stop Guessing. Start Knowing.</h2>
-            <p className="text-base sm:text-lg md:text-xl text-muted-foreground">The problems scoring solves</p>
+            <h2 className="mb-3 sm:mb-4 text-2xl sm:text-3xl md:text-4xl font-bold px-2">
+              Stop Guessing. Start Strategizing.
+            </h2>
+            <p className="text-base sm:text-lg md:text-xl text-muted-foreground">The problems AI strategy solves</p>
           </div>
 
           <div className="grid grid-cols-1 gap-6 sm:gap-8 md:grid-cols-3">
@@ -406,9 +418,11 @@ const Landing = () => {
         <div className="container mx-auto px-4">
           <div className="grid gap-8 sm:gap-10 md:gap-12">
             <div className="mx-auto max-w-3xl text-center px-2">
-              <h2 className="mb-3 sm:mb-4 text-2xl sm:text-3xl md:text-4xl font-bold">Why Scoring Beats Guessing</h2>
+              <h2 className="mb-3 sm:mb-4 text-2xl sm:text-3xl md:text-4xl font-bold">
+                Why an AI Strategist Beats Scoring
+              </h2>
               <p className="text-base sm:text-lg md:text-xl text-muted-foreground">
-                The only platform that turns reviewer selection into science
+                The only platform that builds your campaign strategy *for* you
               </p>
             </div>
 
@@ -443,16 +457,22 @@ const Landing = () => {
         <div className="container relative mx-auto px-4">
           <div className="mx-auto max-w-4xl text-center">
             <Badge className="mb-4 sm:mb-6 bg-primary/10 text-primary text-xs sm:text-sm px-3 sm:px-4 py-1.5 sm:py-2">
-              🎯 Score Reviewers. Track Performance. Optimize Campaigns.
+              🎯 Profile Reviewers. Predict Outcomes. Optimize Campaigns.
             </Badge>
-            <h2 className="mb-4 sm:mb-6 text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-bold px-2">Stop Wasting Time on Bad Reviewers</h2>
+            <h2 className="mb-4 sm:mb-6 text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-bold px-2">
+              Stop Wasting Time on Bad Reviewers
+            </h2>
             <p className="mx-auto mb-6 sm:mb-8 max-w-2xl text-base sm:text-lg md:text-xl leading-relaxed text-muted-foreground px-4">
-              See quality scores before you contact anyone. Track campaign performance in real-time. Know what's
-              working. Optimize on the fly.
+              See AI-profiles and predicted ratings before you contact anyone. Get a day-by-day action plan. Know what's
+              working with an AI Co-Pilot.
             </p>
 
             <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-8">
-              <Button asChild size="lg" className="group bg-primary hover:bg-primary/90 px-6 sm:px-8 py-5 sm:py-6 text-base sm:text-lg w-full sm:w-auto">
+              <Button
+                asChild
+                size="lg"
+                className="group bg-primary hover:bg-primary/90 px-6 sm:px-8 py-5 sm:py-6 text-base sm:text-lg w-full sm:w-auto"
+              >
                 <Link to="/auth?mode=signup">
                   <Star className="mr-2 h-4 w-4 sm:h-5 sm:w-5" />
                   Get Started
@@ -469,22 +489,24 @@ const Landing = () => {
         <div className="absolute inset-0 bg-gradient-to-b from-background via-transparent to-background opacity-50"></div>
         <div className="container relative mx-auto px-4">
           <div className="mb-6 sm:mb-8 text-center">
-            <h2 className="mb-3 sm:mb-4 text-2xl sm:text-3xl md:text-4xl font-bold px-2">Simple, Transparent Pricing</h2>
-            <p className="text-base sm:text-lg md:text-xl text-muted-foreground px-4">Choose based on how you want to find reviewers</p>
+            <h2 className="mb-3 sm:mb-4 text-2xl sm:text-3xl md:text-4xl font-bold px-2">Simple, AI-First Pricing</h2>
+            <p className="text-base sm:text-lg md:text-xl text-muted-foreground px-4">
+              Choose your level of AI assistance
+            </p>
           </div>
 
-          <div className="mx-auto grid max-w-6xl gap-8 lg:grid-cols-3">
-            {/* Essentials */}
+          <div className="mx-auto grid max-w-5xl gap-6 sm:gap-8 md:grid-cols-3">
+            {/* Scout Plan */}
             <Card className="group relative overflow-hidden border-border/50 bg-gradient-card transition-all duration-500 hover:shadow-glow hover:border-primary/50">
               <div className="absolute inset-0 bg-gradient-brand opacity-0 transition-opacity duration-500 group-hover:opacity-5"></div>
               <div className="relative">
                 <CardHeader>
-                  <CardTitle>Essentials</CardTitle>
+                  <CardTitle>Scout</CardTitle>
                   <CardDescription className="text-muted-foreground">
-                    Organize reviewers you find yourself
+                    The essential AI-Data toolkit for finding and profiling reviewers.
                   </CardDescription>
                   <CardDescription className="text-2xl font-bold">
-                    $24.99<span className="text-sm font-normal">/month</span>
+                    $49<span className="text-sm font-normal">/month</span>
                   </CardDescription>
                 </CardHeader>
                 <CardContent>
@@ -492,39 +514,42 @@ const Landing = () => {
                     <li className="flex items-center gap-2">
                       <CheckCircle className="h-4 w-4 text-green-600" />
                       <span>
-                        <b>Basic reviewer scoring</b> (7 factors)
+                        <b>AI Reviewer Profiling</b> (Pet Peeves, Style)
                       </span>
                     </li>
                     <li className="flex items-center gap-2">
                       <CheckCircle className="h-4 w-4 text-green-600" />
-                      <span>Reviewer CRM & campaign tracker</span>
+                      <span>
+                        <b>AI Review Prediction Engine</b> (Rating, Sentiment)
+                      </span>
                     </li>
                     <li className="flex items-center gap-2">
                       <CheckCircle className="h-4 w-4 text-green-600" />
-                      <span>ARC download tracking</span>
+                      <span>
+                        <b>AI-Powered Discovery</b> (Unlimited Candidates)
+                      </span>
                     </li>
                     <li className="flex items-center gap-2">
                       <CheckCircle className="h-4 w-4 text-green-600" />
-                      <span>Import contacts (CSV)</span>
+                      <span>Reviewer CRM You Own</span>
                     </li>
                     <li className="flex items-center gap-2">
                       <CheckCircle className="h-4 w-4 text-green-600" />
-                      <span>AI email templates (10/month)</span>
+                      <span>Secure ARC Distribution</span>
                     </li>
-                    <li className="flex items-center gap-2 opacity-50">
-                      <XCircle className="h-4 w-4" />
-                      <span>NO AI reviewer discovery</span>
+                    <li className="flex items-center gap-2">
+                      <CheckCircle className="h-4 w-4 text-green-600" />
+                      <span>Basic Campaign Analytics</span>
                     </li>
                   </ul>
                   <Button asChild variant="outline" className="w-full">
-                    <Link to="/auth?mode=signup&plan=essentials">Start Organizing</Link>
+                    <Link to="/auth?mode=signup&plan=scout">Start Scouting</Link>
                   </Button>
-                  <p className="text-xs text-center mt-3 text-muted-foreground">Best if you want to do the searching</p>
                 </CardContent>
               </div>
             </Card>
 
-            {/* Professional Plan */}
+            {/* Strategist Plan */}
             <Card className="group relative scale-105 overflow-visible border-2 border-primary bg-gradient-card shadow-glow shadow-primary/20 transition-all duration-500 hover:shadow-xl hover:shadow-primary/40 hover:border-primary">
               <Badge className="pointer-events-none absolute left-1/2 top-0 z-20 -translate-x-1/2 -translate-y-1/2 transform rounded-full border-2 border-primary bg-background px-4 py-1.5 text-xs font-semibold text-primary shadow-glow">
                 <span className="inline-flex items-center gap-1">
@@ -534,69 +559,9 @@ const Landing = () => {
               </Badge>
               <div className="relative">
                 <CardHeader>
-                  <CardTitle>Professional</CardTitle>
+                  <CardTitle>Strategist</CardTitle>
                   <CardDescription className="text-muted-foreground">
-                    AI finds & scores reviewers for you
-                  </CardDescription>
-                  <CardDescription className="text-2xl font-bold">
-                    $49.99<span className="text-sm font-normal">/month</span>
-                  </CardDescription>
-                </CardHeader>
-                <CardContent>
-                  <ul className="space-y-3 text-sm mb-6">
-                    <li className="flex items-center gap-2">
-                      <CheckCircle className="h-4 w-4 text-green-600" />
-                      <span>
-                        <b>Everything in Essentials</b>
-                      </span>
-                    </li>
-                    <li className="flex items-center gap-2">
-                      <CheckCircle className="h-4 w-4 text-green-600" />
-                      <span>
-                        <b>Advanced scoring: 8 factors + success probability</b>
-                      </span>
-                    </li>
-                    <li className="flex items-center gap-2">
-                      <CheckCircle className="h-4 w-4 text-green-600" />
-                      <span>
-                        <b>AI discovers 100 scored matches/month</b>
-                      </span>
-                    </li>
-                    <li className="flex items-center gap-2">
-                      <CheckCircle className="h-4 w-4 text-green-600" />
-                      <span>Secure ARC links with download tracking</span>
-                    </li>
-                    <li className="flex items-center gap-2">
-                      <CheckCircle className="h-4 w-4 text-green-600" />
-                      <span>Real-time campaign analytics dashboard</span>
-                    </li>
-                    <li className="flex items-center gap-2">
-                      <CheckCircle className="h-4 w-4 text-green-600" />
-                      <span>Benchmark comparisons (you vs. industry)</span>
-                    </li>
-                    <li className="flex items-center gap-2">
-                      <CheckCircle className="h-4 w-4 text-green-600" />
-                      <span>Unlimited AI email templates</span>
-                    </li>
-                    <li className="flex items-center gap-2">
-                      <CheckCircle className="h-4 w-4 text-green-600" />
-                      <span>Export your data (CSV)</span>
-                    </li>
-                  </ul>
-                  <Button asChild className="mt-6 w-full">
-                    <Link to="/auth?mode=signup&plan=professional">Get Scored Matches →</Link>
-                  </Button>
-                </CardContent>
-              </div>
-            </Card>
-
-            {/* Business Plan */}
-            <Card className="group relative overflow-hidden border-border/50 bg-gradient-card transition-all duration-500 hover:shadow-glow hover:border-primary/50">
-              <div className="relative">
-                <CardHeader>
-                  <CardTitle>Business</CardTitle>
-                  <CardDescription className="text-muted-foreground">
-                    For authors launching multiple books/year
+                    The complete AI Co-Pilot to build and run your campaign.
                   </CardDescription>
                   <CardDescription className="text-2xl font-bold">
                     $99<span className="text-sm font-normal">/month</span>
@@ -607,53 +572,98 @@ const Landing = () => {
                     <li className="flex items-center gap-2">
                       <CheckCircle className="h-4 w-4 text-green-600" />
                       <span>
-                        <b>Everything in Professional</b>
+                        <b>Everything in Scout</b>
                       </span>
                     </li>
                     <li className="flex items-center gap-2">
                       <CheckCircle className="h-4 w-4 text-green-600" />
                       <span>
-                        <b>AI discovers 300 scored matches/month</b>
+                        <b>AI Campaign Strategy Generator</b>
                       </span>
                     </li>
                     <li className="flex items-center gap-2">
                       <CheckCircle className="h-4 w-4 text-green-600" />
-                      <span>Optional watermarking for ARCs</span>
+                      <span>
+                        <b>AI Email Optimization Engine</b>
+                      </span>
                     </li>
                     <li className="flex items-center gap-2">
                       <CheckCircle className="h-4 w-4 text-green-600" />
-                      <span>Multi-campaign comparison analytics</span>
+                      <span>
+                        <b>AI Campaign Intelligence Dashboard</b>
+                      </span>
                     </li>
                     <li className="flex items-center gap-2">
                       <CheckCircle className="h-4 w-4 text-green-600" />
-                      <span>Predictive review forecasting</span>
+                      <span>Daily AI Recommendations & "Todos"</span>
                     </li>
                     <li className="flex items-center gap-2">
                       <CheckCircle className="h-4 w-4 text-green-600" />
-                      <span>Priority AI processing</span>
+                      <span>Post-Launch Review Tracking</span>
                     </li>
                     <li className="flex items-center gap-2">
                       <CheckCircle className="h-4 w-4 text-green-600" />
-                      <span>Priority support</span>
+                      <span>AI Review Sentiment Analysis</span>
                     </li>
                   </ul>
                   <Button asChild className="mt-6 w-full">
-                    <Link to="/auth?mode=signup&plan=business">Scale with Data</Link>
+                    <Link to="/auth?mode=signup&plan=strategist">Get Your AI Strategist →</Link>
                   </Button>
                 </CardContent>
               </div>
             </Card>
-          </div>
 
-          <div className="text-center mt-12">
-            <p className="text-sm text-muted-foreground mb-4">
-              Managing 5+ authors or need white-label? Enterprise plans available.
-            </p>
-            <Button asChild variant="link">
-              <a href="https://calendly.com/admin-neurobytelabs/arclium" target="_blank" rel="noopener noreferrer">
-                Contact Sales →
-              </a>
-            </Button>
+            {/* Agency Plan */}
+            <Card className="group relative overflow-hidden border-border/50 bg-gradient-card transition-all duration-500 hover:shadow-glow hover:border-primary/50">
+              <div className="relative">
+                <CardHeader>
+                  <CardTitle>Agency</CardTitle>
+                  <CardDescription className="text-muted-foreground">
+                    For teams managing multiple authors and titles.
+                  </CardDescription>
+                  <CardDescription className="text-2xl font-bold">
+                    Contact Sales<span className="text-sm font-normal"></span>
+                  </CardDescription>
+                </CardHeader>
+                <CardContent>
+                  <ul className="space-y-3 text-sm mb-6">
+                    <li className="flex items-center gap-2">
+                      <CheckCircle className="h-4 w-4 text-green-600" />
+                      <span>
+                        Everything in <b>Strategist</b>
+                      </span>
+                    </li>
+                    <li className="flex items-center gap-2">
+                      <CheckCircle className="h-4 w-4 text-green-600" />
+                      <span>
+                        <b>Multi-User Access</b> & Team Management
+                      </span>
+                    </li>
+                    <li className="flex items-center gap-2">
+                      <CheckCircle className="h-4 w-4 text-green-600" />
+                      <span>Centralized Campaign Dashboard</span>
+                    </li>
+                    <li className="flex items-center gap-2">
+                      <CheckCircle className="h-4 w-4 text-green-600" />
+                      <span>Custom Data Source Integration</span>
+                    </li>
+                    <li className="flex items-center gap-2">
+                      <CheckCircle className="h-4 w-4 text-green-600" />
+                      <span>Dedicated Account Manager</span>
+                    </li>
+                  </ul>
+                  <Button asChild className="mt-6 w-full">
+                    <a
+                      href="https://calendly.com/admin-neurobytelabs/arclium"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      Book a Consultation
+                    </a>
+                  </Button>
+                </CardContent>
+              </div>
+            </Card>
           </div>
         </div>
       </section>
@@ -664,7 +674,7 @@ const Landing = () => {
           <div className="max-w-3xl mx-auto">
             <div className="text-center mb-8">
               <HelpCircle className="h-12 w-12 mx-auto mb-4 text-primary" />
-              <h2 className="text-3xl font-bold mb-4">Is Scoring Right for You?</h2>
+              <h2 className="text-3xl font-bold mb-4">Is an AI Strategist Right for You?</h2>
               <p className="text-xl text-muted-foreground">Answer these 3 quick questions:</p>
             </div>
 
@@ -677,7 +687,8 @@ const Landing = () => {
                   <div className="flex-1">
                     <p className="font-semibold mb-2">Are you tired of reviewers who ghost or never review?</p>
                     <p className="text-sm text-muted-foreground">
-                      Scoring helps you avoid time-wasters by showing success probability before you contact anyone.
+                      AI profiling helps you avoid time-wasters by showing success probability *and* pet peeves before
+                      you contact anyone.
                     </p>
                   </div>
                 </div>
@@ -687,10 +698,12 @@ const Landing = () => {
                     2
                   </div>
                   <div className="flex-1">
-                    <p className="font-semibold mb-2">Do you want to know what's working in your campaigns?</p>
+                    <p className="font-semibold mb-2">
+                      Do you want to know what's working *and* get help to fix what isn't?
+                    </p>
                     <p className="text-sm text-muted-foreground">
-                      Real-time analytics show you: open rates, click rates, which platforms perform best. Optimize
-                      mid-campaign.
+                      Real-time analytics + AI insights show you what to do, who to contact, and how to optimize your
+                      campaign.
                     </p>
                   </div>
                 </div>
@@ -704,7 +717,7 @@ const Landing = () => {
                       Is your book Romance, Fantasy, Thriller, Sci-Fi, Mystery, or YA?
                     </p>
                     <p className="text-sm text-muted-foreground">
-                      We have the best reviewer coverage for these genres. Other genres may have more limited options.
+                      We have the best AI profiling data for these genres. Other genres may have more limited options.
                     </p>
                   </div>
                 </div>
@@ -713,20 +726,10 @@ const Landing = () => {
               <div className="mt-8 p-6 bg-success/10 border border-success/20 rounded-lg">
                 <p className="text-sm font-semibold text-success mb-2">✓ Answered yes to all 3?</p>
                 <p className="text-sm text-muted-foreground mb-4">
-                  Scoring will transform your campaigns. Get started now.
+                  An AI Co-Pilot will transform your campaigns. Get started now.
                 </p>
                 <Button asChild className="w-full sm:w-auto">
-                  <Link to="/auth?mode=signup&plan=professional">See Your First Scores</Link>
-                </Button>
-              </div>
-
-              <div className="mt-4 p-6 bg-muted rounded-lg">
-                <p className="text-sm font-semibold text-muted-foreground mb-2">✗ Answered no to any question?</p>
-                <p className="text-sm text-muted-foreground mb-4">
-                  No problem. Check our FAQ or contact us to see if we can help.
-                </p>
-                <Button asChild variant="outline" className="w-full sm:w-auto">
-                  <Link to="/resources#faq">Browse FAQ</Link>
+                  <Link to="/auth?mode=signup&plan=strategist">Get Your AI Strategist</Link>
                 </Button>
               </div>
             </Card>
@@ -795,42 +798,40 @@ const Landing = () => {
       <section id="faq" className="bg-background py-16">
         <div className="container mx-auto px-4">
           <div className="mb-12 text-center">
-            <h2 className="mb-4 text-3xl font-bold sm:text-4xl">Common Questions About Scoring</h2>
-            <p className="text-xl text-muted-foreground">Everything authors ask about reviewer quality scoring</p>
+            <h2 className="mb-4 text-3xl font-bold sm:text-4xl">Common Questions About AI Profiling</h2>
+            <p className="text-xl text-muted-foreground">Everything authors ask about our AI campaign strategist</p>
           </div>
 
           <div className="mx-auto grid max-w-4xl gap-8 md:grid-cols-2">
             <div>
-              <h3 className="mb-2 font-semibold">How accurate is the AI scoring?</h3>
+              <h3 className="mb-2 font-semibold">How accurate is the AI profiling?</h3>
               <p className="text-sm text-muted-foreground">
-                Our AI analyzes 8 public data points: review frequency, quality, genre focus, rating patterns, account
-                age, recent activity, and red flags. Scoring accuracy is approximately 75-80%. Not perfect, but far
-                better than guessing.
+                Our AI analyzes public data points from past reviews to identify patterns. It's not perfect, but it's
+                far more accurate than guessing. It's designed to give you a massive strategic advantage.
               </p>
             </div>
 
             <div>
-              <h3 className="mb-2 font-semibold">What does "Success Probability: 78%" mean?</h3>
+              <h3 className="mb-2 font-semibold">What does "Success Probability: 85%" mean?</h3>
               <p className="text-sm text-muted-foreground">
-                Based on the reviewer's history, AI predicts a 78% chance they'll actually review your book (vs.
-                ghosting). It also predicts likely rating range and review quality. This helps you prioritize
-                high-probability reviewers.
+                Based on the reviewer's history and match with your book, AI predicts an 85% chance they'll *review*
+                your book (vs. ghosting). This helps you prioritize high-probability reviewers.
               </p>
             </div>
 
             <div>
-              <h3 className="mb-2 font-semibold">How does campaign analytics help me?</h3>
+              <h3 className="mb-2 font-semibold">What is an 'AI-Optimized Email'?</h3>
               <p className="text-sm text-muted-foreground">
-                See real-time performance: 44% clicked your link (industry avg: 30%). BookTube reviewers respond 58%,
-                Instagram 35%. You can optimize mid-campaign: "Focus more on BookTube, pause Instagram outreach."
+                The 'Strategist' plan AI rewrites your email for *each reviewer*. It might add a line like, 'Since you
+                enjoyed 'The Digital Dawn,' I thought you'd appreciate the world-building in my book.'
               </p>
             </div>
 
             <div>
-              <h3 className="mb-2 font-semibold">Can scoring prevent all bad reviewers?</h3>
+              <h3 className="mb-2 font-semibold">What is an 'AI Campaign Strategy'?</h3>
               <p className="text-sm text-muted-foreground">
-                No. Scoring reduces risk, it doesn't eliminate it. Even high-scoring reviewers (87/100) sometimes don't
-                review. But you'll waste far less time than contacting random reviewers with no quality data.
+                The 'Strategist' plan AI analyzes your book and data from similar launches to give you a day-by-day
+                plan. E.g., 'Days 1-5: Contact 20 BookTube reviewers. Day 6: Follow up with high-priority opens.'
               </p>
             </div>
 
@@ -838,7 +839,7 @@ const Landing = () => {
               <h3 className="mb-2 font-semibold">Does this work for all book genres?</h3>
               <p className="text-sm text-muted-foreground">
                 Best for Romance, Fantasy, Thriller, Sci-Fi, Mystery, and YA. Good coverage for Contemporary Fiction.
-                More limited for Literary Fiction and Non-Fiction. Scoring works for any genre, but reviewer
+                More limited for Literary Fiction and Non-Fiction. Profiling works for any genre, but reviewer
                 availability varies.
               </p>
             </div>
@@ -846,25 +847,8 @@ const Landing = () => {
             <div>
               <h3 className="mb-2 font-semibold">What if I already have reviewers?</h3>
               <p className="text-sm text-muted-foreground">
-                Perfect! Import them into Essentials tier ($24.99) and get scoring on your existing contacts. See which
-                of your current reviewers are high-quality (keep using them) vs. low-quality (deprioritize).
-              </p>
-            </div>
-
-            <div>
-              <h3 className="mb-2 font-semibold">How long until I see results?</h3>
-              <p className="text-sm text-muted-foreground">
-                Professional tier: Get 20 scored matches in under 10 minutes. Send outreach same day. Start seeing
-                responses within 48-72 hours. Full campaign results in 3-4 weeks before launch.
-              </p>
-            </div>
-
-            <div>
-              <h3 className="mb-2 font-semibold">Is this better than BookSprout?</h3>
-              <p className="text-sm text-muted-foreground">
-                Different approach. BookSprout has a reviewer marketplace. We have scoring + discovery. You can use
-                both: BookSprout for their pool, us for fresh scored reviewers from YouTube/Instagram/blogs they don't
-                have.
+                Perfect! Import them into the 'Scout' tier ($49) and get AI profiles and predictions on your existing
+                contacts. See which of your current reviewers are high-priority.
               </p>
             </div>
           </div>
@@ -887,17 +871,17 @@ const Landing = () => {
         ></div>
         <div className="container relative mx-auto px-4">
           <div className="mx-auto max-w-4xl text-center">
-            <h2 className="mb-6 text-4xl font-bold sm:text-5xl lg:text-6xl">Ready to Score Your Reviewers?</h2>
+            <h2 className="mb-6 text-4xl font-bold sm:text-5xl lg:text-6xl">Ready for Your AI Co-Pilot?</h2>
             <p className="mx-auto mb-8 max-w-2xl text-xl leading-relaxed text-muted-foreground">
-              Stop guessing which reviewers will actually review. See quality scores, track campaign performance,
-              optimize on the fly. Launch with data, not hope.
+              Stop guessing. See AI-profiles, get a custom strategy, and optimize your campaign with a dedicated AI
+              strategist. Launch with data, not hope.
             </p>
 
             <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-8">
               <Button asChild size="lg" className="group bg-primary hover:bg-primary/90 px-8 py-6">
                 <Link to="/auth?mode=signup">
                   <Star className="mr-2 h-5 w-5" />
-                  Get Started
+                  Get Your AI Strategy
                   <ArrowRight className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" />
                 </Link>
               </Button>
