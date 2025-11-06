@@ -18,6 +18,7 @@ import ResourceDetail from "@/pages/ResourceDetail";
 import Contact from "@/pages/Contact";
 import Privacy from "@/pages/Privacy";
 import Terms from "@/pages/Terms";
+import AIReviewerDiscovery from "@/pages/AIReviewerDiscovery";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -44,6 +45,7 @@ const App = () => (
               <Route path="/subscription" element={<ProtectedRoute><Subscription /></ProtectedRoute>} />
               <Route path="/settings" element={<ProtectedRoute><Settings /></ProtectedRoute>} />
               <Route path="/welcome" element={<ProtectedRoute><Onboarding /></ProtectedRoute>} />
+              <Route path="/ai-discovery" element={<ProtectedRoute><AIReviewerDiscovery /></ProtectedRoute>} />
               {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
               <Route path="*" element={<NotFound />} />
             </Routes>
