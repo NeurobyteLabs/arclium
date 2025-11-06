@@ -29,6 +29,7 @@ export default function Auth() {
   const [showResetPassword, setShowResetPassword] = useState(false);
   const [newPassword, setNewPassword] = useState("");
   const [signupSuccess, setSignupSuccess] = useState(false);
+  const [resendLoading, setResendLoading] = useState(false);
 
   useEffect(() => {
     document.title = mode === "signup" ? "Create your account" : "Sign in";
@@ -176,6 +177,38 @@ export default function Auth() {
     }
   };
 
+  const handleResendVerification = async () => {
+    try {
+      setResendLoading(true);
+      const emailParsed = emailSchema.safeParse(email);
+      if (!emailParsed.success) {
+        toast({ title: "Invalid email", description: "Enter a valid email address." });
+        return;
+      }
+
+      const redirectUrl = plan
+        ? `${window.location.origin}/auth?verified=1&plan=${plan}`
+        : `${window.location.origin}/auth?verified=1`;
+
+      const { error } = await supabase.auth.resend({
+        type: "signup",
+        email,
+        options: { emailRedirectTo: redirectUrl },
+      });
+
+      if (error) throw error;
+
+      toast({
+        title: "Verification email sent",
+        description: "Please check your inbox (and spam folder).",
+      });
+    } catch (err: any) {
+      toast({ title: "Resend failed", description: err.message, variant: "destructive" });
+    } finally {
+      setResendLoading(false);
+    }
+  };
+  
   const handleForgotPassword = async () => {
     try {
       setLoading(true);
@@ -316,9 +349,18 @@ export default function Auth() {
               </div>
 
               <Button
+                className="w-full animate-fade-in"
+                style={{ animationDelay: '0.25s' }}
+                onClick={handleResendVerification}
+                disabled={resendLoading}
+              >
+                {resendLoading ? "Resending..." : "Resend verification email"}
+              </Button>
+
+              <Button
                 variant="outline"
                 className="w-full hover-scale animate-fade-in"
-                style={{ animationDelay: '0.3s' }}
+                style={{ animationDelay: '0.35s' }}
                 onClick={() => setSignupSuccess(false)}
               >
                 Back to sign up
