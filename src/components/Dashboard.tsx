@@ -1012,7 +1012,7 @@ const Dashboard = () => {
               </DialogDescription>
             </DialogHeader>
 
-            <div className="mx-auto grid max-w-5xl gap-6 sm:gap-8 md:grid-cols-3 mt-4">
+            <div className="mx-auto grid max-w-5xl gap-6 sm:gap-8 md:grid-cols-3 mt-12">
               {/* Scout Plan */}
               <Card className="group relative overflow-hidden border-border/50 bg-gradient-card transition-all duration-500 hover:shadow-glow hover:border-primary/50">
                 <div className="absolute inset-0 bg-gradient-brand opacity-0 transition-opacity duration-500 group-hover:opacity-5"></div>
