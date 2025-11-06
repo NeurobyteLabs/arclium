@@ -1089,9 +1089,7 @@ const Dashboard = () => {
                 <div className="absolute inset-0 bg-gradient-brand opacity-10"></div>
                 <div className="absolute inset-0 bg-gradient-to-br from-primary/20 via-transparent to-accent/20 opacity-50"></div>
                 <div className="relative">
-                  {/* FIX: Added pt-6 class here to create space between the badge and the header content
-                   */}
-                  <CardHeader className="pt-6">
+                  <CardHeader>
                     <CardTitle>Strategist</CardTitle>
                     <CardDescription className="text-muted-foreground">
                       The complete AI Co-Pilot to build and run your campaign.
