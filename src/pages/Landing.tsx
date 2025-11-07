@@ -29,6 +29,7 @@ import {
   HelpCircle,
   Star,
   AlertCircle,
+  Video,
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import React from "react";
@@ -129,6 +130,7 @@ const Landing = () => {
   ];
 
   const reviewerSources = [
+    { icon: <Video className="h-5 w-5" />, name: "BookTok", count: "Thousands" },
     { icon: <Youtube className="h-5 w-5" />, name: "BookTube", count: "Thousands" },
     { icon: <Instagram className="h-5 w-5" />, name: "Bookstagram", count: "Thousands" },
     { icon: <Mic className="h-5 w-5" />, name: "Podcasts", count: "Hundreds" },
@@ -341,7 +343,7 @@ const Landing = () => {
           <p className="mb-4 sm:mb-6 text-center text-xs sm:text-sm font-medium text-muted-foreground px-2">
             AI finds & profiles reviewers across all major platforms
           </p>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 md:gap-6 max-w-3xl mx-auto">
+          <div className="grid grid-cols-2 md:grid-cols-5 gap-3 sm:gap-4 md:gap-6 max-w-4xl mx-auto">
             {reviewerSources.map((source, i) => (
               <Card
                 key={i}
