@@ -24,8 +24,9 @@ import {
   Download,
   Loader2,
   Sparkles,
-  Brain, // Added Brain for new plan
-  Rocket, // Added Rocket for new plan
+  Brain,
+  Rocket,
+  ExternalLink,
 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
@@ -55,6 +56,12 @@ const Dashboard = () => {
   const [loading, setLoading] = useState(true);
   const [showUpgradeDialog, setShowUpgradeDialog] = useState(false);
   const [checkoutLoading, setCheckoutLoading] = useState(false);
+  
+  // AI Reviewer Analysis state
+  const [reviewerUrl, setReviewerUrl] = useState("");
+  const [reviewerPlatform, setReviewerPlatform] = useState("goodreads");
+  const [analyzing, setAnalyzing] = useState(false);
+  const [reviewerAnalysis, setReviewerAnalysis] = useState<any>(null);
 
   // Load demo mode and selected tier from database
   useEffect(() => {
@@ -196,6 +203,40 @@ const Dashboard = () => {
     } catch (err: any) {
       toast({ title: "Checkout failed", description: err.message || "Please try again.", variant: "destructive" });
       setCheckoutLoading(false);
+    }
+  };
+
+  const analyzeReviewer = async () => {
+    if (!reviewerUrl.trim()) {
+      toast({ title: "URL Required", description: "Please enter a reviewer's profile URL", variant: "destructive" });
+      return;
+    }
+
+    setAnalyzing(true);
+    try {
+      const { data, error } = await supabase.functions.invoke("ai-analyze-reviewer", {
+        body: { 
+          reviewerUrl: reviewerUrl.trim(), 
+          platform: reviewerPlatform 
+        },
+      });
+      
+      if (error) throw error;
+      
+      setReviewerAnalysis(data);
+      toast({ 
+        title: "Analysis Complete", 
+        description: `Reviewer analyzed with ${data.confidence}% confidence` 
+      });
+    } catch (err: any) {
+      console.error("Analysis error:", err);
+      toast({ 
+        title: "Analysis Failed", 
+        description: err.message || "Failed to analyze reviewer. Please try again.", 
+        variant: "destructive" 
+      });
+    } finally {
+      setAnalyzing(false);
     }
   };
 
@@ -619,6 +660,138 @@ const Dashboard = () => {
                 <Plus className="mr-2 h-4 w-4" />
                 Start New Discovery
               </Button>
+            </CardContent>
+          </Card>
+
+          {/* AI Reviewer Analysis */}
+          <Card className="border-primary/20 bg-gradient-to-br from-primary/5 to-purple-500/5">
+            <CardHeader>
+              <div className="flex items-center gap-2 mb-2">
+                <Brain className="h-5 w-5 text-primary" />
+                <CardTitle>AI Reviewer Profiling & Analysis</CardTitle>
+              </div>
+              <CardDescription>
+                Analyze any reviewer's profile to understand their patterns, preferences, and likelihood to review your book
+              </CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <div className="grid gap-4 md:grid-cols-3">
+                <div className="md:col-span-2">
+                  <Label htmlFor="reviewer-url" className="text-sm font-medium mb-2 block">
+                    Reviewer Profile URL
+                  </Label>
+                  <Input
+                    id="reviewer-url"
+                    placeholder="https://www.goodreads.com/user/show/12345"
+                    value={reviewerUrl}
+                    onChange={(e) => setReviewerUrl(e.target.value)}
+                    disabled={analyzing}
+                  />
+                </div>
+                <div>
+                  <Label htmlFor="platform" className="text-sm font-medium mb-2 block">
+                    Platform
+                  </Label>
+                  <Select value={reviewerPlatform} onValueChange={setReviewerPlatform} disabled={analyzing}>
+                    <SelectTrigger id="platform">
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="goodreads">Goodreads</SelectItem>
+                      <SelectItem value="amazon">Amazon</SelectItem>
+                      <SelectItem value="bookbub">BookBub</SelectItem>
+                      <SelectItem value="instagram">Instagram</SelectItem>
+                      <SelectItem value="youtube">YouTube</SelectItem>
+                      <SelectItem value="blog">Blog</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+              </div>
+              
+              <Button 
+                onClick={analyzeReviewer} 
+                disabled={analyzing}
+                className="w-full"
+              >
+                {analyzing ? (
+                  <>
+                    <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                    Analyzing Reviewer...
+                  </>
+                ) : (
+                  <>
+                    <Sparkles className="mr-2 h-4 w-4" />
+                    Analyze with AI
+                  </>
+                )}
+              </Button>
+
+              {reviewerAnalysis && (
+                <div className="mt-6 space-y-4 border-t pt-4">
+                  <div className="flex items-center justify-between">
+                    <h4 className="font-semibold text-lg">Analysis Results</h4>
+                    <Badge variant="outline" className="bg-primary/10">
+                      {reviewerAnalysis.confidence}% Confidence
+                    </Badge>
+                  </div>
+                  
+                  <div className="grid gap-4 md:grid-cols-2">
+                    <div className="bg-background/50 p-4 rounded-lg border">
+                      <p className="text-sm font-medium mb-2">Writing Style</p>
+                      <p className="text-sm text-muted-foreground">
+                        {reviewerAnalysis.analysis?.writing_style || "Not available"}
+                      </p>
+                    </div>
+                    <div className="bg-background/50 p-4 rounded-lg border">
+                      <p className="text-sm font-medium mb-2">Preferred Genres</p>
+                      <div className="flex flex-wrap gap-1 mt-1">
+                        {reviewerAnalysis.analysis?.preferred_genres?.map((genre: string, i: number) => (
+                          <Badge key={i} variant="secondary" className="text-xs">
+                            {genre}
+                          </Badge>
+                        )) || <span className="text-sm text-muted-foreground">Not available</span>}
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="bg-background/50 p-4 rounded-lg border">
+                    <p className="text-sm font-medium mb-2">Actionable Insights</p>
+                    <div className="space-y-2">
+                      {reviewerAnalysis.actionableInsights?.do && (
+                        <div>
+                          <p className="text-xs font-medium text-green-600">DO:</p>
+                          <ul className="text-sm text-muted-foreground list-disc list-inside">
+                            {reviewerAnalysis.actionableInsights.do.map((item: string, i: number) => (
+                              <li key={i}>{item}</li>
+                            ))}
+                          </ul>
+                        </div>
+                      )}
+                      {reviewerAnalysis.actionableInsights?.dont && (
+                        <div>
+                          <p className="text-xs font-medium text-red-600">DON'T:</p>
+                          <ul className="text-sm text-muted-foreground list-disc list-inside">
+                            {reviewerAnalysis.actionableInsights.dont.map((item: string, i: number) => (
+                              <li key={i}>{item}</li>
+                            ))}
+                          </ul>
+                        </div>
+                      )}
+                      {reviewerAnalysis.actionableInsights?.hook && (
+                        <div>
+                          <p className="text-xs font-medium text-primary">HOOK:</p>
+                          <p className="text-sm text-muted-foreground">{reviewerAnalysis.actionableInsights.hook}</p>
+                        </div>
+                      )}
+                    </div>
+                  </div>
+
+                  <Button variant="outline" size="sm" className="w-full">
+                    <Send className="mr-2 h-4 w-4" />
+                    Generate Outreach Email
+                  </Button>
+                </div>
+              )}
             </CardContent>
           </Card>
 
