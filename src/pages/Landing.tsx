@@ -229,6 +229,14 @@ const Landing = () => {
         </div>
       </section>
 
+      {/* Social Proof */}
+      <section className="border-y border-border/50 bg-secondary/30 py-8 backdrop-blur-sm">
+        <div className="container mx-auto px-4">
+          <p className="mb-6 text-center text-sm font-medium text-muted-foreground">Trusted by authors publishing on</p>
+          <CompanyCarousel companies={companies} className="opacity-60" />
+        </div>
+      </section>
+
       {/* AI Profile Example Section */}
       <section className="bg-muted/30 py-8 sm:py-12 md:py-16 border-y border-border/50">
         <div className="container mx-auto px-4">
@@ -354,14 +362,6 @@ const Landing = () => {
               </Card>
             ))}
           </div>
-        </div>
-      </section>
-
-      {/* Social Proof */}
-      <section className="border-y border-border/50 bg-secondary/30 py-8 backdrop-blur-sm">
-        <div className="container mx-auto px-4">
-          <p className="mb-6 text-center text-sm font-medium text-muted-foreground">Trusted by authors publishing on</p>
-          <CompanyCarousel companies={companies} className="opacity-60" />
         </div>
       </section>
 
