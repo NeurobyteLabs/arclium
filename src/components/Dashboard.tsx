@@ -452,7 +452,7 @@ const Dashboard = () => {
 
       {/* Main Dashboard Tabs */}
       <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-4 sm:space-y-6">
-        <TabsList className="grid w-full max-w-md grid-cols-3 bg-secondary h-auto" data-tour="tabs">
+        <TabsList className="grid w-full max-w-4xl grid-cols-4 bg-secondary h-auto" data-tour="tabs">
           <TabsTrigger value="overview" className="flex-col sm:flex-row gap-1 sm:gap-2 py-2 text-xs sm:text-sm">
             <BarChart3 className="h-4 w-4" />
             <span className="hidden sm:inline">Overview</span>
@@ -462,6 +462,11 @@ const Dashboard = () => {
             <BookOpen className="h-4 w-4" />
             <span className="hidden sm:inline">ARC Distribution</span>
             <span className="sm:hidden">ARCs</span>
+          </TabsTrigger>
+          <TabsTrigger value="reviewer-analysis" className="flex-col sm:flex-row gap-1 sm:gap-2 py-2 text-xs sm:text-sm">
+            <Brain className="h-4 w-4" />
+            <span className="hidden sm:inline">Reviewer Analysis</span>
+            <span className="sm:hidden">Analysis</span>
           </TabsTrigger>
           <TabsTrigger value="review-management" className="flex-col sm:flex-row gap-1 sm:gap-2 py-2 text-xs sm:text-sm">
             <MessageSquare className="h-4 w-4" />
@@ -626,44 +631,8 @@ const Dashboard = () => {
           </div>
         </TabsContent>
 
-        {/* ARC Distribution Tab */}
-        <TabsContent value="arc-distribution" className="space-y-4 sm:space-y-6">
-          {/* AI Reviewer Discovery Hero */}
-          {/* *** ADDED data-tour ATTRIBUTE HERE *** */}
-          <Card className="border-primary/20 bg-gradient-to-br from-primary/5 to-purple-500/5" data-tour="ai-discovery-hero">
-            <CardHeader>
-              <div className="flex items-center gap-2 mb-2">
-                <Sparkles className="h-5 w-5 text-primary" />
-                <CardTitle>The Open Ocean: AI Reviewer Discovery</CardTitle>
-              </div>
-              <CardDescription>Unlike marketplace platforms, our AI scans the entire internet—finding fresh, high-match reviewers your competition will never reach</CardDescription>
-            </CardHeader>
-            <CardContent>
-              <div className="grid gap-4 md:grid-cols-3 mb-4">
-                <div className="bg-background/50 p-4 rounded-lg border">
-                  <p className="text-sm text-muted-foreground mb-1">Reviewers Discovered</p>
-                  <p className="text-2xl font-bold">1,847</p>
-                  <p className="text-xs text-green-600 mt-1">+156 this week</p>
-                </div>
-                <div className="bg-background/50 p-4 rounded-lg border">
-                  <p className="text-sm text-muted-foreground mb-1">Compliance-Vetted</p>
-                  <p className="text-2xl font-bold">1,203</p>
-                  <p className="text-xs text-muted-foreground mt-1">65% opt-in verified</p>
-                </div>
-                <div className="bg-background/50 p-4 rounded-lg border">
-                  <p className="text-sm text-muted-foreground mb-1">Genre Match Score</p>
-                  <p className="text-2xl font-bold">94%</p>
-                  <p className="text-xs text-primary mt-1">Excellent targeting</p>
-                </div>
-              </div>
-              <Button size="sm">
-                <Plus className="mr-2 h-4 w-4" />
-                Start New Discovery
-              </Button>
-            </CardContent>
-          </Card>
-
-          {/* AI Reviewer Analysis */}
+        {/* Reviewer Analysis Tab */}
+        <TabsContent value="reviewer-analysis" className="space-y-4 sm:space-y-6">
           <Card className="border-primary/20 bg-gradient-to-br from-primary/5 to-purple-500/5">
             <CardHeader>
               <div className="flex items-center gap-2 mb-2">
@@ -792,6 +761,44 @@ const Dashboard = () => {
                   </Button>
                 </div>
               )}
+            </CardContent>
+          </Card>
+        </TabsContent>
+
+        {/* ARC Distribution Tab */}
+        <TabsContent value="arc-distribution" className="space-y-4 sm:space-y-6">
+          {/* AI Reviewer Discovery Hero */}
+          {/* *** ADDED data-tour ATTRIBUTE HERE *** */}
+          <Card className="border-primary/20 bg-gradient-to-br from-primary/5 to-purple-500/5" data-tour="ai-discovery-hero">
+            <CardHeader>
+              <div className="flex items-center gap-2 mb-2">
+                <Sparkles className="h-5 w-5 text-primary" />
+                <CardTitle>The Open Ocean: AI Reviewer Discovery</CardTitle>
+              </div>
+              <CardDescription>Unlike marketplace platforms, our AI scans the entire internet—finding fresh, high-match reviewers your competition will never reach</CardDescription>
+            </CardHeader>
+            <CardContent>
+              <div className="grid gap-4 md:grid-cols-3 mb-4">
+                <div className="bg-background/50 p-4 rounded-lg border">
+                  <p className="text-sm text-muted-foreground mb-1">Reviewers Discovered</p>
+                  <p className="text-2xl font-bold">1,847</p>
+                  <p className="text-xs text-green-600 mt-1">+156 this week</p>
+                </div>
+                <div className="bg-background/50 p-4 rounded-lg border">
+                  <p className="text-sm text-muted-foreground mb-1">Compliance-Vetted</p>
+                  <p className="text-2xl font-bold">1,203</p>
+                  <p className="text-xs text-muted-foreground mt-1">65% opt-in verified</p>
+                </div>
+                <div className="bg-background/50 p-4 rounded-lg border">
+                  <p className="text-sm text-muted-foreground mb-1">Genre Match Score</p>
+                  <p className="text-2xl font-bold">94%</p>
+                  <p className="text-xs text-primary mt-1">Excellent targeting</p>
+                </div>
+              </div>
+              <Button size="sm">
+                <Plus className="mr-2 h-4 w-4" />
+                Start New Discovery
+              </Button>
             </CardContent>
           </Card>
 
