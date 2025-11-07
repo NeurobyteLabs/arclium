@@ -91,6 +91,7 @@ serve(async (req) => {
     const PLAN_PRICE: Record<string, string> = {
       starter: "price_1SDU4jP4nj4yODCz64Kt2hr5",
       professional: "price_1SDU51P4nj4yODCzl3F5cnZF",
+      strategist: "price_1SDU51P4nj4yODCzl3F5cnZF", // map Strategist to Professional price
     };
 
     const resolvedPrice = (priceId as string) || PLAN_PRICE[(plan || "").toLowerCase()];
