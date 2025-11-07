@@ -206,8 +206,8 @@ const Landing = () => {
               style={{ animationDelay: "0.2s" }}
             >
               Stop wasting time on reviewers who ghost. Our AI profiles reviewers, predicts their ratings, and generates
-              a custom campaign strategy for your book. See their *pet peeves* and *best approach* before you send a
-              single email.
+              a custom campaign strategy for your book. See their pet peeves and best approach before you send a single
+              email.
             </p>
             <div
               className="animate-slide-up flex flex-col gap-4 sm:flex-row sm:justify-center"
