@@ -351,7 +351,7 @@ const Landing = () => {
           <p className="mb-4 sm:mb-6 text-center text-xs sm:text-sm font-medium text-muted-foreground px-2">
             AI finds & profiles reviewers across all major platforms
           </p>
-          <div className="grid grid-cols-2 md:grid-cols-5 gap-3 sm:gap-4 md:gap-6 max-w-4xl mx-auto">
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3 sm:gap-4 md:gap-6 max-w-4xl mx-auto">
             {reviewerSources.map((source, i) => (
               <Card
                 key={i}

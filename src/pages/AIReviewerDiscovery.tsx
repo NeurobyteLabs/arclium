@@ -62,57 +62,57 @@ export default function AIReviewerDiscovery() {
   }
 
   return (
-    <div className="container mx-auto p-8">
-      <div className="mb-8">
-        <h1 className="text-3xl font-bold flex items-center gap-2">
-          <Brain className="h-8 w-8 text-primary" />
+    <div className="container mx-auto p-4 sm:p-6 md:p-8">
+      <div className="mb-6 sm:mb-8">
+        <h1 className="text-2xl sm:text-3xl font-bold flex items-center gap-2">
+          <Brain className="h-6 w-6 sm:h-8 sm:w-8 text-primary" />
           AI-Powered Reviewer Discovery
         </h1>
-        <p className="text-muted-foreground mt-2">
+        <p className="text-sm sm:text-base text-muted-foreground mt-2">
           Our AI analyzes reviewer patterns, predicts outcomes, and creates your perfect campaign strategy
         </p>
       </div>
 
       {/* AI Strategy Card */}
       {aiStrategy && (
-        <Card className="p-6 mb-8 border-primary/20 bg-gradient-to-br from-primary/5 to-transparent">
-          <div className="flex items-start justify-between mb-4">
+        <Card className="p-4 sm:p-6 mb-6 sm:mb-8 border-primary/20 bg-gradient-to-br from-primary/5 to-transparent">
+          <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 mb-4">
             <div>
-              <h3 className="text-xl font-semibold flex items-center gap-2">
-                <Sparkles className="h-5 w-5 text-primary" />
+              <h3 className="text-lg sm:text-xl font-semibold flex items-center gap-2">
+                <Sparkles className="h-4 w-4 sm:h-5 sm:w-5 text-primary" />
                 AI Campaign Strategy
               </h3>
-              <p className="text-sm text-muted-foreground mt-1">
+              <p className="text-xs sm:text-sm text-muted-foreground mt-1">
                 Personalized strategy based on {aiStrategy.campaigns_analyzed} successful campaigns
               </p>
             </div>
-            <Badge variant="outline" className="ml-4">
+            <Badge variant="outline" className="w-fit">
               {aiStrategy.confidence_level} Confidence
             </Badge>
           </div>
 
-          <div className="grid md:grid-cols-3 gap-4 mb-4">
+          <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-4 mb-4">
             <div className="space-y-1">
-              <p className="text-sm font-medium">Recommended Mix</p>
-              <p className="text-2xl font-bold">{aiStrategy.reviewer_mix.youtube}% YouTube</p>
-              <p className="text-lg">{aiStrategy.reviewer_mix.instagram}% Instagram</p>
-              <p className="text-lg">{aiStrategy.reviewer_mix.blogs}% Blogs</p>
+              <p className="text-xs sm:text-sm font-medium">Recommended Mix</p>
+              <p className="text-xl sm:text-2xl font-bold">{aiStrategy.reviewer_mix.youtube}% YouTube</p>
+              <p className="text-base sm:text-lg">{aiStrategy.reviewer_mix.instagram}% Instagram</p>
+              <p className="text-base sm:text-lg">{aiStrategy.reviewer_mix.blogs}% Blogs</p>
             </div>
             <div className="space-y-1">
-              <p className="text-sm font-medium">Expected Results</p>
-              <p className="text-2xl font-bold text-green-600">
+              <p className="text-xs sm:text-sm font-medium">Expected Results</p>
+              <p className="text-xl sm:text-2xl font-bold text-green-600">
                 {aiStrategy.expected_reviews} Reviews
               </p>
-              <p className="text-sm text-muted-foreground">
+              <p className="text-xs sm:text-sm text-muted-foreground">
                 By launch date
               </p>
             </div>
             <div className="space-y-1">
-              <p className="text-sm font-medium">Success Rate</p>
-              <p className="text-2xl font-bold text-primary">
+              <p className="text-xs sm:text-sm font-medium">Success Rate</p>
+              <p className="text-xl sm:text-2xl font-bold text-primary">
                 {aiStrategy.predicted_response_rate}%
               </p>
-              <p className="text-sm text-muted-foreground">
+              <p className="text-xs sm:text-sm text-muted-foreground">
                 vs. 15% industry avg
               </p>
             </div>
@@ -133,19 +133,19 @@ export default function AIReviewerDiscovery() {
       {/* Reviewer Results with AI Analysis */}
       <div className="space-y-4">
         {reviewers.map((reviewer: any) => (
-          <Card key={reviewer.id} className="p-6">
-            <div className="flex justify-between items-start">
+          <Card key={reviewer.id} className="p-4 sm:p-6">
+            <div className="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-4">
               <div className="flex-1">
-                <div className="flex items-center gap-3 mb-2">
-                  <h3 className="text-lg font-semibold">{reviewer.name}</h3>
-                  <Badge variant="outline">{reviewer.platform}</Badge>
-                  <Badge variant={reviewer.prediction.likelihood_to_review > 70 ? "default" : "secondary"}>
-                    {reviewer.prediction.likelihood_to_review}% likely to review
+                <div className="flex flex-wrap items-center gap-2 mb-3">
+                  <h3 className="text-base sm:text-lg font-semibold">{reviewer.name}</h3>
+                  <Badge variant="outline" className="text-xs">{reviewer.platform}</Badge>
+                  <Badge variant={reviewer.prediction.likelihood_to_review > 70 ? "default" : "secondary"} className="text-xs">
+                    {reviewer.prediction.likelihood_to_review}% likely
                   </Badge>
                 </div>
 
                 {/* AI Analysis Summary */}
-                <div className="grid md:grid-cols-2 gap-4 mt-4">
+                <div className="grid sm:grid-cols-2 gap-4 mt-4">
                   <div>
                     <p className="text-sm font-medium mb-2">AI Analysis</p>
                     <div className="space-y-1 text-sm">
@@ -212,20 +212,22 @@ export default function AIReviewerDiscovery() {
                 </Tabs>
 
                 {/* Action Buttons */}
-                <div className="flex gap-2 mt-4">
-                  <Button size="sm" onClick={() => generateAIEmail(reviewer)}>
+                <div className="flex flex-col sm:flex-row gap-2 mt-4">
+                  <Button size="sm" onClick={() => generateAIEmail(reviewer)} className="w-full sm:w-auto">
                     <Sparkles className="h-4 w-4 mr-1" />
-                    Generate AI Email
+                    <span className="hidden sm:inline">Generate AI Email</span>
+                    <span className="sm:hidden">AI Email</span>
                   </Button>
-                  <Button size="sm" variant="outline">
-                    Add to Campaign
+                  <Button size="sm" variant="outline" className="w-full sm:w-auto">
+                    <span className="hidden sm:inline">Add to Campaign</span>
+                    <span className="sm:hidden">Add</span>
                   </Button>
                 </div>
               </div>
 
               {/* Score Display */}
-              <div className="text-center ml-6">
-                <div className="text-4xl font-bold text-primary">
+              <div className="text-center sm:ml-6">
+                <div className="text-3xl sm:text-4xl font-bold text-primary">
                   {reviewer.quality_score}
                 </div>
                 <p className="text-xs text-muted-foreground">AI Score</p>
@@ -237,8 +239,8 @@ export default function AIReviewerDiscovery() {
 
       {/* Discovery Button */}
       {reviewers.length === 0 && (
-        <div className="text-center py-12">
-          <Button onClick={discoverWithAI} disabled={loading} size="lg">
+        <div className="text-center py-8 sm:py-12">
+          <Button onClick={discoverWithAI} disabled={loading} size="lg" className="w-full sm:w-auto">
             <Brain className="h-5 w-5 mr-2" />
             {loading ? 'Analyzing...' : 'Start AI Discovery'}
           </Button>
