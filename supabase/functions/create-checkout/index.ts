@@ -8,6 +8,8 @@ const corsHeaders = {
 };
 
 serve(async (req) => {
+  console.log("[CREATE-CHECKOUT] Function invoked", { method: req.method });
+  
   if (req.method === "OPTIONS") {
     return new Response(null, { headers: corsHeaders });
   }
@@ -18,8 +20,10 @@ serve(async (req) => {
   );
 
   try {
+    console.log("[CREATE-CHECKOUT] Processing request");
     const authHeader = req.headers.get("Authorization");
     if (!authHeader) {
+      console.log("[CREATE-CHECKOUT] ERROR: Missing authorization header");
       return new Response(JSON.stringify({ error: "Missing authorization header" }), {
         headers: { ...corsHeaders, "Content-Type": "application/json" },
         status: 401,
@@ -29,6 +33,7 @@ serve(async (req) => {
     const token = authHeader.replace("Bearer ", "");
     const { data: userData, error: userError } = await supabase.auth.getUser(token);
     if (userError || !userData.user?.email) {
+      console.log("[CREATE-CHECKOUT] ERROR: Authentication failed", userError?.message);
       return new Response(JSON.stringify({ error: "Authentication failed" }), {
         headers: { ...corsHeaders, "Content-Type": "application/json" },
         status: 401,
@@ -36,6 +41,7 @@ serve(async (req) => {
     }
     const userEmail = userData.user.email!;
     const userId = userData.user.id;
+    console.log("[CREATE-CHECKOUT] User authenticated", { userId, email: userEmail });
 
     // Validate demo mode status before allowing checkout
     const { data: profile, error: profileError } = await supabase
@@ -66,6 +72,7 @@ serve(async (req) => {
     }
 
     const { plan, priceId } = await req.json().catch(() => ({ }));
+    console.log("[CREATE-CHECKOUT] Request body", { plan, priceId });
 
     // Determine origin for redirects
     const originHeader = req.headers.get("origin") || "";
@@ -87,7 +94,9 @@ serve(async (req) => {
     };
 
     const resolvedPrice = (priceId as string) || PLAN_PRICE[(plan || "").toLowerCase()];
+    console.log("[CREATE-CHECKOUT] Resolved price", { resolvedPrice, plan });
     if (!resolvedPrice || resolvedPrice.startsWith("price_") === false) {
+      console.log("[CREATE-CHECKOUT] ERROR: Invalid price configuration");
       return new Response(JSON.stringify({ error: "Invalid or missing price configuration" }), {
         headers: { ...corsHeaders, "Content-Type": "application/json" },
         status: 400,
@@ -95,9 +104,12 @@ serve(async (req) => {
     }
 
     // Find or create Stripe customer
+    console.log("[CREATE-CHECKOUT] Finding Stripe customer");
     const customers = await stripe.customers.list({ email: userEmail, limit: 1 });
     const customerId = customers.data.length ? customers.data[0].id : undefined;
+    console.log("[CREATE-CHECKOUT] Customer", { customerId, found: !!customerId });
 
+    console.log("[CREATE-CHECKOUT] Creating checkout session");
     const session = await stripe.checkout.sessions.create({
       customer: customerId,
       customer_email: customerId ? undefined : userEmail,
@@ -110,11 +122,13 @@ serve(async (req) => {
       cancel_url: `${origin}/dashboard?checkout=cancelled`,
     });
 
+    console.log("[CREATE-CHECKOUT] Checkout session created", { sessionId: session.id, url: session.url });
     return new Response(JSON.stringify({ url: session.url }), {
       headers: { ...corsHeaders, "Content-Type": "application/json" },
       status: 200,
     });
   } catch (error: any) {
+    console.log("[CREATE-CHECKOUT] ERROR:", error.message, error);
     return new Response(JSON.stringify({ error: error.message ?? "Unknown error" }), {
       headers: { ...corsHeaders, "Content-Type": "application/json" },
       status: 500,
