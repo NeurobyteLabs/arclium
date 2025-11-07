@@ -69,7 +69,7 @@ export default function AIReviewerDiscovery() {
           AI-Powered Reviewer Discovery
         </h1>
         <p className="text-muted-foreground mt-2">
-          Our AI analyzes reviewer patterns, predicts outcomes, and creates your perfect campaign strategy
+          AI finds & profiles reviewers across all major platforms including TikTok/BookTok, YouTube, Instagram, and Blogs
         </p>
       </div>
 
@@ -94,7 +94,8 @@ export default function AIReviewerDiscovery() {
           <div className="grid md:grid-cols-3 gap-4 mb-4">
             <div className="space-y-1">
               <p className="text-sm font-medium">Recommended Mix</p>
-              <p className="text-2xl font-bold">{aiStrategy.reviewer_mix.youtube}% YouTube</p>
+              <p className="text-2xl font-bold">{aiStrategy.reviewer_mix.tiktok || 0}% TikTok</p>
+              <p className="text-lg">{aiStrategy.reviewer_mix.youtube}% YouTube</p>
               <p className="text-lg">{aiStrategy.reviewer_mix.instagram}% Instagram</p>
               <p className="text-lg">{aiStrategy.reviewer_mix.blogs}% Blogs</p>
             </div>
