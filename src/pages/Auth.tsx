@@ -25,7 +25,7 @@ export default function Auth() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
-  const [isRedirecting, setIsRedirecting] = useState(verified);
+  const [isRedirecting, setIsRedirecting] = useState(false);
   const [showResetPassword, setShowResetPassword] = useState(false);
   const [newPassword, setNewPassword] = useState("");
   const [signupSuccess, setSignupSuccess] = useState(false);
@@ -49,6 +49,8 @@ export default function Auth() {
     const { data: listener } = supabase.auth.onAuthStateChange(async (_event, session) => {
       // Handle email verification redirect (email/password flow)
       if (verified && session?.user) {
+        setIsRedirecting(true);
+        
         // Save plan to profile if it exists in URL
         if (plan) {
           await supabase.from("profiles").update({ selected_tier: plan }).eq("id", session.user.id);
@@ -61,7 +63,6 @@ export default function Auth() {
           .eq("id", session.user.id)
           .single();
         
-        setIsRedirecting(true);
         if (profile && !profile.onboarding_completed) {
           navigate("/welcome", { replace: true });
         } else {
@@ -75,6 +76,8 @@ export default function Auth() {
     if (verified) {
       supabase.auth.getSession().then(async ({ data }) => {
         if (data.session?.user) {
+          setIsRedirecting(true);
+          
           // Save plan to profile if it exists in URL
           if (plan) {
             await supabase.from("profiles").update({ selected_tier: plan }).eq("id", data.session.user.id);
@@ -87,7 +90,6 @@ export default function Auth() {
             .eq("id", data.session.user.id)
             .single();
           
-          setIsRedirecting(true);
           if (profile && !profile.onboarding_completed) {
             navigate("/welcome", { replace: true });
           } else {
