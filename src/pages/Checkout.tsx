@@ -60,13 +60,6 @@ export default function Checkout() {
     if (!authed) return;
     try {
       setLoading(true);
-      // Ensure user is in live mode before creating checkout
-      const { data: userRes } = await supabase.auth.getUser();
-      const userId = userRes.user?.id;
-      if (userId) {
-        await supabase.from('profiles').update({ demo_mode: false, selected_tier: selectedPlan }).eq('id', userId);
-      }
-
       const { data, error } = await supabase.functions.invoke("create-checkout", {
         body: { plan: selectedPlan },
       });
