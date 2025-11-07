@@ -1130,7 +1130,7 @@ const Dashboard = () => {
                       <>
                         <Loader2 className="mr-2 h-4 w-4 animate-spin" />
                         Processing...
-                      </C>
+                      </>
                     ) : (
                       "Get Your AI Strategist"
                     )}
