@@ -1,5 +1,8 @@
 project_id = "chpxucvbnzvlepppldkp"
 
+[functions.ai-analyze-reviewer]
+verify_jwt = true
+
 [functions.create-checkout]
 verify_jwt = true
 
