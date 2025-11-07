@@ -465,7 +465,7 @@ const Dashboard = () => {
           </TabsTrigger>
           <TabsTrigger value="reviewer-analysis" className="flex-col sm:flex-row gap-1 sm:gap-2 py-2 text-xs sm:text-sm">
             <Brain className="h-4 w-4" />
-            <span className="hidden sm:inline">Reviewer Analysis</span>
+            <span className="hidden sm:inline">Reviewer Analysis & Discovery</span>
             <span className="sm:hidden">Analysis</span>
           </TabsTrigger>
           <TabsTrigger value="review-management" className="flex-col sm:flex-row gap-1 sm:gap-2 py-2 text-xs sm:text-sm">
@@ -633,6 +633,40 @@ const Dashboard = () => {
 
         {/* Reviewer Analysis Tab */}
         <TabsContent value="reviewer-analysis" className="space-y-4 sm:space-y-6">
+          {/* AI Reviewer Discovery Hero */}
+          <Card className="border-primary/20 bg-gradient-to-br from-primary/5 to-purple-500/5" data-tour="ai-discovery-hero">
+            <CardHeader>
+              <div className="flex items-center gap-2 mb-2">
+                <Sparkles className="h-5 w-5 text-primary" />
+                <CardTitle>The Open Ocean: AI Reviewer Discovery</CardTitle>
+              </div>
+              <CardDescription>Unlike marketplace platforms, our AI scans the entire internet—finding fresh, high-match reviewers your competition will never reach</CardDescription>
+            </CardHeader>
+            <CardContent>
+              <div className="grid gap-4 md:grid-cols-3 mb-4">
+                <div className="bg-background/50 p-4 rounded-lg border">
+                  <p className="text-sm text-muted-foreground mb-1">Reviewers Discovered</p>
+                  <p className="text-2xl font-bold">1,847</p>
+                  <p className="text-xs text-green-600 mt-1">+156 this week</p>
+                </div>
+                <div className="bg-background/50 p-4 rounded-lg border">
+                  <p className="text-sm text-muted-foreground mb-1">Compliance-Vetted</p>
+                  <p className="text-2xl font-bold">1,203</p>
+                  <p className="text-xs text-muted-foreground mt-1">65% opt-in verified</p>
+                </div>
+                <div className="bg-background/50 p-4 rounded-lg border">
+                  <p className="text-sm text-muted-foreground mb-1">Genre Match Score</p>
+                  <p className="text-2xl font-bold">94%</p>
+                  <p className="text-xs text-primary mt-1">Excellent targeting</p>
+                </div>
+              </div>
+              <Button size="sm">
+                <Plus className="mr-2 h-4 w-4" />
+                Start New Discovery
+              </Button>
+            </CardContent>
+          </Card>
+
           <Card className="border-primary/20 bg-gradient-to-br from-primary/5 to-purple-500/5">
             <CardHeader>
               <div className="flex items-center gap-2 mb-2">
@@ -767,41 +801,6 @@ const Dashboard = () => {
 
         {/* ARC Distribution Tab */}
         <TabsContent value="arc-distribution" className="space-y-4 sm:space-y-6">
-          {/* AI Reviewer Discovery Hero */}
-          {/* *** ADDED data-tour ATTRIBUTE HERE *** */}
-          <Card className="border-primary/20 bg-gradient-to-br from-primary/5 to-purple-500/5" data-tour="ai-discovery-hero">
-            <CardHeader>
-              <div className="flex items-center gap-2 mb-2">
-                <Sparkles className="h-5 w-5 text-primary" />
-                <CardTitle>The Open Ocean: AI Reviewer Discovery</CardTitle>
-              </div>
-              <CardDescription>Unlike marketplace platforms, our AI scans the entire internet—finding fresh, high-match reviewers your competition will never reach</CardDescription>
-            </CardHeader>
-            <CardContent>
-              <div className="grid gap-4 md:grid-cols-3 mb-4">
-                <div className="bg-background/50 p-4 rounded-lg border">
-                  <p className="text-sm text-muted-foreground mb-1">Reviewers Discovered</p>
-                  <p className="text-2xl font-bold">1,847</p>
-                  <p className="text-xs text-green-600 mt-1">+156 this week</p>
-                </div>
-                <div className="bg-background/50 p-4 rounded-lg border">
-                  <p className="text-sm text-muted-foreground mb-1">Compliance-Vetted</p>
-                  <p className="text-2xl font-bold">1,203</p>
-                  <p className="text-xs text-muted-foreground mt-1">65% opt-in verified</p>
-                </div>
-                <div className="bg-background/50 p-4 rounded-lg border">
-                  <p className="text-sm text-muted-foreground mb-1">Genre Match Score</p>
-                  <p className="text-2xl font-bold">94%</p>
-                  <p className="text-xs text-primary mt-1">Excellent targeting</p>
-                </div>
-              </div>
-              <Button size="sm">
-                <Plus className="mr-2 h-4 w-4" />
-                Start New Discovery
-              </Button>
-            </CardContent>
-          </Card>
-
           {/* Active Campaigns */}
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 sm:gap-4" data-tour="active-campaigns">
             <div>
