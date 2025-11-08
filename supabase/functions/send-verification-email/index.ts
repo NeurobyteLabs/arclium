@@ -1,7 +1,7 @@
 import React from 'npm:react@18.3.1'
 import { Webhook } from 'https://esm.sh/standardwebhooks@1.0.0'
-import { Resend } from 'npm:resend@4.0.0'
-import { renderAsync } from 'npm:@react-email/components@0.0.25'
+import { Resend } from 'https://esm.sh/resend@4.0.0'
+import { renderAsync } from 'https://esm.sh/@react-email/components@0.0.22'
 import { VerificationEmail } from './_templates/verification-email.tsx'
 
 const resend = new Resend(Deno.env.get('RESEND_API_KEY') as string)
@@ -73,8 +73,8 @@ Deno.serve(async (req) => {
     return new Response(
       JSON.stringify({
         error: {
-          http_code: error.code,
-          message: error.message,
+          http_code: (error as any).code,
+          message: (error as any).message || 'Unknown error occurred',
         },
       }),
       {
