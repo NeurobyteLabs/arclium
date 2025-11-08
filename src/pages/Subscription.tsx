@@ -5,12 +5,13 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
-import { Loader2, CreditCard, Calendar, CheckCircle2, XCircle, Sparkles, Crown, Zap, RefreshCw } from "lucide-react";
+import { Loader2, CreditCard, Calendar, CheckCircle2, XCircle, Sparkles, Crown, Zap, RefreshCw, Brain, Rocket, Activity, BarChart3 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 
 export default function Subscription() {
   const [loading, setLoading] = useState(true);
   const [subscribed, setSubscribed] = useState(false);
+  const [subscriptionTier, setSubscriptionTier] = useState<string | null>(null);
   const [managingSubscription, setManagingSubscription] = useState(false);
   const navigate = useNavigate();
   const { toast } = useToast();
@@ -35,6 +36,7 @@ export default function Subscription() {
 
       if (error) throw error;
       setSubscribed(data?.subscribed || false);
+      setSubscriptionTier(data?.tier || null);
     } catch (error) {
       console.error("Error checking subscription:", error);
       toast({
@@ -118,7 +120,7 @@ export default function Subscription() {
                   {subscribed ? (
                     <>
                       <Sparkles className="h-5 w-5 text-primary" />
-                      Premium Plan
+                      {subscriptionTier === "scout" ? "Scout Plan" : subscriptionTier === "strategist" ? "Strategist Plan" : "Premium Plan"}
                     </>
                   ) : (
                     <>
@@ -128,8 +130,12 @@ export default function Subscription() {
                 </CardTitle>
                 <CardDescription>
                   {subscribed 
-                    ? "You have full access to all features" 
-                    : "Upgrade to unlock premium features"}
+                    ? subscriptionTier === "scout" 
+                      ? "Essential AI-Data toolkit for finding and profiling reviewers"
+                      : subscriptionTier === "strategist"
+                      ? "Complete AI Co-Pilot to build and run your campaign"
+                      : "You have full access to all features"
+                    : "Upgrade to unlock AI-powered features"}
                 </CardDescription>
               </div>
               <Badge 
@@ -165,7 +171,9 @@ export default function Subscription() {
                     </div>
                     <div className="flex-1">
                       <p className="text-sm font-medium text-foreground">Plan Type</p>
-                      <p className="mt-1 text-sm text-muted-foreground">Premium Subscription</p>
+                      <p className="mt-1 text-sm text-muted-foreground">
+                        {subscriptionTier === "scout" ? "Scout" : subscriptionTier === "strategist" ? "Strategist" : "Premium"} Subscription
+                      </p>
                     </div>
                   </div>
                   
@@ -237,31 +245,98 @@ export default function Subscription() {
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <Sparkles className="h-5 w-5 text-primary" />
-              Premium Benefits
+              {subscribed 
+                ? (subscriptionTier === "scout" ? "Scout Benefits" : subscriptionTier === "strategist" ? "Strategist Benefits" : "Premium Benefits")
+                : "Available Premium Benefits"}
             </CardTitle>
-            <CardDescription>Everything included in your subscription</CardDescription>
+            <CardDescription>
+              {subscribed 
+                ? "Everything included in your subscription"
+                : "Unlock these features with a premium plan"}
+            </CardDescription>
           </CardHeader>
           <CardContent>
             <div className="grid gap-4 sm:grid-cols-2">
-              {[
-                { icon: Zap, label: "Unlimited ARC campaigns", desc: "Launch as many campaigns as you need" },
-                { icon: Sparkles, label: "Advanced analytics", desc: "Deep insights into campaign performance" },
-                { icon: Crown, label: "Priority support", desc: "Get help when you need it most" },
-                { icon: CheckCircle2, label: "Early access", desc: "Be first to try new features" }
-              ].map((benefit, i) => (
-                <div 
-                  key={i} 
-                  className="flex items-start gap-3 rounded-lg bg-muted/30 p-4 transition-all hover:bg-muted/50"
-                >
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary/10">
-                    <benefit.icon className="h-5 w-5 text-primary" />
+              {subscriptionTier === "scout" || !subscribed ? (
+                <>
+                  <div className="flex items-start gap-3 rounded-lg bg-muted/30 p-4 transition-all hover:bg-muted/50">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary/10">
+                      <Brain className="h-5 w-5 text-primary" />
+                    </div>
+                    <div className="space-y-0.5">
+                      <p className="font-medium text-foreground">AI Reviewer Profiling</p>
+                      <p className="text-sm text-muted-foreground">Pet Peeves, Style, and Preferences</p>
+                    </div>
                   </div>
-                  <div className="space-y-0.5">
-                    <p className="font-medium text-foreground">{benefit.label}</p>
-                    <p className="text-sm text-muted-foreground">{benefit.desc}</p>
+                  <div className="flex items-start gap-3 rounded-lg bg-muted/30 p-4 transition-all hover:bg-muted/50">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary/10">
+                      <Activity className="h-5 w-5 text-primary" />
+                    </div>
+                    <div className="space-y-0.5">
+                      <p className="font-medium text-foreground">AI Review Prediction Engine</p>
+                      <p className="text-sm text-muted-foreground">Rating, Sentiment, and Likelihood</p>
+                    </div>
                   </div>
-                </div>
-              ))}
+                  <div className="flex items-start gap-3 rounded-lg bg-muted/30 p-4 transition-all hover:bg-muted/50">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary/10">
+                      <Sparkles className="h-5 w-5 text-primary" />
+                    </div>
+                    <div className="space-y-0.5">
+                      <p className="font-medium text-foreground">AI-Powered Discovery</p>
+                      <p className="text-sm text-muted-foreground">Unlimited reviewer candidates</p>
+                    </div>
+                  </div>
+                  <div className="flex items-start gap-3 rounded-lg bg-muted/30 p-4 transition-all hover:bg-muted/50">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary/10">
+                      <CheckCircle2 className="h-5 w-5 text-primary" />
+                    </div>
+                    <div className="space-y-0.5">
+                      <p className="font-medium text-foreground">Reviewer CRM</p>
+                      <p className="text-sm text-muted-foreground">Build your career asset</p>
+                    </div>
+                  </div>
+                </>
+              ) : null}
+              {subscriptionTier === "strategist" && (
+                <>
+                  <div className="flex items-start gap-3 rounded-lg bg-muted/30 p-4 transition-all hover:bg-muted/50">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary/10">
+                      <Rocket className="h-5 w-5 text-primary" />
+                    </div>
+                    <div className="space-y-0.5">
+                      <p className="font-medium text-foreground">AI Campaign Strategy Generator</p>
+                      <p className="text-sm text-muted-foreground">Day-by-day action plan</p>
+                    </div>
+                  </div>
+                  <div className="flex items-start gap-3 rounded-lg bg-muted/30 p-4 transition-all hover:bg-muted/50">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary/10">
+                      <Sparkles className="h-5 w-5 text-primary" />
+                    </div>
+                    <div className="space-y-0.5">
+                      <p className="font-medium text-foreground">AI Email Optimization Engine</p>
+                      <p className="text-sm text-muted-foreground">Personalized for each reviewer</p>
+                    </div>
+                  </div>
+                  <div className="flex items-start gap-3 rounded-lg bg-muted/30 p-4 transition-all hover:bg-muted/50">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary/10">
+                      <BarChart3 className="h-5 w-5 text-primary" />
+                    </div>
+                    <div className="space-y-0.5">
+                      <p className="font-medium text-foreground">AI Campaign Intelligence</p>
+                      <p className="text-sm text-muted-foreground">Real-time insights and recommendations</p>
+                    </div>
+                  </div>
+                  <div className="flex items-start gap-3 rounded-lg bg-muted/30 p-4 transition-all hover:bg-muted/50">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary/10">
+                      <Activity className="h-5 w-5 text-primary" />
+                    </div>
+                    <div className="space-y-0.5">
+                      <p className="font-medium text-foreground">Post-Launch Review Tracking</p>
+                      <p className="text-sm text-muted-foreground">Monitor and analyze reviews</p>
+                    </div>
+                  </div>
+                </>
+              )}
             </div>
           </CardContent>
         </Card>

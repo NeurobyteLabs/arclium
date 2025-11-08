@@ -78,9 +78,30 @@ serve(async (req) => {
     });
 
     const hasActive = subscriptions.data.length > 0;
-    log("Subscription check complete", { hasActive });
+    let tier = null;
+    let subscriptionEnd = null;
 
-    return new Response(JSON.stringify({ subscribed: hasActive }), {
+    if (hasActive) {
+      const subscription = subscriptions.data[0];
+      const priceId = subscription.items.data[0].price.id;
+      subscriptionEnd = new Date(subscription.current_period_end * 1000).toISOString();
+      
+      // Map price IDs to tier names
+      const PRICE_TO_TIER: Record<string, string> = {
+        "price_1SDU4jP4nj4yODCz64Kt2hr5": "scout",
+        "price_1SDU51P4nj4yODCzl3F5cnZF": "strategist",
+      };
+      tier = PRICE_TO_TIER[priceId] || null;
+      log("Active subscription found", { priceId, tier, subscriptionEnd });
+    }
+    
+    log("Subscription check complete", { hasActive, tier });
+
+    return new Response(JSON.stringify({ 
+      subscribed: hasActive, 
+      tier,
+      subscription_end: subscriptionEnd
+    }), {
       headers: { ...corsHeaders, "Content-Type": "application/json" },
       status: 200,
     });

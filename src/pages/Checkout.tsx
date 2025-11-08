@@ -10,7 +10,7 @@ import { Badge } from "@/components/ui/badge";
 export default function Checkout() {
   const [params] = useSearchParams();
   const plan = (params.get("plan") || "").toLowerCase();
-  const planIsValid = plan === "starter" || plan === "professional";
+  const planIsValid = plan === "scout" || plan === "strategist";
   const navigate = useNavigate();
   const { toast } = useToast();
   const [loading, setLoading] = useState(false);
@@ -104,14 +104,14 @@ export default function Checkout() {
       </div>
 
       <div className="mx-auto grid max-w-5xl gap-8 md:grid-cols-3">
-        {/* Starter Plan */}
+        {/* Scout Plan */}
         <Card className="group relative overflow-hidden border-border/50 bg-gradient-card transition-all duration-500 hover:shadow-glow hover:border-primary/50">
           <div className="absolute inset-0 bg-gradient-brand opacity-0 transition-opacity duration-500 group-hover:opacity-5"></div>
           <div className="relative">
             <CardHeader>
-              <CardTitle>Starter</CardTitle>
+              <CardTitle>Scout</CardTitle>
               <CardDescription className="text-muted-foreground">
-                The essential toolkit for a successful and safe launch.
+                The essential AI-Data toolkit for finding and profiling reviewers.
               </CardDescription>
               <CardDescription className="text-2xl font-bold">
                 $49<span className="text-sm font-normal">/month</span>
@@ -122,47 +122,49 @@ export default function Checkout() {
                 <li className="flex items-center gap-2">
                   <CheckCircle className="h-4 w-4 text-green-600" />
                   <span>
-                    Up to <b>3 Active Campaigns</b>
+                    <b>AI Reviewer Profiling</b> (Pet Peeves, Style)
                   </span>
                 </li>
                 <li className="flex items-center gap-2">
                   <CheckCircle className="h-4 w-4 text-green-600" />
                   <span>
-                    <b>AI-Assisted List Building</b> (150 candidates/mo)
+                    <b>AI Review Prediction Engine</b> (Rating, Sentiment)
                   </span>
                 </li>
                 <li className="flex items-center gap-2">
                   <CheckCircle className="h-4 w-4 text-green-600" />
                   <span>
-                    <b>Author-Controlled Verification</b> Workflow
+                    <b>AI-Powered Discovery</b> (Unlimited Candidates)
                   </span>
                 </li>
                 <li className="flex items-center gap-2">
                   <CheckCircle className="h-4 w-4 text-green-600" />
-                  <span>
-                    <b>Guided Outreach Drafts</b> (Manual Send)
-                  </span>
+                  <span>Reviewer CRM You Own</span>
                 </li>
                 <li className="flex items-center gap-2">
                   <CheckCircle className="h-4 w-4 text-green-600" />
-                  <span>Traceable, Watermarked ARCs</span>
+                  <span>Secure ARC Distribution</span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <CheckCircle className="h-4 w-4 text-green-600" />
+                  <span>Basic Campaign Analytics</span>
                 </li>
               </ul>
-              <Button className="w-full" disabled={loading} onClick={() => startCheckout("starter")}>
+              <Button className="w-full" disabled={loading} onClick={() => startCheckout("scout")}>
                 {loading ? (
                   <>
                     <Loader2 className="mr-2 h-4 w-4 animate-spin" />
                     Processing...
                   </>
                 ) : (
-                  "Get Started"
+                  "Start Scouting"
                 )}
               </Button>
             </CardContent>
           </div>
         </Card>
 
-        {/* Professional Plan */}
+        {/* Strategist Plan */}
         <Card className="group relative scale-105 overflow-visible border-2 border-primary bg-gradient-card shadow-glow shadow-primary/20 transition-all duration-500 hover:shadow-xl hover:shadow-primary/40 hover:border-primary">
           <Badge className="pointer-events-none absolute left-1/2 top-0 z-20 -translate-x-1/2 -translate-y-1/2 transform rounded-full border-2 border-primary bg-background px-4 py-1.5 text-xs font-semibold text-primary shadow-glow">
             <span className="inline-flex items-center gap-1">
@@ -174,9 +176,9 @@ export default function Checkout() {
           <div className="absolute inset-0 bg-gradient-to-br from-primary/20 via-transparent to-accent/20 opacity-50"></div>
           <div className="relative">
             <CardHeader className="pt-8">
-              <CardTitle>Professional</CardTitle>
+              <CardTitle>Strategist</CardTitle>
               <CardDescription className="text-muted-foreground">
-                The complete AI Co-Pilot for career authors.
+                The complete AI Co-Pilot to build and run your campaign.
               </CardDescription>
               <CardDescription className="text-2xl font-bold">
                 $99<span className="text-sm font-normal">/month</span>
@@ -187,40 +189,48 @@ export default function Checkout() {
                 <li className="flex items-center gap-2">
                   <CheckCircle className="h-4 w-4 text-green-600" />
                   <span>
-                    <b>Unlimited Active Campaigns</b>
+                    <b>Everything in Scout</b>
                   </span>
                 </li>
                 <li className="flex items-center gap-2">
                   <CheckCircle className="h-4 w-4 text-green-600" />
                   <span>
-                    <b>Full AI Co-Pilot Suite</b> (Unlimited Candidates)
+                    <b>AI Campaign Strategy Generator</b>
                   </span>
                 </li>
                 <li className="flex items-center gap-2">
                   <CheckCircle className="h-4 w-4 text-green-600" />
                   <span>
-                    <b>One-Click Guided Follow-up System</b>
+                    <b>AI Email Optimization Engine</b>
                   </span>
                 </li>
                 <li className="flex items-center gap-2">
                   <CheckCircle className="h-4 w-4 text-green-600" />
                   <span>
-                    <b>Post-Launch Review Tracking</b>
+                    <b>AI Campaign Intelligence Dashboard</b>
                   </span>
                 </li>
                 <li className="flex items-center gap-2">
                   <CheckCircle className="h-4 w-4 text-green-600" />
-                  <span>Reviewer Relationship Manager (CRM)</span>
+                  <span>Daily AI Recommendations</span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <CheckCircle className="h-4 w-4 text-green-600" />
+                  <span>Post-Launch Review Tracking</span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <CheckCircle className="h-4 w-4 text-green-600" />
+                  <span>AI Review Sentiment Analysis</span>
                 </li>
               </ul>
-              <Button className="w-full" disabled={loading} onClick={() => startCheckout("professional")}>
+              <Button className="w-full" disabled={loading} onClick={() => startCheckout("strategist")}>
                 {loading ? (
                   <>
                     <Loader2 className="mr-2 h-4 w-4 animate-spin" />
                     Processing...
                   </>
                 ) : (
-                  "Start My AI-Powered Launch"
+                  "Get Your AI Strategist →"
                 )}
               </Button>
             </CardContent>
@@ -245,7 +255,7 @@ export default function Checkout() {
                 <li className="flex items-center gap-2">
                   <CheckCircle className="h-4 w-4 text-green-600" />
                   <span>
-                    Everything in <b>Professional</b>
+                    Everything in <b>Strategist</b>
                   </span>
                 </li>
                 <li className="flex items-center gap-2">
@@ -256,7 +266,7 @@ export default function Checkout() {
                 </li>
                 <li className="flex items-center gap-2">
                   <CheckCircle className="h-4 w-4 text-green-600" />
-                  <span>AI Sentiment & Thematic Analysis</span>
+                  <span>Centralized Campaign Dashboard</span>
                 </li>
                 <li className="flex items-center gap-2">
                   <CheckCircle className="h-4 w-4 text-green-600" />
@@ -265,6 +275,10 @@ export default function Checkout() {
                 <li className="flex items-center gap-2">
                   <CheckCircle className="h-4 w-4 text-green-600" />
                   <span>Dedicated Account Manager</span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <CheckCircle className="h-4 w-4 text-green-600" />
+                  <span>API Access & White-Label Options</span>
                 </li>
               </ul>
               <Button asChild className="w-full">
