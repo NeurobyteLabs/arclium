@@ -67,7 +67,7 @@ Base this on actual patterns in their reviews, not generic assumptions. Return v
         'Content-Type': 'application/json',
       },
       body: JSON.stringify({
-        model: 'gpt-5-mini-2025-08-07',
+        model: 'gpt-4o-mini',
         messages: [
           { 
             role: 'system', 
@@ -76,7 +76,7 @@ Base this on actual patterns in their reviews, not generic assumptions. Return v
           { role: 'user', content: analysisPrompt }
         ],
         response_format: { type: "json_object" },
-        max_completion_tokens: 1500
+        max_tokens: 1500
       })
     });
 
@@ -112,10 +112,10 @@ Format as a JSON object with these keys:
         'Content-Type': 'application/json',
       },
       body: JSON.stringify({
-        model: 'gpt-5-mini-2025-08-07',
+        model: 'gpt-4o-mini',
         messages: [{ role: 'user', content: insightsPrompt }],
         response_format: { type: "json_object" },
-        max_completion_tokens: 500
+        max_tokens: 500
       })
     });
 
