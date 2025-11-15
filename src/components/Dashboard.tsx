@@ -53,7 +53,7 @@ const Dashboard = () => {
 
   // AI Reviewer Analysis state
   const [reviewerUrl, setReviewerUrl] = useState("");
-  const [reviewerPlatform, setReviewerPlatform] = useState("goodreads");
+  const [reviewerPlatform, setReviewerPlatform] = useState("youtube");
   const [analyzing, setAnalyzing] = useState(false);
   const [reviewerAnalysis, setReviewerAnalysis] = useState<any>(null);
 
@@ -698,11 +698,10 @@ const Dashboard = () => {
                         <SelectValue />
                       </SelectTrigger>
                       <SelectContent>
-                        <SelectItem value="goodreads">Goodreads</SelectItem>
-                        <SelectItem value="amazon">Amazon</SelectItem>
-                        <SelectItem value="bookbub">BookBub</SelectItem>
-                        <SelectItem value="instagram">Instagram</SelectItem>
                         <SelectItem value="youtube">YouTube</SelectItem>
+                        <SelectItem value="instagram">Instagram</SelectItem>
+                        <SelectItem value="tiktok">TikTok</SelectItem>
+                        <SelectItem value="podcasts">Podcasts</SelectItem>
                         <SelectItem value="blog">Blog</SelectItem>
                       </SelectContent>
                     </Select>
