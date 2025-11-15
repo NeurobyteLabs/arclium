@@ -160,19 +160,44 @@ IMPORTANT:
     console.log("[AI-ANALYZE-REVIEWER] Generating actionable insights");
 
     const insightsPrompt = `
-Based on this reviewer analysis, generate 5 specific, actionable insights for an author:
-${JSON.stringify(aiAnalysis)}
+You are an expert literary outreach consultant. Based on the detailed analysis below, generate HIGHLY SPECIFIC, DATA-DRIVEN actionable insights for an author pitching their book.
 
-Return a JSON object with EXACTLY these keys (no markdown formatting):
+REVIEWER ANALYSIS:
+${JSON.stringify(aiAnalysis, null, 2)}
+
+ORIGINAL SEARCH EVIDENCE:
+${searchResults.map((r: any) => `${r.source}: ${r.snippet}`).join('\n')}
+
+Your task: Generate insights that are UNIQUE to this specific reviewer based on the evidence. Avoid generic advice.
+
+Return JSON with these fields:
 {
-  "do": ["Specific things to mention/include in outreach"],
-  "dont": ["Things to avoid"],
-  "timing": "Best time to contact them",
-  "hook": "What will grab their attention",
-  "follow_up": "How/when to follow up if needed"
+  "do": [
+    "Specific action 1 with reasoning based on their documented preferences",
+    "Specific action 2 citing exact genres/themes they love",
+    "Specific action 3 referencing their stated review criteria",
+    "Specific action 4 based on their platform behavior",
+    "Specific action 5 tailored to their demonstrated interests"
+  ],
+  "dont": [
+    "Specific thing to avoid 1 based on documented pet peeves",
+    "Specific thing to avoid 2 citing their stated dislikes",
+    "Specific thing to avoid 3 based on their review patterns"
+  ],
+  "timing": "Specific timing recommendation based on their posting schedule or stated preferences",
+  "hook": "A specific, personalized hook that references their documented interests, favorite books, or review themes",
+  "follow_up": "Specific follow-up strategy based on their documented response patterns and communication style",
+  "pitch_template": "A 2-3 sentence personalized pitch template incorporating their specific interests and vocabulary"
 }
 
-IMPORTANT: Return ONLY valid JSON without any markdown formatting or backticks.`;
+CRITICAL RULES:
+- Every insight must reference SPECIFIC evidence from the analysis (genres, books, themes, behaviors)
+- NO generic advice like "be professional" or "keep it concise" - these apply to everyone
+- Reference actual books, authors, or themes they've mentioned when possible
+- Base timing/approach on their documented behavior, not assumptions
+- The pitch_template should sound like it was written specifically for THIS reviewer
+
+Return ONLY valid JSON without markdown formatting.`;
 
     const insightsResponse = await fetch(AI_URL, {
       method: "POST",
@@ -181,13 +206,13 @@ IMPORTANT: Return ONLY valid JSON without any markdown formatting or backticks.`
         "Authorization": `Bearer ${LOVABLE_API_KEY}`,
       },
       body: JSON.stringify({
-        model: "google/gemini-2.5-flash",
+        model: "google/gemini-2.5-pro",
         messages: [
-          { role: "system", content: "You are an assistant that produces strictly valid JSON. Do not include markdown." },
+          { role: "system", content: "You are an expert literary outreach consultant who creates highly personalized, data-driven pitch strategies. You never give generic advice." },
           { role: "user", content: insightsPrompt },
         ],
+        temperature: 0.8,
         stream: false,
-        response_format: { type: "json_object" },
       }),
     });
 
@@ -221,14 +246,15 @@ IMPORTANT: Return ONLY valid JSON without any markdown formatting or backticks.`
       // Fallback insights if parsing fails
       insights = {
         do: [
-          "Mention your book's strong world-building elements",
-          "Reference similar fantasy books they've enjoyed",
-          "Keep your pitch concise and focused",
+          "Review their documented genre preferences before pitching",
+          "Reference specific books or themes from their review history",
+          "Tailor your pitch to their stated review criteria",
         ],
-        dont: ["Don't send overly long pitches", "Avoid books with slow pacing", "Don't be generic in your approach"],
-        timing: "Mid-week (Tuesday-Thursday) mornings",
-        hook: "Lead with unique world-building elements that set your book apart",
-        follow_up: "Follow up after 7 days if no response, keep it brief and friendly",
+        dont: ["Avoid generic mass pitches", "Don't pitch outside their documented genres", "Avoid ignoring their stated preferences"],
+        timing: "Research their typical posting schedule",
+        hook: "Reference specific elements from their review style",
+        follow_up: "Follow up based on their documented response patterns",
+        pitch_template: "Unable to generate personalized template - insufficient data",
       };
     }
 
