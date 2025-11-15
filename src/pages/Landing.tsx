@@ -465,8 +465,8 @@ const Landing = () => {
               Stop Wasting Time on Bad Reviewers
             </h2>
             <p className="mx-auto mb-6 sm:mb-8 max-w-2xl text-base sm:text-lg md:text-xl leading-relaxed text-muted-foreground px-4">
-              See AI-profiles and predicted ratings before you contact anyone. Get a day-by-day action plan. Know what is
-              working with an AI Co-Pilot.
+              See AI-profiles and predicted ratings before you contact anyone. Get a day-by-day action plan. Know what
+              is working with an AI Co-Pilot.
             </p>
 
             <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-8">
@@ -689,8 +689,8 @@ const Landing = () => {
                   <div className="flex-1">
                     <p className="font-semibold mb-2">Are you tired of reviewers who ghost or never review?</p>
                     <p className="text-sm text-muted-foreground">
-                      AI profiling helps you avoid time-wasters by showing success probability and pet peeves before
-                      you contact anyone.
+                      AI profiling helps you avoid time-wasters by showing success probability and pet peeves before you
+                      contact anyone.
                     </p>
                   </div>
                 </div>
@@ -816,8 +816,8 @@ const Landing = () => {
             <div>
               <h3 className="mb-2 font-semibold">What does "Success Probability: 85%" mean?</h3>
               <p className="text-sm text-muted-foreground">
-                Based on the reviewer history and match with your book, AI predicts an 85% chance they will review
-                your book (vs. ghosting). This helps you prioritize high-probability reviewers.
+                Based on the reviewer history and match with your book, AI predicts an 85% chance they will review your
+                book (vs. ghosting). This helps you prioritize high-probability reviewers.
               </p>
             </div>
 
@@ -832,8 +832,8 @@ const Landing = () => {
             <div>
               <h3 className="mb-2 font-semibold">What is an AI Campaign Strategy?</h3>
               <p className="text-sm text-muted-foreground">
-                The Strategist plan AI analyzes your book and data from similar launches to give you a day-by-day
-                plan. E.g., Days 1-5: Contact 20 BookTube reviewers. Day 6: Follow up with high-priority opens.
+                The Strategist plan AI analyzes your book and data from similar launches to give you a day-by-day plan.
+                E.g., Days 1-5: Contact 20 BookTube reviewers. Day 6: Follow up with high-priority opens.
               </p>
             </div>
 
@@ -882,7 +882,6 @@ const Landing = () => {
             <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-8">
               <Button asChild size="lg" className="group bg-primary hover:bg-primary/90 px-8 py-6">
                 <Link to="/auth?mode=signup">
-                  <Star className="mr-2 h-5 w-5" />
                   Try AI Demo Free
                   <ArrowRight className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" />
                 </Link>
