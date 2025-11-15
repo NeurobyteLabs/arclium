@@ -160,44 +160,48 @@ IMPORTANT:
     console.log("[AI-ANALYZE-REVIEWER] Generating actionable insights");
 
     const insightsPrompt = `
-You are an expert literary outreach consultant. Based on the detailed analysis below, generate HIGHLY SPECIFIC, DATA-DRIVEN actionable insights for an author pitching their book.
+You are generating a personalized outreach strategy for an author contacting this book reviewer.
 
-REVIEWER ANALYSIS:
+REVIEWER ANALYSIS WITH EVIDENCE:
 ${JSON.stringify(aiAnalysis, null, 2)}
 
-ORIGINAL SEARCH EVIDENCE:
-${searchResults.map((r: any) => `${r.source}: ${r.snippet}`).join('\n')}
+SEARCH RESULTS ABOUT THIS REVIEWER:
+${searchResults.map((r: any) => `- ${r.snippet}`).join('\n')}
 
-Your task: Generate insights that are UNIQUE to this specific reviewer based on the evidence. Avoid generic advice.
+Generate detailed, evidence-based insights. Each point must reference specific evidence from above.
 
-Return JSON with these fields:
+Example of GOOD (specific, evidence-based) vs BAD (generic):
+❌ BAD: "Be professional in your outreach"
+✅ GOOD: "Emphasize your book's exploration of identity and belonging - they frequently praise books like 'Kim Jiyoung, Born 1982' that tackle social issues"
+
+❌ BAD: "Mention similar books"
+✅ GOOD: "Compare your book's narrative style to Sally Rooney's 'Normal People' which they rated as one of their favorite modern classics"
+
+Return JSON:
 {
   "do": [
-    "Specific action 1 with reasoning based on their documented preferences",
-    "Specific action 2 citing exact genres/themes they love",
-    "Specific action 3 referencing their stated review criteria",
-    "Specific action 4 based on their platform behavior",
-    "Specific action 5 tailored to their demonstrated interests"
+    "Action 1 with specific genre/book/theme reference from evidence",
+    "Action 2 citing their documented preferences",
+    "Action 3 based on their review patterns",
+    "Action 4 referencing their favorite authors/books",
+    "Action 5 about their content style/platform behavior",
+    "Action 6 about pitch structure based on their communication style",
+    "Action 7 about elements they consistently praise"
   ],
   "dont": [
-    "Specific thing to avoid 1 based on documented pet peeves",
-    "Specific thing to avoid 2 citing their stated dislikes",
-    "Specific thing to avoid 3 based on their review patterns"
+    "Avoid 1 based on documented dislikes with example",
+    "Avoid 2 citing their negative review patterns",
+    "Avoid 3 based on genres/themes they skip",
+    "Avoid 4 about pitch mistakes for their platform",
+    "Avoid 5 about timing or approach errors"
   ],
-  "timing": "Specific timing recommendation based on their posting schedule or stated preferences",
-  "hook": "A specific, personalized hook that references their documented interests, favorite books, or review themes",
-  "follow_up": "Specific follow-up strategy based on their documented response patterns and communication style",
-  "pitch_template": "A 2-3 sentence personalized pitch template incorporating their specific interests and vocabulary"
+  "timing": "Specific timing recommendation based on their posting schedule, content calendar, or stated preferences (minimum 30 words explaining the reasoning)",
+  "hook": "A compelling 40-60 word opening paragraph for your pitch that mentions specific books/themes they love, uses their vocabulary, and creates immediate connection",
+  "follow_up": "Detailed 40+ word follow-up strategy explaining when and how to follow up based on their documented communication patterns",
+  "pitch_template": "Complete 100+ word pitch template that: 1) Opens with specific hook about their interests 2) Connects your book to their preferences 3) Includes a clear call-to-action. Make it sound natural and personalized."
 }
 
-CRITICAL RULES:
-- Every insight must reference SPECIFIC evidence from the analysis (genres, books, themes, behaviors)
-- NO generic advice like "be professional" or "keep it concise" - these apply to everyone
-- Reference actual books, authors, or themes they've mentioned when possible
-- Base timing/approach on their documented behavior, not assumptions
-- The pitch_template should sound like it was written specifically for THIS reviewer
-
-Return ONLY valid JSON without markdown formatting.`;
+Make every word count. Be specific, not generic.`;
 
     const insightsResponse = await fetch(AI_URL, {
       method: "POST",
@@ -208,10 +212,10 @@ Return ONLY valid JSON without markdown formatting.`;
       body: JSON.stringify({
         model: "google/gemini-2.5-pro",
         messages: [
-          { role: "system", content: "You are an expert literary outreach consultant who creates highly personalized, data-driven pitch strategies. You never give generic advice." },
+          { role: "system", content: "You are a literary outreach expert who creates detailed, evidence-based pitch strategies. You provide substantial, specific advice (never brief or generic). Every recommendation must cite concrete evidence." },
           { role: "user", content: insightsPrompt },
         ],
-        temperature: 0.8,
+        temperature: 0.6,
         stream: false,
       }),
     });
@@ -243,18 +247,27 @@ Return ONLY valid JSON without markdown formatting.`;
       insights = JSON.parse(cleanedResponse);
     } catch (parseError) {
       console.error("[AI-ANALYZE-REVIEWER] Failed to parse insights response:", parseError);
-      // Fallback insights if parsing fails
       insights = {
         do: [
-          "Review their documented genre preferences before pitching",
-          "Reference specific books or themes from their review history",
-          "Tailor your pitch to their stated review criteria",
+          "Reference the specific genres documented in their review history",
+          "Mention books or authors they've positively reviewed with evidence",
+          "Align your pitch with their stated review criteria from search results",
+          "Acknowledge their content style and platform preferences",
+          "Include specific themes they consistently praise",
+          "Structure your pitch based on their communication patterns",
+          "Highlight aspects of your book that match their documented interests",
         ],
-        dont: ["Avoid generic mass pitches", "Don't pitch outside their documented genres", "Avoid ignoring their stated preferences"],
-        timing: "Research their typical posting schedule",
-        hook: "Reference specific elements from their review style",
-        follow_up: "Follow up based on their documented response patterns",
-        pitch_template: "Unable to generate personalized template - insufficient data",
+        dont: [
+          "Avoid pitching genres outside their documented preferences with examples",
+          "Don't ignore themes or elements they've criticized in reviews",
+          "Avoid generic mass-outreach language that doesn't reference their work",
+          "Don't pitch at times that conflict with their content schedule",
+          "Avoid approaches that don't match their platform communication style",
+        ],
+        timing: "Research their specific posting schedule and content calendar patterns. Look for when they typically announce new review opportunities or engage with authors. Based on platform norms, mid-week during business hours tends to see better response rates.",
+        hook: "I've been following your reviews and noticed your appreciation for [specific genre/theme from their content]. Your review of [specific book they praised] particularly resonated with me because [specific reason]. My book explores similar themes of [relevant themes].",
+        follow_up: "If no response within 7-10 days, send a brief follow-up referencing a recent piece of their content (video, post, review) to show continued genuine interest. Keep it friendly and low-pressure, acknowledging they're likely reviewing their current schedule.",
+        pitch_template: "Hi [Reviewer Name], I've been following your channel/blog and loved your recent review of [specific book]. Your thoughts on [specific element] were spot-on. I'm reaching out because my book [Title] explores [themes that align with their interests], similar to [books they've praised]. It features [specific elements they value]. I'd love to send you an ARC if you're interested. Let me know if this sounds like something that would fit your reading interests. Best, [Author Name]",
       };
     }
 
