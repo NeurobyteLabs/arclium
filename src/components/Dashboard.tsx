@@ -724,63 +724,90 @@ const Dashboard = () => {
                 </Button>
 
                 {reviewerAnalysis && (
-                  <div className="mt-6 space-y-4 border-t pt-4">
-                    <div className="flex items-center justify-between">
-                      <h4 className="font-semibold text-lg">Analysis Results</h4>
-                      <Badge variant="outline" className="bg-primary/10">
+                  <div className="mt-6 space-y-3 border-t pt-4">
+                    <div className="flex items-center justify-between mb-3">
+                      <h4 className="font-semibold">Analysis Results</h4>
+                      <Badge variant="outline" className="bg-primary/10 text-xs">
                         {reviewerAnalysis.confidence}% Confidence
                       </Badge>
                     </div>
 
-                    <div className="grid gap-4 md:grid-cols-2">
-                      <div className="bg-background/50 p-4 rounded-lg border">
-                        <p className="text-sm font-medium mb-2">Writing Style</p>
-                        <p className="text-sm text-muted-foreground">
-                          {reviewerAnalysis.analysis?.writing_style || "Not available"}
-                        </p>
-                      </div>
-                      <div className="bg-background/50 p-4 rounded-lg border">
-                        <p className="text-sm font-medium mb-2">Preferred Genres</p>
-                        <div className="flex flex-wrap gap-1 mt-1">
-                          {reviewerAnalysis.analysis?.preferred_genres?.map((genre: string, i: number) => (
-                            <Badge key={i} variant="secondary" className="text-xs">
+                    {/* Primary Genres - Featured */}
+                    {reviewerAnalysis.analysis?.primary_genres && reviewerAnalysis.analysis.primary_genres.length > 0 && (
+                      <div className="bg-primary/5 p-3 rounded-lg border border-primary/20">
+                        <p className="text-xs font-medium text-primary mb-1.5">Primary Genres</p>
+                        <div className="flex flex-wrap gap-1">
+                          {reviewerAnalysis.analysis.primary_genres.map((genre: string, i: number) => (
+                            <Badge key={i} variant="default" className="text-xs">
                               {genre}
                             </Badge>
-                          )) || <span className="text-sm text-muted-foreground">Not available</span>}
+                          ))}
                         </div>
+                      </div>
+                    )}
+
+                    {/* Compact Grid */}
+                    <div className="grid gap-2 grid-cols-2">
+                      <div className="bg-background/50 p-2.5 rounded border">
+                        <p className="text-xs font-medium mb-1">Style</p>
+                        <p className="text-xs text-muted-foreground capitalize">
+                          {reviewerAnalysis.analysis?.writing_style || "N/A"}
+                        </p>
+                      </div>
+                      <div className="bg-background/50 p-2.5 rounded border">
+                        <p className="text-xs font-medium mb-1">Response Time</p>
+                        <p className="text-xs text-muted-foreground">
+                          {reviewerAnalysis.analysis?.estimated_response_time || "N/A"} days
+                        </p>
+                      </div>
+                      <div className="bg-background/50 p-2.5 rounded border">
+                        <p className="text-xs font-medium mb-1">ARCs</p>
+                        <p className="text-xs text-muted-foreground">
+                          {reviewerAnalysis.analysis?.prefers_arcs ? "Yes" : "No info"}
+                        </p>
+                      </div>
+                      <div className="bg-background/50 p-2.5 rounded border">
+                        <p className="text-xs font-medium mb-1">Likelihood</p>
+                        <p className="text-xs text-muted-foreground">
+                          {reviewerAnalysis.analysis?.response_likelihood || "N/A"}%
+                        </p>
                       </div>
                     </div>
 
-                    <div className="bg-background/50 p-4 rounded-lg border">
-                      <p className="text-sm font-medium mb-2">Actionable Insights</p>
-                      <div className="space-y-2">
-                        {reviewerAnalysis.actionableInsights?.do && (
-                          <div>
-                            <p className="text-xs font-medium text-green-600">DO:</p>
-                            <ul className="text-sm text-muted-foreground list-disc list-inside">
-                              {reviewerAnalysis.actionableInsights.do.map((item: string, i: number) => (
-                                <li key={i}>{item}</li>
-                              ))}
-                            </ul>
-                          </div>
-                        )}
-                        {reviewerAnalysis.actionableInsights?.dont && (
-                          <div>
-                            <p className="text-xs font-medium text-red-600">DON'T:</p>
-                            <ul className="text-sm text-muted-foreground list-disc list-inside">
-                              {reviewerAnalysis.actionableInsights.dont.map((item: string, i: number) => (
-                                <li key={i}>{item}</li>
-                              ))}
-                            </ul>
-                          </div>
-                        )}
-                        {reviewerAnalysis.actionableInsights?.hook && (
-                          <div>
-                            <p className="text-xs font-medium text-primary">HOOK:</p>
-                            <p className="text-sm text-muted-foreground">{reviewerAnalysis.actionableInsights.hook}</p>
-                          </div>
-                        )}
-                      </div>
+                    {/* Actionable Insights - Compact */}
+                    <div className="bg-background/50 p-3 rounded-lg border space-y-2">
+                      <p className="text-xs font-semibold">Actionable Insights</p>
+                      
+                      {reviewerAnalysis.actionableInsights?.do && (
+                        <div className="space-y-1">
+                          <p className="text-xs font-medium text-green-600">✓ DO</p>
+                          <ul className="text-xs text-muted-foreground space-y-0.5 pl-4 list-disc">
+                            {reviewerAnalysis.actionableInsights.do.map((item: string, i: number) => (
+                              <li key={i} className="leading-relaxed">{item}</li>
+                            ))}
+                          </ul>
+                        </div>
+                      )}
+                      
+                      {reviewerAnalysis.actionableInsights?.dont && (
+                        <div className="space-y-1">
+                          <p className="text-xs font-medium text-red-600">✗ DON'T</p>
+                          <ul className="text-xs text-muted-foreground space-y-0.5 pl-4 list-disc">
+                            {reviewerAnalysis.actionableInsights.dont.map((item: string, i: number) => (
+                              <li key={i} className="leading-relaxed">{item}</li>
+                            ))}
+                          </ul>
+                        </div>
+                      )}
+
+                      {reviewerAnalysis.actionableInsights?.hook && (
+                        <div className="space-y-1 pt-1 border-t">
+                          <p className="text-xs font-medium text-primary">💡 Opening Hook</p>
+                          <p className="text-xs text-muted-foreground leading-relaxed italic">
+                            "{reviewerAnalysis.actionableInsights.hook}"
+                          </p>
+                        </div>
+                      )}
                     </div>
 
                     <Button variant="outline" size="sm" className="w-full">
