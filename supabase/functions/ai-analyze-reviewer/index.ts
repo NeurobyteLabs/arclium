@@ -1,6 +1,6 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 
-const GEMINI_API_KEY = Deno.env.get("GEMINI_API_KEY");
+const LOVABLE_API_KEY = Deno.env.get("LOVABLE_API_KEY");
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -16,9 +16,9 @@ serve(async (req) => {
   try {
     console.log("[AI-ANALYZE-REVIEWER] Function invoked");
 
-    if (!GEMINI_API_KEY) {
-      console.error("[AI-ANALYZE-REVIEWER] Missing GEMINI_API_KEY");
-      throw new Error("GEMINI_API_KEY not configured");
+    if (!LOVABLE_API_KEY) {
+      console.error("[AI-ANALYZE-REVIEWER] Missing LOVABLE_API_KEY");
+      throw new Error("LOVABLE_API_KEY not configured");
     }
 
     const { reviewerUrl, platform } = await req.json();
@@ -61,72 +61,53 @@ Provide a detailed JSON analysis including:
 Base this on actual patterns in their reviews, not generic assumptions. 
 IMPORTANT: Return ONLY valid JSON without any markdown formatting or backticks.`;
 
-    // Gemini API endpoint - using gemini-1.5-flash for cost efficiency
-    const GEMINI_API_URL = `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash-latest:generateContent?key=${GEMINI_API_KEY}`;
+    // Lovable AI Gateway - default model google/gemini-2.5-flash
+    const AI_URL = "https://ai.gateway.lovable.dev/v1/chat/completions";
 
-    const analysisResponse = await fetch(GEMINI_API_URL, {
+    const analysisResponse = await fetch(AI_URL, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
+        "Authorization": `Bearer ${LOVABLE_API_KEY}`,
       },
       body: JSON.stringify({
-        contents: [
-          {
-            parts: [
-              {
-                text: analysisPrompt,
-              },
-            ],
-          },
+        model: "google/gemini-2.5-flash",
+        messages: [
+          { role: "system", content: "You are an assistant that produces strictly valid JSON. Do not include markdown." },
+          { role: "user", content: analysisPrompt },
         ],
-        generationConfig: {
-          temperature: 0.3,
-          topK: 40,
-          topP: 0.95,
-          maxOutputTokens: 1500,
-          responseMimeType: "application/json", // This ensures JSON response
-        },
-        safetySettings: [
-          {
-            category: "HARM_CATEGORY_HARASSMENT",
-            threshold: "BLOCK_NONE",
-          },
-          {
-            category: "HARM_CATEGORY_HATE_SPEECH",
-            threshold: "BLOCK_NONE",
-          },
-          {
-            category: "HARM_CATEGORY_SEXUALLY_EXPLICIT",
-            threshold: "BLOCK_NONE",
-          },
-          {
-            category: "HARM_CATEGORY_DANGEROUS_CONTENT",
-            threshold: "BLOCK_NONE",
-          },
-        ],
+        stream: false,
+        response_format: { type: "json_object" },
       }),
     });
 
     if (!analysisResponse.ok) {
       const errorText = await analysisResponse.text();
-      console.error("[AI-ANALYZE-REVIEWER] Gemini error:", errorText);
-      throw new Error(`Gemini API error: ${analysisResponse.status}`);
+      console.error("[AI-ANALYZE-REVIEWER] AI gateway error (analysis):", errorText);
+      if (analysisResponse.status === 429) {
+        return new Response(JSON.stringify({ error: "Rate limits exceeded, please try again later." }), {
+          status: 429,
+          headers: { ...corsHeaders, "Content-Type": "application/json" },
+        });
+      }
+      if (analysisResponse.status === 402) {
+        return new Response(JSON.stringify({ error: "Payment required, please add credits to your AI workspace." }), {
+          status: 402,
+          headers: { ...corsHeaders, "Content-Type": "application/json" },
+        });
+      }
+      throw new Error(`AI gateway error: ${analysisResponse.status}`);
     }
 
     const analysisData = await analysisResponse.json();
 
-    // Gemini returns the response in a different structure
     let aiAnalysis;
     try {
-      const responseText = analysisData.candidates[0].content.parts[0].text;
-      // Clean up any potential markdown formatting
-      const cleanedResponse = responseText
-        .replace(/```json\n?/g, "")
-        .replace(/```\n?/g, "")
-        .trim();
+      const responseText = analysisData.choices?.[0]?.message?.content ?? "";
+      const cleanedResponse = responseText.trim();
       aiAnalysis = JSON.parse(cleanedResponse);
     } catch (parseError) {
-      console.error("[AI-ANALYZE-REVIEWER] Failed to parse Gemini response:", parseError);
+      console.error("[AI-ANALYZE-REVIEWER] Failed to parse AI response:", parseError);
       // Fallback structure if parsing fails
       aiAnalysis = {
         writing_style: "analytical",
@@ -162,65 +143,47 @@ Return a JSON object with EXACTLY these keys (no markdown formatting):
 
 IMPORTANT: Return ONLY valid JSON without any markdown formatting or backticks.`;
 
-    const insightsResponse = await fetch(GEMINI_API_URL, {
+    const insightsResponse = await fetch(AI_URL, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
+        "Authorization": `Bearer ${LOVABLE_API_KEY}`,
       },
       body: JSON.stringify({
-        contents: [
-          {
-            parts: [
-              {
-                text: insightsPrompt,
-              },
-            ],
-          },
+        model: "google/gemini-2.5-flash",
+        messages: [
+          { role: "system", content: "You are an assistant that produces strictly valid JSON. Do not include markdown." },
+          { role: "user", content: insightsPrompt },
         ],
-        generationConfig: {
-          temperature: 0.5,
-          topK: 40,
-          topP: 0.95,
-          maxOutputTokens: 500,
-          responseMimeType: "application/json",
-        },
-        safetySettings: [
-          {
-            category: "HARM_CATEGORY_HARASSMENT",
-            threshold: "BLOCK_NONE",
-          },
-          {
-            category: "HARM_CATEGORY_HATE_SPEECH",
-            threshold: "BLOCK_NONE",
-          },
-          {
-            category: "HARM_CATEGORY_SEXUALLY_EXPLICIT",
-            threshold: "BLOCK_NONE",
-          },
-          {
-            category: "HARM_CATEGORY_DANGEROUS_CONTENT",
-            threshold: "BLOCK_NONE",
-          },
-        ],
+        stream: false,
+        response_format: { type: "json_object" },
       }),
     });
 
     if (!insightsResponse.ok) {
       const errorText = await insightsResponse.text();
-      console.error("[AI-ANALYZE-REVIEWER] Gemini insights error:", errorText);
-      throw new Error(`Gemini API error: ${insightsResponse.status}`);
+      console.error("[AI-ANALYZE-REVIEWER] AI gateway insights error:", errorText);
+      if (insightsResponse.status === 429) {
+        return new Response(JSON.stringify({ error: "Rate limits exceeded, please try again later." }), {
+          status: 429,
+          headers: { ...corsHeaders, "Content-Type": "application/json" },
+        });
+      }
+      if (insightsResponse.status === 402) {
+        return new Response(JSON.stringify({ error: "Payment required, please add credits to your AI workspace." }), {
+          status: 402,
+          headers: { ...corsHeaders, "Content-Type": "application/json" },
+        });
+      }
+      throw new Error(`AI gateway error: ${insightsResponse.status}`);
     }
 
     const insightsData = await insightsResponse.json();
 
     let insights;
     try {
-      const responseText = insightsData.candidates[0].content.parts[0].text;
-      // Clean up any potential markdown formatting
-      const cleanedResponse = responseText
-        .replace(/```json\n?/g, "")
-        .replace(/```\n?/g, "")
-        .trim();
+      const responseText = insightsData.choices?.[0]?.message?.content ?? "";
+      const cleanedResponse = responseText.trim();
       insights = JSON.parse(cleanedResponse);
     } catch (parseError) {
       console.error("[AI-ANALYZE-REVIEWER] Failed to parse insights response:", parseError);
