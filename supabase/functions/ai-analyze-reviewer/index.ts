@@ -24,42 +24,70 @@ serve(async (req) => {
     const { reviewerUrl, platform } = await req.json();
     console.log("[AI-ANALYZE-REVIEWER] Analyzing reviewer", { reviewerUrl, platform });
 
-    // Mock scraping data - in production, you'd use a real scraping service
+    // Step 1: Search for information about the reviewer
+    console.log("[AI-ANALYZE-REVIEWER] Searching web for reviewer information");
+    
+    const searchQuery = `${reviewerUrl} book reviews genres preferences what books`;
+    const searchResponse = await fetch(
+      `https://www.googleapis.com/customsearch/v1?key=${Deno.env.get("GOOGLE_SEARCH_API_KEY")}&cx=${Deno.env.get("GOOGLE_SEARCH_ENGINE_ID")}&q=${encodeURIComponent(searchQuery)}&num=10`
+    );
+
+    if (!searchResponse.ok) {
+      console.error("[AI-ANALYZE-REVIEWER] Search failed, using basic analysis");
+      // Fallback: just use the URL itself as context
+    }
+
+    const searchData = await searchResponse.json();
+    const searchResults = searchData.items?.slice(0, 10).map((item: any, idx: number) => ({
+      source: `[Source ${idx + 1}]`,
+      title: item.title,
+      snippet: item.snippet,
+      url: item.link,
+    })) || [];
+
+    console.log(`[AI-ANALYZE-REVIEWER] Found ${searchResults.length} search results`);
+
     const reviewerContent = {
       url: reviewerUrl,
       platform,
-      recentReviews: [
-        { rating: 5, genre: "Fantasy", review: "Loved the world-building and character development" },
-        { rating: 4, genre: "Romance", review: "Sweet story but pacing was slow" },
-        { rating: 5, genre: "Fantasy", review: "Best book I read this year" },
-      ],
-      followerCount: 5000,
-      averageReviewLength: 250,
+      searchResults,
     };
 
     // Step 1: AI Analysis using Gemini
     console.log("[AI-ANALYZE-REVIEWER] Calling Gemini for analysis");
 
     const analysisPrompt = `
-Analyze this book reviewer's profile and recent reviews to create a comprehensive assessment.
+You are analyzing a book reviewer based on web search results about them.
 
-REVIEWER DATA:
-${JSON.stringify(reviewerContent)}
+REVIEWER URL: ${reviewerUrl}
+PLATFORM: ${platform}
 
-Provide a detailed JSON analysis including:
-1. writing_style: (detailed/brief/emotional/analytical)
-2. preferred_genres: array of primary and secondary genres
-3. review_patterns: what makes them give high vs low ratings
-4. pet_peeves: array of things they consistently complain about
-5. favorite_tropes: array of themes they love
-6. response_likelihood: score 0-100 for different book types
-7. best_approach: how to reach out to them
-8. red_flags: array of concerns or issues
-9. estimated_response_time: in days
-10. prefers_arcs: boolean - do they prefer ARCs vs finished books
+WEB SEARCH RESULTS:
+${searchResults.map((r: any) => `${r.source} ${r.title}\n${r.snippet}\nURL: ${r.url}`).join('\n\n')}
 
-Base this on actual patterns in their reviews, not generic assumptions. 
-IMPORTANT: Return ONLY valid JSON without any markdown formatting or backticks.`;
+Based on the search results above, provide a comprehensive analysis in JSON format with these fields:
+
+{
+  "primary_genres": ["genre1", "genre2"],
+  "genre_evidence": "Detailed explanation with [Source X] citations showing what genres they review",
+  "writing_style": "detailed/brief/emotional/analytical",
+  "review_patterns": "What makes them give high vs low ratings, with evidence",
+  "pet_peeves": ["specific complaint 1", "specific complaint 2"],
+  "favorite_tropes": ["trope 1", "trope 2"],
+  "response_likelihood": 75,
+  "best_approach": "How to reach out based on their preferences",
+  "red_flags": ["concern 1 if any"],
+  "estimated_response_time": 3,
+  "prefers_arcs": true,
+  "confidence_score": 85,
+  "evidence_summary": "Brief summary of key evidence found from sources"
+}
+
+IMPORTANT: 
+- Cite sources using [Source 1], [Source 2] format in your explanations
+- Base analysis ONLY on actual evidence from search results
+- If information is not available, note it explicitly
+- Return ONLY valid JSON without markdown formatting`;
 
     // Lovable AI Gateway - default model google/gemini-2.5-flash
     const AI_URL = "https://ai.gateway.lovable.dev/v1/chat/completions";
@@ -73,11 +101,11 @@ IMPORTANT: Return ONLY valid JSON without any markdown formatting or backticks.`
       body: JSON.stringify({
         model: "google/gemini-2.5-flash",
         messages: [
-          { role: "system", content: "You are an assistant that produces strictly valid JSON. Do not include markdown." },
+          { role: "system", content: "You are a research assistant that analyzes book reviewers based on web evidence. Always cite sources and provide detailed analysis." },
           { role: "user", content: analysisPrompt },
         ],
+        temperature: 0.7,
         stream: false,
-        response_format: { type: "json_object" },
       }),
     });
 
@@ -110,16 +138,19 @@ IMPORTANT: Return ONLY valid JSON without any markdown formatting or backticks.`
       console.error("[AI-ANALYZE-REVIEWER] Failed to parse AI response:", parseError);
       // Fallback structure if parsing fails
       aiAnalysis = {
+        primary_genres: ["Literary Fiction", "Contemporary Fiction"],
+        genre_evidence: "Unable to parse full analysis - limited data available",
         writing_style: "analytical",
-        preferred_genres: ["Fantasy", "Romance"],
-        review_patterns: "Values strong world-building and character development",
-        pet_peeves: ["slow pacing", "weak character development"],
-        favorite_tropes: ["epic fantasy", "slow burn romance"],
-        response_likelihood: 75,
-        best_approach: "Mention specific elements about world-building",
-        red_flags: [],
-        estimated_response_time: 3,
-        prefers_arcs: true,
+        review_patterns: "Unable to determine patterns from available data",
+        pet_peeves: [],
+        favorite_tropes: [],
+        response_likelihood: 50,
+        best_approach: "Review their recent content before reaching out",
+        red_flags: ["Limited data available for analysis"],
+        estimated_response_time: 7,
+        prefers_arcs: false,
+        confidence_score: 30,
+        evidence_summary: "Analysis based on limited available information",
       };
     }
 
@@ -242,18 +273,21 @@ IMPORTANT: Return ONLY valid JSON without any markdown formatting or backticks.`
 function calculateConfidence(reviewerContent: any): number {
   let score = 50; // Base score
 
-  // More reviews = higher confidence
-  if (reviewerContent.recentReviews?.length > 5) score += 20;
-  else if (reviewerContent.recentReviews?.length > 2) score += 10;
+  // More search results = higher confidence
+  const resultCount = reviewerContent.searchResults?.length || 0;
+  if (resultCount >= 8) score += 30;
+  else if (resultCount >= 5) score += 20;
+  else if (resultCount >= 3) score += 10;
 
-  // More followers = more reliable data
-  if (reviewerContent.followerCount > 10000) score += 15;
-  else if (reviewerContent.followerCount > 1000) score += 10;
-  else if (reviewerContent.followerCount > 100) score += 5;
-
-  // Longer reviews = more insight
-  if (reviewerContent.averageReviewLength > 500) score += 15;
-  else if (reviewerContent.averageReviewLength > 200) score += 10;
+  // Quality of search results (check if snippets mention books/reviews)
+  const relevantResults = reviewerContent.searchResults?.filter((r: any) => 
+    r.snippet?.toLowerCase().includes('book') || 
+    r.snippet?.toLowerCase().includes('review') ||
+    r.snippet?.toLowerCase().includes('genre')
+  ).length || 0;
+  
+  if (relevantResults >= 5) score += 15;
+  else if (relevantResults >= 3) score += 10;
 
   return Math.min(score, 95); // Cap at 95%
 }
