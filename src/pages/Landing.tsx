@@ -53,25 +53,25 @@ const Landing = () => {
       icon: <Sparkles className="h-6 w-6" />,
       title: "AI Email Optimization Engine",
       description:
-        "Stop using generic templates. Our AI rewrites your outreach emails to resonate with each *specific* reviewer, referencing their known preferences and pet peeves.",
+        "Stop using generic templates. Our AI rewrites your outreach emails to resonate with each specific reviewer, referencing their known preferences and pet peeves.",
     },
     {
       icon: <Activity className="h-6 w-6" />,
       title: "AI Review Prediction Engine",
       description:
-        "See the likely outcome. For each reviewer, our AI predicts the 'Likelihood to Review,' 'Expected Rating' (e.g., 4-4.5 stars), and 'Review Sentiment' (Positive/Mixed).",
+        "See the likely outcome. For each reviewer, our AI predicts the Likelihood to Review, Expected Rating (e.g., 4-4.5 stars), and Review Sentiment (Positive/Mixed).",
     },
     {
       icon: <BarChart3 className="h-6 w-6" />,
       title: "Real-Time Campaign Intelligence",
       description:
-        "Track performance with an AI data analyst. See daily AI recommendations, open rates, download rates, and discover patterns like 'BookTube reviewers respond 2x better on Tuesdays.'",
+        "Track performance with an AI data analyst. See daily AI recommendations, open rates, download rates, and discover patterns like BookTube reviewers responding 2x better on Tuesdays.",
     },
     {
       icon: <Database className="h-6 w-6" />,
       title: "Reviewer CRM You Own",
       description:
-        "Build your career asset. Track every reviewer's performance history. Tag superfans. Export anytime. By book 5, you'll have 200+ proven reviewers—relationships you own forever.",
+        "Build your career asset. Track every reviewer performance history. Tag superfans. Export anytime. By book 5, you will have 200+ proven reviewers—relationships you own forever.",
     },
   ];
 
@@ -113,19 +113,19 @@ const Landing = () => {
       icon: <AlertCircle className="h-6 w-6" />,
       problem: "You send 50 ARCs. Only 5 actually review. You have no idea why.",
       solution:
-        "Our AI predicts 'Success Probability: 85%' for each reviewer. More importantly, it tells you *why*—'Pet Peeve: Hates info-dumping.' You avoid time-wasters.",
+        "Our AI predicts Success Probability: 85% for each reviewer. More importantly, it tells you why—Pet Peeve: Hates info-dumping. You avoid time-wasters.",
     },
     {
       icon: <Target className="h-6 w-6" />,
       problem: "You waste hours finding reviewers who never respond or ghost you.",
       solution:
-        "AI finds and profiles reviewers across YouTube, Instagram, blogs, and podcasts. See their *pet peeves* and *best approach* *before* you ever contact them.",
+        "AI finds and profiles reviewers across YouTube, Instagram, blogs, and podcasts. See their pet peeves and best approach before you ever contact them.",
     },
     {
       icon: <BarChart3 className="h-6 w-6" />,
-      problem: "Your campaign feels like a black box. No idea what's working.",
+      problem: "Your campaign feels like a black box. No idea what is working.",
       solution:
-        "A real-time AI analyst shows you: 'BookTube = 58% response. Instagram = 35%.' Get daily 'todos' like 'Follow up with these 3 high-impact reviewers.'",
+        "A real-time AI analyst shows you: BookTube = 58% response. Instagram = 35%. Get daily todos like Follow up with these 3 high-impact reviewers.",
     },
   ];
 
@@ -149,7 +149,7 @@ const Landing = () => {
       step: "2",
       title: "AI Finds & Profiles Matches",
       description:
-        "Our AI searches platforms and returns full reviewer profiles. See their 'Pet Peeves' and 'Predicted Rating' for your book.",
+        "Our AI searches platforms and returns full reviewer profiles. See their Pet Peeves and Predicted Rating for your book.",
     },
     {
       icon: <MousePointerClick className="h-6 w-6" />,
@@ -163,14 +163,14 @@ const Landing = () => {
       step: "4",
       title: "Send AI-Optimized Emails",
       description:
-        "Our AI rewrites your outreach for each reviewer, highlighting things they'll love and avoiding their known pet peeves.",
+        "Our AI rewrites your outreach for each reviewer, highlighting things they will love and avoiding their known pet peeves.",
     },
     {
       icon: <BarChart3 className="h-6 w-6" />,
       step: "5",
       title: "Track Your AI Co-Pilot",
       description:
-        "Real-time analytics & AI insights: 'Campaign is on track for 45 reviews.' 'Risk detected: Low response from Instagram.'",
+        "Real-time analytics & AI insights: Campaign is on track for 45 reviews. Risk detected: Low response from Instagram.",
     },
   ];
 
@@ -289,10 +289,10 @@ const Landing = () => {
                   <div className="bg-success/10 border border-success/20 rounded-lg p-3 sm:p-4">
                     <p className="text-xs sm:text-sm font-semibold text-success mb-1">✓ AI Recommendation</p>
                     <p className="text-xs sm:text-sm text-muted-foreground">
-                      <strong>DO:</strong> Mention her detailed analysis of 'The Digital Dawn.'
+                      <strong>DO:</strong> Mention her detailed analysis of The Digital Dawn.
                     </p>
                     <p className="text-xs sm:text-sm text-muted-foreground mt-1">
-                      <strong>DON'T:</strong> Use a generic template or mention 'weak female characters.'
+                      <strong>DO NOT:</strong> Use a generic template or mention weak female characters.
                     </p>
                   </div>
                 </div>
@@ -424,7 +424,7 @@ const Landing = () => {
                 Why an AI Strategist Beats Scoring
               </h2>
               <p className="text-base sm:text-lg md:text-xl text-muted-foreground">
-                The only platform that builds your campaign strategy *for* you
+                The only platform that builds your campaign strategy for you
               </p>
             </div>
 
@@ -465,7 +465,7 @@ const Landing = () => {
               Stop Wasting Time on Bad Reviewers
             </h2>
             <p className="mx-auto mb-6 sm:mb-8 max-w-2xl text-base sm:text-lg md:text-xl leading-relaxed text-muted-foreground px-4">
-              See AI-profiles and predicted ratings before you contact anyone. Get a day-by-day action plan. Know what's
+              See AI-profiles and predicted ratings before you contact anyone. Get a day-by-day action plan. Know what is
               working with an AI Co-Pilot.
             </p>
 
@@ -689,7 +689,7 @@ const Landing = () => {
                   <div className="flex-1">
                     <p className="font-semibold mb-2">Are you tired of reviewers who ghost or never review?</p>
                     <p className="text-sm text-muted-foreground">
-                      AI profiling helps you avoid time-wasters by showing success probability *and* pet peeves before
+                      AI profiling helps you avoid time-wasters by showing success probability and pet peeves before
                       you contact anyone.
                     </p>
                   </div>
@@ -701,7 +701,7 @@ const Landing = () => {
                   </div>
                   <div className="flex-1">
                     <p className="font-semibold mb-2">
-                      Do you want to know what's working *and* get help to fix what isn't?
+                      Do you want to know what is working and get help to fix what is not?
                     </p>
                     <p className="text-sm text-muted-foreground">
                       Real-time analytics + AI insights show you what to do, who to contact, and how to optimize your
@@ -808,32 +808,32 @@ const Landing = () => {
             <div>
               <h3 className="mb-2 font-semibold">How accurate is the AI profiling?</h3>
               <p className="text-sm text-muted-foreground">
-                Our AI analyzes public data points from past reviews to identify patterns. It's not perfect, but it's
-                far more accurate than guessing. It's designed to give you a massive strategic advantage.
+                Our AI analyzes public data points from past reviews to identify patterns. It is not perfect, but it is
+                far more accurate than guessing. It is designed to give you a massive strategic advantage.
               </p>
             </div>
 
             <div>
               <h3 className="mb-2 font-semibold">What does "Success Probability: 85%" mean?</h3>
               <p className="text-sm text-muted-foreground">
-                Based on the reviewer's history and match with your book, AI predicts an 85% chance they'll *review*
+                Based on the reviewer history and match with your book, AI predicts an 85% chance they will review
                 your book (vs. ghosting). This helps you prioritize high-probability reviewers.
               </p>
             </div>
 
             <div>
-              <h3 className="mb-2 font-semibold">What is an 'AI-Optimized Email'?</h3>
+              <h3 className="mb-2 font-semibold">What is an AI-Optimized Email?</h3>
               <p className="text-sm text-muted-foreground">
-                The 'Strategist' plan AI rewrites your email for *each reviewer*. It might add a line like, 'Since you
-                enjoyed 'The Digital Dawn,' I thought you'd appreciate the world-building in my book.'
+                The Strategist plan AI rewrites your email for each reviewer. It might add a line like, Since you
+                enjoyed The Digital Dawn, I thought you would appreciate the world-building in my book.
               </p>
             </div>
 
             <div>
-              <h3 className="mb-2 font-semibold">What is an 'AI Campaign Strategy'?</h3>
+              <h3 className="mb-2 font-semibold">What is an AI Campaign Strategy?</h3>
               <p className="text-sm text-muted-foreground">
-                The 'Strategist' plan AI analyzes your book and data from similar launches to give you a day-by-day
-                plan. E.g., 'Days 1-5: Contact 20 BookTube reviewers. Day 6: Follow up with high-priority opens.'
+                The Strategist plan AI analyzes your book and data from similar launches to give you a day-by-day
+                plan. E.g., Days 1-5: Contact 20 BookTube reviewers. Day 6: Follow up with high-priority opens.
               </p>
             </div>
 
@@ -849,7 +849,7 @@ const Landing = () => {
             <div>
               <h3 className="mb-2 font-semibold">What if I already have reviewers?</h3>
               <p className="text-sm text-muted-foreground">
-                Perfect! Import them into the 'Scout' tier ($49) and get AI profiles and predictions on your existing
+                Perfect! Import them into the Scout tier ($49) and get AI profiles and predictions on your existing
                 contacts. See which of your current reviewers are high-priority.
               </p>
             </div>
