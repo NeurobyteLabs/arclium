@@ -142,7 +142,7 @@ const Landing = () => {
       icon: <BookOpen className="h-6 w-6" />,
       step: "1",
       title: "Tell Us About Your Book",
-      description: "Enter your genre, book description, and target audience. Takes 2 minutes.",
+      description: "Enter your book title and genre. Takes 2 minutes.",
     },
     {
       icon: <Search className="h-6 w-6" />,
