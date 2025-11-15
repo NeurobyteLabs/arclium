@@ -477,7 +477,7 @@ const Landing = () => {
               >
                 <Link to="/auth?mode=signup">
                   <Star className="mr-2 h-4 w-4 sm:h-5 sm:w-5" />
-                  Get Started
+                  Try Demo Free
                   <ArrowRight className="ml-2 h-4 w-4 sm:h-5 sm:w-5 group-hover:translate-x-1 transition-transform" />
                 </Link>
               </Button>
@@ -545,7 +545,7 @@ const Landing = () => {
                     </li>
                   </ul>
                   <Button asChild variant="outline" className="w-full">
-                    <Link to="/auth?mode=signup&plan=scout">Start Scouting</Link>
+                    <Link to="/auth?mode=signup&plan=scout">Start With Scout</Link>
                   </Button>
                 </CardContent>
               </div>
@@ -883,7 +883,7 @@ const Landing = () => {
               <Button asChild size="lg" className="group bg-primary hover:bg-primary/90 px-8 py-6">
                 <Link to="/auth?mode=signup">
                   <Star className="mr-2 h-5 w-5" />
-                  Get Your AI Strategy
+                  Try AI Demo Free
                   <ArrowRight className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" />
                 </Link>
               </Button>
