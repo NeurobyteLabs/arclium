@@ -57,6 +57,14 @@ const Dashboard = () => {
   const [analyzing, setAnalyzing] = useState(false);
   const [reviewerAnalysis, setReviewerAnalysis] = useState<any>(null);
 
+  const platformPlaceholders: Record<string, string> = {
+    youtube: "https://www.youtube.com/@reviewerchannel",
+    instagram: "https://www.instagram.com/bookreviewer",
+    tiktok: "https://www.tiktok.com/@booktoker",
+    podcasts: "https://www.example.com/podcast-page",
+    blog: "https://www.bookblog.com/reviewer",
+  };
+
   // Load demo mode and selected tier from database
   useEffect(() => {
     const loadUserPreferences = async () => {
@@ -683,7 +691,7 @@ const Dashboard = () => {
                     </Label>
                     <Input
                       id="reviewer-url"
-                      placeholder="https://www.goodreads.com/user/show/12345"
+                      placeholder={platformPlaceholders[reviewerPlatform]}
                       value={reviewerUrl}
                       onChange={(e) => setReviewerUrl(e.target.value)}
                       disabled={analyzing}
