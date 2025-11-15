@@ -219,7 +219,7 @@ const Landing = () => {
                 className="group relative overflow-hidden bg-gradient-brand px-6 sm:px-8 py-5 sm:py-6 text-base sm:text-lg shadow-glow transition-all hover:shadow-xl hover:scale-105"
               >
                 <Link to="./auth?mode=signup">
-                  <span className="relative z-10">Start Your AI-Powered Launch</span>
+                  <span className="relative z-10">Try AI-Powered Demo (Free)</span>
                   <ArrowRight className="relative z-10 ml-2 h-4 w-4 sm:h-5 sm:w-5 transition-transform group-hover:translate-x-1" />
                   <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-1000"></div>
                 </Link>
