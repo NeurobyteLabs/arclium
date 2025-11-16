@@ -789,8 +789,10 @@ const Dashboard = () => {
                         <div className="space-y-1">
                           <p className="text-xs font-medium text-green-600">✓ DO</p>
                           <ul className="text-xs text-muted-foreground space-y-0.5 pl-4 list-disc">
-                            {reviewerAnalysis.actionableInsights.do.map((item: string, i: number) => (
-                              <li key={i} className="leading-relaxed">{item}</li>
+                            {reviewerAnalysis.actionableInsights.do.map((item: any, i: number) => (
+                              <li key={i} className="leading-relaxed">
+                                {typeof item === 'string' ? item : item.action}
+                              </li>
                             ))}
                           </ul>
                         </div>
@@ -800,8 +802,10 @@ const Dashboard = () => {
                         <div className="space-y-1">
                           <p className="text-xs font-medium text-red-600">✗ DON'T</p>
                           <ul className="text-xs text-muted-foreground space-y-0.5 pl-4 list-disc">
-                            {reviewerAnalysis.actionableInsights.dont.map((item: string, i: number) => (
-                              <li key={i} className="leading-relaxed">{item}</li>
+                            {reviewerAnalysis.actionableInsights.dont.map((item: any, i: number) => (
+                              <li key={i} className="leading-relaxed">
+                                {typeof item === 'string' ? item : item.action}
+                              </li>
                             ))}
                           </ul>
                         </div>
