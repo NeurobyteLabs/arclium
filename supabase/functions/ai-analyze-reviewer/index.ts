@@ -43,9 +43,24 @@ serve(async (req) => {
 WEB RESULTS:
 ${searchResults.map((r: any) => `"${r.title}"\n${r.snippet}\nURL: ${r.url}`).join('\n\n')}
 
-Provide JSON with: primary_genres (list ALL genres found), genre_evidence, writing_style, review_patterns, pet_peeves, favorite_tropes, response_likelihood, best_approach, red_flags, estimated_response_time, prefers_arcs, confidence_score, evidence_summary, genre_match_score (90-100: direct match, 70-89: strong overlap, 50-69: some overlap, 30-49: limited, 0-29: none), genre_match_explanation.
+Provide JSON with:
+- primary_genres (list ALL genres found)
+- genre_evidence
+- writing_style (MUST be exactly one concise sentence summarizing their style)
+- review_patterns
+- pet_peeves
+- favorite_tropes
+- response_likelihood (calculate as a percentage 0-100% based on their recent online activity frequency and engagement patterns from the sources)
+- best_approach
+- red_flags
+- estimated_response_time (e.g., "1-3 days", "1 week", "2-4 weeks" - base this on their recent posting/activity frequency from the sources)
+- prefers_arcs (boolean)
+- confidence_score
+- evidence_summary
+- genre_match_score (90-100: direct match, 70-89: strong overlap, 50-69: some overlap, 30-49: limited, 0-29: none)
+- genre_match_explanation
 
-CRITICAL: Search ALL results thoroughly for genre mentions in descriptions, titles, bios. List ALL genres, score match carefully. Cite sources using their actual titles in quotes.`;
+CRITICAL: Search ALL results thoroughly for genre mentions in descriptions, titles, bios. List ALL genres, score match carefully. Base estimated_response_time and response_likelihood on actual recent activity patterns found in the sources. Cite sources using their actual titles in quotes.`;
 
     const AI_URL = "https://ai.gateway.lovable.dev/v1/chat/completions";
 
