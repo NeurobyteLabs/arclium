@@ -806,9 +806,9 @@ const Dashboard = () => {
                               </p>
                             </div>
                             <div className="space-y-1">
-                              <p className="text-xs text-muted-foreground">Response Time</p>
+                              <p className="text-xs text-muted-foreground">Potential Response Time</p>
                               <p className="text-sm font-medium">
-                                {reviewerAnalysis.analysis?.estimated_response_time || "N/A"} days
+                                {reviewerAnalysis.analysis?.estimated_response_time || "N/A"}
                               </p>
                             </div>
                             <div className="space-y-1">
