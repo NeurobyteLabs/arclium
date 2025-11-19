@@ -440,18 +440,17 @@ const Dashboard = () => {
 
         {/* Main Navigation Tabs */}
         <Tabs value={activeTab} onValueChange={setActiveTab} data-tour="tabs" className="space-y-6">
-          <TabsList className="grid w-full grid-cols-2 lg:grid-cols-4 gap-2">
+          <TabsList className="inline-flex h-auto w-full items-center justify-start gap-1 bg-muted/50 p-1 rounded-lg overflow-x-auto">
             <TabsTrigger
               value="overview"
-              className="flex-col sm:flex-row gap-1 sm:gap-2 py-2 text-xs sm:text-sm"
+              className="inline-flex items-center gap-1.5 px-3 py-2 text-sm whitespace-nowrap"
             >
               <Activity className="h-4 w-4" />
-              <span className="hidden sm:inline">Overview</span>
-              <span className="sm:hidden">Overview</span>
+              <span>Overview</span>
             </TabsTrigger>
             <TabsTrigger
               value="arc-distribution"
-              className="flex-col sm:flex-row gap-1 sm:gap-2 py-2 text-xs sm:text-sm"
+              className="inline-flex items-center gap-1.5 px-3 py-2 text-sm whitespace-nowrap"
             >
               <BookOpen className="h-4 w-4" />
               <span className="hidden sm:inline">ARC Distribution</span>
@@ -459,19 +458,21 @@ const Dashboard = () => {
             </TabsTrigger>
             <TabsTrigger
               value="reviewer-analysis"
-              className="flex-col sm:flex-row gap-1 sm:gap-2 py-2 text-xs sm:text-sm"
+              className="inline-flex items-center gap-1.5 px-3 py-2 text-sm whitespace-nowrap"
             >
               <Brain className="h-4 w-4" />
-              <span className="hidden sm:inline">Reviewer Analysis & Discovery</span>
-              <span className="sm:hidden">Analysis</span>
+              <span className="hidden md:inline">Reviewer Analysis</span>
+              <span className="md:hidden">Analysis</span>
             </TabsTrigger>
             <TabsTrigger
               value="review-management"
-              className="flex-col sm:flex-row gap-1 sm:gap-2 py-2 text-xs sm:text-sm"
+              className="inline-flex items-center gap-1.5 px-3 py-2 text-sm whitespace-nowrap"
             >
               <MessageSquare className="h-4 w-4" />
-              <span className="hidden sm:inline">Review Management</span>
-              <span className="sm:hidden">Reviews</span>
+              <span className="hidden sm:inline">Reviews</span>
+              <span className="sm:hidden inline-flex items-center justify-center w-4 h-4">
+                <span className="sr-only">Reviews</span>
+              </span>
             </TabsTrigger>
           </TabsList>
 
