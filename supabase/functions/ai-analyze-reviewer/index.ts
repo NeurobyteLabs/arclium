@@ -30,8 +30,7 @@ serve(async (req) => {
     );
 
     const searchData = await searchResponse.json();
-    const searchResults = searchData.items?.slice(0, 10).map((item: any, idx: number) => ({
-      source: `[Source ${idx + 1}]`,
+    const searchResults = searchData.items?.slice(0, 10).map((item: any) => ({
       title: item.title,
       snippet: item.snippet,
       url: item.link,
@@ -42,11 +41,11 @@ serve(async (req) => {
     const analysisPrompt = `Analyze this book reviewer for an author writing ${bookGenre || "General Fiction"}.
 
 WEB RESULTS:
-${searchResults.map((r: any) => `${r.source} ${r.title}\n${r.snippet}`).join('\n\n')}
+${searchResults.map((r: any) => `"${r.title}"\n${r.snippet}\nURL: ${r.url}`).join('\n\n')}
 
 Provide JSON with: primary_genres (list ALL genres found), genre_evidence, writing_style, review_patterns, pet_peeves, favorite_tropes, response_likelihood, best_approach, red_flags, estimated_response_time, prefers_arcs, confidence_score, evidence_summary, genre_match_score (90-100: direct match, 70-89: strong overlap, 50-69: some overlap, 30-49: limited, 0-29: none), genre_match_explanation.
 
-CRITICAL: Search ALL results thoroughly for genre mentions in descriptions, titles, bios. List ALL genres, score match carefully.`;
+CRITICAL: Search ALL results thoroughly for genre mentions in descriptions, titles, bios. List ALL genres, score match carefully. Cite sources using their actual titles in quotes.`;
 
     const AI_URL = "https://ai.gateway.lovable.dev/v1/chat/completions";
 
@@ -59,7 +58,7 @@ CRITICAL: Search ALL results thoroughly for genre mentions in descriptions, titl
       body: JSON.stringify({
         model: "google/gemini-2.5-pro",
         messages: [
-          { role: "system", content: "You are a research assistant analyzing book reviewers. List ALL genres mentioned in sources." },
+          { role: "system", content: "You are a research assistant analyzing book reviewers. List ALL genres mentioned in sources. Always cite sources using their actual titles." },
           { role: "user", content: analysisPrompt },
         ],
         temperature: 0.4,
@@ -81,13 +80,56 @@ CRITICAL: Search ALL results thoroughly for genre mentions in descriptions, titl
     const cleanedResponse = responseText.replace(/```json\s*/g, '').replace(/```\s*/g, '').trim();
     const aiAnalysis = JSON.parse(cleanedResponse);
 
+    console.log("[AI-ANALYZE-REVIEWER] Generating actionable insights");
+
+    // Generate actionable insights
+    const insightsPrompt = `Based on this reviewer analysis, create specific, actionable outreach advice for the author.
+
+REVIEWER ANALYSIS:
+${JSON.stringify(aiAnalysis, null, 2)}
+
+ORIGINAL SOURCES:
+${searchResults.map((r: any) => `"${r.title}"\n${r.snippet}`).join('\n\n')}
+
+Generate JSON with:
+- hook: A personalized opening line for the pitch email (reference specific reviewer content)
+- do: Array of 8 specific actions to take (cite specific sources by title)
+- dont: Array of 6 specific things to avoid (cite specific sources by title)
+
+Each do/dont item must cite at least one source by its actual title. Be specific and reference actual content from the sources.`;
+
+    const insightsResponse = await fetch(AI_URL, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Authorization": `Bearer ${LOVABLE_API_KEY}`,
+      },
+      body: JSON.stringify({
+        model: "google/gemini-2.5-pro",
+        messages: [
+          { role: "system", content: "You are an expert literary outreach consultant. Create highly personalized, data-driven advice. Always cite sources by their actual titles." },
+          { role: "user", content: insightsPrompt },
+        ],
+        temperature: 0.8,
+      }),
+    });
+
+    if (!insightsResponse.ok) {
+      throw new Error(`Insights generation error: ${insightsResponse.status}`);
+    }
+
+    const insightsData = await insightsResponse.json();
+    const insightsText = insightsData.choices?.[0]?.message?.content ?? "{}";
+    const cleanedInsights = insightsText.replace(/```json\s*/g, '').replace(/```\s*/g, '').trim();
+    const actionableInsights = JSON.parse(cleanedInsights);
+
     console.log("[AI-ANALYZE-REVIEWER] Analysis complete");
 
     return new Response(
       JSON.stringify({
         success: true,
         analysis: aiAnalysis,
-        actionableInsights: { do: [], dont: [] },
+        actionableInsights: actionableInsights,
         confidence: aiAnalysis.confidence_score || 75,
       }),
       {
