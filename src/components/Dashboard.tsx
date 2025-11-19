@@ -56,6 +56,7 @@ const Dashboard = () => {
   const [reviewerPlatform, setReviewerPlatform] = useState("youtube");
   const [analyzing, setAnalyzing] = useState(false);
   const [reviewerAnalysis, setReviewerAnalysis] = useState<any>(null);
+  const [userBookGenre, setUserBookGenre] = useState<string>("");
 
   const platformPlaceholders: Record<string, string> = {
     youtube: "https://www.youtube.com/@reviewerchannel",
@@ -135,6 +136,19 @@ const Dashboard = () => {
           setDemoMode(false);
         }
       }
+
+      // Fetch user's book genre from their most recent campaign
+      const { data: campaigns } = await supabase
+        .from("campaigns")
+        .select("book_genre")
+        .eq("user_id", user.id)
+        .order("created_at", { ascending: false })
+        .limit(1);
+
+      if (campaigns && campaigns.length > 0) {
+        setUserBookGenre(campaigns[0].book_genre);
+      }
+
       setLoading(false);
     };
 
@@ -211,6 +225,7 @@ const Dashboard = () => {
         body: {
           reviewerUrl: reviewerUrl.trim(),
           platform: reviewerPlatform,
+          bookGenre: userBookGenre || "General Fiction",
         },
       });
 

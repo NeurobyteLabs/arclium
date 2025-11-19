@@ -21,8 +21,8 @@ serve(async (req) => {
       throw new Error("LOVABLE_API_KEY not configured");
     }
 
-    const { reviewerUrl, platform } = await req.json();
-    console.log("[AI-ANALYZE-REVIEWER] Analyzing reviewer", { reviewerUrl, platform });
+    const { reviewerUrl, platform, bookGenre } = await req.json();
+    console.log("[AI-ANALYZE-REVIEWER] Analyzing reviewer", { reviewerUrl, platform, bookGenre });
 
     // Step 1: Search for information about the reviewer
     console.log("[AI-ANALYZE-REVIEWER] Searching web for reviewer information");
@@ -74,6 +74,7 @@ You are analyzing a book reviewer based on web search results about them.
 
 REVIEWER URL: ${reviewerUrl}
 PLATFORM: ${platform}
+AUTHOR'S BOOK GENRE: ${bookGenre || "General Fiction"}
 
 WEB SEARCH RESULTS:
 ${searchResults.map((r: any) => `${r.source} ${r.title}\n${r.snippet}\nURL: ${r.url}`).join('\n\n')}
@@ -93,13 +94,17 @@ Based on the search results above, provide a comprehensive analysis in JSON form
   "estimated_response_time": 3,
   "prefers_arcs": true,
   "confidence_score": 85,
-  "evidence_summary": "Brief summary of key evidence found from sources"
+  "evidence_summary": "Brief summary of key evidence found from sources",
+  "genre_match_score": 85,
+  "genre_match_explanation": "Detailed explanation of how well the reviewer's genres match the author's book genre with evidence"
 }
 
 IMPORTANT: 
 - Cite sources using [Source 1], [Source 2] format in your explanations
 - Base analysis ONLY on actual evidence from search results
 - If information is not available, note it explicitly
+- CRITICAL: Calculate genre_match_score (0-100) by comparing reviewer's primary_genres to author's "${bookGenre || "General Fiction"}". Score 80-100 for strong match, 50-79 for moderate overlap, 0-49 for poor match
+- Provide genre_match_explanation explaining the compatibility with specific evidence
 - Return ONLY valid JSON without markdown formatting`;
 
     // Lovable AI Gateway - default model google/gemini-2.5-flash
@@ -178,6 +183,8 @@ You are generating a personalized outreach strategy for an author contacting thi
 REVIEWER ANALYSIS WITH EVIDENCE:
 ${JSON.stringify(aiAnalysis, null, 2)}
 
+AUTHOR'S BOOK GENRE: ${bookGenre || "General Fiction"}
+
 YOUTUBE PROFILE EVIDENCE (if available):
 ${youtubeEvidence ? `ABOUT:\n${youtubeEvidence.about || 'N/A'}\n\nLATEST VIDEOS:\n${youtubeEvidence.latest_videos.map((v:any, i:number) => `[Video ${i+1}: ${v.title}]\nURL: ${v.url}\nPublished: ${v.published}`).join('\n\n')}` : 'No direct profile evidence available.'}
 
@@ -189,6 +196,7 @@ Rules:
 - Avoid generic phrasing; tie each point to specific books, themes, or patterns observed
 - Produce EXACTLY 8 items for "do" and EXACTLY 6 items for "dont"
 - If evidence is insufficient for a point, write a precise "insufficient evidence" note instead of guessing
+- CRITICAL: If the reviewer's primary genres do not match the author's book genre "${bookGenre || "General Fiction"}", include clear warnings in the "dont" section about the genre mismatch
 
 Return JSON:
 {
