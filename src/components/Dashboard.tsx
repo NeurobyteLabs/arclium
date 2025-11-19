@@ -440,40 +440,38 @@ const Dashboard = () => {
 
         {/* Main Navigation Tabs */}
         <Tabs value={activeTab} onValueChange={setActiveTab} data-tour="tabs" className="space-y-6">
-          <div className="w-full overflow-x-auto">
-            <TabsList className="inline-flex h-10 w-full min-w-max items-center justify-start gap-1 bg-muted/50 p-1 rounded-lg">
-              <TabsTrigger
-                value="overview"
-                className="inline-flex items-center justify-center gap-1.5 px-4 py-2 text-sm font-medium whitespace-nowrap min-w-[80px] sm:min-w-[100px]"
-              >
-                <Activity className="h-4 w-4 flex-shrink-0" />
-                <span className="hidden xs:inline">Overview</span>
-              </TabsTrigger>
-              <TabsTrigger
-                value="arc-distribution"
-                className="inline-flex items-center justify-center gap-1.5 px-4 py-2 text-sm font-medium whitespace-nowrap min-w-[80px] sm:min-w-[120px]"
-              >
-                <BookOpen className="h-4 w-4 flex-shrink-0" />
-                <span className="hidden sm:inline">ARC Distribution</span>
-                <span className="sm:hidden hidden xs:inline">ARCs</span>
-              </TabsTrigger>
-              <TabsTrigger
-                value="reviewer-analysis"
-                className="inline-flex items-center justify-center gap-1.5 px-4 py-2 text-sm font-medium whitespace-nowrap min-w-[80px] sm:min-w-[120px]"
-              >
-                <Brain className="h-4 w-4 flex-shrink-0" />
-                <span className="hidden lg:inline">Reviewer Analysis</span>
-                <span className="lg:hidden hidden xs:inline">Analysis</span>
-              </TabsTrigger>
-              <TabsTrigger
-                value="review-management"
-                className="inline-flex items-center justify-center gap-1.5 px-4 py-2 text-sm font-medium whitespace-nowrap min-w-[80px] sm:min-w-[120px]"
-              >
-                <MessageSquare className="h-4 w-4 flex-shrink-0" />
-                <span className="hidden xs:inline">Reviews</span>
-              </TabsTrigger>
-            </TabsList>
-          </div>
+          <TabsList className="grid w-full grid-cols-4 h-auto bg-muted/50 p-1 gap-1 rounded-lg">
+            <TabsTrigger
+              value="overview"
+              className="flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 py-2.5 sm:py-2 px-2 text-xs sm:text-sm data-[state=active]:bg-background"
+            >
+              <Activity className="h-5 w-5 sm:h-4 sm:w-4 flex-shrink-0" />
+              <span className="hidden lg:inline">Overview</span>
+            </TabsTrigger>
+            <TabsTrigger
+              value="arc-distribution"
+              className="flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 py-2.5 sm:py-2 px-2 text-xs sm:text-sm data-[state=active]:bg-background"
+            >
+              <BookOpen className="h-5 w-5 sm:h-4 sm:w-4 flex-shrink-0" />
+              <span className="hidden md:inline lg:hidden">ARCs</span>
+              <span className="hidden lg:inline">ARC Distribution</span>
+            </TabsTrigger>
+            <TabsTrigger
+              value="reviewer-analysis"
+              className="flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 py-2.5 sm:py-2 px-2 text-xs sm:text-sm data-[state=active]:bg-background"
+            >
+              <Brain className="h-5 w-5 sm:h-4 sm:w-4 flex-shrink-0" />
+              <span className="hidden md:inline lg:hidden">Analysis</span>
+              <span className="hidden lg:inline">Reviewer Analysis</span>
+            </TabsTrigger>
+            <TabsTrigger
+              value="review-management"
+              className="flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 py-2.5 sm:py-2 px-2 text-xs sm:text-sm data-[state=active]:bg-background"
+            >
+              <MessageSquare className="h-5 w-5 sm:h-4 sm:w-4 flex-shrink-0" />
+              <span className="hidden lg:inline">Reviews</span>
+            </TabsTrigger>
+          </TabsList>
 
           {/* Overview Tab */}
           <TabsContent value="overview" className="space-y-6">
