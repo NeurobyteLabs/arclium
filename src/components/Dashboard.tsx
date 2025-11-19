@@ -438,33 +438,16 @@ const Dashboard = () => {
           </div>
         </div>
 
-        {/* Stats Overview */}
-        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4" data-tour="stats-overview">
-          {stats.map((stat) => (
-            <Card key={stat.label} className="transition-shadow hover:shadow-md">
-              <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                <CardTitle className="text-sm font-medium text-muted-foreground">{stat.label}</CardTitle>
-                <stat.icon className="h-4 w-4 text-primary" />
-              </CardHeader>
-              <CardContent>
-                <div className="text-2xl font-bold">{stat.value}</div>
-                <p
-                  className={`text-xs ${stat.changeType === "positive" ? "text-green-600" : stat.changeType === "negative" ? "text-red-600" : "text-muted-foreground"}`}
-                >
-                  {stat.change} from last month
-                </p>
-              </CardContent>
-            </Card>
-          ))}
-        </div>
-
-        {/* Main Dashboard Tabs */}
-        <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-4 sm:space-y-6">
-          <TabsList className="grid w-full max-w-4xl grid-cols-4 bg-secondary h-auto" data-tour="tabs">
-            <TabsTrigger value="overview" className="flex-col sm:flex-row gap-1 sm:gap-2 py-2 text-xs sm:text-sm">
-              <BarChart3 className="h-4 w-4" />
+        {/* Main Navigation Tabs */}
+        <Tabs value={activeTab} onValueChange={setActiveTab} data-tour="tabs" className="space-y-6">
+          <TabsList className="grid w-full grid-cols-2 lg:grid-cols-4 gap-2">
+            <TabsTrigger
+              value="overview"
+              className="flex-col sm:flex-row gap-1 sm:gap-2 py-2 text-xs sm:text-sm"
+            >
+              <Activity className="h-4 w-4" />
               <span className="hidden sm:inline">Overview</span>
-              <span className="sm:hidden">Stats</span>
+              <span className="sm:hidden">Overview</span>
             </TabsTrigger>
             <TabsTrigger
               value="arc-distribution"
@@ -494,6 +477,31 @@ const Dashboard = () => {
 
           {/* Overview Tab */}
           <TabsContent value="overview" className="space-y-6">
+            {/* Stats Overview */}
+            <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4" data-tour="stats-overview">
+              {stats.map((stat) => (
+                <Card key={stat.label} className="transition-shadow hover:shadow-md">
+                  <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+                    <CardTitle className="text-sm font-medium">{stat.label}</CardTitle>
+                    <stat.icon className="h-4 w-4 text-muted-foreground" />
+                  </CardHeader>
+                  <CardContent>
+                    <div className="text-2xl font-bold">{stat.value}</div>
+                    <p
+                      className={`text-xs ${
+                        stat.changeType === "positive"
+                          ? "text-green-600"
+                          : stat.changeType === "negative"
+                            ? "text-red-600"
+                            : "text-muted-foreground"
+                      }`}
+                    >
+                      {stat.change} from last week
+                    </p>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
             <div className="grid gap-6 lg:grid-cols-3">
               {/* Recent Activity */}
               <Card className="lg:col-span-2" data-tour="recent-activity">
@@ -746,100 +754,170 @@ const Dashboard = () => {
                 </Button>
 
                 {reviewerAnalysis && (
-                  <div className="mt-6 space-y-3 border-t pt-4">
-                    <div className="flex items-center justify-between mb-3">
-                      <h4 className="font-semibold">Analysis Results</h4>
-                      <Badge variant="outline" className="bg-primary/10 text-xs">
+                  <div className="mt-8 space-y-6">
+                    <div className="flex items-center justify-between">
+                      <h3 className="text-lg font-bold">Analysis Results</h3>
+                      <Badge variant="outline" className="bg-primary/10">
                         {reviewerAnalysis.confidence}% Confidence
                       </Badge>
                     </div>
 
-                    {/* Primary Genres - Featured */}
-                    {reviewerAnalysis.analysis?.primary_genres && reviewerAnalysis.analysis.primary_genres.length > 0 && (
-                      <div className="bg-primary/5 p-3 rounded-lg border border-primary/20">
-                        <p className="text-xs font-medium text-primary mb-1.5">Primary Genres</p>
-                        <div className="flex flex-wrap gap-1">
-                          {reviewerAnalysis.analysis.primary_genres.map((genre: string, i: number) => (
-                            <Badge key={i} variant="default" className="text-xs">
-                              {genre}
-                            </Badge>
-                          ))}
-                        </div>
-                      </div>
+                    <div className="grid gap-6 lg:grid-cols-3">
+                      {/* Profile Overview Card */}
+                      <Card className="lg:col-span-2">
+                        <CardHeader>
+                          <CardTitle className="text-base">Reviewer Profile</CardTitle>
+                        </CardHeader>
+                        <CardContent className="space-y-4">
+                          {/* Primary Genres */}
+                          {reviewerAnalysis.analysis?.primary_genres && reviewerAnalysis.analysis.primary_genres.length > 0 && (
+                            <div>
+                              <p className="text-sm font-medium mb-2">Primary Genres</p>
+                              <div className="flex flex-wrap gap-2">
+                                {reviewerAnalysis.analysis.primary_genres.map((genre: string, i: number) => (
+                                  <Badge key={i} variant="default">
+                                    {genre}
+                                  </Badge>
+                                ))}
+                              </div>
+                            </div>
+                          )}
+
+                          {/* Genre Match Score */}
+                          {reviewerAnalysis.analysis?.genre_match_score !== undefined && (
+                            <div>
+                              <div className="flex items-center justify-between mb-2">
+                                <p className="text-sm font-medium">Genre Match Score</p>
+                                <span className="text-sm font-bold">{reviewerAnalysis.analysis.genre_match_score}%</span>
+                              </div>
+                              <Progress value={reviewerAnalysis.analysis.genre_match_score} className="h-2" />
+                              {reviewerAnalysis.analysis?.genre_match_explanation && (
+                                <p className="text-xs text-muted-foreground mt-2">
+                                  {reviewerAnalysis.analysis.genre_match_explanation}
+                                </p>
+                              )}
+                            </div>
+                          )}
+
+                          {/* Key Stats Grid */}
+                          <div className="grid grid-cols-2 gap-4 pt-2">
+                            <div className="space-y-1">
+                              <p className="text-xs text-muted-foreground">Writing Style</p>
+                              <p className="text-sm font-medium capitalize">
+                                {reviewerAnalysis.analysis?.writing_style || "N/A"}
+                              </p>
+                            </div>
+                            <div className="space-y-1">
+                              <p className="text-xs text-muted-foreground">Response Time</p>
+                              <p className="text-sm font-medium">
+                                {reviewerAnalysis.analysis?.estimated_response_time || "N/A"} days
+                              </p>
+                            </div>
+                            <div className="space-y-1">
+                              <p className="text-xs text-muted-foreground">Accepts ARCs</p>
+                              <p className="text-sm font-medium">
+                                {reviewerAnalysis.analysis?.prefers_arcs ? "Yes" : "Unknown"}
+                              </p>
+                            </div>
+                            <div className="space-y-1">
+                              <p className="text-xs text-muted-foreground">Response Likelihood</p>
+                              <p className="text-sm font-medium">
+                                {reviewerAnalysis.analysis?.response_likelihood || "N/A"}%
+                              </p>
+                            </div>
+                          </div>
+
+                          {/* Evidence Summary */}
+                          {reviewerAnalysis.analysis?.evidence_summary && (
+                            <div className="pt-2 border-t">
+                              <p className="text-xs text-muted-foreground">
+                                {reviewerAnalysis.analysis.evidence_summary}
+                              </p>
+                            </div>
+                          )}
+                        </CardContent>
+                      </Card>
+
+                      {/* Quick Actions Card */}
+                      <Card>
+                        <CardHeader>
+                          <CardTitle className="text-base">Quick Actions</CardTitle>
+                        </CardHeader>
+                        <CardContent className="space-y-3">
+                          <Button variant="default" className="w-full justify-start">
+                            <Send className="mr-2 h-4 w-4" />
+                            Generate Outreach Email
+                          </Button>
+                          <Button variant="outline" className="w-full justify-start">
+                            <ExternalLink className="mr-2 h-4 w-4" />
+                            Visit Profile
+                          </Button>
+                          <Button variant="outline" className="w-full justify-start">
+                            <Plus className="mr-2 h-4 w-4" />
+                            Add to Campaign
+                          </Button>
+                        </CardContent>
+                      </Card>
+                    </div>
+
+                    {/* Actionable Insights */}
+                    {(reviewerAnalysis.actionableInsights?.do || reviewerAnalysis.actionableInsights?.dont || reviewerAnalysis.actionableInsights?.hook) && (
+                      <Card>
+                        <CardHeader>
+                          <CardTitle className="text-base">Actionable Insights</CardTitle>
+                          <CardDescription>Data-driven recommendations for your outreach</CardDescription>
+                        </CardHeader>
+                        <CardContent className="space-y-6">
+                          {reviewerAnalysis.actionableInsights?.hook && (
+                            <div className="bg-primary/5 p-4 rounded-lg border border-primary/20">
+                              <p className="text-sm font-semibold text-primary mb-2 flex items-center gap-2">
+                                <Sparkles className="h-4 w-4" />
+                                Suggested Opening Hook
+                              </p>
+                              <p className="text-sm italic leading-relaxed">
+                                "{reviewerAnalysis.actionableInsights.hook}"
+                              </p>
+                            </div>
+                          )}
+
+                          <div className="grid md:grid-cols-2 gap-6">
+                            {reviewerAnalysis.actionableInsights?.do && (
+                              <div>
+                                <p className="text-sm font-semibold text-green-600 mb-3 flex items-center gap-2">
+                                  <CheckCircle className="h-4 w-4" />
+                                  DO
+                                </p>
+                                <ul className="space-y-2">
+                                  {reviewerAnalysis.actionableInsights.do.map((item: any, i: number) => (
+                                    <li key={i} className="flex gap-2 text-sm leading-relaxed">
+                                      <span className="text-green-600 mt-0.5">•</span>
+                                      <span>{typeof item === 'string' ? item : item.action}</span>
+                                    </li>
+                                  ))}
+                                </ul>
+                              </div>
+                            )}
+                            
+                            {reviewerAnalysis.actionableInsights?.dont && (
+                              <div>
+                                <p className="text-sm font-semibold text-red-600 mb-3 flex items-center gap-2">
+                                  <AlertCircle className="h-4 w-4" />
+                                  DON'T
+                                </p>
+                                <ul className="space-y-2">
+                                  {reviewerAnalysis.actionableInsights.dont.map((item: any, i: number) => (
+                                    <li key={i} className="flex gap-2 text-sm leading-relaxed">
+                                      <span className="text-red-600 mt-0.5">•</span>
+                                      <span>{typeof item === 'string' ? item : item.action}</span>
+                                    </li>
+                                  ))}
+                                </ul>
+                              </div>
+                            )}
+                          </div>
+                        </CardContent>
+                      </Card>
                     )}
-
-                    {/* Compact Grid */}
-                    <div className="grid gap-2 grid-cols-2">
-                      <div className="bg-background/50 p-2.5 rounded border">
-                        <p className="text-xs font-medium mb-1">Style</p>
-                        <p className="text-xs text-muted-foreground capitalize">
-                          {reviewerAnalysis.analysis?.writing_style || "N/A"}
-                        </p>
-                      </div>
-                      <div className="bg-background/50 p-2.5 rounded border">
-                        <p className="text-xs font-medium mb-1">Response Time</p>
-                        <p className="text-xs text-muted-foreground">
-                          {reviewerAnalysis.analysis?.estimated_response_time || "N/A"} days
-                        </p>
-                      </div>
-                      <div className="bg-background/50 p-2.5 rounded border">
-                        <p className="text-xs font-medium mb-1">ARCs</p>
-                        <p className="text-xs text-muted-foreground">
-                          {reviewerAnalysis.analysis?.prefers_arcs ? "Yes" : "No info"}
-                        </p>
-                      </div>
-                      <div className="bg-background/50 p-2.5 rounded border">
-                        <p className="text-xs font-medium mb-1">Likelihood</p>
-                        <p className="text-xs text-muted-foreground">
-                          {reviewerAnalysis.analysis?.response_likelihood || "N/A"}%
-                        </p>
-                      </div>
-                    </div>
-
-                    {/* Actionable Insights - Compact */}
-                    <div className="bg-background/50 p-3 rounded-lg border space-y-2">
-                      <p className="text-xs font-semibold">Actionable Insights</p>
-                      
-                      {reviewerAnalysis.actionableInsights?.do && (
-                        <div className="space-y-1">
-                          <p className="text-xs font-medium text-green-600">✓ DO</p>
-                          <ul className="text-xs text-muted-foreground space-y-0.5 pl-4 list-disc">
-                            {reviewerAnalysis.actionableInsights.do.map((item: any, i: number) => (
-                              <li key={i} className="leading-relaxed">
-                                {typeof item === 'string' ? item : item.action}
-                              </li>
-                            ))}
-                          </ul>
-                        </div>
-                      )}
-                      
-                      {reviewerAnalysis.actionableInsights?.dont && (
-                        <div className="space-y-1">
-                          <p className="text-xs font-medium text-red-600">✗ DON'T</p>
-                          <ul className="text-xs text-muted-foreground space-y-0.5 pl-4 list-disc">
-                            {reviewerAnalysis.actionableInsights.dont.map((item: any, i: number) => (
-                              <li key={i} className="leading-relaxed">
-                                {typeof item === 'string' ? item : item.action}
-                              </li>
-                            ))}
-                          </ul>
-                        </div>
-                      )}
-
-                      {reviewerAnalysis.actionableInsights?.hook && (
-                        <div className="space-y-1 pt-1 border-t">
-                          <p className="text-xs font-medium text-primary">💡 Opening Hook</p>
-                          <p className="text-xs text-muted-foreground leading-relaxed italic">
-                            "{reviewerAnalysis.actionableInsights.hook}"
-                          </p>
-                        </div>
-                      )}
-                    </div>
-
-                    <Button variant="outline" size="sm" className="w-full">
-                      <Send className="mr-2 h-4 w-4" />
-                      Generate Outreach Email
-                    </Button>
                   </div>
                 )}
               </CardContent>
