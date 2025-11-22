@@ -446,7 +446,7 @@ const Dashboard = () => {
               className="flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 py-2.5 sm:py-2 px-2 text-xs sm:text-sm data-[state=active]:bg-background"
             >
               <Activity className="h-5 w-5 sm:h-4 sm:w-4 flex-shrink-0" />
-              <span className="hidden lg:inline">Overview</span>
+              <span className="hidden md:inline">Overview</span>
             </TabsTrigger>
             <TabsTrigger
               value="arc-distribution"
@@ -469,7 +469,7 @@ const Dashboard = () => {
               className="flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 py-2.5 sm:py-2 px-2 text-xs sm:text-sm data-[state=active]:bg-background"
             >
               <MessageSquare className="h-5 w-5 sm:h-4 sm:w-4 flex-shrink-0" />
-              <span className="hidden lg:inline">Reviews</span>
+              <span className="hidden md:inline">Reviews</span>
             </TabsTrigger>
           </TabsList>
 
