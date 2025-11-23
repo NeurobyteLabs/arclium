@@ -1,5 +1,3 @@
---- START OF FILE Dashboard.tsx ---
-
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import GuidedTour, { TourStep } from "@/components/GuidedTour";
