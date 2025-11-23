@@ -478,4 +478,185 @@ const Dashboard = () => {
                   <p className="text-slate-500 max-w-lg mx-auto">Paste a URL from YouTube, TikTok, or Instagram. Our AI will analyze their taste, predict their rating, and write your pitch.</p>
                 </div>
                 
-                <div className="flex flex
+                <div className="flex flex-col sm:flex-row gap-3">
+                  <Select value={reviewerPlatform} onValueChange={setReviewerPlatform}>
+                    <SelectTrigger className="w-full sm:w-48 h-12 bg-slate-50 border-slate-200">
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="youtube">YouTube</SelectItem>
+                      <SelectItem value="instagram">Instagram</SelectItem>
+                      <SelectItem value="tiktok">TikTok</SelectItem>
+                      <SelectItem value="podcasts">Podcast</SelectItem>
+                      <SelectItem value="blog">Blog</SelectItem>
+                    </SelectContent>
+                  </Select>
+                  <Input 
+                    placeholder={platformPlaceholders[reviewerPlatform]} 
+                    value={reviewerUrl} 
+                    onChange={(e) => setReviewerUrl(e.target.value)} 
+                    className="flex-1 h-12 bg-slate-50 border-slate-200 text-sm" 
+                  />
+                  <Button 
+                    onClick={analyzeReviewer} 
+                    disabled={analyzing} 
+                    className="bg-indigo-600 hover:bg-indigo-700 h-12 px-8 font-semibold whitespace-nowrap shadow-lg shadow-indigo-200"
+                  >
+                    {analyzing ? <><Loader2 className="mr-2 h-4 w-4 animate-spin" /> Analyzing...</> : <><Brain className="mr-2 h-4 w-4" /> Analyze</>}
+                  </Button>
+                </div>
+              </div>
+
+              {/* Results Section */}
+              {reviewerAnalysis && (
+                <Card className="border-slate-200 shadow-lg max-w-5xl mx-auto">
+                  <CardHeader className="bg-gradient-to-r from-indigo-50 to-purple-50 border-b border-slate-100">
+                    <div className="flex items-start justify-between">
+                      <div>
+                        <CardTitle className="text-xl font-bold text-slate-900">{reviewerAnalysis.name || "Reviewer Profile"}</CardTitle>
+                        <CardDescription className="text-slate-600 mt-1">{reviewerAnalysis.platform || reviewerPlatform}</CardDescription>
+                      </div>
+                      {reviewerAnalysis.profile_url && (
+                        <Button variant="outline" size="sm" asChild>
+                          <a href={reviewerAnalysis.profile_url} target="_blank" rel="noopener noreferrer">
+                            <ExternalLink className="h-4 w-4 mr-2" /> View Profile
+                          </a>
+                        </Button>
+                      )}
+                    </div>
+                  </CardHeader>
+                  <CardContent className="p-6 space-y-6">
+                    {reviewerAnalysis.insights && (
+                      <div className="space-y-4">
+                        <h3 className="text-lg font-bold text-slate-900 flex items-center gap-2">
+                          <Sparkles className="h-5 w-5 text-indigo-600" /> Actionable Insights
+                        </h3>
+                        
+                        {reviewerAnalysis.insights.do && reviewerAnalysis.insights.do.length > 0 && (
+                          <div className="space-y-2">
+                            <h4 className="text-sm font-semibold text-green-700 flex items-center gap-2">
+                              <CheckCircle className="h-4 w-4" /> Do This
+                            </h4>
+                            <ul className="space-y-1">
+                              {reviewerAnalysis.insights.do.map((item: string, i: number) => (
+                                <li key={i} className="text-sm text-slate-700 pl-6 relative before:content-['✓'] before:absolute before:left-0 before:text-green-600 before:font-bold">
+                                  {item}
+                                </li>
+                              ))}
+                            </ul>
+                          </div>
+                        )}
+
+                        {reviewerAnalysis.insights.dont && reviewerAnalysis.insights.dont.length > 0 && (
+                          <div className="space-y-2">
+                            <h4 className="text-sm font-semibold text-red-700 flex items-center gap-2">
+                              <AlertCircle className="h-4 w-4" /> Avoid This
+                            </h4>
+                            <ul className="space-y-1">
+                              {reviewerAnalysis.insights.dont.map((item: string, i: number) => (
+                                <li key={i} className="text-sm text-slate-700 pl-6 relative before:content-['✗'] before:absolute before:left-0 before:text-red-600 before:font-bold">
+                                  {item}
+                                </li>
+                              ))}
+                            </ul>
+                          </div>
+                        )}
+                      </div>
+                    )}
+                  </CardContent>
+                </Card>
+              )}
+            </div>
+          )}
+
+          {/* REVIEW MANAGEMENT TAB */}
+          {activeTab === "review-management" && (
+            <div className="space-y-6 animate-in slide-in-from-left-4 duration-500">
+              <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4" data-tour="review-feed">
+                <div>
+                  <h2 className="text-xl font-bold text-slate-900">Live Review Monitor</h2>
+                  <p className="text-sm text-slate-500">Real-time sentiment tracking across platforms.</p>
+                </div>
+                <Button variant="outline" className="border-slate-200">
+                  <Filter className="mr-2 h-4 w-4" /> Filter
+                </Button>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                {[
+                  { title: "Couldn't put it down!", rating: 5, platform: "Amazon", book: "The Digital Dawn", reviewer: "Sarah M.", sentiment: "positive" },
+                  { title: "Engaging but slow start", rating: 4, platform: "Goodreads", book: "Mystery Harbor", reviewer: "BookLover23", sentiment: "mixed" },
+                  { title: "Absolutely brilliant!", rating: 5, platform: "BookBub", book: "The Digital Dawn", reviewer: "Jane D.", sentiment: "positive" }
+                ].map((review, i) => (
+                  <Card key={i} className="border-slate-200 shadow-sm hover:shadow-md transition-shadow">
+                    <CardContent className="p-4">
+                      <div className="flex items-start justify-between mb-3">
+                        <div className="flex gap-1">
+                          {[...Array(5)].map((_, j) => (
+                            <Star key={j} className={cn("h-4 w-4", j < review.rating ? "fill-amber-400 text-amber-400" : "text-slate-200")} />
+                          ))}
+                        </div>
+                        <Badge variant="outline" className={cn(
+                          review.sentiment === "positive" ? "bg-green-50 text-green-700 border-green-200" : 
+                          review.sentiment === "mixed" ? "bg-amber-50 text-amber-700 border-amber-200" : 
+                          "bg-slate-50 text-slate-700 border-slate-200"
+                        )}>{review.platform}</Badge>
+                      </div>
+                      <h4 className="font-semibold text-slate-900 mb-2 text-sm">{review.title}</h4>
+                      <p className="text-xs text-slate-500 mb-3">{review.book} • by {review.reviewer}</p>
+                      <div className="flex gap-2">
+                        <Button variant="outline" size="sm" className="flex-1 text-xs h-7">View Full</Button>
+                        <Button variant="outline" size="sm" className="flex-1 text-xs h-7">Respond</Button>
+                      </div>
+                    </CardContent>
+                  </Card>
+                ))}
+              </div>
+            </div>
+          )}
+
+        </div>
+      </main>
+
+      {/* UPGRADE DIALOG */}
+      <Dialog open={showUpgradeDialog} onOpenChange={setShowUpgradeDialog}>
+        <DialogContent className="max-w-2xl">
+          <DialogHeader>
+            <DialogTitle className="text-2xl font-bold">Choose Your Plan</DialogTitle>
+            <DialogDescription>Select the tier that fits your launch goals.</DialogDescription>
+          </DialogHeader>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+            {[
+              { name: "Scout", price: "$29", features: ["50 AI Analyses/mo", "1 Active Campaign", "Email Support"], id: "scout" },
+              { name: "Strategist", price: "$79", features: ["Unlimited AI", "5 Campaigns", "Priority Support"], id: "strategist" }
+            ].map((plan) => (
+              <Card key={plan.id} className="border-slate-200 hover:border-indigo-300 transition-colors cursor-pointer">
+                <CardContent className="p-6">
+                  <h3 className="text-xl font-bold text-slate-900 mb-2">{plan.name}</h3>
+                  <div className="text-3xl font-bold text-indigo-600 mb-4">{plan.price}<span className="text-sm text-slate-500">/mo</span></div>
+                  <ul className="space-y-2 mb-6">
+                    {plan.features.map((f, i) => (
+                      <li key={i} className="text-sm text-slate-600 flex items-center gap-2">
+                        <CheckCircle className="h-4 w-4 text-green-600" /> {f}
+                      </li>
+                    ))}
+                  </ul>
+                  <Button 
+                    className="w-full bg-indigo-600 hover:bg-indigo-700" 
+                    onClick={() => { setSelectedTier(plan.id); startCheckout(plan.id); }}
+                    disabled={checkoutLoading}
+                  >
+                    {checkoutLoading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
+                    Select {plan.name}
+                  </Button>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </DialogContent>
+      </Dialog>
+    </div>
+  );
+};
+
+export default Dashboard;
