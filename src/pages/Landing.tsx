@@ -181,7 +181,8 @@ const Landing = () => {
   const companies = ["Amazon KDP", "Goodreads", "BookBub", "Reedsy", "Draft2Digital", "IngramSpark"];
 
   return (
-    <section className="relative overflow-hidden pt-16 pb-20 sm:pt-24 sm:pb-32 lg:pb-40">
+    <main>
+      <section className="relative overflow-hidden pt-16 pb-20 sm:pt-24 sm:pb-32 lg:pb-40">
   
   {/* Dynamic Background - Optimized for performance */}
   <div className="absolute inset-0 -z-10 h-full w-full bg-background">
