@@ -181,153 +181,102 @@ const Landing = () => {
   const companies = ["Amazon KDP", "Goodreads", "BookBub", "Reedsy", "Draft2Digital", "IngramSpark"];
 
   return (
-    <main className="min-h-screen bg-background selection:bg-primary/20">
-      {/* --- START NEW HERO SECTION --- */}
-      <section className="relative overflow-hidden pt-20 pb-32 lg:pt-32 lg:pb-40">
-        {/* Abstract Background Elements */}
-        <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:24px_24px]"></div>
-        <div className="absolute left-0 right-0 top-0 -z-10 m-auto h-[310px] w-[310px] rounded-full bg-primary/20 opacity-20 blur-[100px]"></div>
-        <div className="absolute right-0 top-0 -z-10 h-[500px] w-[500px] bg-accent/10 opacity-30 blur-[100px] rounded-full"></div>
+    <section className="relative overflow-hidden pt-16 pb-20 sm:pt-24 sm:pb-32 lg:pb-40">
+  
+  {/* Dynamic Background - Optimized for performance */}
+  <div className="absolute inset-0 -z-10 h-full w-full bg-background">
+    <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:24px_24px] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)]"></div>
+    {/* Glow Effects - Positioned for responsive balance */}
+    <div className="absolute left-0 right-0 top-0 -z-10 m-auto h-[300px] w-[300px] sm:h-[500px] sm:w-[500px] rounded-full bg-primary/20 opacity-20 blur-[80px] sm:blur-[120px]"></div>
+  </div>
 
-        <div className="container relative mx-auto px-4">
-          <div className="grid lg:grid-cols-2 gap-12 lg:gap-8 items-center">
-            {/* Left Column: Copy & CTA */}
-            <div className="max-w-2xl text-center lg:text-left mx-auto lg:mx-0">
-              <div className="inline-flex items-center rounded-full border border-primary/30 bg-primary/5 px-3 py-1 text-sm font-medium text-primary backdrop-blur-sm mb-6 animate-fade-in-up">
-                <Sparkles className="mr-2 h-3.5 w-3.5" />
-                <span className="flex items-center gap-1">
-                  New: V2.0 Prediction Engine <span className="hidden sm:inline">Live</span>
-                </span>
-              </div>
+  <div className="container relative mx-auto px-4 sm:px-6 lg:px-8 text-center">
+    
+    {/* Badge - Animated & Responsive */}
+    <div className="animate-fade-in-up mx-auto mb-6 sm:mb-8 flex max-w-fit items-center justify-center space-x-2 overflow-hidden rounded-full border border-primary/20 bg-primary/5 px-4 sm:px-7 py-1.5 sm:py-2 backdrop-blur transition-all hover:bg-primary/10">
+      <Sparkles className="h-3.5 w-3.5 sm:h-5 sm:w-5 text-primary" />
+      <span className="text-xs sm:text-sm font-semibold text-primary">
+        The Future of Book Launching is Here
+      </span>
+    </div>
 
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight mb-6 leading-[1.15]">
-                Predict Reviews. <br />
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-purple-600">
-                  Eliminate Ghosting.
-                </span>
-              </h1>
+    {/* Main Headline - Scaled Typography */}
+    <h1 className="animate-fade-in-up mx-auto max-w-4xl text-4xl font-extrabold tracking-tight text-foreground sm:text-5xl md:text-6xl lg:text-7xl leading-[1.15] sm:leading-tight mb-6 sm:mb-8">
+      Predictive Book Marketing. <br className="hidden sm:block" />
+      <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary via-purple-500 to-primary animate-gradient bg-300%">
+        Zero Guesswork.
+      </span>
+    </h1>
 
-              <p className="text-lg text-muted-foreground mb-8 leading-relaxed">
-                Stop "spraying and praying" ARCs. Our AI profiles reviewer psychology, detects pet peeves, and gives you
-                a <span className="font-semibold text-foreground">Likelihood to Review score</span> before you ever
-                click send.
-              </p>
+    {/* Subheadline - Readability optimization */}
+    <p className="animate-fade-in-up mx-auto mb-8 sm:mb-10 max-w-2xl text-base sm:text-lg md:text-xl text-muted-foreground leading-relaxed px-2 sm:px-0">
+      Don't just send ARCs. <strong>Profile</strong> reviewer psychology, <strong>predict</strong> rating outcomes, and <strong>automate</strong> your outreach with the world's first AI Campaign Strategist.
+    </p>
 
-              <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
-                <Button
-                  asChild
-                  size="lg"
-                  className="h-12 px-8 text-base bg-primary hover:bg-primary/90 shadow-lg shadow-primary/25 transition-all hover:scale-105"
-                >
-                  <Link to="./auth?mode=signup">
-                    Start Campaign (Free)
-                    <ArrowRight className="ml-2 h-4 w-4" />
-                  </Link>
-                </Button>
+    {/* CTA Buttons - Stack on mobile, Row on Desktop */}
+    <div className="animate-fade-in-up flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6 mb-12 sm:mb-16">
+      <Button
+        asChild
+        size="lg"
+        className="w-full sm:w-auto h-12 sm:h-14 px-8 text-base sm:text-lg rounded-full shadow-lg shadow-primary/25 hover:shadow-primary/40 hover:scale-105 transition-all duration-300"
+      >
+        <Link to="./auth?mode=signup">
+          Start Free Campaign
+          <ArrowRight className="ml-2 h-4 w-4 sm:h-5 sm:w-5" />
+        </Link>
+      </Button>
+      
+      <Button
+        asChild
+        variant="outline"
+        size="lg"
+        className="w-full sm:w-auto h-12 sm:h-14 px-8 text-base sm:text-lg rounded-full border-primary/20 bg-background/50 hover:bg-primary/5 backdrop-blur-sm"
+      >
+        <a href="#how-it-works">
+          <PlayCircle className="mr-2 h-4 w-4 sm:h-5 sm:w-5" />
+          How It Works
+        </a>
+      </Button>
+    </div>
 
-                <Button
-                  variant="outline"
-                  size="lg"
-                  className="h-12 px-8 text-base border-primary/20 hover:bg-primary/5"
-                >
-                  <PlayCircle className="mr-2 h-4 w-4" />
-                  See How It Works
-                </Button>
-              </div>
-
-              <div className="mt-8 flex items-center justify-center lg:justify-start gap-4 text-sm text-muted-foreground">
-                <div className="flex items-center gap-1.5">
-                  <CheckCircle className="h-4 w-4 text-green-500" />
-                  <span>No credit card required</span>
-                </div>
-                <div className="flex items-center gap-1.5">
-                  <CheckCircle className="h-4 w-4 text-green-500" />
-                  <span>500+ Authors</span>
-                </div>
-              </div>
-            </div>
-
-            {/* Right Column: Visual Interaction (The "Show") */}
-            <div className="relative hidden lg:block perspective-1000">
-              {/* Main Floating Card - Simulating the UI */}
-              <div className="relative z-10 bg-card/80 backdrop-blur-xl border border-white/10 rounded-2xl p-6 shadow-2xl animate-float-slow transform rotate-y-12 hover:rotate-0 transition-transform duration-500">
-                {/* Simulated Header */}
-                <div className="flex items-center justify-between mb-6 border-b border-border/50 pb-4">
-                  <div className="flex items-center gap-3">
-                    <div className="h-10 w-10 rounded-full bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center text-white font-bold text-sm">
-                      JD
-                    </div>
-                    <div>
-                      <div className="font-semibold text-sm">Jessica's Reads</div>
-                      <div className="text-xs text-muted-foreground">Fantasy • Young Adult</div>
-                    </div>
-                  </div>
-                  <Badge variant="outline" className="bg-green-500/10 text-green-500 border-green-500/20">
-                    94% Match
-                  </Badge>
-                </div>
-
-                {/* Simulated AI Analysis */}
-                <div className="space-y-4">
-                  <div className="flex items-start gap-3">
-                    <div className="mt-1 h-8 w-8 rounded-lg bg-primary/10 flex items-center justify-center text-primary shrink-0">
-                      <Brain className="h-4 w-4" />
-                    </div>
-                    <div>
-                      <div className="text-sm font-medium mb-1">AI Profile Analysis</div>
-                      <p className="text-xs text-muted-foreground leading-relaxed">
-                        Prefers character-driven plots. Often DNF's books with "insta-love" tropes. Response rate is
-                        highest on Tuesday mornings.
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="grid grid-cols-2 gap-3">
-                    <div className="bg-muted/50 rounded-lg p-3">
-                      <div className="text-[10px] uppercase text-muted-foreground font-semibold mb-1">
-                        Predicted Rating
-                      </div>
-                      <div className="flex items-center gap-1 text-yellow-500">
-                        <Star className="h-4 w-4 fill-current" />
-                        <span className="font-bold text-foreground text-sm">4.5 Stars</span>
-                      </div>
-                    </div>
-                    <div className="bg-muted/50 rounded-lg p-3">
-                      <div className="text-[10px] uppercase text-muted-foreground font-semibold mb-1">
-                        Reply Probability
-                      </div>
-                      <div className="flex items-center gap-1 text-green-500">
-                        <TrendingUp className="h-4 w-4" />
-                        <span className="font-bold text-foreground text-sm">High</span>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="pt-2">
-                    <div className="text-[10px] uppercase text-muted-foreground font-semibold mb-2">
-                      AI Suggested Outreach
-                    </div>
-                    <div className="bg-primary/5 border border-primary/10 rounded-md p-3 text-xs italic text-muted-foreground">
-                      "Hey Jessica, knowing you loved [Comp Title] but disliked the pacing, I think you'll
-                      appreciate..."
-                    </div>
-                  </div>
-                </div>
-
-                {/* Floating Badge decorative */}
-                <div className="absolute -right-6 top-1/2 bg-background border border-border shadow-lg p-2 rounded-lg flex items-center gap-2 animate-bounce-subtle">
-                  <Bot className="h-4 w-4 text-primary" />
-                  <span className="text-xs font-semibold">Reviewer Profiled</span>
-                </div>
-              </div>
-
-              {/* Decorative elements behind card */}
-              <div className="absolute -inset-4 bg-gradient-to-r from-primary to-purple-600 rounded-2xl opacity-20 blur-2xl -z-10"></div>
-            </div>
-          </div>
+    {/* Data Points / Social Proof Bar - Replaces the visual UI Card */}
+    <div className="animate-fade-in-up mx-auto grid max-w-5xl grid-cols-2 gap-4 sm:gap-8 md:grid-cols-4 border-t border-border/40 pt-8 sm:pt-12">
+      <div className="flex flex-col items-center justify-center gap-1">
+        <div className="flex items-center gap-2 text-2xl sm:text-3xl font-bold text-foreground">
+          50k+
         </div>
-      </section>
-      {/* --- END NEW HERO SECTION --- */}
+        <div className="text-xs sm:text-sm text-muted-foreground font-medium uppercase tracking-wide">
+          Reviewers Profiled
+        </div>
+      </div>
+      <div className="flex flex-col items-center justify-center gap-1">
+        <div className="flex items-center gap-2 text-2xl sm:text-3xl font-bold text-foreground">
+          85%
+        </div>
+        <div className="text-xs sm:text-sm text-muted-foreground font-medium uppercase tracking-wide">
+          Prediction Accuracy
+        </div>
+      </div>
+      <div className="flex flex-col items-center justify-center gap-1">
+        <div className="flex items-center gap-2 text-2xl sm:text-3xl font-bold text-foreground">
+          2.5x
+        </div>
+        <div className="text-xs sm:text-sm text-muted-foreground font-medium uppercase tracking-wide">
+          Response Rate Lift
+        </div>
+      </div>
+      <div className="flex flex-col items-center justify-center gap-1">
+        <div className="flex items-center gap-2 text-2xl sm:text-3xl font-bold text-foreground">
+          24/7
+        </div>
+        <div className="text-xs sm:text-sm text-muted-foreground font-medium uppercase tracking-wide">
+          Campaign Monitoring
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
 
       {/* Social Proof */}
       <section className="border-y border-border/50 bg-secondary/30 py-8 backdrop-blur-sm">
