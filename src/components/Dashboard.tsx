@@ -27,12 +27,6 @@ import {
   Brain,
   Rocket,
   ExternalLink,
-  XCircle,
-  Youtube,
-  Instagram,
-  Video,
-  Mic,
-  Globe,
 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
@@ -72,21 +66,6 @@ const Dashboard = () => {
     blog: "https://www.bookblog.com/reviewer",
   };
 
-  const getPlatformIcon = (platform: string) => {
-    switch (platform) {
-      case "youtube":
-        return <Youtube className="h-3 w-3 text-red-500" />;
-      case "instagram":
-        return <Instagram className="h-3 w-3 text-pink-500" />;
-      case "tiktok":
-        return <Video className="h-3 w-3 text-black dark:text-white" />;
-      case "podcasts":
-        return <Mic className="h-3 w-3 text-purple-500" />;
-      default:
-        return <Globe className="h-3 w-3 text-blue-500" />;
-    }
-  };
-
   // Load demo mode and selected tier from database
   useEffect(() => {
     const loadUserPreferences = async () => {
@@ -109,6 +88,7 @@ const Dashboard = () => {
       const wasRedirectedToCheckout = sessionStorage.getItem("checkoutInProgress");
 
       if (checkoutStatus === "cancelled") {
+        // User cancelled checkout, revert to demo mode
         await supabase.from("profiles").update({ demo_mode: true }).eq("id", user.id);
         setDemoMode(true);
         sessionStorage.removeItem("checkoutInProgress");
@@ -116,15 +96,19 @@ const Dashboard = () => {
           title: "Checkout cancelled",
           description: "You're back in demo mode. Toggle to live mode when ready to upgrade.",
         });
+        // Clean up URL
         window.history.replaceState({}, "", "/dashboard");
       } else if (checkoutStatus === "success") {
+        // User completed checkout successfully
         sessionStorage.removeItem("checkoutInProgress");
         toast({
           title: "Welcome!",
           description: "Your subscription is now active.",
         });
+        // Clean up URL
         window.history.replaceState({}, "", "/dashboard");
       } else if (wasRedirectedToCheckout) {
+        // User was redirected to checkout but didn't complete (pressed back button)
         await supabase.from("profiles").update({ demo_mode: true }).eq("id", user.id);
         setDemoMode(true);
         sessionStorage.removeItem("checkoutInProgress");
@@ -145,11 +129,15 @@ const Dashboard = () => {
         if (!pendingPlan) {
           setSelectedTier(profile.selected_tier);
         }
+
         if (profile.demo_mode === false) {
+          // Stay on dashboard in live mode; do not auto-redirect.
+          // Users can toggle back to demo or start checkout manually.
           setDemoMode(false);
         }
       }
 
+      // Fetch user's book genre from their most recent campaign
       const { data: campaigns } = await supabase
         .from("campaigns")
         .select("book_genre")
@@ -167,26 +155,38 @@ const Dashboard = () => {
     loadUserPreferences();
   }, [navigate]);
 
+  // Handle toggle switch to live mode
   const handleToggleChange = async (checked: boolean) => {
-    const newDemoMode = !checked;
+    const newDemoMode = !checked; // Switch is "live" when checked=true, so demo_mode=false
+
     if (!newDemoMode) {
+      // Switching to live mode
       const {
         data: { user },
       } = await supabase.auth.getUser();
       if (!user) return;
+
+      // Update demo_mode in database
       await supabase.from("profiles").update({ demo_mode: false }).eq("id", user.id);
+
       setDemoMode(false);
+
+      // If user has a selected tier, go directly to checkout
+      // Otherwise show the plan selection dialog
       if (selectedTier) {
         await startCheckout(selectedTier);
       } else {
         setShowUpgradeDialog(true);
       }
     } else {
+      // Switching back to demo mode
       const {
         data: { user },
       } = await supabase.auth.getUser();
       if (!user) return;
+
       await supabase.from("profiles").update({ demo_mode: true }).eq("id", user.id);
+
       setDemoMode(true);
       toast({ title: "Demo mode enabled", description: "You're back in demo mode" });
     }
@@ -200,7 +200,9 @@ const Dashboard = () => {
       });
       if (error) throw error;
       if (data?.url) {
+        // Mark that we're redirecting to checkout
         sessionStorage.setItem("checkoutInProgress", "true");
+        // Redirect in same tab to Stripe checkout
         window.location.href = data.url;
       } else {
         throw new Error("No checkout URL returned");
@@ -246,14 +248,23 @@ const Dashboard = () => {
     }
   };
 
+  // *** UPDATED GUIDED TOUR STEPS ***
   const dashboardTourSteps: TourStep[] = demoMode
     ? [
-        // ... (Keep existing tour steps)
         {
           target: '[data-tour="demo-toggle"]',
           title: "You're in Demo Mode",
           description:
             "Explore with sample data! See the full power of the 'Strategist' plan. Toggle to 'Live Mode' when you're ready to start.",
+          position: "bottom",
+          offset: { x: 0, y: 10 },
+          tab: "overview",
+        },
+        {
+          target: '[data-tour="stats-overview"]',
+          title: "Your Campaign At-a-Glance",
+          description:
+            "Track your core metrics here, from new reviewers discovered by our AI to reviews tracked post-launch.",
           position: "bottom",
           offset: { x: 0, y: 10 },
           tab: "overview",
@@ -267,22 +278,107 @@ const Dashboard = () => {
           offset: { x: 0, y: 10 },
           tab: "overview",
         },
+        {
+          target: '[data-tour="quick-actions"]',
+          title: "Your AI Co-Pilot Actions",
+          description:
+            "'Discover New Reviewers' doesn't just find lists, it uses AI to *profile* them. 'Post-Launch Tracking' uses AI to *analyze* sentiment.",
+          position: "left",
+          tab: "overview",
+        },
+        {
+          target: '[data-tour="active-campaigns"]',
+          title: "Active Campaigns",
+          description:
+            "Manage all your book campaigns here. Track sent ARCs, open rates, and review conversions for each title.",
+          position: "top",
+          offset: { x: 0, y: -10 },
+          tab: "arc-distribution",
+        },
+        {
+          target: '[data-tour="ai-discovery-hero"]',
+          title: "AI-Powered Discovery & Profiling",
+          description:
+            "Our AI scans the 'open ocean'—YouTube, blogs, etc.—to find fresh reviewers. The 'Strategist' plan then *profiles* them, predicts their rating, and even writes your email.",
+          position: "bottom",
+          offset: { x: 0, y: 10 },
+          tab: "arc-distribution",
+        },
+        {
+          target: '[data-tour="reviewer-network"]',
+          title: "Your Owned Career Asset",
+          description:
+            "This isn't a rented marketplace. Every reviewer you work with builds *your* private Superfan CRM, a career asset that compounds in value with every launch.",
+          position: "top",
+          offset: { x: 0, y: -10 },
+          tab: "arc-distribution",
+        },
+        {
+          target: '[data-tour="review-tracking"]',
+          title: "Your Post-Launch AI Analyst",
+          description:
+            "Your job doesn't end at launch, and neither does ours. This is your command center for post-launch intelligence, with automatic tracking and AI-powered sentiment analysis.",
+          position: "bottom",
+          offset: { x: 0, y: 10 },
+          tab: "review-management",
+        },
+        {
+          target: '[data-tour="recent-reviews"]',
+          title: "AI Sentiment in Real-Time",
+          description:
+            "See more than just a star rating. Our AI reads and analyzes the *sentiment* of each review (e.g., 'Positive 94%'), so you know what readers truly think.",
+          position: "top",
+          offset: { x: 0, y: -10 },
+          tab: "review-management",
+        },
+        {
+          target: '[data-tour="sentiment-analytics"]',
+          title: "Track Your Campaign's Vibe",
+          description:
+            "Is your launch resonating? Our AI aggregates all review sentiment so you can see the 30,000-foot view of your campaign's success.",
+          position: "top",
+          offset: { x: 0, y: -10 },
+          tab: "review-management",
+        },
       ]
     : [];
 
-  // Stats & Activity Arrays (Unchanged)
   const stats = [
-    { label: "Reviewers Discovered", value: "1,847", icon: Users, change: "+156", changeType: "positive" },
-    { label: "Reviews Tracked", value: "834", icon: Star, change: "+47", changeType: "positive" },
+    {
+      label: "Reviewers Discovered",
+      value: "1,847",
+      icon: Users,
+      change: "+156",
+      changeType: "positive",
+    },
+    {
+      label: "Reviews Tracked",
+      value: "834",
+      icon: Star,
+      change: "+47",
+      changeType: "positive",
+    },
     { label: "Active Campaigns", value: "8", icon: Activity, change: "+2", changeType: "neutral" },
     { label: "Superfan Network", value: "47", icon: Target, change: "+12", changeType: "positive" },
   ];
 
   const recentActivity = [
-    { type: "review", book: "The Digital Dawn", platform: "Amazon", rating: 5, time: "2 hours ago" },
+    {
+      type: "review",
+      book: "The Digital Dawn",
+      platform: "Amazon",
+      rating: 5,
+      time: "2 hours ago",
+    },
     { type: "arc", book: "Mystery Harbor", count: 12, time: "5 hours ago" },
     { type: "campaign", book: "Romance Series #3", status: "started", time: "1 day ago" },
-    { type: "review", book: "Sci-Fi Adventure", platform: "Goodreads", rating: 4, time: "2 days ago" },
+    {
+      type: "review",
+      book: "Sci-Fi Adventure",
+      platform: "Goodreads",
+      rating: 4,
+      time: "2 days ago",
+    },
   ];
 
   if (loading) {
@@ -435,7 +531,32 @@ const Dashboard = () => {
                             </div>
                           </>
                         )}
-                        {/* ... other activity types ... */}
+                        {activity.type === "arc" && (
+                          <>
+                            <div className="flex h-8 w-8 items-center justify-center rounded-full bg-blue-100">
+                              <Send className="h-4 w-4 text-blue-600" />
+                            </div>
+                            <div className="flex-1">
+                              <p className="font-medium">
+                                {activity.count} ARCs distributed for "{activity.book}"
+                              </p>
+                              <p className="text-sm text-muted-foreground">{activity.time}</p>
+                            </div>
+                          </>
+                        )}
+                        {activity.type === "campaign" && (
+                          <>
+                            <div className="flex h-8 w-8 items-center justify-center rounded-full bg-purple-100">
+                              <Activity className="h-4 w-4 text-purple-600" />
+                            </div>
+                            <div className="flex-1">
+                              <p className="font-medium">
+                                Campaign {activity.status} for "{activity.book}"
+                              </p>
+                              <p className="text-sm text-muted-foreground">{activity.time}</p>
+                            </div>
+                          </>
+                        )}
                       </div>
                     ))}
                   </div>
@@ -467,7 +588,8 @@ const Dashboard = () => {
                 </CardContent>
               </Card>
             </div>
-            {/* ... Performance Overview Charts ... */}
+
+            {/* Performance Overview */}
             <div className="grid gap-6 md:grid-cols-2">
               <Card>
                 <CardHeader>
@@ -481,9 +603,20 @@ const Dashboard = () => {
                       <span className="font-medium">67%</span>
                     </div>
                     <Progress value={67} />
+                    <div className="flex items-center justify-between">
+                      <span className="text-sm">Review Conversion</span>
+                      <span className="font-medium">34%</span>
+                    </div>
+                    <Progress value={34} />
+                    <div className="flex items-center justify-between">
+                      <span className="text-sm">Average Rating</span>
+                      <span className="font-medium">4.6★</span>
+                    </div>
+                    <Progress value={92} />
                   </div>
                 </CardContent>
               </Card>
+
               <Card>
                 <CardHeader>
                   <CardTitle>Platform Distribution</CardTitle>
@@ -493,7 +626,24 @@ const Dashboard = () => {
                   <div className="space-y-3">
                     <div className="flex items-center justify-between">
                       <span className="text-sm">Amazon</span>
-                      <Progress value={65} className="w-20" />
+                      <div className="flex items-center gap-2">
+                        <Progress value={65} className="w-20" />
+                        <span className="text-sm font-medium">65%</span>
+                      </div>
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <span className="text-sm">Goodreads</span>
+                      <div className="flex items-center gap-2">
+                        <Progress value={25} className="w-20" />
+                        <span className="text-sm font-medium">25%</span>
+                      </div>
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <span className="text-sm">BookBub</span>
+                      <div className="flex items-center gap-2">
+                        <Progress value={10} className="w-20" />
+                        <span className="text-sm font-medium">10%</span>
+                      </div>
                     </div>
                   </div>
                 </CardContent>
@@ -602,98 +752,170 @@ const Dashboard = () => {
                 </Button>
 
                 {reviewerAnalysis && (
-                  <div className="mt-8 animate-slide-up">
-                    {/* 
-                       NEW SCORECARD OUTPUT 
-                       Matching the Landing Page "Match Visual"
-                    */}
-                    <Card className="relative border-2 border-primary/10 shadow-2xl bg-background/95 backdrop-blur-sm overflow-hidden">
-                      {/* HEADER */}
-                      <CardHeader className="pb-3 bg-muted/20 border-b border-border/50">
-                        <div className="flex justify-between items-start">
-                          <div className="flex items-center gap-4">
-                            {/* Avatar Gradient */}
-                            <div className="h-14 w-14 rounded-full bg-gradient-to-br from-purple-500 to-pink-500 border-2 border-background shadow-sm"></div>
+                  <div className="mt-8 space-y-6">
+                    <div className="flex items-center justify-between">
+                      <h3 className="text-lg font-bold">Analysis Results</h3>
+                      <Badge variant="outline" className="bg-primary/10">
+                        {reviewerAnalysis.confidence}% Confidence
+                      </Badge>
+                    </div>
+
+                    <div className="grid gap-6 lg:grid-cols-3">
+                      {/* Profile Overview Card */}
+                      <Card className="lg:col-span-2">
+                        <CardHeader>
+                          <CardTitle className="text-base">Reviewer Profile</CardTitle>
+                        </CardHeader>
+                        <CardContent className="space-y-4">
+                          {/* Primary Genres */}
+                          {reviewerAnalysis.analysis?.primary_genres && reviewerAnalysis.analysis.primary_genres.length > 0 && (
                             <div>
-                              <h3 className="font-bold text-lg">{reviewerUrl || "Reviewer Profile"}</h3>
-                              <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                                {getPlatformIcon(reviewerPlatform)}
-                                <span className="capitalize">
-                                  {reviewerPlatform} • {reviewerAnalysis.analysis?.writing_style || "Reviewer"}
-                                </span>
+                              <p className="text-sm font-medium mb-2">Primary Genres</p>
+                              <div className="flex flex-wrap gap-2">
+                                {reviewerAnalysis.analysis.primary_genres.map((genre: string, i: number) => (
+                                  <Badge key={i} variant="default">
+                                    {genre}
+                                  </Badge>
+                                ))}
                               </div>
                             </div>
-                          </div>
-                          <div className="flex flex-col items-end">
-                            <div className="bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400 px-3 py-1 rounded-md text-sm font-bold border border-green-200 dark:border-green-800">
-                              {reviewerAnalysis.analysis?.genre_match_score || 95}% MATCH
-                            </div>
-                            <span className="text-xs text-muted-foreground mt-1">via Language AI</span>
-                          </div>
-                        </div>
-                      </CardHeader>
+                          )}
 
-                      {/* CONTENT BODY */}
-                      <CardContent className="p-0">
-                        {/* 1. The Hook Section */}
-                        {reviewerAnalysis.actionableInsights?.hook && (
-                          <div className="p-6 border-b border-border/50 bg-background">
-                            <p className="text-sm font-semibold text-primary mb-2 flex items-center gap-2">
-                              <Sparkles className="h-4 w-4" />
-                              Recommended Hook
-                            </p>
-                            <div className="bg-primary/5 border border-primary/20 rounded-lg p-4 relative">
-                              <p className="text-sm italic text-muted-foreground leading-relaxed">
-                                "{reviewerAnalysis.actionableInsights.hook}"
+                          {/* Genre Match Score */}
+                          {reviewerAnalysis.analysis?.genre_match_score !== undefined && (
+                            <div>
+                              <div className="flex items-center justify-between mb-2">
+                                <p className="text-sm font-medium">Genre Match Score</p>
+                                <span className="text-sm font-bold">{reviewerAnalysis.analysis.genre_match_score}%</span>
+                              </div>
+                              <Progress value={reviewerAnalysis.analysis.genre_match_score} className="h-2" />
+                              {reviewerAnalysis.analysis?.genre_match_explanation && (
+                                <p className="text-xs text-muted-foreground mt-2">
+                                  {reviewerAnalysis.analysis.genre_match_explanation}
+                                </p>
+                              )}
+                            </div>
+                          )}
+
+                          {/* Key Stats Grid */}
+                          <div className="grid grid-cols-2 gap-4 pt-2">
+                            <div className="space-y-1">
+                              <p className="text-xs text-muted-foreground">Writing Style</p>
+                              <p className="text-sm font-medium capitalize">
+                                {reviewerAnalysis.analysis?.writing_style || "N/A"}
+                              </p>
+                            </div>
+                            <div className="space-y-1">
+                              <p className="text-xs text-muted-foreground">Potential Response Time</p>
+                              <p className="text-sm font-medium">
+                                {reviewerAnalysis.analysis?.estimated_response_time || "N/A"}
+                              </p>
+                            </div>
+                            <div className="space-y-1">
+                              <p className="text-xs text-muted-foreground">Accepts ARCs</p>
+                              <p className="text-sm font-medium">
+                                {reviewerAnalysis.analysis?.prefers_arcs ? "Yes" : "Unknown"}
+                              </p>
+                            </div>
+                            <div className="space-y-1">
+                              <p className="text-xs text-muted-foreground">Response Likelihood</p>
+                              <p className="text-sm font-medium">
+                                {reviewerAnalysis.analysis?.response_likelihood || "N/A"}%
                               </p>
                             </div>
                           </div>
-                        )}
 
-                        {/* 2. Do's and Don'ts Grid */}
-                        <div className="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x border-border/50">
-                          {/* DO Column */}
-                          <div className="p-6 bg-green-50/30 dark:bg-green-900/10">
-                            <div className="flex items-center gap-2 mb-4">
-                              <CheckCircle className="h-5 w-5 text-green-600" />
-                              <h4 className="text-sm font-bold text-green-700 dark:text-green-400 uppercase tracking-wide">
-                                Do This
-                              </h4>
+                          {/* Evidence Summary */}
+                          {reviewerAnalysis.analysis?.evidence_summary && (
+                            <div className="pt-2 border-t">
+                              <p className="text-xs text-muted-foreground">
+                                {reviewerAnalysis.analysis.evidence_summary}
+                              </p>
                             </div>
-                            <ul className="space-y-3">
-                              {reviewerAnalysis.actionableInsights?.do?.map((item: any, i: number) => (
-                                <li key={i} className="flex items-start gap-2 text-sm">
-                                  <span className="text-green-600 mt-0.5">•</span>
-                                  <span className="text-foreground/90">
-                                    {typeof item === "string" ? item : item.action}
-                                  </span>
-                                </li>
-                              ))}
-                            </ul>
-                          </div>
+                          )}
+                        </CardContent>
+                      </Card>
 
-                          {/* DON'T Column */}
-                          <div className="p-6 bg-red-50/30 dark:bg-red-900/10">
-                            <div className="flex items-center gap-2 mb-4">
-                              <XCircle className="h-5 w-5 text-red-600" />
-                              <h4 className="text-sm font-bold text-red-700 dark:text-red-400 uppercase tracking-wide">
-                                Avoid This
-                              </h4>
+                      {/* Quick Actions Card */}
+                      <Card>
+                        <CardHeader>
+                          <CardTitle className="text-base">Quick Actions</CardTitle>
+                        </CardHeader>
+                        <CardContent className="space-y-3">
+                          <Button variant="default" className="w-full justify-start">
+                            <Send className="mr-2 h-4 w-4" />
+                            Generate Outreach Email
+                          </Button>
+                          <Button variant="outline" className="w-full justify-start">
+                            <ExternalLink className="mr-2 h-4 w-4" />
+                            Visit Profile
+                          </Button>
+                          <Button variant="outline" className="w-full justify-start">
+                            <Plus className="mr-2 h-4 w-4" />
+                            Add to Campaign
+                          </Button>
+                        </CardContent>
+                      </Card>
+                    </div>
+
+                    {/* Actionable Insights */}
+                    {(reviewerAnalysis.actionableInsights?.do || reviewerAnalysis.actionableInsights?.dont || reviewerAnalysis.actionableInsights?.hook) && (
+                      <Card>
+                        <CardHeader>
+                          <CardTitle className="text-base">Actionable Insights</CardTitle>
+                          <CardDescription>Data-driven recommendations for your outreach</CardDescription>
+                        </CardHeader>
+                        <CardContent className="space-y-6">
+                          {reviewerAnalysis.actionableInsights?.hook && (
+                            <div className="bg-primary/5 p-4 rounded-lg border border-primary/20">
+                              <p className="text-sm font-semibold text-primary mb-2 flex items-center gap-2">
+                                <Sparkles className="h-4 w-4" />
+                                Suggested Opening Hook
+                              </p>
+                              <p className="text-sm italic leading-relaxed">
+                                "{reviewerAnalysis.actionableInsights.hook}"
+                              </p>
                             </div>
-                            <ul className="space-y-3">
-                              {reviewerAnalysis.actionableInsights?.dont?.map((item: any, i: number) => (
-                                <li key={i} className="flex items-start gap-2 text-sm">
-                                  <span className="text-red-600 mt-0.5">•</span>
-                                  <span className="text-foreground/90">
-                                    {typeof item === "string" ? item : item.action}
-                                  </span>
-                                </li>
-                              ))}
-                            </ul>
+                          )}
+
+                          <div className="grid md:grid-cols-2 gap-6">
+                            {reviewerAnalysis.actionableInsights?.do && (
+                              <div>
+                                <p className="text-sm font-semibold text-green-600 mb-3 flex items-center gap-2">
+                                  <CheckCircle className="h-4 w-4" />
+                                  DO
+                                </p>
+                                <ul className="space-y-2">
+                                  {reviewerAnalysis.actionableInsights.do.map((item: any, i: number) => (
+                                    <li key={i} className="flex gap-2 text-sm leading-relaxed">
+                                      <span className="text-green-600 mt-0.5">•</span>
+                                      <span>{typeof item === 'string' ? item : item.action}</span>
+                                    </li>
+                                  ))}
+                                </ul>
+                              </div>
+                            )}
+                            
+                            {reviewerAnalysis.actionableInsights?.dont && (
+                              <div>
+                                <p className="text-sm font-semibold text-red-600 mb-3 flex items-center gap-2">
+                                  <AlertCircle className="h-4 w-4" />
+                                  DON'T
+                                </p>
+                                <ul className="space-y-2">
+                                  {reviewerAnalysis.actionableInsights.dont.map((item: any, i: number) => (
+                                    <li key={i} className="flex gap-2 text-sm leading-relaxed">
+                                      <span className="text-red-600 mt-0.5">•</span>
+                                      <span>{typeof item === 'string' ? item : item.action}</span>
+                                    </li>
+                                  ))}
+                                </ul>
+                              </div>
+                            )}
                           </div>
-                        </div>
-                      </CardContent>
-                    </Card>
+                        </CardContent>
+                      </Card>
+                    )}
                   </div>
                 )}
               </CardContent>
