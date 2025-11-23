@@ -144,6 +144,21 @@ const Dashboard = () => {
     }
   };
 
+  const handleUpgradeDialogChange = async (open: boolean) => {
+    setShowUpgradeDialog(open);
+    // If closing the dialog without checkout, revert to demo mode
+    if (!open && demoMode === false && !checkoutLoading) {
+      const {
+        data: { user },
+      } = await supabase.auth.getUser();
+      if (user) {
+        await supabase.from("profiles").update({ demo_mode: true }).eq("id", user.id);
+        setDemoMode(true);
+        toast({ title: "Reverted to demo mode", description: "No plan selected" });
+      }
+    }
+  };
+
   const startCheckout = async (plan: string) => {
     try {
       setCheckoutLoading(true);
@@ -803,7 +818,7 @@ const Dashboard = () => {
         </Tabs>
 
         {/* --- Upgrade Dialog --- */}
-        <Dialog open={showUpgradeDialog} onOpenChange={setShowUpgradeDialog}>
+        <Dialog open={showUpgradeDialog} onOpenChange={handleUpgradeDialogChange}>
           <DialogContent className="max-w-4xl">
             <DialogHeader className="text-center pb-6">
               <DialogTitle className="text-3xl font-bold">Choose your AI Co-Pilot</DialogTitle>
