@@ -29,6 +29,7 @@ import {
   ScanLine,
   FileText,
   UserCheck,
+  HelpCircle,
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import React from "react";
