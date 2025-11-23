@@ -1,5 +1,3 @@
---- START OF FILE Landing.tsx ---
-
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -185,7 +183,7 @@ const Landing = () => {
       <section className="relative overflow-hidden pt-20 pb-32 lg:pt-32 lg:pb-40">
         {/* Abstract Tech Background Grid */}
         <div className="absolute inset-0 -z-10 h-full w-full bg-background bg-[linear-gradient(to_right,#8080800a_1px,transparent_1px),linear-gradient(to_bottom,#8080800a_1px,transparent_1px)] bg-[size:14px_24px]"></div>
-        
+
         {/* Gradient Orbs */}
         <div className="absolute inset-0 -z-10 overflow-hidden">
           <div className="animate-glow-pulse absolute left-[50%] top-0 h-[500px] w-[500px] -translate-x-1/2 rounded-full bg-primary/20 blur-[100px] opacity-40"></div>
@@ -195,7 +193,10 @@ const Landing = () => {
         <div className="container relative mx-auto px-4 text-center">
           {/* Badge */}
           <div className="animate-slide-up flex justify-center">
-            <Badge variant="outline" className="mb-6 border-primary/30 bg-primary/5 px-4 py-1.5 text-sm backdrop-blur-md">
+            <Badge
+              variant="outline"
+              className="mb-6 border-primary/30 bg-primary/5 px-4 py-1.5 text-sm backdrop-blur-md"
+            >
               <ScanSearch className="mr-2 h-4 w-4 text-primary animate-pulse" />
               <span className="bg-gradient-to-r from-foreground to-foreground/70 bg-clip-text text-transparent font-medium">
                 New: Language AI Reviewer Discovery
@@ -207,20 +208,25 @@ const Landing = () => {
           <h1 className="animate-slide-up mx-auto max-w-5xl text-4xl font-bold tracking-tight sm:text-5xl md:text-6xl lg:text-7xl mb-6">
             Find the Perfect Reviewers with{" "}
             <span className="relative whitespace-nowrap">
-              <span className="relative z-10 bg-gradient-brand bg-clip-text text-transparent">
-                Language AI
-              </span>
+              <span className="relative z-10 bg-gradient-brand bg-clip-text text-transparent">Language AI</span>
               <span className="absolute -bottom-2 left-0 right-0 h-3 bg-primary/20 skew-x-12 blur-sm"></span>
             </span>
           </h1>
 
           {/* Subheadline */}
-          <p className="animate-slide-up mx-auto mb-10 max-w-2xl text-lg text-muted-foreground sm:text-xl leading-relaxed" style={{ animationDelay: "0.1s" }}>
-            Stop relying on cold lists. Our AI analyzes the <em>actual writing style</em> of thousands of reviewers to find influencers who match your specific genre, tropes, and tone.
+          <p
+            className="animate-slide-up mx-auto mb-10 max-w-2xl text-lg text-muted-foreground sm:text-xl leading-relaxed"
+            style={{ animationDelay: "0.1s" }}
+          >
+            Stop relying on cold lists. Our AI analyzes the <em>actual writing style</em> of thousands of reviewers to
+            find influencers who match your specific genre, tropes, and tone.
           </p>
 
           {/* CTAs */}
-          <div className="animate-slide-up flex flex-col items-center justify-center gap-4 sm:flex-row mb-16" style={{ animationDelay: "0.2s" }}>
+          <div
+            className="animate-slide-up flex flex-col items-center justify-center gap-4 sm:flex-row mb-16"
+            style={{ animationDelay: "0.2s" }}
+          >
             <Button
               asChild
               size="lg"
@@ -237,14 +243,15 @@ const Landing = () => {
               size="lg"
               className="h-12 px-8 text-base backdrop-blur-sm hover:bg-secondary/50"
             >
-              <Link to="/features">
-                View Sample AI Profile
-              </Link>
+              <Link to="/features">View Sample AI Profile</Link>
             </Button>
           </div>
 
           {/* Hero Visual - Dashboard Preview */}
-          <div className="animate-slide-up relative mx-auto max-w-5xl perspective-1000" style={{ animationDelay: "0.3s" }}>
+          <div
+            className="animate-slide-up relative mx-auto max-w-5xl perspective-1000"
+            style={{ animationDelay: "0.3s" }}
+          >
             {/* Main Dashboard Card */}
             <div className="relative rounded-xl border border-border/50 bg-background/50 p-2 shadow-2xl backdrop-blur-xl ring-1 ring-white/10 transition-transform duration-500 hover:rotate-x-2">
               <div className="absolute -inset-0.5 rounded-xl bg-gradient-to-r from-primary/30 to-accent/30 opacity-30 blur group-hover:opacity-50 transition-opacity"></div>
@@ -260,7 +267,7 @@ const Landing = () => {
                     ai_analysis_engine.exe — scanning booktube...
                   </div>
                 </div>
-                
+
                 {/* Mock UI Body */}
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-6 p-6 md:p-8 text-left">
                   {/* Left Column: Reviewer Profile */}
@@ -291,7 +298,15 @@ const Landing = () => {
                         <div className="space-y-1">
                           <p className="text-sm font-semibold text-primary">AI Language Analysis</p>
                           <p className="text-xs text-muted-foreground leading-relaxed">
-                            "This reviewer frequently praises <span className="text-foreground font-medium bg-primary/10 px-1 rounded">fast-paced pacing</span> and <span className="text-foreground font-medium bg-primary/10 px-1 rounded">morally grey characters</span>. Their writing style matches your book's tone (Dark Fantasy) with a 92% correlation."
+                            "This reviewer frequently praises{" "}
+                            <span className="text-foreground font-medium bg-primary/10 px-1 rounded">
+                              fast-paced pacing
+                            </span>{" "}
+                            and{" "}
+                            <span className="text-foreground font-medium bg-primary/10 px-1 rounded">
+                              morally grey characters
+                            </span>
+                            . Their writing style matches your book's tone (Dark Fantasy) with a 92% correlation."
                           </p>
                         </div>
                       </div>
@@ -310,18 +325,18 @@ const Landing = () => {
                 </div>
               </div>
             </div>
-            
+
             {/* Floating Decorative Elements */}
             <div className="absolute -right-12 -top-12 h-24 w-24 animate-bounce rounded-xl bg-card p-4 shadow-xl border border-border/50 hidden lg:block delay-700">
-               <div className="h-full w-full rounded-full border-4 border-primary/20 flex items-center justify-center">
-                 <Target className="h-8 w-8 text-primary" />
-               </div>
+              <div className="h-full w-full rounded-full border-4 border-primary/20 flex items-center justify-center">
+                <Target className="h-8 w-8 text-primary" />
+              </div>
             </div>
             <div className="absolute -left-8 -bottom-8 h-auto w-48 animate-pulse rounded-lg bg-card p-3 shadow-xl border border-border/50 hidden lg:block">
-               <div className="flex items-center gap-2">
-                 <CheckCircle className="h-4 w-4 text-green-500" />
-                 <span className="text-xs font-medium">Review Predicted</span>
-               </div>
+              <div className="flex items-center gap-2">
+                <CheckCircle className="h-4 w-4 text-green-500" />
+                <span className="text-xs font-medium">Review Predicted</span>
+              </div>
             </div>
           </div>
         </div>
@@ -334,7 +349,6 @@ const Landing = () => {
           <CompanyCarousel companies={companies} className="opacity-60" />
         </div>
       </section>
-
 
       {/* How It Works */}
       <section className="py-8 sm:py-12 md:py-16 bg-background">
