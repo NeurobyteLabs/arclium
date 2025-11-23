@@ -500,64 +500,61 @@ const Landing = () => {
           </CardContent>
         </div>
       </Card>
+
+      {/* Agency Plan */}
+      <Card className="group relative overflow-hidden border-border/50 bg-gradient-card transition-all duration-500 hover:shadow-glow hover:border-primary/50">
+        <div className="relative">
+          <CardHeader>
+            <CardTitle>Agency</CardTitle>
+            <CardDescription className="text-muted-foreground">
+              For teams managing multiple authors and titles.
+            </CardDescription>
+            <CardDescription className="text-2xl font-bold">
+              Contact Sales<span className="text-sm font-normal"></span>
+            </CardDescription>
+          </CardHeader>
+          <CardContent>
+            <ul className="space-y-3 text-sm mb-6">
+              <li className="flex items-center gap-2">
+                <CheckCircle className="h-4 w-4 text-green-600" />
+                <span>
+                  Everything in <b>Strategist</b>
+                </span>
+              </li>
+              <li className="flex items-center gap-2">
+                <CheckCircle className="h-4 w-4 text-green-600" />
+                <span>
+                  <b>Multi-User Access</b> & Team Management
+                </span>
+              </li>
+              <li className="flex items-center gap-2">
+                <CheckCircle className="h-4 w-4 text-green-600" />
+                <span>Centralized Campaign Dashboard</span>
+              </li>
+              <li className="flex items-center gap-2">
+                <CheckCircle className="h-4 w-4 text-green-600" />
+                <span>Custom Data Source Integration</span>
+              </li>
+              <li className="flex items-center gap-2">
+                <CheckCircle className="h-4 w-4 text-green-600" />
+                <span>Dedicated Account Manager</span>
+              </li>
+            </ul>
+            <Button asChild className="mt-6 w-full">
+              <a
+                href="https://calendly.com/admin-neurobytelabs/arclium"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Book a Consultation
+              </a>
+            </Button>
+          </CardContent>
+        </div>
+      </Card>
     </div>
   </div>
 </section>
-
-            {/* Agency Plan */}
-            <Card className="group relative overflow-hidden border-border/50 bg-gradient-card transition-all duration-500 hover:shadow-glow hover:border-primary/50">
-              <div className="relative">
-                <CardHeader>
-                  <CardTitle>Agency</CardTitle>
-                  <CardDescription className="text-muted-foreground">
-                    For teams managing multiple authors and titles.
-                  </CardDescription>
-                  <CardDescription className="text-2xl font-bold">
-                    Contact Sales<span className="text-sm font-normal"></span>
-                  </CardDescription>
-                </CardHeader>
-                <CardContent>
-                  <ul className="space-y-3 text-sm mb-6">
-                    <li className="flex items-center gap-2">
-                      <CheckCircle className="h-4 w-4 text-green-600" />
-                      <span>
-                        Everything in <b>Strategist</b>
-                      </span>
-                    </li>
-                    <li className="flex items-center gap-2">
-                      <CheckCircle className="h-4 w-4 text-green-600" />
-                      <span>
-                        <b>Multi-User Access</b> & Team Management
-                      </span>
-                    </li>
-                    <li className="flex items-center gap-2">
-                      <CheckCircle className="h-4 w-4 text-green-600" />
-                      <span>Centralized Campaign Dashboard</span>
-                    </li>
-                    <li className="flex items-center gap-2">
-                      <CheckCircle className="h-4 w-4 text-green-600" />
-                      <span>Custom Data Source Integration</span>
-                    </li>
-                    <li className="flex items-center gap-2">
-                      <CheckCircle className="h-4 w-4 text-green-600" />
-                      <span>Dedicated Account Manager</span>
-                    </li>
-                  </ul>
-                  <Button asChild className="mt-6 w-full">
-                    <a
-                      href="https://calendly.com/admin-neurobytelabs/arclium"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      Book a Consultation
-                    </a>
-                  </Button>
-                </CardContent>
-              </div>
-            </Card>
-          </div>
-        </div>
-      </section>
 
       {/* Quiz / Selection Section */}
       <section className="py-20 bg-secondary/10 z-10">
