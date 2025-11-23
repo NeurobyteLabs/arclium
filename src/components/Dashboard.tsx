@@ -1,3 +1,5 @@
+--- START OF FILE Dashboard.tsx ---
+
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import GuidedTour, { TourStep } from "@/components/GuidedTour";
@@ -27,6 +29,7 @@ import {
   Brain,
   Rocket,
   ExternalLink,
+  XCircle,
 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
@@ -768,25 +771,28 @@ const Dashboard = () => {
                         </CardHeader>
                         <CardContent className="space-y-4">
                           {/* Primary Genres */}
-                          {reviewerAnalysis.analysis?.primary_genres && reviewerAnalysis.analysis.primary_genres.length > 0 && (
-                            <div>
-                              <p className="text-sm font-medium mb-2">Primary Genres</p>
-                              <div className="flex flex-wrap gap-2">
-                                {reviewerAnalysis.analysis.primary_genres.map((genre: string, i: number) => (
-                                  <Badge key={i} variant="default">
-                                    {genre}
-                                  </Badge>
-                                ))}
+                          {reviewerAnalysis.analysis?.primary_genres &&
+                            reviewerAnalysis.analysis.primary_genres.length > 0 && (
+                              <div>
+                                <p className="text-sm font-medium mb-2">Primary Genres</p>
+                                <div className="flex flex-wrap gap-2">
+                                  {reviewerAnalysis.analysis.primary_genres.map((genre: string, i: number) => (
+                                    <Badge key={i} variant="default">
+                                      {genre}
+                                    </Badge>
+                                  ))}
+                                </div>
                               </div>
-                            </div>
-                          )}
+                            )}
 
                           {/* Genre Match Score */}
                           {reviewerAnalysis.analysis?.genre_match_score !== undefined && (
                             <div>
                               <div className="flex items-center justify-between mb-2">
                                 <p className="text-sm font-medium">Genre Match Score</p>
-                                <span className="text-sm font-bold">{reviewerAnalysis.analysis.genre_match_score}%</span>
+                                <span className="text-sm font-bold">
+                                  {reviewerAnalysis.analysis.genre_match_score}%
+                                </span>
                               </div>
                               <Progress value={reviewerAnalysis.analysis.genre_match_score} className="h-2" />
                               {reviewerAnalysis.analysis?.genre_match_explanation && (
@@ -858,60 +864,79 @@ const Dashboard = () => {
                       </Card>
                     </div>
 
-                    {/* Actionable Insights */}
-                    {(reviewerAnalysis.actionableInsights?.do || reviewerAnalysis.actionableInsights?.dont || reviewerAnalysis.actionableInsights?.hook) && (
-                      <Card>
-                        <CardHeader>
-                          <CardTitle className="text-base">Actionable Insights</CardTitle>
-                          <CardDescription>Data-driven recommendations for your outreach</CardDescription>
+                    {/* Actionable Insights - Redesigned for Impact */}
+                    {(reviewerAnalysis.actionableInsights?.do || reviewerAnalysis.actionableInsights?.dont) && (
+                      <Card className="border-2 border-primary/10 overflow-hidden">
+                        <CardHeader className="bg-muted/30 pb-4">
+                          <div className="flex items-center justify-between">
+                            <div className="space-y-1">
+                              <CardTitle className="text-lg flex items-center gap-2">
+                                <Target className="h-5 w-5 text-primary" />
+                                Strategic Outreach Plan
+                              </CardTitle>
+                              <CardDescription>
+                                AI-generated rules for contacting this specific reviewer
+                              </CardDescription>
+                            </div>
+                          </div>
                         </CardHeader>
-                        <CardContent className="space-y-6">
+                        <CardContent className="p-0">
+                          {/* The Hook Section */}
                           {reviewerAnalysis.actionableInsights?.hook && (
-                            <div className="bg-primary/5 p-4 rounded-lg border border-primary/20">
-                              <p className="text-sm font-semibold text-primary mb-2 flex items-center gap-2">
-                                <Sparkles className="h-4 w-4" />
-                                Suggested Opening Hook
+                            <div className="p-6 border-b border-border/50 bg-background">
+                              <p className="text-sm font-semibold text-foreground mb-3 flex items-center gap-2">
+                                <Sparkles className="h-4 w-4 text-primary" />
+                                Recommended Hook
                               </p>
-                              <p className="text-sm italic leading-relaxed">
-                                "{reviewerAnalysis.actionableInsights.hook}"
-                              </p>
+                              <div className="bg-primary/5 border border-primary/20 rounded-lg p-4 relative">
+                                <p className="text-sm italic text-muted-foreground leading-relaxed">
+                                  "{reviewerAnalysis.actionableInsights.hook}"
+                                </p>
+                              </div>
                             </div>
                           )}
 
-                          <div className="grid md:grid-cols-2 gap-6">
-                            {reviewerAnalysis.actionableInsights?.do && (
-                              <div>
-                                <p className="text-sm font-semibold text-green-600 mb-3 flex items-center gap-2">
-                                  <CheckCircle className="h-4 w-4" />
-                                  DO
-                                </p>
-                                <ul className="space-y-2">
-                                  {reviewerAnalysis.actionableInsights.do.map((item: any, i: number) => (
-                                    <li key={i} className="flex gap-2 text-sm leading-relaxed">
-                                      <span className="text-green-600 mt-0.5">•</span>
-                                      <span>{typeof item === 'string' ? item : item.action}</span>
-                                    </li>
-                                  ))}
-                                </ul>
+                          {/* Do's and Don'ts Grid */}
+                          <div className="grid md:grid-cols-2 divide-y md:divide-y-0 md:divide-x border-border/50">
+                            {/* DO Column */}
+                            <div className="p-6 bg-green-50/30 dark:bg-green-900/10">
+                              <div className="flex items-center gap-2 mb-4">
+                                <div className="h-8 w-8 rounded-full bg-green-100 dark:bg-green-900 text-green-600 dark:text-green-400 flex items-center justify-center">
+                                  <CheckCircle className="h-5 w-5" />
+                                </div>
+                                <h4 className="font-bold text-green-700 dark:text-green-400">Do This</h4>
                               </div>
-                            )}
-                            
-                            {reviewerAnalysis.actionableInsights?.dont && (
-                              <div>
-                                <p className="text-sm font-semibold text-red-600 mb-3 flex items-center gap-2">
-                                  <AlertCircle className="h-4 w-4" />
-                                  DON'T
-                                </p>
-                                <ul className="space-y-2">
-                                  {reviewerAnalysis.actionableInsights.dont.map((item: any, i: number) => (
-                                    <li key={i} className="flex gap-2 text-sm leading-relaxed">
-                                      <span className="text-red-600 mt-0.5">•</span>
-                                      <span>{typeof item === 'string' ? item : item.action}</span>
-                                    </li>
-                                  ))}
-                                </ul>
+                              <ul className="space-y-3">
+                                {reviewerAnalysis.actionableInsights.do?.map((item: any, i: number) => (
+                                  <li key={i} className="flex items-start gap-2.5 text-sm">
+                                    <CheckCircle className="h-4 w-4 text-green-600 mt-0.5 flex-shrink-0" />
+                                    <span className="text-foreground/90">
+                                      {typeof item === "string" ? item : item.action}
+                                    </span>
+                                  </li>
+                                ))}
+                              </ul>
+                            </div>
+
+                            {/* DON'T Column */}
+                            <div className="p-6 bg-red-50/30 dark:bg-red-900/10">
+                              <div className="flex items-center gap-2 mb-4">
+                                <div className="h-8 w-8 rounded-full bg-red-100 dark:bg-red-900 text-red-600 dark:text-red-400 flex items-center justify-center">
+                                  <XCircle className="h-5 w-5" />
+                                </div>
+                                <h4 className="font-bold text-red-700 dark:text-red-400">Avoid This</h4>
                               </div>
-                            )}
+                              <ul className="space-y-3">
+                                {reviewerAnalysis.actionableInsights.dont?.map((item: any, i: number) => (
+                                  <li key={i} className="flex items-start gap-2.5 text-sm">
+                                    <XCircle className="h-4 w-4 text-red-600 mt-0.5 flex-shrink-0" />
+                                    <span className="text-foreground/90">
+                                      {typeof item === "string" ? item : item.action}
+                                    </span>
+                                  </li>
+                                ))}
+                              </ul>
+                            </div>
                           </div>
                         </CardContent>
                       </Card>
