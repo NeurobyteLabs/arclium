@@ -555,52 +555,6 @@ const Landing = () => {
         </div>
       </section>
 
-      {/* Quiz / Selection Section */}
-      <section className="py-20 bg-secondary/10 z-10">
-        <div className="container mx-auto px-4">
-          <div className="mx-auto max-w-4xl">
-            <div className="text-center mb-10">
-              <h2 className="text-2xl font-bold mb-2">Is an AI Strategist Right for You?</h2>
-              <p className="text-muted-foreground">Answer these 3 quick questions:</p>
-            </div>
-
-            <Card className="overflow-hidden border-border/50 shadow-lg">
-              <div className="grid md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-border/50">
-                <div className="p-6 flex flex-col items-center text-center hover:bg-secondary/30 transition-colors">
-                  <div className="h-8 w-8 rounded-full bg-primary/10 text-primary font-bold flex items-center justify-center mb-4">
-                    1
-                  </div>
-                  <p className="font-semibold mb-2">Tired of ghosting?</p>
-                  <p className="text-sm text-muted-foreground">We filter out reviewers who don't reply.</p>
-                </div>
-                <div className="p-6 flex flex-col items-center text-center hover:bg-secondary/30 transition-colors">
-                  <div className="h-8 w-8 rounded-full bg-primary/10 text-primary font-bold flex items-center justify-center mb-4">
-                    2
-                  </div>
-                  <p className="font-semibold mb-2">Need clear data?</p>
-                  <p className="text-sm text-muted-foreground">We show you exactly what's working.</p>
-                </div>
-                <div className="p-6 flex flex-col items-center text-center hover:bg-secondary/30 transition-colors">
-                  <div className="h-8 w-8 rounded-full bg-primary/10 text-primary font-bold flex items-center justify-center mb-4">
-                    3
-                  </div>
-                  <p className="font-semibold mb-2">Fiction Author?</p>
-                  <p className="text-sm text-muted-foreground">Our AI specializes in main fiction genres.</p>
-                </div>
-              </div>
-              <div className="bg-primary/5 p-6 text-center border-t border-primary/10">
-                <p className="text-sm font-medium text-primary mb-4">
-                  ✓ Answered yes? An AI Co-Pilot will transform your campaigns.
-                </p>
-                <Button asChild>
-                  <Link to="/auth?mode=signup&plan=strategist">Get Started Now</Link>
-                </Button>
-              </div>
-            </Card>
-          </div>
-        </div>
-      </section>
-
       {/* Resources Section */}
       <section id="resources" className="py-20 z-10">
         <div className="container mx-auto px-4">
