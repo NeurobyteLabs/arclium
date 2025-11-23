@@ -7,6 +7,7 @@ import {
   ArrowRight,
   CheckCircle,
   TrendingUp,
+  Clock,
   Target,
   Sparkles,
   Shield,
@@ -18,601 +19,813 @@ import {
   Instagram,
   Mic,
   Globe,
-  Video,
+  XCircle,
+  PlayCircle,
   Search,
   MousePointerClick,
   Send,
   BarChart3,
+  Zap,
   HelpCircle,
   Star,
   AlertCircle,
-  ChevronDown,
-  ChevronUp,
-  Menu,
-  X,
+  Video,
 } from "lucide-react";
 import { Link } from "react-router-dom";
-import React, { useState, useEffect } from "react";
+import React from "react";
 import CompanyCarousel from "@/components/CompanyCarousel";
 
-// --- Components ---
-
-const Navbar = () => {
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-
-  useEffect(() => {
-    const handleScroll = () => setIsScrolled(window.scrollY > 20);
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
-  return (
-    <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled ? "bg-background/80 backdrop-blur-md border-b border-border/50 py-3" : "bg-transparent py-5"
-      }`}
-    >
-      <div className="container mx-auto px-4 flex items-center justify-between">
-        <div className="flex items-center gap-2 font-bold text-xl tracking-tight">
-          <div className="bg-primary text-primary-foreground p-1 rounded-lg">
-            <Sparkles className="h-5 w-5" />
-          </div>
-          <span>Arclium</span>
-        </div>
-
-        <nav className="hidden md:flex items-center gap-8 text-sm font-medium text-muted-foreground">
-          <a href="#features" className="hover:text-primary transition-colors">
-            Features
-          </a>
-          <a href="#how-it-works" className="hover:text-primary transition-colors">
-            How it Works
-          </a>
-          <a href="#pricing" className="hover:text-primary transition-colors">
-            Pricing
-          </a>
-          <a href="#faq" className="hover:text-primary transition-colors">
-            FAQ
-          </a>
-        </nav>
-
-        <div className="hidden md:flex items-center gap-4">
-          <Link to="/auth?mode=login" className="text-sm font-medium hover:text-primary transition-colors">
-            Sign In
-          </Link>
-          <Button asChild size="sm" className="bg-primary hover:bg-primary/90 shadow-glow">
-            <Link to="/auth?mode=signup">Get Started Free</Link>
-          </Button>
-        </div>
-
-        <button className="md:hidden p-2" onClick={() => setMobileMenuOpen(!mobileMenuOpen)}>
-          {mobileMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
-        </button>
-      </div>
-
-      {/* Mobile Menu */}
-      {mobileMenuOpen && (
-        <div className="absolute top-full left-0 right-0 bg-background border-b border-border/50 p-4 flex flex-col gap-4 md:hidden shadow-2xl animate-in slide-in-from-top-5">
-          <a
-            href="#features"
-            className="text-sm font-medium p-2 hover:bg-muted rounded-md"
-            onClick={() => setMobileMenuOpen(false)}
-          >
-            Features
-          </a>
-          <a
-            href="#pricing"
-            className="text-sm font-medium p-2 hover:bg-muted rounded-md"
-            onClick={() => setMobileMenuOpen(false)}
-          >
-            Pricing
-          </a>
-          <div className="h-px bg-border/50 my-2" />
-          <Link to="/auth?mode=login" className="text-sm font-medium p-2 hover:bg-muted rounded-md">
-            Sign In
-          </Link>
-          <Button asChild className="w-full">
-            <Link to="/auth?mode=signup">Get Started Free</Link>
-          </Button>
-        </div>
-      )}
-    </header>
-  );
-};
-
-const ProductShowcaseCard = () => (
-  <div className="relative mx-auto max-w-md rounded-2xl border border-border/50 bg-card/50 p-6 shadow-2xl backdrop-blur-xl">
-    {/* Floating Badge */}
-    <div className="absolute -right-4 -top-4 animate-bounce rounded-full bg-green-500 px-3 py-1 text-xs font-bold text-white shadow-lg">
-      Match Score: 94%
-    </div>
-
-    <div className="flex items-start gap-4">
-      <div className="h-12 w-12 rounded-full bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center text-white font-bold text-lg">
-        JS
-      </div>
-      <div className="flex-1 space-y-1">
-        <div className="flex items-center justify-between">
-          <h4 className="font-semibold">Jane's Book Nook</h4>
-          <Badge variant="outline" className="border-blue-500/30 bg-blue-500/10 text-blue-500">
-            YouTube
-          </Badge>
-        </div>
-        <p className="text-xs text-muted-foreground">Fantasy & Sci-Fi Reviewer • 12k Subs</p>
-      </div>
-    </div>
-
-    <div className="mt-4 space-y-3">
-      <div className="rounded-lg bg-background/50 p-3 text-sm border border-border/30">
-        <div className="flex items-center gap-2 mb-1 text-green-600 font-semibold text-xs uppercase tracking-wider">
-          <Sparkles className="h-3 w-3" /> Why it's a match
-        </div>
-        <p className="text-muted-foreground text-xs leading-relaxed">
-          Jane loves <strong>complex magic systems</strong> and recently gave 5 stars to <em>"The Fourth Wing"</em>.
-          Your book's elemental magic system is a perfect fit.
-        </p>
-      </div>
-
-      <div className="grid grid-cols-2 gap-2">
-        <div className="rounded-lg bg-red-500/5 border border-red-500/10 p-2">
-          <div className="text-[10px] font-bold text-red-500 uppercase mb-1">Avoid</div>
-          <div className="text-xs text-muted-foreground">Cliffhangers</div>
-        </div>
-        <div className="rounded-lg bg-blue-500/5 border border-blue-500/10 p-2">
-          <div className="text-[10px] font-bold text-blue-500 uppercase mb-1">Approach</div>
-          <div className="text-xs text-muted-foreground">Mention her cat</div>
-        </div>
-      </div>
-    </div>
-  </div>
-);
-
-const FaqItem = ({ question, answer }: { question: string; answer: string }) => {
-  const [isOpen, setIsOpen] = useState(false);
-  return (
-    <div className="border-b border-border/50 last:border-0">
-      <button
-        onClick={() => setIsOpen(!isOpen)}
-        className="flex w-full items-center justify-between py-4 text-left hover:text-primary transition-colors"
-      >
-        <span className="font-semibold text-sm sm:text-base pr-4">{question}</span>
-        {isOpen ? (
-          <ChevronUp className="h-5 w-5 text-muted-foreground" />
-        ) : (
-          <ChevronDown className="h-5 w-5 text-muted-foreground" />
-        )}
-      </button>
-      <div
-        className={`overflow-hidden transition-all duration-300 ease-in-out ${
-          isOpen ? "max-h-96 opacity-100 pb-4" : "max-h-0 opacity-0"
-        }`}
-      >
-        <p className="text-sm text-muted-foreground leading-relaxed">{answer}</p>
-      </div>
-    </div>
-  );
-};
-
 const Landing = () => {
-  const companies = ["Amazon KDP", "Goodreads", "BookBub", "Reedsy", "Draft2Digital", "IngramSpark"];
+  const features = [
+    {
+      icon: <Brain className="h-6 w-6" />,
+      title: "AI Reviewer Profiling",
+      description:
+        "Go beyond numbers. Our AI profiles reviewers on their style, pet peeves, and preferred genres based on their past reviews. Know who they are, not just their score.",
+    },
+    {
+      icon: <Rocket className="h-6 w-6" />,
+      title: "AI Campaign Strategy Generator",
+      description:
+        "Get a day-by-day action plan. Based on your book and data from similar successful launches, our AI generates a complete campaign strategy, from timeline to reviewer mix.",
+    },
+    {
+      icon: <Sparkles className="h-6 w-6" />,
+      title: "AI Email Optimization Engine",
+      description:
+        "Stop using generic templates. Our AI rewrites your outreach emails to resonate with each specific reviewer, referencing their known preferences and pet peeves.",
+    },
+    {
+      icon: <Activity className="h-6 w-6" />,
+      title: "AI Review Prediction Engine",
+      description:
+        "See the likely outcome. For each reviewer, our AI predicts the Likelihood to Review, Expected Rating (e.g., 4-4.5 stars), and Review Sentiment (Positive/Mixed).",
+    },
+    {
+      icon: <BarChart3 className="h-6 w-6" />,
+      title: "Real-Time Campaign Intelligence",
+      description:
+        "Track performance with an AI data analyst. See daily AI recommendations, open rates, download rates, and discover patterns like BookTube reviewers responding 2x better on Tuesdays.",
+    },
+    {
+      icon: <Database className="h-6 w-6" />,
+      title: "Reviewer CRM You Own",
+      description:
+        "Build your career asset. Track every reviewer performance history. Tag superfans. Export anytime. By book 5, you will have 200+ proven reviewers—relationships you own forever.",
+    },
+  ];
+
+  const aiProfileFactors = [
+    {
+      icon: <Activity className="h-5 w-5" />,
+      factor: "AI Profile: Style",
+      description: "Detailed, analytical, prefers 1st-person POV",
+    },
+    {
+      icon: <Target className="h-5 w-5" />,
+      factor: "AI Profile: Pet Peeves",
+      description: "Weak female characters, info-dumping",
+    },
+    {
+      icon: <Star className="h-5 w-5" />,
+      factor: "AI Prediction: Rating",
+      description: "Expected 4.0-4.5 Stars",
+    },
+    {
+      icon: <Clock className="h-5 w-5" />,
+      factor: "AI Prediction: Time",
+      description: "Reviews in 7-10 days",
+    },
+    {
+      icon: <TrendingUp className="h-5 w-5" />,
+      factor: "AI Prediction: Likelihood",
+      description: "85% likely to review this book",
+    },
+    {
+      icon: <Shield className="h-5 w-5" />,
+      factor: "Platform Focus",
+      description: "90% YouTube, 10% Goodreads",
+    },
+  ];
 
   const painPoints = [
     {
       icon: <AlertCircle className="h-6 w-6" />,
-      problem: "Low Response Rates",
-      solution: "AI predicts an 85% success probability before you send.",
+      problem: "You send 50 ARCs. Only 5 actually review. You have no idea why.",
+      solution:
+        "Our AI predicts Success Probability: 85% for each reviewer. More importantly, it tells you why—Pet Peeve: Hates info-dumping. You avoid time-wasters.",
     },
     {
       icon: <Target className="h-6 w-6" />,
-      problem: "Reviewer Ghosting",
-      solution: "Profile checks for 'Likelihood to Review' based on history.",
+      problem: "You waste hours finding reviewers who never respond or ghost you.",
+      solution:
+        "AI finds and profiles reviewers across YouTube, Instagram, blogs, and podcasts. See their pet peeves and best approach before you ever contact them.",
     },
     {
       icon: <BarChart3 className="h-6 w-6" />,
-      problem: "Black Box Marketing",
-      solution: "Real-time analytics show exactly which platform performs best.",
+      problem: "Your campaign feels like a black box. No idea what is working.",
+      solution:
+        "A real-time AI analyst shows you: BookTube = 58% response. Instagram = 35%. Get daily todos like Follow up with these 3 high-impact reviewers.",
     },
   ];
 
   const reviewerSources = [
-    { icon: <Video className="h-4 w-4" />, name: "BookTok" },
-    { icon: <Youtube className="h-4 w-4" />, name: "BookTube" },
-    { icon: <Instagram className="h-4 w-4" />, name: "Bookstagram" },
-    { icon: <Mic className="h-4 w-4" />, name: "Podcasts" },
-    { icon: <Globe className="h-4 w-4" />, name: "Blogs" },
+    { icon: <Video className="h-5 w-5" />, name: "BookTok", count: "Thousands" },
+    { icon: <Youtube className="h-5 w-5" />, name: "BookTube", count: "Thousands" },
+    { icon: <Instagram className="h-5 w-5" />, name: "Bookstagram", count: "Thousands" },
+    { icon: <Mic className="h-5 w-5" />, name: "Podcasts", count: "Hundreds" },
+    { icon: <Globe className="h-5 w-5" />, name: "Blog Directories", count: "Thousands" },
   ];
 
+  const howItWorksSteps = [
+    {
+      icon: <BookOpen className="h-6 w-6" />,
+      step: "1",
+      title: "Tell Us About Your Book",
+      description: "Enter your book title and genre. Takes 2 minutes.",
+    },
+    {
+      icon: <Search className="h-6 w-6" />,
+      step: "2",
+      title: "AI Finds & Profiles Matches",
+      description:
+        "Our AI searches platforms and returns full reviewer profiles. See their Pet Peeves and Predicted Rating for your book.",
+    },
+    {
+      icon: <MousePointerClick className="h-6 w-6" />,
+      step: "3",
+      title: "Review Your AI Strategy",
+      description:
+        "Approve your AI-generated, day-by-day action plan. See which reviewers to contact, when, and what to say.",
+    },
+    {
+      icon: <Send className="h-6 w-6" />,
+      step: "4",
+      title: "Send AI-Optimized Emails",
+      description:
+        "Our AI rewrites your outreach for each reviewer, highlighting things they will love and avoiding their known pet peeves.",
+    },
+    {
+      icon: <BarChart3 className="h-6 w-6" />,
+      step: "5",
+      title: "Track Your AI Co-Pilot",
+      description:
+        "Real-time analytics & AI insights: Campaign is on track for 45 reviews. Risk detected: Low response from Instagram.",
+    },
+  ];
+
+  const companies = ["Amazon KDP", "Goodreads", "BookBub", "Reedsy", "Draft2Digital", "IngramSpark"];
+
   return (
-    <main className="min-h-screen bg-background selection:bg-primary/20">
-      <Navbar />
-
+    <main className="min-h-screen bg-background">
       {/* Hero Section */}
-      <section className="relative overflow-hidden pt-32 pb-16 lg:pt-40 lg:pb-24">
-        {/* Ambient Background */}
-        <div className="absolute inset-0 -z-10">
-          <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-full max-w-7xl">
-            <div className="absolute top-10 left-10 w-72 h-72 bg-primary/20 rounded-full blur-[100px] opacity-50 mix-blend-screen animate-pulse"></div>
-            <div className="absolute bottom-10 right-10 w-72 h-72 bg-purple-500/20 rounded-full blur-[100px] opacity-50 mix-blend-screen animate-pulse delay-1000"></div>
-          </div>
-          <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-20"></div>
+      <section className="relative overflow-hidden py-12 sm:py-16 md:py-20 lg:py-32">
+        <div className="absolute inset-0 bg-gradient-hero opacity-50" />
+        <div className="absolute inset-0">
+          <div className="absolute inset-0 bg-gradient-to-b from-transparent via-primary/5 to-background"></div>
+          <div className="animate-glow-pulse absolute left-1/4 top-1/4 h-64 w-64 sm:h-96 sm:w-96 rounded-full bg-primary/20 blur-3xl"></div>
+          <div
+            className="animate-glow-pulse absolute bottom-1/4 right-1/4 h-64 w-64 sm:h-96 sm:w-96 rounded-full bg-accent/20 blur-3xl"
+            style={{ animationDelay: "1.5s" }}
+          ></div>
         </div>
-
-        <div className="container mx-auto px-4">
-          <div className="flex flex-col lg:flex-row items-center gap-12 lg:gap-20">
-            {/* Text Content */}
-            <div className="flex-1 text-center lg:text-left">
-              <Badge className="mb-6 border-primary/20 bg-primary/5 text-primary hover:bg-primary/10 px-4 py-1.5 text-sm font-medium backdrop-blur-sm transition-colors">
-                <Sparkles className="mr-2 h-3.5 w-3.5" />
-                New: AI Campaign Strategist
-              </Badge>
-
-              <h1 className="mb-6 text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.1]">
-                Stop Guessing. <br />
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary via-purple-500 to-primary animate-gradient bg-300%">
-                  Start Strategizing.
-                </span>
-              </h1>
-
-              <p className="mb-8 text-lg sm:text-xl text-muted-foreground leading-relaxed max-w-2xl mx-auto lg:mx-0">
-                Don't waste ARC copies on ghosters. Our AI profiles reviewers, predicts their ratings, and writes the
-                perfect outreach email for you.
-              </p>
-
-              <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start items-center">
-                <Button
-                  asChild
-                  size="lg"
-                  className="w-full sm:w-auto h-12 px-8 text-base shadow-lg shadow-primary/25 transition-all hover:scale-105 hover:shadow-primary/40"
-                >
-                  <Link to="/auth?mode=signup">
-                    Analyze My Book (Free)
-                    <ArrowRight className="ml-2 h-4 w-4" />
-                  </Link>
-                </Button>
-                <span className="text-xs text-muted-foreground font-medium">
-                  <CheckCircle className="inline h-3 w-3 mr-1 text-green-500" /> No credit card required
-                </span>
-              </div>
-            </div>
-
-            {/* Visual Content (Hero Graphic) */}
-            <div className="flex-1 w-full max-w-md lg:max-w-full relative">
-              <div className="absolute inset-0 bg-gradient-to-tr from-primary/20 to-purple-500/20 blur-3xl rounded-full transform rotate-6"></div>
-              <ProductShowcaseCard />
-
-              {/* Floating Elements */}
-              <div className="absolute -bottom-6 -left-6 hidden sm:block bg-background/80 backdrop-blur border border-border/50 p-3 rounded-xl shadow-xl animate-float">
-                <div className="flex items-center gap-3">
-                  <div className="h-10 w-10 rounded-full bg-green-100 flex items-center justify-center text-green-600">
-                    <Send className="h-5 w-5" />
-                  </div>
-                  <div>
-                    <div className="text-xs font-semibold text-muted-foreground">Email Optimized</div>
-                    <div className="text-sm font-bold">Open Rate +42%</div>
-                  </div>
-                </div>
-              </div>
+        <div className="container relative mx-auto px-4">
+          <div className="mx-auto max-w-4xl text-center">
+            <Badge className="animate-slide-up mb-4 sm:mb-6 border-primary/50 bg-primary/10 px-4 sm:px-6 py-2 sm:py-3 text-xs sm:text-sm font-semibold backdrop-blur-sm">
+              <Sparkles className="mr-1 sm:mr-2 h-3 w-3 sm:h-4 sm:w-4" />
+              Your AI Campaign Strategist
+            </Badge>
+            <h1
+              className="animate-slide-up mb-4 sm:mb-6 text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold tracking-tight"
+              style={{ animationDelay: "0.1s" }}
+            >
+              Stop Guessing. Let AI Profile, Predict, and Optimize Your ARC Campaign.
+            </h1>
+            <p
+              className="animate-slide-up mb-6 sm:mb-8 text-base sm:text-lg md:text-xl lg:text-2xl leading-relaxed text-muted-foreground px-2"
+              style={{ animationDelay: "0.2s" }}
+            >
+              Stop wasting time on reviewers who ghost. Our AI profiles reviewers, predicts their ratings, and generates
+              a custom campaign strategy for your book. See their pet peeves and best approach before you send a single
+              email.
+            </p>
+            <div
+              className="animate-slide-up flex flex-col gap-4 sm:flex-row sm:justify-center"
+              style={{ animationDelay: "0.3s" }}
+            >
+              <Button
+                asChild
+                size="lg"
+                className="group relative overflow-hidden bg-gradient-brand px-6 sm:px-8 py-5 sm:py-6 text-base sm:text-lg shadow-glow transition-all hover:shadow-xl hover:scale-105"
+              >
+                <Link to="./auth?mode=signup">
+                  <span className="relative z-10">Try AI-Powered Demo (Free)</span>
+                  <ArrowRight className="relative z-10 ml-2 h-4 w-4 sm:h-5 sm:w-5 transition-transform group-hover:translate-x-1" />
+                  <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-1000"></div>
+                </Link>
+              </Button>
             </div>
           </div>
         </div>
       </section>
 
       {/* Social Proof */}
-      <section className="border-y border-border/50 bg-muted/20 py-10">
+      <section className="border-y border-border/50 bg-secondary/30 py-8 backdrop-blur-sm">
         <div className="container mx-auto px-4">
-          <p className="mb-6 text-center text-xs font-semibold uppercase tracking-widest text-muted-foreground/70">
-            Trusted by authors publishing on
-          </p>
-          <CompanyCarousel
-            companies={companies}
-            className="opacity-50 grayscale hover:grayscale-0 transition-all duration-500"
-          />
+          <p className="mb-6 text-center text-sm font-medium text-muted-foreground">Trusted by authors publishing on</p>
+          <CompanyCarousel companies={companies} className="opacity-60" />
         </div>
       </section>
 
-      {/* Bento Grid Features */}
-      <section id="features" className="py-20 lg:py-32 bg-background">
+
+      {/* How It Works */}
+      <section className="py-8 sm:py-12 md:py-16 bg-background">
         <div className="container mx-auto px-4">
-          <div className="mb-16 text-center max-w-3xl mx-auto">
-            <h2 className="text-3xl md:text-4xl font-bold mb-4">Your AI Co-Pilot for Book Launches</h2>
-            <p className="text-lg text-muted-foreground">
-              The only platform that combines massive data with generative AI to secure more reviews.
+          <div className="mb-8 sm:mb-12 text-center">
+            <Badge className="mb-3 sm:mb-4 text-xs sm:text-sm">Simple 5-Step Process</Badge>
+            <h2 className="mb-3 sm:mb-4 text-2xl sm:text-3xl md:text-4xl font-bold px-2">
+              From Zero Reviews to AI-Powered Campaign in Minutes
+            </h2>
+            <p className="text-base sm:text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto px-4">
+              No guesswork. No spreadsheets. Just data-driven, AI-assisted outreach.
+            </p>
+          </div>
+          <div className="max-w-5xl mx-auto space-y-4 sm:space-y-6 md:space-y-8">
+            {howItWorksSteps.map((step, index) => (
+              <Card
+                key={index}
+                className="group relative overflow-hidden border-border/50 bg-gradient-card transition-all duration-500 hover:shadow-glow hover:border-primary/50"
+              >
+                <div className="absolute inset-0 bg-gradient-brand opacity-0 transition-opacity duration-500 group-hover:opacity-5"></div>
+                <CardContent className="relative p-4 sm:p-6 md:p-8">
+                  <div className="flex flex-col sm:flex-row gap-4 sm:gap-6 items-start">
+                    <div className="flex-shrink-0 mx-auto sm:mx-0">
+                      <div className="relative">
+                        <div className="h-12 w-12 sm:h-14 sm:w-14 md:h-16 md:w-16 rounded-xl sm:rounded-2xl bg-primary/10 text-primary flex items-center justify-center transition-all duration-500 group-hover:scale-110 group-hover:bg-primary/20 group-hover:shadow-glow">
+                          {step.icon}
+                        </div>
+                        <div className="absolute -top-1 -right-1 sm:-top-2 sm:-right-2 h-6 w-6 sm:h-8 sm:w-8 rounded-full bg-primary text-primary-foreground flex items-center justify-center text-xs sm:text-sm font-bold">
+                          {step.step}
+                        </div>
+                      </div>
+                    </div>
+                    <div className="flex-1 text-center sm:text-left">
+                      <h3 className="text-lg sm:text-xl font-semibold mb-2 text-foreground">{step.title}</h3>
+                      <p className="text-sm sm:text-base text-muted-foreground">{step.description}</p>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Reviewer Sources Visual */}
+      <section className="border-y border-border/50 bg-secondary/30 py-8 sm:py-10 md:py-12">
+        <div className="container mx-auto px-4">
+          <p className="mb-4 sm:mb-6 text-center text-xs sm:text-sm font-medium text-muted-foreground px-2">
+            AI finds & profiles reviewers across all major platforms
+          </p>
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3 sm:gap-4 md:gap-6 max-w-4xl mx-auto">
+            {reviewerSources.map((source, i) => (
+              <Card
+                key={i}
+                className="p-3 sm:p-4 text-center border-border/50 bg-gradient-card hover:shadow-glow transition-all"
+              >
+                <div className="flex justify-center mb-1 sm:mb-2 text-primary">{source.icon}</div>
+                <div className="font-semibold text-xs sm:text-sm">{source.name}</div>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Pain Points */}
+      <section className="relative bg-background py-8 sm:py-12 md:py-16">
+        <div className="container relative mx-auto px-4">
+          <div className="mb-8 sm:mb-12 text-center">
+            <h2 className="mb-3 sm:mb-4 text-2xl sm:text-3xl md:text-4xl font-bold px-2">
+              Stop Guessing. Start Strategizing.
+            </h2>
+            <p className="text-base sm:text-lg md:text-xl text-muted-foreground">The problems AI strategy solves</p>
+          </div>
+
+          <div className="grid grid-cols-1 gap-6 sm:gap-8 md:grid-cols-3">
+            {painPoints.map((point, index) => (
+              <Card
+                key={index}
+                className="group relative overflow-hidden border-border/50 bg-gradient-card transition-all duration-500 hover:shadow-glow hover:border-primary/50"
+              >
+                <div className="absolute inset-0 bg-gradient-brand opacity-0 transition-opacity duration-500 group-hover:opacity-5"></div>
+                <CardContent className="relative space-y-6 p-8">
+                  <div className="space-y-4">
+                    <div className="flex items-center gap-4">
+                      <div className="flex h-14 w-14 flex-shrink-0 items-center justify-center rounded-full bg-destructive/10 text-destructive transition-transform duration-300 group-hover:scale-105">
+                        {React.cloneElement(point.icon as React.ReactElement, {
+                          className: "h-7 w-7",
+                        })}
+                      </div>
+                      <div className="flex-1">
+                        <h3 className="mb-1 text-lg font-semibold text-destructive">The Problem</h3>
+                        <p className="text-sm leading-relaxed text-muted-foreground">{point.problem}</p>
+                      </div>
+                    </div>
+                  </div>
+                  <div className="h-px w-full bg-gradient-to-r from-transparent via-border to-transparent" />
+                  <div className="space-y-3">
+                    <div className="flex items-start gap-4">
+                      <div className="mt-0.5 flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full bg-success/10">
+                        <CheckCircle className="h-4 w-4 text-success" />
+                      </div>
+                      <div className="flex-1">
+                        <h4 className="mb-2 text-sm font-medium text-success">Our Solution</h4>
+                        <p className="text-sm font-medium leading-relaxed text-foreground">{point.solution}</p>
+                      </div>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Features Section */}
+      <section id="features" className="py-8 sm:py-12 md:py-16 bg-muted/30">
+        <div className="container mx-auto px-4">
+          <div className="grid gap-8 sm:gap-10 md:gap-12">
+            <div className="mx-auto max-w-3xl text-center px-2">
+              <h2 className="mb-3 sm:mb-4 text-2xl sm:text-3xl md:text-4xl font-bold">
+                Why an AI Strategist Beats Scoring
+              </h2>
+              <p className="text-base sm:text-lg md:text-xl text-muted-foreground">
+                The only platform that builds your campaign strategy for you
+              </p>
+            </div>
+
+            <div className="grid gap-6 sm:gap-8 md:grid-cols-2 lg:grid-cols-3">
+              {features.map((feature, index) => (
+                <Card
+                  key={index}
+                  className="group relative overflow-hidden border-border/50 bg-gradient-card text-center backdrop-blur-sm transition-all duration-500 hover:shadow-glow hover:border-primary/50"
+                >
+                  <div className="absolute inset-0 bg-gradient-brand opacity-0 transition-opacity duration-500 group-hover:opacity-10"></div>
+                  <CardContent className="relative p-6">
+                    <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-primary/10 text-primary transition-all duration-500 group-hover:scale-110 group-hover:bg-primary/20 group-hover:shadow-glow">
+                      {feature.icon}
+                    </div>
+                    <h3 className="mb-3 text-lg font-semibold text-foreground">{feature.title}</h3>
+                    <p className="text-sm leading-relaxed text-muted-foreground">{feature.description}</p>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* CTA Before Pricing */}
+      <section className="relative overflow-hidden bg-gradient-to-br from-primary/10 via-background to-accent/10 py-8 sm:py-12 md:py-16">
+        <div className="animate-glow-pulse absolute left-1/3 top-1/2 h-64 w-64 sm:h-96 sm:w-96 rounded-full bg-primary/10 blur-3xl"></div>
+        <div
+          className="animate-glow-pulse absolute right-1/3 bottom-1/2 h-64 w-64 sm:h-96 sm:w-96 rounded-full bg-accent/10 blur-3xl"
+          style={{ animationDelay: "2s" }}
+        ></div>
+        <div className="container relative mx-auto px-4">
+          <div className="mx-auto max-w-4xl text-center">
+            <Badge className="mb-4 sm:mb-6 bg-primary/10 text-primary text-xs sm:text-sm px-3 sm:px-4 py-1.5 sm:py-2">
+              🎯 Profile Reviewers. Predict Outcomes. Optimize Campaigns.
+            </Badge>
+            <h2 className="mb-4 sm:mb-6 text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-bold px-2">
+              Stop Wasting Time on Bad Reviewers
+            </h2>
+            <p className="mx-auto mb-6 sm:mb-8 max-w-2xl text-base sm:text-lg md:text-xl leading-relaxed text-muted-foreground px-4">
+              See AI-profiles and predicted ratings before you contact anyone. Get a day-by-day action plan. Know what
+              is working with an AI Co-Pilot.
+            </p>
+
+            <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-8">
+              <Button
+                asChild
+                size="lg"
+                className="group bg-primary hover:bg-primary/90 px-6 sm:px-8 py-5 sm:py-6 text-base sm:text-lg w-full sm:w-auto"
+              >
+                <Link to="/auth?mode=signup">
+                  <Star className="mr-2 h-4 w-4 sm:h-5 sm:w-5" />
+                  Try Demo Free
+                  <ArrowRight className="ml-2 h-4 w-4 sm:h-5 sm:w-5 group-hover:translate-x-1 transition-transform" />
+                </Link>
+              </Button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Pricing Section */}
+      <section id="pricing" className="relative bg-secondary/30 py-8 sm:py-12 md:py-16">
+        <div className="absolute inset-0 bg-gradient-to-b from-background via-transparent to-background opacity-50"></div>
+        <div className="container relative mx-auto px-4">
+          <div className="mb-6 sm:mb-8 text-center">
+            <h2 className="mb-3 sm:mb-4 text-2xl sm:text-3xl md:text-4xl font-bold px-2">Simple, AI-First Pricing</h2>
+            <p className="text-base sm:text-lg md:text-xl text-muted-foreground px-4">
+              Choose your level of AI assistance
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 auto-rows-[minmax(200px,auto)]">
-            {/* Large Feature 1 */}
-            <Card className="md:col-span-2 overflow-hidden group border-border/50 bg-gradient-to-br from-card to-muted/50">
-              <CardHeader>
-                <div className="mb-2 h-10 w-10 rounded-lg bg-primary/10 flex items-center justify-center text-primary">
-                  <Brain className="h-6 w-6" />
-                </div>
-                <CardTitle>AI Reviewer Profiling</CardTitle>
-                <CardDescription className="text-base">
-                  Go beyond numbers. Know their style, pet peeves, and preferred tropes before you click send.
-                </CardDescription>
-              </CardHeader>
-              <CardContent className="relative min-h-[200px] p-0">
-                <div className="absolute bottom-0 left-0 right-0 top-12 bg-background/50 border-t border-border/50 p-6 backdrop-blur-sm transition-transform group-hover:-translate-y-2">
-                  <div className="flex gap-2 overflow-hidden opacity-70">
-                    {/* Pseudo-UI elements */}
-                    <div className="h-2 w-24 rounded-full bg-primary/20"></div>
-                    <div className="h-2 w-16 rounded-full bg-muted-foreground/20"></div>
-                    <div className="h-2 w-32 rounded-full bg-muted-foreground/20"></div>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-
-            {/* Feature 2 */}
-            <Card className="md:col-span-1 border-border/50">
-              <CardHeader>
-                <div className="mb-2 h-10 w-10 rounded-lg bg-purple-500/10 flex items-center justify-center text-purple-500">
-                  <Activity className="h-6 w-6" />
-                </div>
-                <CardTitle>Review Prediction</CardTitle>
-                <CardDescription>See likely ratings (e.g., 4.5★) and sentiment before contacting.</CardDescription>
-              </CardHeader>
-            </Card>
-
-            {/* Feature 3 */}
-            <Card className="md:col-span-1 border-border/50">
-              <CardHeader>
-                <div className="mb-2 h-10 w-10 rounded-lg bg-green-500/10 flex items-center justify-center text-green-500">
-                  <Sparkles className="h-6 w-6" />
-                </div>
-                <CardTitle>Email Rewriter</CardTitle>
-                <CardDescription>
-                  AI customizes every email to reference the reviewer's specific tastes.
-                </CardDescription>
-              </CardHeader>
-            </Card>
-
-            {/* Large Feature 2 */}
-            <Card className="md:col-span-2 overflow-hidden border-border/50 bg-gradient-to-br from-card to-muted/50">
-              <div className="flex flex-col md:flex-row h-full">
-                <CardHeader className="flex-1">
-                  <div className="mb-2 h-10 w-10 rounded-lg bg-orange-500/10 flex items-center justify-center text-orange-500">
-                    <Database className="h-6 w-6" />
-                  </div>
-                  <CardTitle>CRM You Own</CardTitle>
-                  <CardDescription className="text-base">
-                    Build a career asset. Track every interaction. By book 5, you'll have 200+ superfans on speed dial.
+          <div className="mx-auto grid max-w-5xl gap-6 sm:gap-8 md:grid-cols-3">
+            {/* Scout Plan */}
+            <Card className="group relative overflow-hidden border-border/50 bg-gradient-card transition-all duration-500 hover:shadow-glow hover:border-primary/50">
+              <div className="absolute inset-0 bg-gradient-brand opacity-0 transition-opacity duration-500 group-hover:opacity-5"></div>
+              <div className="relative">
+                <CardHeader>
+                  <CardTitle>Scout</CardTitle>
+                  <CardDescription className="text-muted-foreground">
+                    The essential AI-Data toolkit for finding and profiling reviewers.
+                  </CardDescription>
+                  <CardDescription className="text-2xl font-bold">
+                    $49<span className="text-sm font-normal">/month</span>
                   </CardDescription>
                 </CardHeader>
-                <div className="flex-1 bg-muted/30 p-6 flex items-center justify-center">
-                  <div className="grid grid-cols-2 gap-3 w-full opacity-80">
-                    {reviewerSources.map((s, i) => (
-                      <div
-                        key={i}
-                        className="flex items-center gap-2 bg-background p-2 rounded-md border border-border/50 shadow-sm text-xs"
-                      >
-                        {s.icon} {s.name}
-                      </div>
-                    ))}
-                  </div>
-                </div>
+                <CardContent>
+                  <ul className="space-y-3 text-sm mb-6">
+                    <li className="flex items-center gap-2">
+                      <CheckCircle className="h-4 w-4 text-green-600" />
+                      <span>
+                        <b>AI Reviewer Profiling</b> (Pet Peeves, Style)
+                      </span>
+                    </li>
+                    <li className="flex items-center gap-2">
+                      <CheckCircle className="h-4 w-4 text-green-600" />
+                      <span>
+                        <b>AI Review Prediction Engine</b> (Rating, Sentiment)
+                      </span>
+                    </li>
+                    <li className="flex items-center gap-2">
+                      <CheckCircle className="h-4 w-4 text-green-600" />
+                      <span>
+                        <b>AI-Powered Discovery</b> (Unlimited Candidates)
+                      </span>
+                    </li>
+                    <li className="flex items-center gap-2">
+                      <CheckCircle className="h-4 w-4 text-green-600" />
+                      <span>Reviewer CRM You Own</span>
+                    </li>
+                    <li className="flex items-center gap-2">
+                      <CheckCircle className="h-4 w-4 text-green-600" />
+                      <span>Secure ARC Distribution</span>
+                    </li>
+                    <li className="flex items-center gap-2">
+                      <CheckCircle className="h-4 w-4 text-green-600" />
+                      <span>Basic Campaign Analytics</span>
+                    </li>
+                  </ul>
+                  <Button asChild variant="outline" className="w-full">
+                    <Link to="/auth?mode=signup&plan=scout">Start With Scout</Link>
+                  </Button>
+                </CardContent>
+              </div>
+            </Card>
+
+            {/* Strategist Plan */}
+            <Card className="group relative scale-105 overflow-visible border-2 border-primary bg-gradient-card shadow-glow shadow-primary/20 transition-all duration-500 hover:shadow-xl hover:shadow-primary/40 hover:border-primary">
+              <Badge className="pointer-events-none absolute left-1/2 top-0 z-20 -translate-x-1/2 -translate-y-1/2 transform rounded-full border-2 border-primary bg-background px-4 py-1.5 text-xs font-semibold text-primary shadow-glow">
+                <span className="inline-flex items-center gap-1">
+                  <Sparkles className="h-3 w-3" />
+                  Most Popular
+                </span>
+              </Badge>
+              <div className="relative">
+                <CardHeader className="pt-8">
+                  <CardTitle>Strategist</CardTitle>
+                  <CardDescription className="text-muted-foreground">
+                    The complete AI Co-Pilot to build and run your campaign.
+                  </CardDescription>
+                  <CardDescription className="text-2xl font-bold">
+                    $99<span className="text-sm font-normal">/month</span>
+                  </CardDescription>
+                </CardHeader>
+                <CardContent>
+                  <ul className="space-y-3 text-sm mb-6">
+                    <li className="flex items-center gap-2">
+                      <CheckCircle className="h-4 w-4 text-green-600" />
+                      <span>
+                        <b>Everything in Scout</b>
+                      </span>
+                    </li>
+                    <li className="flex items-center gap-2">
+                      <CheckCircle className="h-4 w-4 text-green-600" />
+                      <span>
+                        <b>AI Campaign Strategy Generator</b>
+                      </span>
+                    </li>
+                    <li className="flex items-center gap-2">
+                      <CheckCircle className="h-4 w-4 text-green-600" />
+                      <span>
+                        <b>AI Email Optimization Engine</b>
+                      </span>
+                    </li>
+                    <li className="flex items-center gap-2">
+                      <CheckCircle className="h-4 w-4 text-green-600" />
+                      <span>
+                        <b>AI Campaign Intelligence Dashboard</b>
+                      </span>
+                    </li>
+                    <li className="flex items-center gap-2">
+                      <CheckCircle className="h-4 w-4 text-green-600" />
+                      <span>Daily AI Recommendations</span>
+                    </li>
+                    <li className="flex items-center gap-2">
+                      <CheckCircle className="h-4 w-4 text-green-600" />
+                      <span>Post-Launch Review Tracking</span>
+                    </li>
+                    <li className="flex items-center gap-2">
+                      <CheckCircle className="h-4 w-4 text-green-600" />
+                      <span>AI Review Sentiment Analysis</span>
+                    </li>
+                  </ul>
+                  <Button asChild className="mt-6 w-full">
+                    <Link to="/auth?mode=signup&plan=strategist">Get Your AI Strategist →</Link>
+                  </Button>
+                </CardContent>
+              </div>
+            </Card>
+
+            {/* Agency Plan */}
+            <Card className="group relative overflow-hidden border-border/50 bg-gradient-card transition-all duration-500 hover:shadow-glow hover:border-primary/50">
+              <div className="relative">
+                <CardHeader>
+                  <CardTitle>Agency</CardTitle>
+                  <CardDescription className="text-muted-foreground">
+                    For teams managing multiple authors and titles.
+                  </CardDescription>
+                  <CardDescription className="text-2xl font-bold">
+                    Contact Sales<span className="text-sm font-normal"></span>
+                  </CardDescription>
+                </CardHeader>
+                <CardContent>
+                  <ul className="space-y-3 text-sm mb-6">
+                    <li className="flex items-center gap-2">
+                      <CheckCircle className="h-4 w-4 text-green-600" />
+                      <span>
+                        Everything in <b>Strategist</b>
+                      </span>
+                    </li>
+                    <li className="flex items-center gap-2">
+                      <CheckCircle className="h-4 w-4 text-green-600" />
+                      <span>
+                        <b>Multi-User Access</b> & Team Management
+                      </span>
+                    </li>
+                    <li className="flex items-center gap-2">
+                      <CheckCircle className="h-4 w-4 text-green-600" />
+                      <span>Centralized Campaign Dashboard</span>
+                    </li>
+                    <li className="flex items-center gap-2">
+                      <CheckCircle className="h-4 w-4 text-green-600" />
+                      <span>Custom Data Source Integration</span>
+                    </li>
+                    <li className="flex items-center gap-2">
+                      <CheckCircle className="h-4 w-4 text-green-600" />
+                      <span>Dedicated Account Manager</span>
+                    </li>
+                  </ul>
+                  <Button asChild className="mt-6 w-full">
+                    <a
+                      href="https://calendly.com/admin-neurobytelabs/arclium"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      Book a Consultation
+                    </a>
+                  </Button>
+                </CardContent>
               </div>
             </Card>
           </div>
         </div>
       </section>
 
-      {/* Streamlined How It Works */}
-      <section id="how-it-works" className="py-20 bg-muted/20 relative border-y border-border/50">
+      {/* Is This Right for You */}
+      <section className="py-16 bg-background">
         <div className="container mx-auto px-4">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold">From Zero to Campaign in Minutes</h2>
+          <div className="max-w-3xl mx-auto">
+            <div className="text-center mb-8">
+              <HelpCircle className="h-12 w-12 mx-auto mb-4 text-primary" />
+              <h2 className="text-3xl font-bold mb-4">Is an AI Strategist Right for You?</h2>
+              <p className="text-xl text-muted-foreground">Answer these 3 quick questions:</p>
+            </div>
+
+            <Card className="p-8 border-2 border-primary/20">
+              <div className="space-y-6">
+                <div className="flex items-start gap-4">
+                  <div className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary font-semibold">
+                    1
+                  </div>
+                  <div className="flex-1">
+                    <p className="font-semibold mb-2">Are you tired of reviewers who ghost or never review?</p>
+                    <p className="text-sm text-muted-foreground">
+                      AI profiling helps you avoid time-wasters by showing success probability and pet peeves before you
+                      contact anyone.
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-4">
+                  <div className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary font-semibold">
+                    2
+                  </div>
+                  <div className="flex-1">
+                    <p className="font-semibold mb-2">
+                      Do you want to know what is working and get help to fix what is not?
+                    </p>
+                    <p className="text-sm text-muted-foreground">
+                      Real-time analytics + AI insights show you what to do, who to contact, and how to optimize your
+                      campaign.
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-4">
+                  <div className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary font-semibold">
+                    3
+                  </div>
+                  <div className="flex-1">
+                    <p className="font-semibold mb-2">
+                      Is your book Romance, Fantasy, Thriller, Sci-Fi, Mystery, or YA?
+                    </p>
+                    <p className="text-sm text-muted-foreground">
+                      We have the best AI profiling data for these genres. Other genres may have more limited options.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div className="mt-8 p-6 bg-success/10 border border-success/20 rounded-lg">
+                <p className="text-sm font-semibold text-success mb-2">✓ Answered yes to all 3?</p>
+                <p className="text-sm text-muted-foreground mb-4">
+                  An AI Co-Pilot will transform your campaigns. Get started now.
+                </p>
+                <Button asChild className="w-full sm:w-auto">
+                  <Link to="/auth?mode=signup&plan=strategist">Get Your AI Strategist</Link>
+                </Button>
+              </div>
+            </Card>
+          </div>
+        </div>
+      </section>
+
+      {/* Resources Section */}
+      <section id="resources" className="py-16 bg-muted/30">
+        <div className="container mx-auto px-4">
+          <div className="mb-12 text-center">
+            <h2 className="mb-4 text-3xl font-bold sm:text-4xl">Free Resources for Authors</h2>
+            <p className="text-xl text-muted-foreground">Learn everything about book marketing and reviews</p>
           </div>
 
-          <div className="relative grid grid-cols-1 md:grid-cols-4 gap-8">
-            {/* Connector Line (Desktop) */}
-            <div className="hidden md:block absolute top-8 left-[12%] right-[12%] h-0.5 bg-gradient-to-r from-transparent via-primary/30 to-transparent" />
+          <div className="grid gap-8 md:grid-cols-3">
+            <Link to="/resources#publishing-guides">
+              <Card className="h-full border-border/50 bg-card transition-all duration-300 hover:shadow-lg hover:border-primary/50 cursor-pointer group">
+                <CardHeader>
+                  <BookOpen className="mb-2 h-8 w-8 text-primary transition-transform group-hover:scale-110" />
+                  <CardTitle className="group-hover:text-primary transition-colors">Publishing Guides</CardTitle>
+                  <CardDescription>
+                    Complete guides to self-publishing, KDP, IngramSpark, and platform comparisons
+                  </CardDescription>
+                </CardHeader>
+              </Card>
+            </Link>
 
-            {[
-              { icon: BookOpen, title: "1. Connect Book", desc: "Enter title & genre." },
-              { icon: Search, title: "2. AI Finds Matches", desc: "Scans YouTube, Blogs, etc." },
-              { icon: MousePointerClick, title: "3. Select Reviewers", desc: "Approve high-match profiles." },
-              { icon: Send, title: "4. Auto-Outreach", desc: "AI writes & sends emails." },
-            ].map((step, i) => (
-              <div key={i} className="relative flex flex-col items-center text-center group">
-                <div className="relative z-10 h-16 w-16 rounded-2xl bg-background border-2 border-border group-hover:border-primary transition-colors flex items-center justify-center mb-4 shadow-sm">
-                  <step.icon className="h-8 w-8 text-muted-foreground group-hover:text-primary transition-colors" />
-                </div>
-                <h3 className="font-bold text-lg mb-2">{step.title}</h3>
-                <p className="text-sm text-muted-foreground">{step.desc}</p>
-              </div>
-            ))}
+            <Link to="/resources#marketing-strategies">
+              <Card className="h-full border-border/50 bg-card transition-all duration-300 hover:shadow-lg hover:border-primary/50 cursor-pointer group">
+                <CardHeader>
+                  <TrendingUp className="mb-2 h-8 w-8 text-primary transition-transform group-hover:scale-110" />
+                  <CardTitle className="group-hover:text-primary transition-colors">Marketing Strategies</CardTitle>
+                  <CardDescription>
+                    Proven tactics for book launches, ARC campaigns, and Amazon algorithm optimization
+                  </CardDescription>
+                </CardHeader>
+              </Card>
+            </Link>
+
+            <Link to="/resources#review-strategies">
+              <Card className="h-full border-border/50 bg-card transition-all duration-300 hover:shadow-lg hover:border-primary/50 cursor-pointer group">
+                <CardHeader>
+                  <Users className="mb-2 h-8 w-8 text-primary transition-transform group-hover:scale-110" />
+                  <CardTitle className="group-hover:text-primary transition-colors">Review Acquisition</CardTitle>
+                  <CardDescription>
+                    Ethical strategies to get more reviews, email templates, and best practices
+                  </CardDescription>
+                </CardHeader>
+              </Card>
+            </Link>
           </div>
 
           <div className="mt-12 text-center">
-            <Button asChild variant="outline" className="border-primary/20 hover:bg-primary/5">
-              <Link to="/how-it-works">
-                See Detailed Process <ArrowRight className="ml-2 h-4 w-4" />
+            <Button asChild size="lg" variant="outline" className="group">
+              <Link to="/resources">
+                Browse All Free Resources
+                <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
               </Link>
             </Button>
           </div>
         </div>
       </section>
 
-      {/* Pain Points (Compact) */}
-      <section className="py-20 bg-background">
+      {/* FAQ Section */}
+      <section id="faq" className="bg-background py-16">
         <div className="container mx-auto px-4">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
-            {painPoints.map((pt, i) => (
-              <div
-                key={i}
-                className="flex gap-4 items-start p-6 rounded-2xl bg-secondary/20 hover:bg-secondary/40 transition-colors"
-              >
-                <div className="shrink-0 mt-1 text-destructive bg-destructive/10 p-2 rounded-lg">{pt.icon}</div>
-                <div>
-                  <h3 className="font-bold text-foreground mb-1">{pt.problem}</h3>
-                  <p className="text-sm text-muted-foreground">{pt.solution}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Pricing */}
-      <section id="pricing" className="py-20 bg-muted/20 relative overflow-hidden">
-        <div className="container relative mx-auto px-4">
           <div className="mb-12 text-center">
-            <h2 className="text-3xl md:text-4xl font-bold mb-4">Simple, AI-First Pricing</h2>
-            <p className="text-muted-foreground">Start for free, upgrade for the AI Strategist.</p>
+            <h2 className="mb-4 text-3xl font-bold sm:text-4xl">Common Questions About AI Profiling</h2>
+            <p className="text-xl text-muted-foreground">Everything authors ask about our AI campaign strategist</p>
           </div>
 
-          <div className="mx-auto grid max-w-5xl gap-8 md:grid-cols-3 items-start">
-            {/* Scout */}
-            <Card className="bg-background/50 backdrop-blur-sm border-border/50 hover:border-primary/30 transition-colors">
-              <CardHeader>
-                <CardTitle className="text-xl">Scout</CardTitle>
-                <div className="text-3xl font-bold mt-2">
-                  $49<span className="text-sm font-normal text-muted-foreground">/mo</span>
-                </div>
-                <CardDescription>Essential AI profiling tools.</CardDescription>
-              </CardHeader>
-              <CardContent>
-                <Button asChild variant="outline" className="w-full mb-6">
-                  <Link to="/auth?mode=signup&plan=scout">Start Scout</Link>
-                </Button>
-                <ul className="space-y-3 text-sm text-muted-foreground">
-                  <li className="flex items-center gap-2">
-                    <CheckCircle className="h-4 w-4 text-primary" /> AI Profiling
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <CheckCircle className="h-4 w-4 text-primary" /> Predictions
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <CheckCircle className="h-4 w-4 text-primary" /> Basic CRM
-                  </li>
-                </ul>
-              </CardContent>
-            </Card>
+          <div className="mx-auto grid max-w-4xl gap-8 md:grid-cols-2">
+            <div>
+              <h3 className="mb-2 font-semibold">How accurate is the AI profiling?</h3>
+              <p className="text-sm text-muted-foreground">
+                Our AI analyzes public data points from past reviews to identify patterns. It is not perfect, but it is
+                far more accurate than guessing. It is designed to give you a massive strategic advantage.
+              </p>
+            </div>
 
-            {/* Strategist (Highlighted) */}
-            <Card className="relative bg-background border-2 border-primary shadow-2xl scale-105 z-10">
-              <div className="absolute -top-4 left-1/2 -translate-x-1/2 bg-primary text-primary-foreground text-xs font-bold px-3 py-1 rounded-full shadow-lg">
-                Most Popular
-              </div>
-              <CardHeader>
-                <CardTitle className="text-xl text-primary">Strategist</CardTitle>
-                <div className="text-3xl font-bold mt-2">
-                  $99<span className="text-sm font-normal text-muted-foreground">/mo</span>
-                </div>
-                <CardDescription>Complete AI Co-Pilot.</CardDescription>
-              </CardHeader>
-              <CardContent>
-                <Button asChild className="w-full mb-6 bg-primary hover:bg-primary/90">
-                  <Link to="/auth?mode=signup&plan=strategist">Get Strategist</Link>
-                </Button>
-                <ul className="space-y-3 text-sm font-medium">
-                  <li className="flex items-center gap-2">
-                    <CheckCircle className="h-4 w-4 text-green-600" /> <b>Everything in Scout</b>
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <CheckCircle className="h-4 w-4 text-green-600" /> AI Campaign Strategy
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <CheckCircle className="h-4 w-4 text-green-600" /> Email Rewriter Engine
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <CheckCircle className="h-4 w-4 text-green-600" /> Daily Recommendations
-                  </li>
-                </ul>
-              </CardContent>
-            </Card>
+            <div>
+              <h3 className="mb-2 font-semibold">What does "Success Probability: 85%" mean?</h3>
+              <p className="text-sm text-muted-foreground">
+                Based on the reviewer history and match with your book, AI predicts an 85% chance they will review your
+                book (vs. ghosting). This helps you prioritize high-probability reviewers.
+              </p>
+            </div>
 
-            {/* Agency */}
-            <Card className="bg-background/50 backdrop-blur-sm border-border/50 hover:border-primary/30 transition-colors">
-              <CardHeader>
-                <CardTitle className="text-xl">Agency</CardTitle>
-                <div className="text-3xl font-bold mt-2">Custom</div>
-                <CardDescription>For publishers & teams.</CardDescription>
-              </CardHeader>
-              <CardContent>
-                <Button asChild variant="outline" className="w-full mb-6">
-                  <a href="https://calendly.com/admin-neurobytelabs/arclium" target="_blank" rel="noopener noreferrer">
-                    Contact Sales
-                  </a>
-                </Button>
-                <ul className="space-y-3 text-sm text-muted-foreground">
-                  <li className="flex items-center gap-2">
-                    <CheckCircle className="h-4 w-4 text-primary" /> Multi-User Access
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <CheckCircle className="h-4 w-4 text-primary" /> Central Dashboard
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <CheckCircle className="h-4 w-4 text-primary" /> Dedicated Support
-                  </li>
-                </ul>
-              </CardContent>
-            </Card>
+            <div>
+              <h3 className="mb-2 font-semibold">What is an AI-Optimized Email?</h3>
+              <p className="text-sm text-muted-foreground">
+                The Strategist plan AI rewrites your email for each reviewer. It might add a line like, Since you
+                enjoyed The Digital Dawn, I thought you would appreciate the world-building in my book.
+              </p>
+            </div>
+
+            <div>
+              <h3 className="mb-2 font-semibold">What is an AI Campaign Strategy?</h3>
+              <p className="text-sm text-muted-foreground">
+                The Strategist plan AI analyzes your book and data from similar launches to give you a day-by-day plan.
+                E.g., Days 1-5: Contact 20 BookTube reviewers. Day 6: Follow up with high-priority opens.
+              </p>
+            </div>
+
+            <div>
+              <h3 className="mb-2 font-semibold">Does this work for all book genres?</h3>
+              <p className="text-sm text-muted-foreground">
+                Best for Romance, Fantasy, Thriller, Sci-Fi, Mystery, and YA. Good coverage for Contemporary Fiction.
+                More limited for Literary Fiction and Non-Fiction. Profiling works for any genre, but reviewer
+                availability varies.
+              </p>
+            </div>
+
+            <div>
+              <h3 className="mb-2 font-semibold">What if I already have reviewers?</h3>
+              <p className="text-sm text-muted-foreground">
+                Perfect! Import them into the Scout tier ($49) and get AI profiles and predictions on your existing
+                contacts. See which of your current reviewers are high-priority.
+              </p>
+            </div>
           </div>
-        </div>
-      </section>
 
-      {/* FAQ (Accordion) */}
-      <section id="faq" className="py-20 bg-background">
-        <div className="container mx-auto px-4 max-w-3xl">
-          <div className="text-center mb-10">
-            <h2 className="text-3xl font-bold">Questions?</h2>
-          </div>
-          <div className="space-y-2">
-            <FaqItem
-              question="How accurate is the AI profiling?"
-              answer="Our AI analyzes public data points from past reviews to identify patterns. While not perfect, it provides a massive strategic advantage over blind guessing."
-            />
-            <FaqItem
-              question="What does 'Success Probability' mean?"
-              answer="Based on the reviewer history and genre match, our AI predicts the percentage chance they will actually review your book vs. ghosting you."
-            />
-            <FaqItem
-              question="Does this work for all genres?"
-              answer="It works best for Romance, Fantasy, Thriller, Sci-Fi, and Mystery. Non-fiction profiling is available but reviewer pools are smaller."
-            />
-            <FaqItem
-              question="Can I import my own reviewer list?"
-              answer="Yes! Upload your existing CSV and our AI will enrich your contacts with profile data and predictions."
-            />
+          <div className="mt-12 text-center">
+            <p className="text-sm text-muted-foreground mb-4">Still have questions?</p>
+            <Button asChild variant="outline">
+              <Link to="/resources#faq">View Complete FAQ →</Link>
+            </Button>
           </div>
         </div>
       </section>
 
       {/* Final CTA */}
-      <section className="py-20 bg-gradient-to-b from-background to-primary/5">
-        <div className="container mx-auto px-4 text-center">
-          <h2 className="text-4xl md:text-5xl font-bold mb-6">Ready for Your AI Co-Pilot?</h2>
-          <p className="text-xl text-muted-foreground mb-8 max-w-2xl mx-auto">
-            Launch with data, not hope. Get your custom strategy today.
-          </p>
-          <Button asChild size="lg" className="h-14 px-10 text-lg shadow-xl shadow-primary/20">
-            <Link to="/auth?mode=signup">
-              Analyze My Book Now <ArrowRight className="ml-2 h-5 w-5" />
-            </Link>
-          </Button>
-          <p className="mt-4 text-sm text-muted-foreground">Free 7-day trial on all plans.</p>
+      <section className="relative overflow-hidden bg-gradient-to-br from-primary/10 via-background to-accent/10 py-16">
+        <div className="animate-glow-pulse absolute left-1/3 top-1/2 h-96 w-96 rounded-full bg-primary/10 blur-3xl"></div>
+        <div
+          className="animate-glow-pulse absolute right-1/3 bottom-1/2 h-96 w-96 rounded-full bg-accent/10 blur-3xl"
+          style={{ animationDelay: "2s" }}
+        ></div>
+        <div className="container relative mx-auto px-4">
+          <div className="mx-auto max-w-4xl text-center">
+            <h2 className="mb-6 text-4xl font-bold sm:text-5xl lg:text-6xl">Ready for Your AI Co-Pilot?</h2>
+            <p className="mx-auto mb-8 max-w-2xl text-xl leading-relaxed text-muted-foreground">
+              Stop guessing. See AI-profiles, get a custom strategy, and optimize your campaign with a dedicated AI
+              strategist. Launch with data, not hope.
+            </p>
+
+            <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-8">
+              <Button asChild size="lg" className="group bg-primary hover:bg-primary/90 px-8 py-6">
+                <Link to="/auth?mode=signup">
+                  Try AI Demo Free
+                  <ArrowRight className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" />
+                </Link>
+              </Button>
+            </div>
+          </div>
         </div>
       </section>
-
-      <footer className="border-t border-border/50 py-8 bg-background text-center text-sm text-muted-foreground">
-        <div className="container mx-auto px-4">
-          <div className="flex justify-center gap-6 mb-4">
-            <Link to="/resources" className="hover:text-primary">
-              Resources
-            </Link>
-            <Link to="/privacy" className="hover:text-primary">
-              Privacy
-            </Link>
-            <Link to="/terms" className="hover:text-primary">
-              Terms
-            </Link>
-          </div>
-          <p>&copy; {new Date().getFullYear()} Arclium. All rights reserved.</p>
-        </div>
-      </footer>
     </main>
   );
 };
