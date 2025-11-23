@@ -37,10 +37,16 @@ import CompanyCarousel from "@/components/CompanyCarousel";
 const Landing = () => {
   const features = [
     {
+      icon: <Search className="h-6 w-6" />,
+      title: "Multi-Platform Discovery",
+      description:
+        "Stop manual searching. Our engine scans BookTok, BookTube, Instagram, X, and Blogs to find active reviewers in your exact genre.",
+    },
+    {
       icon: <Brain className="h-6 w-6" />,
       title: "AI Reviewer Profiling",
       description:
-        "Go beyond numbers. Our AI profiles reviewers on their style, pet peeves, and preferred genres based on their past reviews.",
+        "Go beyond numbers. Our AI profiles reviewers on their style, pet peeves, and preferred tropes based on their past reviews.",
     },
     {
       icon: <Rocket className="h-6 w-6" />,
@@ -59,12 +65,6 @@ const Landing = () => {
       title: "Prediction Engine",
       description:
         "See the likely outcome. AI predicts the Likelihood to Review, Expected Rating, and Sentiment before you even click send.",
-    },
-    {
-      icon: <BarChart3 className="h-6 w-6" />,
-      title: "Campaign Intelligence",
-      description:
-        "Track performance with an AI analyst. Discover patterns like BookTube reviewers responding 2x better on Tuesdays.",
     },
     {
       icon: <Database className="h-6 w-6" />,
@@ -99,7 +99,7 @@ const Landing = () => {
     { icon: <Video className="h-5 w-5" />, name: "BookTok", color: "text-pink-500" },
     { icon: <Youtube className="h-5 w-5" />, name: "BookTube", color: "text-red-500" },
     { icon: <Instagram className="h-5 w-5" />, name: "Bookstagram", color: "text-purple-500" },
-    { icon: <XCircle className="h-5 w-5" />, name: "X (Twitter)", color: "text-foreground" }, // Added Twitter
+    { icon: <XCircle className="h-5 w-5" />, name: "X (Twitter)", color: "text-foreground" },
     { icon: <Mic className="h-5 w-5" />, name: "Podcasts", color: "text-yellow-500" },
     { icon: <Globe className="h-5 w-5" />, name: "Blogs", color: "text-blue-500" },
   ];
@@ -156,15 +156,15 @@ const Landing = () => {
               Stop Guessing. <br className="hidden md:block" />
               Let AI{" "}
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary via-purple-500 to-blue-500">
-                Profile, Predict, & Optimize
+                Find, Profile, & Pitch
               </span>{" "}
               <br />
-              Your ARC Campaign.
+              Your Next Reviewer.
             </h1>
 
             <p className="animate-slide-up mx-auto mb-8 max-w-2xl text-lg text-muted-foreground sm:text-xl leading-relaxed">
-              Stop wasting time on reviewers who ghost. Our AI profiles reviewers, predicts their ratings, and generates
-              a custom campaign strategy. See their pet peeves before you send a single email.
+              Stop wasting time on reviewers who ghost. Our AI discovers ideal reviewers across all platforms, predicts
+              their ratings, and generates a custom campaign strategy.
             </p>
 
             <div className="animate-slide-up flex flex-col items-center justify-center gap-4 sm:flex-row">
@@ -372,189 +372,188 @@ const Landing = () => {
 
       {/* Pricing Section (Original Structure) */}
       <section id="pricing" className="relative bg-secondary/30 py-8 sm:py-12 md:py-16">
-  <div className="absolute inset-0 bg-gradient-to-b from-background via-transparent to-background opacity-50"></div>
-  <div className="container relative mx-auto px-4">
-    <div className="mb-6 sm:mb-8 text-center">
-      <h2 className="mb-3 sm:mb-4 text-2xl sm:text-3xl md:text-4xl font-bold px-2">Simple, AI-First Pricing</h2>
-      <p className="text-base sm:text-lg md:text-xl text-muted-foreground px-4">
-        Choose your level of AI assistance
-      </p>
-    </div>
-    <div className="mx-auto grid max-w-5xl gap-6 sm:gap-8 md:grid-cols-3">
-      
-      {/* Scout Plan */}
-      <Card className="group relative overflow-hidden border-border/50 bg-gradient-card transition-all duration-500 hover:shadow-glow hover:border-primary/50">
-        <div className="absolute inset-0 bg-gradient-brand opacity-0 transition-opacity duration-500 group-hover:opacity-5"></div>
-        <div className="relative">
-          <CardHeader>
-            <CardTitle>Scout</CardTitle>
-            <CardDescription className="text-muted-foreground">
-              Find & profile reviewers with AI precision
-            </CardDescription>
-            <CardDescription className="text-2xl font-bold">
-              $49<span className="text-sm font-normal">/month</span>
-            </CardDescription>
-          </CardHeader>
-          <CardContent>
-            <ul className="space-y-3 text-sm mb-6">
-              <li className="flex items-center gap-2">
-                <CheckCircle className="h-4 w-4 text-green-600" />
-                <span>
-                  <b>50 Reviewer Discoveries</b>/month
-                </span>
-              </li>
-              <li className="flex items-center gap-2">
-                <CheckCircle className="h-4 w-4 text-green-600" />
-                <span>
-                  <b>AI Profile Analysis</b> (Pet peeves, style)
-                </span>
-              </li>
-              <li className="flex items-center gap-2">
-                <CheckCircle className="h-4 w-4 text-green-600" />
-                <span>
-                  <b>Success Predictions</b> (85% accuracy)
-                </span>
-              </li>
-              <li className="flex items-center gap-2">
-                <CheckCircle className="h-4 w-4 text-green-600" />
-                <span>
-                  <b>25 AI-Written Emails</b>/month
-                </span>
-              </li>
-              <li className="flex items-center gap-2">
-                <CheckCircle className="h-4 w-4 text-green-600" />
-                <span>3 Active Campaigns</span>
-              </li>
-              <li className="flex items-center gap-2">
-                <CheckCircle className="h-4 w-4 text-green-600" />
-                <span>Reviewer CRM & Export</span>
-              </li>
-            </ul>
-            <Button asChild variant="outline" className="w-full">
-              <Link to="/auth?mode=signup&plan=scout">Start With Scout</Link>
-            </Button>
-          </CardContent>
-        </div>
-      </Card>
-      
-      {/* Strategist Plan */}
-      <Card className="group relative scale-105 overflow-visible border-2 border-primary bg-gradient-card shadow-glow shadow-primary/20 transition-all duration-500 hover:shadow-xl hover:shadow-primary/40 hover:border-primary">
-        <Badge className="pointer-events-none absolute left-1/2 top-0 z-20 -translate-x-1/2 -translate-y-1/2 transform rounded-full border-2 border-primary bg-background px-4 py-1.5 text-xs font-semibold text-primary shadow-glow">
-          <span className="inline-flex items-center gap-1">
-            <Sparkles className="h-3 w-3" />
-            Most Popular
-          </span>
-        </Badge>
-        <div className="relative">
-          <CardHeader className="pt-8">
-            <CardTitle>Strategist</CardTitle>
-            <CardDescription className="text-muted-foreground">
-              Your AI co-pilot runs the entire campaign
-            </CardDescription>
-            <CardDescription className="text-2xl font-bold">
-              $99<span className="text-sm font-normal">/month</span>
-            </CardDescription>
-          </CardHeader>
-          <CardContent>
-            <ul className="space-y-3 text-sm mb-6">
-              <li className="flex items-center gap-2">
-                <CheckCircle className="h-4 w-4 text-green-600" />
-                <span>
-                  <b>200 Reviewer Discoveries</b>/month
-                </span>
-              </li>
-              <li className="flex items-center gap-2">
-                <CheckCircle className="h-4 w-4 text-green-600" />
-                <span>
-                  <b>100 AI-Written Emails</b>/month
-                </span>
-              </li>
-              <li className="flex items-center gap-2">
-                <CheckCircle className="h-4 w-4 text-green-600" />
-                <span>
-                  <b>Daily AI Tasks:</b> "Contact these 5 today"
-                </span>
-              </li>
-              <li className="flex items-center gap-2">
-                <CheckCircle className="h-4 w-4 text-green-600" />
-                <span>
-                  <b>AI Campaign Strategy</b> (Day-by-day plan)
-                </span>
-              </li>
-              <li className="flex items-center gap-2">
-                <CheckCircle className="h-4 w-4 text-green-600" />
-                <span>Smart Follow-up Reminders</span>
-              </li>
-              <li className="flex items-center gap-2">
-                <CheckCircle className="h-4 w-4 text-green-600" />
-                <span>Unlimited Campaigns</span>
-              </li>
-              <li className="flex items-center gap-2">
-                <CheckCircle className="h-4 w-4 text-green-600" />
-                <span>Priority Support</span>
-              </li>
-            </ul>
-            <Button asChild className="mt-6 w-full">
-              <Link to="/auth?mode=signup&plan=strategist">Get Your AI Strategist →</Link>
-            </Button>
-          </CardContent>
-        </div>
-      </Card>
+        <div className="absolute inset-0 bg-gradient-to-b from-background via-transparent to-background opacity-50"></div>
+        <div className="container relative mx-auto px-4">
+          <div className="mb-6 sm:mb-8 text-center">
+            <h2 className="mb-3 sm:mb-4 text-2xl sm:text-3xl md:text-4xl font-bold px-2">Simple, AI-First Pricing</h2>
+            <p className="text-base sm:text-lg md:text-xl text-muted-foreground px-4">
+              Choose your level of AI assistance
+            </p>
+          </div>
+          <div className="mx-auto grid max-w-5xl gap-6 sm:gap-8 md:grid-cols-3">
+            {/* Scout Plan */}
+            <Card className="group relative overflow-hidden border-border/50 bg-gradient-card transition-all duration-500 hover:shadow-glow hover:border-primary/50">
+              <div className="absolute inset-0 bg-gradient-brand opacity-0 transition-opacity duration-500 group-hover:opacity-5"></div>
+              <div className="relative">
+                <CardHeader>
+                  <CardTitle>Scout</CardTitle>
+                  <CardDescription className="text-muted-foreground">
+                    Find & profile reviewers with AI precision
+                  </CardDescription>
+                  <CardDescription className="text-2xl font-bold">
+                    $49<span className="text-sm font-normal">/month</span>
+                  </CardDescription>
+                </CardHeader>
+                <CardContent>
+                  <ul className="space-y-3 text-sm mb-6">
+                    <li className="flex items-center gap-2">
+                      <CheckCircle className="h-4 w-4 text-green-600" />
+                      <span>
+                        <b>50 Reviewer Discoveries</b>/month
+                      </span>
+                    </li>
+                    <li className="flex items-center gap-2">
+                      <CheckCircle className="h-4 w-4 text-green-600" />
+                      <span>
+                        <b>AI Profile Analysis</b> (Pet peeves, style)
+                      </span>
+                    </li>
+                    <li className="flex items-center gap-2">
+                      <CheckCircle className="h-4 w-4 text-green-600" />
+                      <span>
+                        <b>Success Predictions</b> (85% accuracy)
+                      </span>
+                    </li>
+                    <li className="flex items-center gap-2">
+                      <CheckCircle className="h-4 w-4 text-green-600" />
+                      <span>
+                        <b>25 AI-Written Emails</b>/month
+                      </span>
+                    </li>
+                    <li className="flex items-center gap-2">
+                      <CheckCircle className="h-4 w-4 text-green-600" />
+                      <span>3 Active Campaigns</span>
+                    </li>
+                    <li className="flex items-center gap-2">
+                      <CheckCircle className="h-4 w-4 text-green-600" />
+                      <span>Reviewer CRM & Export</span>
+                    </li>
+                  </ul>
+                  <Button asChild variant="outline" className="w-full">
+                    <Link to="/auth?mode=signup&plan=scout">Start With Scout</Link>
+                  </Button>
+                </CardContent>
+              </div>
+            </Card>
 
-      {/* Agency Plan */}
-      <Card className="group relative overflow-hidden border-border/50 bg-gradient-card transition-all duration-500 hover:shadow-glow hover:border-primary/50">
-        <div className="relative">
-          <CardHeader>
-            <CardTitle>Agency</CardTitle>
-            <CardDescription className="text-muted-foreground">
-              For teams managing multiple authors and titles.
-            </CardDescription>
-            <CardDescription className="text-2xl font-bold">
-              Contact Sales<span className="text-sm font-normal"></span>
-            </CardDescription>
-          </CardHeader>
-          <CardContent>
-            <ul className="space-y-3 text-sm mb-6">
-              <li className="flex items-center gap-2">
-                <CheckCircle className="h-4 w-4 text-green-600" />
-                <span>
-                  Everything in <b>Strategist</b>
+            {/* Strategist Plan */}
+            <Card className="group relative scale-105 overflow-visible border-2 border-primary bg-gradient-card shadow-glow shadow-primary/20 transition-all duration-500 hover:shadow-xl hover:shadow-primary/40 hover:border-primary">
+              <Badge className="pointer-events-none absolute left-1/2 top-0 z-20 -translate-x-1/2 -translate-y-1/2 transform rounded-full border-2 border-primary bg-background px-4 py-1.5 text-xs font-semibold text-primary shadow-glow">
+                <span className="inline-flex items-center gap-1">
+                  <Sparkles className="h-3 w-3" />
+                  Most Popular
                 </span>
-              </li>
-              <li className="flex items-center gap-2">
-                <CheckCircle className="h-4 w-4 text-green-600" />
-                <span>
-                  <b>Multi-User Access</b> & Team Management
-                </span>
-              </li>
-              <li className="flex items-center gap-2">
-                <CheckCircle className="h-4 w-4 text-green-600" />
-                <span>Centralized Campaign Dashboard</span>
-              </li>
-              <li className="flex items-center gap-2">
-                <CheckCircle className="h-4 w-4 text-green-600" />
-                <span>Custom Data Source Integration</span>
-              </li>
-              <li className="flex items-center gap-2">
-                <CheckCircle className="h-4 w-4 text-green-600" />
-                <span>Dedicated Account Manager</span>
-              </li>
-            </ul>
-            <Button asChild className="mt-6 w-full">
-              <a
-                href="https://calendly.com/admin-neurobytelabs/arclium"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Book a Consultation
-              </a>
-            </Button>
-          </CardContent>
+              </Badge>
+              <div className="relative">
+                <CardHeader className="pt-8">
+                  <CardTitle>Strategist</CardTitle>
+                  <CardDescription className="text-muted-foreground">
+                    Your AI co-pilot runs the entire campaign
+                  </CardDescription>
+                  <CardDescription className="text-2xl font-bold">
+                    $99<span className="text-sm font-normal">/month</span>
+                  </CardDescription>
+                </CardHeader>
+                <CardContent>
+                  <ul className="space-y-3 text-sm mb-6">
+                    <li className="flex items-center gap-2">
+                      <CheckCircle className="h-4 w-4 text-green-600" />
+                      <span>
+                        <b>200 Reviewer Discoveries</b>/month
+                      </span>
+                    </li>
+                    <li className="flex items-center gap-2">
+                      <CheckCircle className="h-4 w-4 text-green-600" />
+                      <span>
+                        <b>100 AI-Written Emails</b>/month
+                      </span>
+                    </li>
+                    <li className="flex items-center gap-2">
+                      <CheckCircle className="h-4 w-4 text-green-600" />
+                      <span>
+                        <b>Daily AI Tasks:</b> "Contact these 5 today"
+                      </span>
+                    </li>
+                    <li className="flex items-center gap-2">
+                      <CheckCircle className="h-4 w-4 text-green-600" />
+                      <span>
+                        <b>AI Campaign Strategy</b> (Day-by-day plan)
+                      </span>
+                    </li>
+                    <li className="flex items-center gap-2">
+                      <CheckCircle className="h-4 w-4 text-green-600" />
+                      <span>Smart Follow-up Reminders</span>
+                    </li>
+                    <li className="flex items-center gap-2">
+                      <CheckCircle className="h-4 w-4 text-green-600" />
+                      <span>Unlimited Campaigns</span>
+                    </li>
+                    <li className="flex items-center gap-2">
+                      <CheckCircle className="h-4 w-4 text-green-600" />
+                      <span>Priority Support</span>
+                    </li>
+                  </ul>
+                  <Button asChild className="mt-6 w-full">
+                    <Link to="/auth?mode=signup&plan=strategist">Get Your AI Strategist →</Link>
+                  </Button>
+                </CardContent>
+              </div>
+            </Card>
+
+            {/* Agency Plan */}
+            <Card className="group relative overflow-hidden border-border/50 bg-gradient-card transition-all duration-500 hover:shadow-glow hover:border-primary/50">
+              <div className="relative">
+                <CardHeader>
+                  <CardTitle>Agency</CardTitle>
+                  <CardDescription className="text-muted-foreground">
+                    For teams managing multiple authors and titles.
+                  </CardDescription>
+                  <CardDescription className="text-2xl font-bold">
+                    Contact Sales<span className="text-sm font-normal"></span>
+                  </CardDescription>
+                </CardHeader>
+                <CardContent>
+                  <ul className="space-y-3 text-sm mb-6">
+                    <li className="flex items-center gap-2">
+                      <CheckCircle className="h-4 w-4 text-green-600" />
+                      <span>
+                        Everything in <b>Strategist</b>
+                      </span>
+                    </li>
+                    <li className="flex items-center gap-2">
+                      <CheckCircle className="h-4 w-4 text-green-600" />
+                      <span>
+                        <b>Multi-User Access</b> & Team Management
+                      </span>
+                    </li>
+                    <li className="flex items-center gap-2">
+                      <CheckCircle className="h-4 w-4 text-green-600" />
+                      <span>Centralized Campaign Dashboard</span>
+                    </li>
+                    <li className="flex items-center gap-2">
+                      <CheckCircle className="h-4 w-4 text-green-600" />
+                      <span>Custom Data Source Integration</span>
+                    </li>
+                    <li className="flex items-center gap-2">
+                      <CheckCircle className="h-4 w-4 text-green-600" />
+                      <span>Dedicated Account Manager</span>
+                    </li>
+                  </ul>
+                  <Button asChild className="mt-6 w-full">
+                    <a
+                      href="https://calendly.com/admin-neurobytelabs/arclium"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      Book a Consultation
+                    </a>
+                  </Button>
+                </CardContent>
+              </div>
+            </Card>
+          </div>
         </div>
-      </Card>
-    </div>
-  </div>
-</section>
+      </section>
 
       {/* Quiz / Selection Section */}
       <section className="py-20 bg-secondary/10 z-10">
