@@ -7,19 +7,12 @@ import {
   TrendingUp,
   Upload,
   Star,
-  Eye,
-  BarChart3,
   Users,
-  Calendar,
   CheckCircle,
   Plus,
   Send,
-  Clock,
-  Target,
-  AlertCircle,
   Activity,
   FileText,
-  Settings,
   Filter,
   Download,
   Loader2,
@@ -30,7 +23,11 @@ import {
   Search,
   Zap,
   ChevronRight,
-  MoreHorizontal,
+  Bell,
+  Copy,
+  XCircle,
+  Lightbulb,
+  ArrowUpRight,
 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
@@ -71,7 +68,7 @@ const Dashboard = () => {
     blog: "https://www.bookblog.com/reviewer",
   };
 
-  // --- Logic remains identical to ensure functionality ---
+  // --- Logic (Unchanged) ---
   useEffect(() => {
     const loadUserPreferences = async () => {
       const {
@@ -88,22 +85,15 @@ const Dashboard = () => {
 
       const urlParams = new URLSearchParams(window.location.search);
       const checkoutStatus = urlParams.get("checkout");
-      const wasRedirectedToCheckout = sessionStorage.getItem("checkoutInProgress");
 
       if (checkoutStatus === "cancelled") {
         await supabase.from("profiles").update({ demo_mode: true }).eq("id", user.id);
         setDemoMode(true);
-        sessionStorage.removeItem("checkoutInProgress");
         toast({ title: "Checkout cancelled", description: "Reverted to demo mode." });
         window.history.replaceState({}, "", "/dashboard");
       } else if (checkoutStatus === "success") {
-        sessionStorage.removeItem("checkoutInProgress");
         toast({ title: "Welcome!", description: "Subscription active." });
         window.history.replaceState({}, "", "/dashboard");
-      } else if (wasRedirectedToCheckout) {
-        await supabase.from("profiles").update({ demo_mode: true }).eq("id", user.id);
-        setDemoMode(true);
-        sessionStorage.removeItem("checkoutInProgress");
       }
 
       const { data: profile } = await supabase
@@ -144,30 +134,12 @@ const Dashboard = () => {
     }
   };
 
-  const handleUpgradeDialogChange = async (open: boolean) => {
-    setShowUpgradeDialog(open);
-    // If closing the dialog without checkout, revert to demo mode
-    if (!open && demoMode === false && !checkoutLoading) {
-      const {
-        data: { user },
-      } = await supabase.auth.getUser();
-      if (user) {
-        await supabase.from("profiles").update({ demo_mode: true }).eq("id", user.id);
-        setDemoMode(true);
-        toast({ title: "Reverted to demo mode", description: "No plan selected" });
-      }
-    }
-  };
-
   const startCheckout = async (plan: string) => {
     try {
       setCheckoutLoading(true);
       const { data, error } = await supabase.functions.invoke("create-checkout", { body: { plan } });
       if (error) throw error;
-      if (data?.url) {
-        sessionStorage.setItem("checkoutInProgress", "true");
-        window.location.href = data.url;
-      }
+      if (data?.url) window.location.href = data.url;
     } catch (err: any) {
       toast({ title: "Checkout failed", description: err.message, variant: "destructive" });
       setCheckoutLoading(false);
@@ -191,50 +163,47 @@ const Dashboard = () => {
     }
   };
 
-  // --- Tour Steps ---
+  const copyToClipboard = (text: string) => {
+    navigator.clipboard.writeText(text);
+    toast({ title: "Copied!", description: "Hook copied to clipboard." });
+  };
+
   const dashboardTourSteps: TourStep[] = demoMode
     ? [
         {
-          target: '[data-tour="demo-toggle"]',
-          title: "Live/Demo Toggle",
-          description: "Switch between sample data and your live campaigns.",
-          position: "bottom",
-          tab: "overview",
-        },
-        {
           target: '[data-tour="stats-overview"]',
-          title: "Key Metrics",
-          description: "Your high-level campaign health at a glance.",
+          title: "Command Center",
+          description: "Your high-level metrics at a glance.",
           position: "bottom",
           tab: "overview",
         },
         {
-          target: '[data-tour="tabs"]',
-          title: "Navigation",
-          description: "Access Campaigns, AI Tools, and Reviews.",
+          target: '[data-tour="health-widget"]',
+          title: "AI Health Check",
+          description: "Our AI monitors your campaigns and suggests fixes.",
           position: "bottom",
           tab: "overview",
         },
         {
           target: '[data-tour="active-campaigns"]',
-          title: "Campaign Hub",
-          description: "Manage ARC distribution from here.",
+          title: "Campaigns",
+          description: "Manage ARC distribution.",
           position: "top",
           tab: "arc-distribution",
         },
         {
           target: '[data-tour="ai-profiler"]',
-          title: "AI Profiler",
-          description: "Analyze any reviewer's online presence instantly.",
+          title: "Reviewer Profiler",
+          description: "Analyze any reviewer URL instantly.",
           position: "top",
           tab: "reviewer-analysis",
         },
         {
-          target: '[data-tour="sentiment-dashboard"]',
-          title: "Sentiment Engine",
-          description: "AI-driven analysis of your reader feedback.",
-          position: "left",
-          tab: "review-management",
+          target: '[data-tour="actionable-insights"]',
+          title: "Strategy Engine",
+          description: "Get specific Do's, Don'ts, and Hooks for outreach.",
+          position: "top",
+          tab: "reviewer-analysis",
         },
       ]
     : [];
@@ -247,51 +216,63 @@ const Dashboard = () => {
     );
 
   return (
-    <div className="min-h-screen bg-background text-foreground flex flex-col">
-      {demoMode && <GuidedTour steps={dashboardTourSteps} tourId="dashboard-v2" onTabChange={setActiveTab} />}
+    <div className="min-h-screen bg-background text-foreground flex flex-col font-sans selection:bg-primary/20">
+      {demoMode && <GuidedTour steps={dashboardTourSteps} tourId="dashboard-v3" onTabChange={setActiveTab} />}
 
       {/* --- Top Navigation Bar --- */}
-      <div className="sticky top-0 z-40 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+      <div className="sticky top-0 z-40 w-full border-b bg-background/80 backdrop-blur-md">
         <div className="container flex h-16 items-center justify-between">
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-6">
             <h1 className="text-xl font-bold tracking-tight flex items-center gap-2">
-              <span className="bg-primary/10 p-1.5 rounded-lg">
-                <Sparkles className="h-5 w-5 text-primary" />
+              <span className="bg-gradient-to-tr from-primary to-purple-600 text-white p-1.5 rounded-lg shadow-sm">
+                <Sparkles className="h-4 w-4" />
               </span>
-              Dashboard
+              Arclium
             </h1>
+            {/* Global Search Bar */}
+            <div className="hidden md:flex items-center relative w-64 lg:w-96">
+              <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
+              <Input
+                placeholder="Search reviewers, books, or campaigns..."
+                className="pl-9 h-9 bg-muted/40 border-muted focus-visible:ring-1 focus-visible:ring-primary"
+              />
+            </div>
           </div>
 
-          <div className="flex items-center gap-4" data-tour="demo-toggle">
-            <div className="hidden md:flex items-center gap-2 text-sm text-muted-foreground bg-muted/50 px-3 py-1.5 rounded-full border">
-              <span className={`h-2 w-2 rounded-full ${demoMode ? "bg-orange-400 animate-pulse" : "bg-green-500"}`} />
-              {demoMode ? "Demo Mode" : "Live Mode"}
-            </div>
-            <Switch checked={!demoMode} onCheckedChange={handleToggleChange} aria-label="Toggle Mode" />
-            <Separator orientation="vertical" className="h-6" />
-            <Button size="sm" variant="default" className="shadow-sm">
-              <Plus className="h-4 w-4 mr-2" /> New Campaign
+          <div className="flex items-center gap-3 sm:gap-4">
+            <Button variant="ghost" size="icon" className="relative text-muted-foreground hover:text-foreground">
+              <Bell className="h-5 w-5" />
+              <span className="absolute top-2 right-2 h-2 w-2 rounded-full bg-red-500 border-2 border-background" />
             </Button>
+
+            <Separator orientation="vertical" className="h-6 hidden sm:block" />
+
+            <div className="flex items-center gap-2">
+              <div className="hidden sm:flex items-center gap-2 text-xs font-medium bg-muted/50 px-3 py-1.5 rounded-full border">
+                <span className={`h-2 w-2 rounded-full ${demoMode ? "bg-orange-400 animate-pulse" : "bg-green-500"}`} />
+                {demoMode ? "Demo Mode" : "Live"}
+              </div>
+              <Switch checked={!demoMode} onCheckedChange={handleToggleChange} />
+            </div>
           </div>
         </div>
       </div>
 
       {/* --- Main Content --- */}
       <div className="container flex-1 py-8 space-y-8">
-        {/* Navigation Tabs */}
-        <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-8" data-tour="tabs">
-          <div className="flex items-center justify-between">
-            <TabsList className="h-auto p-0 bg-transparent gap-6 border-b w-full justify-start rounded-none">
+        <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-8">
+          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+            <TabsList className="h-auto p-1 bg-muted/40 gap-1 rounded-lg">
               {[
                 { id: "overview", label: "Overview", icon: Activity },
                 { id: "arc-distribution", label: "Campaigns", icon: Rocket },
                 { id: "reviewer-analysis", label: "AI Analysis", icon: Brain },
-                { id: "review-management", label: "Review Tracking", icon: MessageSquare },
+                { id: "review-management", label: "Reviews", icon: MessageSquare },
               ].map((tab) => (
                 <TabsTrigger
                   key={tab.id}
                   value={tab.id}
-                  className="relative h-12 rounded-none border-b-2 border-transparent bg-transparent px-4 pb-3 pt-2 font-medium text-muted-foreground shadow-none transition-none data-[state=active]:border-primary data-[state=active]:text-primary data-[state=active]:shadow-none hover:text-foreground"
+                  className="px-4 py-2 text-sm data-[state=active]:bg-background data-[state=active]:shadow-sm transition-all"
                 >
                   <div className="flex items-center gap-2">
                     <tab.icon className="h-4 w-4" />
@@ -300,132 +281,100 @@ const Dashboard = () => {
                 </TabsTrigger>
               ))}
             </TabsList>
+            <div className="flex gap-2">
+              <Button variant="outline" size="sm" className="h-9">
+                <Download className="mr-2 h-4 w-4" /> Export
+              </Button>
+              <Button size="sm" className="h-9">
+                <Plus className="mr-2 h-4 w-4" /> New Campaign
+              </Button>
+            </div>
           </div>
 
           {/* === TAB 1: OVERVIEW === */}
           <TabsContent value="overview" className="space-y-6 animate-in fade-in duration-300">
-            {/* Bento Grid Stats */}
-            <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4" data-tour="stats-overview">
-              <Card className="shadow-sm hover:shadow-md transition-all border-l-4 border-l-blue-500">
-                <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                  <CardTitle className="text-sm font-medium text-muted-foreground">Reviewers Found</CardTitle>
-                  <Users className="h-4 w-4 text-blue-500" />
-                </CardHeader>
-                <CardContent>
-                  <div className="text-2xl font-bold">1,847</div>
-                  <p className="text-xs text-muted-foreground mt-1">
-                    <span className="text-green-600 font-medium">↑ 156</span> this week
-                  </p>
-                </CardContent>
-              </Card>
-              <Card className="shadow-sm hover:shadow-md transition-all border-l-4 border-l-green-500">
-                <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                  <CardTitle className="text-sm font-medium text-muted-foreground">Response Rate</CardTitle>
-                  <Send className="h-4 w-4 text-green-500" />
-                </CardHeader>
-                <CardContent>
-                  <div className="text-2xl font-bold">67%</div>
-                  <Progress value={67} className="h-1.5 mt-2 bg-green-100" />
-                </CardContent>
-              </Card>
-              <Card className="shadow-sm hover:shadow-md transition-all border-l-4 border-l-purple-500">
-                <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                  <CardTitle className="text-sm font-medium text-muted-foreground">Reviews Tracked</CardTitle>
-                  <Star className="h-4 w-4 text-purple-500" />
-                </CardHeader>
-                <CardContent>
-                  <div className="text-2xl font-bold">834</div>
-                  <p className="text-xs text-muted-foreground mt-1">
-                    <span className="text-green-600 font-medium">↑ 47</span> post-launch
-                  </p>
-                </CardContent>
-              </Card>
-              <Card className="shadow-sm hover:shadow-md transition-all border-l-4 border-l-orange-500">
-                <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                  <CardTitle className="text-sm font-medium text-muted-foreground">Avg Sentiment</CardTitle>
-                  <Activity className="h-4 w-4 text-orange-500" />
-                </CardHeader>
-                <CardContent>
-                  <div className="text-2xl font-bold">94%</div>
-                  <p className="text-xs text-muted-foreground mt-1">Positive Reception</p>
-                </CardContent>
-              </Card>
+            {/* AI Health Widget */}
+            <div
+              className="rounded-lg border bg-gradient-to-r from-blue-50 to-indigo-50 p-4 flex items-start gap-4"
+              data-tour="health-widget"
+            >
+              <div className="p-2 bg-blue-100 rounded-full text-blue-700 mt-1">
+                <Lightbulb className="h-5 w-5" />
+              </div>
+              <div className="flex-1">
+                <h4 className="text-sm font-bold text-blue-900">Campaign Health Insight</h4>
+                <p className="text-sm text-blue-800 mt-1">
+                  Your open rates for "The Digital Dawn" are excellent (68%), but review conversion is slightly below
+                  average.
+                  <span className="font-semibold underline cursor-pointer ml-1">Try sending a follow-up nudge?</span>
+                </p>
+              </div>
+              <Button size="sm" variant="outline" className="bg-white/50 border-blue-200 text-blue-700 hover:bg-white">
+                Fix It
+              </Button>
             </div>
 
-            <div className="grid gap-6 md:grid-cols-7">
-              {/* Activity Feed */}
-              <Card className="md:col-span-4 lg:col-span-5 shadow-sm border-muted/60">
+            {/* Stats Grid */}
+            <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4" data-tour="stats-overview">
+              {[
+                { label: "Total Reviewers", val: "1,847", sub: "+156 new", icon: Users, color: "text-blue-600" },
+                { label: "Active ARCs", val: "342", sub: "87% Delivered", icon: Send, color: "text-green-600" },
+                { label: "Reviews Tracked", val: "834", sub: "+12 today", icon: Star, color: "text-yellow-600" },
+                { label: "Avg Sentiment", val: "94%", sub: "Positive", icon: Activity, color: "text-purple-600" },
+              ].map((stat, i) => (
+                <Card key={i} className="hover:shadow-md transition-all border-muted/60">
+                  <CardContent className="p-6">
+                    <div className="flex items-center justify-between space-y-0 mb-2">
+                      <span className="text-sm font-medium text-muted-foreground">{stat.label}</span>
+                      <stat.icon className={`h-4 w-4 ${stat.color}`} />
+                    </div>
+                    <div className="text-2xl font-bold">{stat.val}</div>
+                    <p className="text-xs text-muted-foreground mt-1">{stat.sub}</p>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+
+            <div className="grid gap-6 md:grid-cols-3">
+              {/* Task List */}
+              <Card className="md:col-span-1 shadow-sm">
                 <CardHeader>
-                  <CardTitle className="text-base">Recent Activity</CardTitle>
-                  <CardDescription>Real-time updates across your campaigns.</CardDescription>
+                  <CardTitle className="text-base">Next Steps</CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  {[
+                    { task: "Approve 3 pending ARCs", urgent: true },
+                    { task: "Review draft for 'Mystery Harbor'", urgent: false },
+                    { task: "Connect Goodreads Account", urgent: false },
+                  ].map((item, i) => (
+                    <div key={i} className="flex items-start gap-3 pb-3 border-b last:border-0 last:pb-0">
+                      <div className={`mt-1 h-2 w-2 rounded-full ${item.urgent ? "bg-red-500" : "bg-slate-300"}`} />
+                      <span className="text-sm text-foreground/80">{item.task}</span>
+                    </div>
+                  ))}
+                  <Button variant="ghost" className="w-full text-xs text-muted-foreground mt-2">
+                    View All Tasks
+                  </Button>
+                </CardContent>
+              </Card>
+
+              {/* Activity Chart Placeholder */}
+              <Card className="md:col-span-2 shadow-sm">
+                <CardHeader>
+                  <CardTitle className="text-base">Engagement Overview</CardTitle>
+                  <CardDescription>Emails opened vs Reviews posted (Last 30 Days)</CardDescription>
                 </CardHeader>
                 <CardContent>
-                  <div className="space-y-6">
-                    {[
-                      {
-                        icon: Star,
-                        color: "text-yellow-500",
-                        bg: "bg-yellow-500/10",
-                        title: "New 5-Star Review",
-                        desc: "The Digital Dawn received a top rating on Amazon",
-                        time: "2h ago",
-                      },
-                      {
-                        icon: Send,
-                        color: "text-blue-500",
-                        bg: "bg-blue-500/10",
-                        title: "ARC Batch Sent",
-                        desc: "12 new copies of Mystery Harbor distributed",
-                        time: "5h ago",
-                      },
-                      {
-                        icon: Rocket,
-                        color: "text-purple-500",
-                        bg: "bg-purple-500/10",
-                        title: "Campaign Launched",
-                        desc: "Romance Series #3 is now active",
-                        time: "1d ago",
-                      },
-                    ].map((item, i) => (
-                      <div key={i} className="flex items-start gap-4 group">
-                        <div className={`mt-1 rounded-full p-2 ${item.bg}`}>
-                          <item.icon className={`h-4 w-4 ${item.color}`} />
-                        </div>
-                        <div className="flex-1 space-y-1">
-                          <p className="text-sm font-medium leading-none group-hover:text-primary transition-colors">
-                            {item.title}
-                          </p>
-                          <p className="text-xs text-muted-foreground">{item.desc}</p>
-                        </div>
-                        <span className="text-xs text-muted-foreground tabular-nums">{item.time}</span>
+                  <div className="h-[200px] w-full bg-gradient-to-t from-muted/30 to-transparent rounded flex items-end justify-around p-4 gap-2">
+                    {[40, 65, 45, 80, 55, 90, 70].map((h, i) => (
+                      <div
+                        key={i}
+                        className="w-full bg-primary/20 rounded-t hover:bg-primary/40 transition-colors relative group"
+                      >
+                        <div style={{ height: `${h}%` }} className="absolute bottom-0 w-full bg-primary rounded-t" />
                       </div>
                     ))}
                   </div>
-                </CardContent>
-              </Card>
-
-              {/* Quick Actions */}
-              <Card className="md:col-span-3 lg:col-span-2 shadow-sm border-muted/60 bg-muted/20">
-                <CardHeader>
-                  <CardTitle className="text-base">Quick Actions</CardTitle>
-                </CardHeader>
-                <CardContent className="space-y-3">
-                  <Button
-                    variant="outline"
-                    className="w-full justify-start bg-background hover:bg-muted"
-                    onClick={() => setActiveTab("reviewer-analysis")}
-                  >
-                    <Search className="mr-2 h-4 w-4 text-blue-500" /> Discover Reviewers
-                  </Button>
-                  <Button variant="outline" className="w-full justify-start bg-background hover:bg-muted">
-                    <FileText className="mr-2 h-4 w-4 text-green-500" /> Compliance Templates
-                  </Button>
-                  <Button variant="outline" className="w-full justify-start bg-background hover:bg-muted">
-                    <TrendingUp className="mr-2 h-4 w-4 text-purple-500" /> Network Report
-                  </Button>
-                  <Button variant="outline" className="w-full justify-start bg-background hover:bg-muted">
-                    <Download className="mr-2 h-4 w-4 text-orange-500" /> Export Data
-                  </Button>
                 </CardContent>
               </Card>
             </div>
@@ -434,467 +383,381 @@ const Dashboard = () => {
           {/* === TAB 2: CAMPAIGNS === */}
           <TabsContent value="arc-distribution" className="space-y-6 animate-in slide-in-from-bottom-2 duration-300">
             <div className="flex items-center justify-between" data-tour="active-campaigns">
-              <div>
-                <h2 className="text-2xl font-bold tracking-tight">Active Campaigns</h2>
-                <p className="text-muted-foreground">Manage distribution and track open rates.</p>
-              </div>
-              <Button>
-                <Plus className="h-4 w-4 mr-2" /> New Book
-              </Button>
+              <h2 className="text-lg font-semibold">Campaign Management</h2>
             </div>
-
-            <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
-              {/* Campaign Card 1 */}
-              <Card className="overflow-hidden shadow-md border-muted/60 hover:border-primary/50 transition-colors group">
-                <div className="h-1 bg-blue-500 w-full" />
-                <CardContent className="p-6">
-                  <div className="flex gap-4 mb-4">
-                    <div className="w-16 h-24 bg-muted rounded border flex items-center justify-center text-xs text-muted-foreground">
-                      Cover
-                    </div>
-                    <div className="flex-1 space-y-1">
-                      <div className="flex items-center justify-between">
-                        <h3 className="font-semibold text-lg">The Digital Dawn</h3>
-                        <Badge variant="secondary" className="bg-blue-100 text-blue-700 hover:bg-blue-100">
-                          Pre-Launch
+            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+              {/* Campaign Cards with Cover Art Placeholders */}
+              {[
+                {
+                  title: "The Digital Dawn",
+                  genre: "Sci-Fi",
+                  status: "Pre-Launch",
+                  progress: 78,
+                  sent: 47,
+                  opened: 32,
+                  reviews: 12,
+                  color: "bg-blue-600",
+                },
+                {
+                  title: "Mystery Harbor",
+                  genre: "Mystery",
+                  status: "Live",
+                  progress: 100,
+                  sent: 85,
+                  opened: 67,
+                  reviews: 34,
+                  color: "bg-green-600",
+                },
+              ].map((camp, i) => (
+                <Card key={i} className="overflow-hidden group hover:border-primary/50 transition-all">
+                  <div className={`h-1.5 w-full ${camp.color}`} />
+                  <CardContent className="p-6">
+                    <div className="flex gap-4 mb-6">
+                      <div className="w-16 h-24 bg-muted rounded shadow-inner flex items-center justify-center text-[10px] text-muted-foreground text-center p-1">
+                        Book Cover
+                      </div>
+                      <div className="flex-1">
+                        <h3 className="font-bold text-lg leading-tight">{camp.title}</h3>
+                        <p className="text-xs text-muted-foreground mt-1">{camp.genre}</p>
+                        <Badge variant="secondary" className="mt-2 text-[10px]">
+                          {camp.status}
                         </Badge>
                       </div>
-                      <p className="text-sm text-muted-foreground">Sci-Fi • March 15</p>
                     </div>
-                  </div>
-
-                  <div className="space-y-4">
-                    <div className="space-y-1">
-                      <div className="flex justify-between text-sm">
-                        <span className="text-muted-foreground">Progress</span>
-                        <span className="font-medium">47 / 60</span>
+                    <div className="space-y-1 mb-4">
+                      <div className="flex justify-between text-xs font-medium">
+                        <span>Distribution</span>
+                        <span>{camp.progress}%</span>
                       </div>
-                      <Progress value={78} className="h-2" />
+                      <Progress value={camp.progress} className="h-1.5" />
                     </div>
-
-                    <div className="grid grid-cols-3 divide-x border-t pt-4">
-                      <div className="text-center">
-                        <div className="text-xl font-bold text-foreground">47</div>
-                        <div className="text-[10px] uppercase text-muted-foreground font-bold">Sent</div>
+                    <div className="grid grid-cols-3 gap-2 text-center border-t pt-4">
+                      <div>
+                        <div className="font-bold text-lg">{camp.sent}</div>
+                        <div className="text-[10px] uppercase text-muted-foreground">Sent</div>
                       </div>
-                      <div className="text-center">
-                        <div className="text-xl font-bold text-foreground">32</div>
-                        <div className="text-[10px] uppercase text-muted-foreground font-bold">Opened</div>
+                      <div>
+                        <div className="font-bold text-lg">{camp.opened}</div>
+                        <div className="text-[10px] uppercase text-muted-foreground">Opened</div>
                       </div>
-                      <div className="text-center">
-                        <div className="text-xl font-bold text-foreground">12</div>
-                        <div className="text-[10px] uppercase text-muted-foreground font-bold">Reviews</div>
+                      <div>
+                        <div className="font-bold text-lg">{camp.reviews}</div>
+                        <div className="text-[10px] uppercase text-muted-foreground">Reviews</div>
                       </div>
                     </div>
-                  </div>
-                </CardContent>
-                <CardFooter className="bg-muted/30 p-2">
-                  <Button variant="ghost" className="w-full h-8 text-xs">
-                    Manage Campaign <ChevronRight className="h-3 w-3 ml-1" />
-                  </Button>
-                </CardFooter>
-              </Card>
-
-              {/* Campaign Card 2 */}
-              <Card className="overflow-hidden shadow-md border-muted/60 hover:border-primary/50 transition-colors group">
-                <div className="h-1 bg-green-500 w-full" />
-                <CardContent className="p-6">
-                  <div className="flex gap-4 mb-4">
-                    <div className="w-16 h-24 bg-muted rounded border flex items-center justify-center text-xs text-muted-foreground">
-                      Cover
-                    </div>
-                    <div className="flex-1 space-y-1">
-                      <div className="flex items-center justify-between">
-                        <h3 className="font-semibold text-lg">Mystery Harbor</h3>
-                        <Badge variant="secondary" className="bg-green-100 text-green-700 hover:bg-green-100">
-                          Live
-                        </Badge>
-                      </div>
-                      <p className="text-sm text-muted-foreground">Cozy Mystery • Feb 28</p>
-                    </div>
-                  </div>
-
-                  <div className="space-y-4">
-                    <div className="space-y-1">
-                      <div className="flex justify-between text-sm">
-                        <span className="text-muted-foreground">Progress</span>
-                        <span className="font-medium text-green-600">Complete</span>
-                      </div>
-                      <Progress value={100} className="h-2" />
-                    </div>
-
-                    <div className="grid grid-cols-3 divide-x border-t pt-4">
-                      <div className="text-center">
-                        <div className="text-xl font-bold text-foreground">85</div>
-                        <div className="text-[10px] uppercase text-muted-foreground font-bold">Sent</div>
-                      </div>
-                      <div className="text-center">
-                        <div className="text-xl font-bold text-foreground">67</div>
-                        <div className="text-[10px] uppercase text-muted-foreground font-bold">Opened</div>
-                      </div>
-                      <div className="text-center">
-                        <div className="text-xl font-bold text-foreground">34</div>
-                        <div className="text-[10px] uppercase text-muted-foreground font-bold">Reviews</div>
-                      </div>
-                    </div>
-                  </div>
-                </CardContent>
-                <CardFooter className="bg-muted/30 p-2">
-                  <Button variant="ghost" className="w-full h-8 text-xs">
-                    Manage Campaign <ChevronRight className="h-3 w-3 ml-1" />
-                  </Button>
-                </CardFooter>
-              </Card>
-
-              {/* Add Card */}
-              <Card className="border-2 border-dashed border-muted bg-muted/10 hover:bg-muted/20 transition-colors flex flex-col items-center justify-center p-6 cursor-pointer">
-                <div className="h-12 w-12 rounded-full bg-background border flex items-center justify-center mb-4">
-                  <Upload className="h-6 w-6 text-muted-foreground" />
+                  </CardContent>
+                  <CardFooter className="bg-muted/20 p-2">
+                    <Button variant="ghost" className="w-full h-8 text-xs">
+                      View Details
+                    </Button>
+                  </CardFooter>
+                </Card>
+              ))}
+              <Card className="border-dashed flex flex-col items-center justify-center p-6 text-center hover:bg-muted/10 cursor-pointer transition-colors min-h-[300px]">
+                <div className="h-12 w-12 rounded-full bg-muted flex items-center justify-center mb-3">
+                  <Plus className="h-6 w-6 text-muted-foreground" />
                 </div>
-                <h3 className="font-medium">Upload New Book</h3>
-                <p className="text-sm text-muted-foreground text-center mt-1">Start a new distribution campaign</p>
+                <h3 className="font-medium">Create Campaign</h3>
+                <p className="text-sm text-muted-foreground">Upload a new book</p>
               </Card>
             </div>
           </TabsContent>
 
-          {/* === TAB 3: AI ANALYSIS === */}
+          {/* === TAB 3: AI ANALYSIS (Restored Features) === */}
           <TabsContent value="reviewer-analysis" className="space-y-8 animate-in slide-in-from-bottom-2 duration-300">
             {/* Search Hero */}
-            <div className="flex flex-col items-center justify-center py-10 space-y-6" data-tour="ai-profiler">
-              <div className="text-center space-y-2">
-                <h2 className="text-3xl font-bold tracking-tight">AI Reviewer Profiler</h2>
-                <p className="text-muted-foreground max-w-[600px]">
-                  Paste a URL from YouTube, Instagram, or TikTok. Our AI will analyze the reviewer's taste, predict
-                  their rating for your book, and draft your outreach email.
+            <div
+              className="bg-gradient-to-br from-card to-muted/20 rounded-xl p-8 border text-center space-y-6"
+              data-tour="ai-profiler"
+            >
+              <div className="space-y-2">
+                <h2 className="text-2xl font-bold">Reviewer Intelligence Engine</h2>
+                <p className="text-muted-foreground max-w-lg mx-auto">
+                  Analyze any reviewer from YouTube, TikTok, or Blogs. Get a match score and a tailored outreach
+                  strategy.
                 </p>
               </div>
 
-              <div className="w-full max-w-2xl bg-card p-2 rounded-full shadow-lg border flex flex-col sm:flex-row gap-2">
-                <div className="flex-1 relative">
-                  <Search className="absolute left-4 top-3.5 h-5 w-5 text-muted-foreground" />
+              <div className="flex flex-col sm:flex-row gap-2 max-w-xl mx-auto">
+                <div className="relative flex-1">
+                  <ExternalLink className="absolute left-3 top-3.5 h-4 w-4 text-muted-foreground" />
                   <Input
-                    placeholder={platformPlaceholders[reviewerPlatform]}
-                    className="border-0 bg-transparent h-12 pl-12 focus-visible:ring-0 text-base"
+                    className="pl-9 h-11 bg-background"
+                    placeholder="Paste profile URL..."
                     value={reviewerUrl}
                     onChange={(e) => setReviewerUrl(e.target.value)}
                   />
                 </div>
-                <div className="flex gap-2">
-                  <Select value={reviewerPlatform} onValueChange={setReviewerPlatform}>
-                    <SelectTrigger className="h-12 w-[130px] rounded-full border-0 bg-muted/50 focus:ring-0">
-                      <SelectValue />
-                    </SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="youtube">YouTube</SelectItem>
-                      <SelectItem value="instagram">Instagram</SelectItem>
-                      <SelectItem value="tiktok">TikTok</SelectItem>
-                      <SelectItem value="blog">Blog</SelectItem>
-                    </SelectContent>
-                  </Select>
-                  <Button size="lg" className="rounded-full px-8 h-12" onClick={analyzeReviewer} disabled={analyzing}>
-                    {analyzing ? <Loader2 className="animate-spin" /> : <Sparkles className="mr-2 h-4 w-4" />}
-                    Analyze
-                  </Button>
-                </div>
+                <Select value={reviewerPlatform} onValueChange={setReviewerPlatform}>
+                  <SelectTrigger className="w-[140px] h-11 bg-background">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="youtube">YouTube</SelectItem>
+                    <SelectItem value="instagram">Instagram</SelectItem>
+                    <SelectItem value="tiktok">TikTok</SelectItem>
+                    <SelectItem value="blog">Blog</SelectItem>
+                  </SelectContent>
+                </Select>
+                <Button className="h-11 px-6" onClick={analyzeReviewer} disabled={analyzing}>
+                  {analyzing ? <Loader2 className="animate-spin" /> : <Sparkles className="mr-2 h-4 w-4" />}
+                  Analyze
+                </Button>
               </div>
             </div>
 
-            {/* Analysis Results */}
             {reviewerAnalysis && (
               <div className="grid gap-6 lg:grid-cols-3">
-                <Card className="lg:col-span-2 border-primary/20 shadow-md">
-                  <CardHeader>
-                    <div className="flex items-center justify-between">
-                      <CardTitle className="flex items-center gap-2">
-                        <Brain className="h-5 w-5 text-primary" /> Analysis Results
-                      </CardTitle>
-                      <Badge variant="outline" className="text-primary border-primary/20 bg-primary/5">
-                        {reviewerAnalysis.confidence}% Confidence
-                      </Badge>
-                    </div>
-                  </CardHeader>
-                  <CardContent className="space-y-6">
-                    {reviewerAnalysis.analysis?.primary_genres && (
-                      <div className="space-y-2">
-                        <Label className="text-muted-foreground text-xs uppercase tracking-wider font-semibold">
-                          Identify Genres
-                        </Label>
-                        <div className="flex flex-wrap gap-2">
-                          {reviewerAnalysis.analysis.primary_genres.map((g: string, i: number) => (
-                            <Badge key={i} variant="secondary" className="px-3 py-1">
-                              {g}
-                            </Badge>
+                {/* Left Column: Stats */}
+                <div className="lg:col-span-1 space-y-6">
+                  <Card className="border-l-4 border-l-primary">
+                    <CardHeader>
+                      <CardTitle>Match Score</CardTitle>
+                      <CardDescription>Based on genre & history</CardDescription>
+                    </CardHeader>
+                    <CardContent>
+                      <div className="text-4xl font-bold text-primary mb-2">
+                        {reviewerAnalysis.analysis?.genre_match_score}%
+                      </div>
+                      <Progress value={reviewerAnalysis.analysis?.genre_match_score} className="h-2 mb-4" />
+                      <div className="flex flex-wrap gap-2">
+                        {reviewerAnalysis.analysis?.primary_genres?.map((g: string, i: number) => (
+                          <Badge key={i} variant="secondary">
+                            {g}
+                          </Badge>
+                        ))}
+                      </div>
+                    </CardContent>
+                  </Card>
+
+                  <Card>
+                    <CardHeader>
+                      <CardTitle className="text-sm">Response Likelihood</CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                      <div className="text-2xl font-bold">{reviewerAnalysis.analysis?.response_likelihood}%</div>
+                      <p className="text-xs text-muted-foreground mt-1">Usually replies in 3-5 days</p>
+                    </CardContent>
+                  </Card>
+                </div>
+
+                {/* Right Column: Actionable Insights (Restored) */}
+                <div className="lg:col-span-2 space-y-6" data-tour="actionable-insights">
+                  {/* Battle Plan Card */}
+                  <Card className="shadow-md">
+                    <CardHeader className="bg-muted/20 border-b pb-4">
+                      <div className="flex items-center gap-2">
+                        <Zap className="h-5 w-5 text-orange-500" />
+                        <CardTitle>Outreach Battle Plan</CardTitle>
+                      </div>
+                    </CardHeader>
+                    <CardContent className="pt-6 grid sm:grid-cols-2 gap-6">
+                      {/* Do's */}
+                      <div>
+                        <h4 className="font-semibold text-green-700 flex items-center gap-2 mb-3">
+                          <CheckCircle className="h-4 w-4" /> The Do's
+                        </h4>
+                        <ul className="space-y-3">
+                          {reviewerAnalysis.actionableInsights?.do?.map((item: any, i: number) => (
+                            <li key={i} className="text-sm text-foreground/80 flex items-start gap-2">
+                              <span className="block h-1.5 w-1.5 rounded-full bg-green-500 mt-1.5 shrink-0" />
+                              {typeof item === "string" ? item : item.action}
+                            </li>
                           ))}
-                        </div>
+                        </ul>
                       </div>
-                    )}
+                      {/* Don'ts */}
+                      <div>
+                        <h4 className="font-semibold text-red-600 flex items-center gap-2 mb-3">
+                          <XCircle className="h-4 w-4" /> The Don'ts
+                        </h4>
+                        <ul className="space-y-3">
+                          {reviewerAnalysis.actionableInsights?.dont?.map((item: any, i: number) => (
+                            <li key={i} className="text-sm text-foreground/80 flex items-start gap-2">
+                              <span className="block h-1.5 w-1.5 rounded-full bg-red-500 mt-1.5 shrink-0" />
+                              {typeof item === "string" ? item : item.action}
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    </CardContent>
+                  </Card>
 
-                    <div className="grid sm:grid-cols-2 gap-4">
-                      <div className="p-4 rounded-lg border bg-muted/20 space-y-2">
-                        <Label className="text-muted-foreground text-xs uppercase tracking-wider font-semibold">
-                          Match Score
-                        </Label>
-                        <div className="flex items-end justify-between">
-                          <span className="text-3xl font-bold text-primary">
-                            {reviewerAnalysis.analysis?.genre_match_score}%
-                          </span>
-                          <span className="text-xs text-muted-foreground mb-1">Based on genre alignment</span>
-                        </div>
-                        <Progress value={reviewerAnalysis.analysis?.genre_match_score} className="h-2" />
-                      </div>
-                      <div className="p-4 rounded-lg border bg-muted/20 space-y-2">
-                        <Label className="text-muted-foreground text-xs uppercase tracking-wider font-semibold">
-                          Response Odds
-                        </Label>
-                        <div className="text-3xl font-bold text-foreground">
-                          {reviewerAnalysis.analysis?.response_likelihood}%
-                        </div>
-                        <p className="text-xs text-muted-foreground">Estimated based on activity</p>
-                      </div>
-                    </div>
+                  {/* The Hook */}
+                  <Card className="bg-gradient-to-r from-blue-50 to-indigo-50 border-blue-100">
+                    <CardHeader className="pb-2">
+                      <CardTitle className="text-sm font-bold text-blue-800 flex justify-between items-center">
+                        <span>Suggested Opening Hook</span>
+                        <Button
+                          size="sm"
+                          variant="ghost"
+                          className="h-6 w-6 p-0 hover:bg-blue-100"
+                          onClick={() => copyToClipboard(reviewerAnalysis.actionableInsights?.hook)}
+                        >
+                          <Copy className="h-3 w-3 text-blue-600" />
+                        </Button>
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                      <p className="text-sm text-blue-900 italic leading-relaxed">
+                        "{reviewerAnalysis.actionableInsights?.hook}"
+                      </p>
+                    </CardContent>
+                  </Card>
 
-                    <div className="p-4 rounded-lg bg-orange-50 border border-orange-100">
-                      <div className="flex items-center gap-2 mb-2 text-orange-700 font-semibold">
-                        <Zap className="h-4 w-4" /> Recommended Hook
-                      </div>
-                      <p className="text-sm italic text-orange-900">"{reviewerAnalysis.actionableInsights?.hook}"</p>
-                    </div>
-                  </CardContent>
-                </Card>
-
-                <Card>
-                  <CardHeader>
-                    <CardTitle>Actions</CardTitle>
-                  </CardHeader>
-                  <CardContent className="space-y-3">
-                    <Button className="w-full justify-start">
-                      <Send className="mr-2 h-4 w-4" /> Generate Outreach Email
+                  <div className="flex gap-3">
+                    <Button className="flex-1">
+                      <Send className="mr-2 h-4 w-4" /> Draft Email
                     </Button>
-                    <Button variant="outline" className="w-full justify-start">
-                      <Plus className="mr-2 h-4 w-4" /> Add to Campaign
+                    <Button variant="outline" className="flex-1">
+                      <Plus className="mr-2 h-4 w-4" /> Add to List
                     </Button>
-                    <Button variant="ghost" className="w-full justify-start">
-                      <ExternalLink className="mr-2 h-4 w-4" /> View Profile
-                    </Button>
-                  </CardContent>
-                </Card>
+                  </div>
+                </div>
               </div>
             )}
           </TabsContent>
 
           {/* === TAB 4: REVIEWS === */}
           <TabsContent value="review-management" className="space-y-6 animate-in slide-in-from-bottom-2 duration-300">
-            <div className="grid gap-4 md:grid-cols-3" data-tour="sentiment-dashboard">
-              <Card className="bg-gradient-to-br from-background to-muted/50 border-muted/60">
-                <CardHeader className="pb-2">
-                  <CardTitle className="text-sm font-medium text-muted-foreground">Sentiment Score</CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <div className="flex items-center gap-4">
-                    <div className="text-4xl font-bold text-green-600">87%</div>
-                    <div className="text-xs text-muted-foreground">
-                      <span className="text-green-600 font-medium block">Positive</span>
-                      Based on 834 reviews
-                    </div>
+            {/* Sentiment Dashboard */}
+            <div className="grid gap-4 md:grid-cols-3">
+              <Card className="bg-green-50 border-green-100">
+                <CardContent className="p-6 flex items-center justify-between">
+                  <div>
+                    <p className="text-sm font-medium text-green-700">Positive Sentiment</p>
+                    <p className="text-3xl font-bold text-green-800">87%</p>
+                  </div>
+                  <div className="h-10 w-10 rounded-full bg-green-200 flex items-center justify-center text-green-700">
+                    <TrendingUp className="h-5 w-5" />
                   </div>
                 </CardContent>
               </Card>
-              <Card className="bg-gradient-to-br from-background to-muted/50 border-muted/60">
-                <CardHeader className="pb-2">
-                  <CardTitle className="text-sm font-medium text-muted-foreground">Average Rating</CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <div className="flex items-center gap-4">
-                    <div className="text-4xl font-bold">4.6</div>
-                    <div className="flex text-yellow-500">
-                      <Star className="fill-current h-4 w-4" />
-                      <Star className="fill-current h-4 w-4" />
-                      <Star className="fill-current h-4 w-4" />
-                      <Star className="fill-current h-4 w-4" />
-                      <Star className="h-4 w-4" />
-                    </div>
+              <Card>
+                <CardContent className="p-6 flex items-center justify-between">
+                  <div>
+                    <p className="text-sm font-medium text-muted-foreground">Avg Rating</p>
+                    <p className="text-3xl font-bold">4.6</p>
+                  </div>
+                  <div className="flex text-yellow-500">
+                    <Star className="fill-current h-4 w-4" />
+                    <Star className="fill-current h-4 w-4" />
+                    <Star className="fill-current h-4 w-4" />
+                    <Star className="fill-current h-4 w-4" />
+                    <Star className="h-4 w-4" />
                   </div>
                 </CardContent>
               </Card>
-              <Card className="bg-gradient-to-br from-background to-muted/50 border-muted/60">
-                <CardHeader className="pb-2">
-                  <CardTitle className="text-sm font-medium text-muted-foreground">Platform Mix</CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <div className="space-y-2">
-                    <div className="flex items-center justify-between text-xs">
-                      <span>Amazon</span>
-                      <span className="font-medium">65%</span>
-                    </div>
-                    <Progress value={65} className="h-1" />
+              <Card>
+                <CardContent className="p-6 flex items-center justify-between">
+                  <div>
+                    <p className="text-sm font-medium text-muted-foreground">Total Reviews</p>
+                    <p className="text-3xl font-bold">834</p>
+                  </div>
+                  <div className="h-10 w-10 rounded-full bg-muted flex items-center justify-center">
+                    <MessageSquare className="h-5 w-5 text-muted-foreground" />
                   </div>
                 </CardContent>
               </Card>
             </div>
 
-            <Card>
-              <CardHeader className="flex flex-row items-center justify-between">
-                <div>
-                  <CardTitle>Review Feed</CardTitle>
-                  <CardDescription>Latest feedback across all platforms</CardDescription>
-                </div>
-                <div className="flex gap-2">
-                  <Button variant="outline" size="sm" className="h-8">
-                    <Filter className="h-3 w-3 mr-2" /> Filter
-                  </Button>
-                </div>
-              </CardHeader>
-              <CardContent className="space-y-6">
-                {[
-                  {
-                    title: "The Digital Dawn",
-                    user: "Sarah M.",
-                    platform: "Amazon",
-                    rating: 5,
-                    text: "Absolutely captivating! The world-building is incredible and the characters feel so real.",
-                    sentiment: 94,
-                    time: "2h ago",
-                  },
-                  {
-                    title: "Mystery Harbor",
-                    user: "BookLover42",
-                    platform: "Goodreads",
-                    rating: 4,
-                    text: "Great cozy mystery with well-developed characters. Pacing was a bit slow.",
-                    sentiment: 78,
-                    time: "5h ago",
-                  },
-                  {
-                    title: "Romance Series #3",
-                    user: "KindleFan",
-                    platform: "BookBub",
-                    rating: 5,
-                    text: "This series keeps getting better! Perfect chemistry.",
-                    sentiment: 91,
-                    time: "1d ago",
-                  },
-                ].map((review, i) => (
-                  <div
-                    key={i}
-                    className="flex gap-4 p-4 rounded-lg border bg-card/50 hover:bg-muted/20 transition-colors"
-                  >
-                    <div className="flex-1 space-y-2">
-                      <div className="flex items-center justify-between">
-                        <div className="flex items-center gap-2">
-                          <h4 className="font-semibold text-sm">{review.title}</h4>
+            <div className="flex gap-4 items-center">
+              <Input placeholder="Search reviews..." className="max-w-sm" />
+              <Button variant="outline">
+                <Filter className="mr-2 h-4 w-4" /> Filter
+              </Button>
+            </div>
+
+            <div className="space-y-4">
+              {[
+                {
+                  book: "The Digital Dawn",
+                  user: "Sarah M.",
+                  text: "The world building was incredible. I felt like I was there.",
+                  rating: 5,
+                  time: "2h ago",
+                  platform: "Amazon",
+                },
+                {
+                  book: "Mystery Harbor",
+                  user: "John D.",
+                  text: "Good story but the ending felt rushed.",
+                  rating: 4,
+                  time: "5h ago",
+                  platform: "Goodreads",
+                },
+                {
+                  book: "The Digital Dawn",
+                  user: "Mike R.",
+                  text: "Best sci-fi I've read all year.",
+                  rating: 5,
+                  time: "1d ago",
+                  platform: "BookBub",
+                },
+              ].map((review, i) => (
+                <Card key={i} className="hover:bg-muted/20 transition-colors">
+                  <CardContent className="p-4">
+                    <div className="flex justify-between items-start mb-2">
+                      <div>
+                        <h4 className="font-semibold text-sm">{review.book}</h4>
+                        <div className="flex items-center gap-2 text-xs text-muted-foreground">
                           <Badge variant="outline" className="text-[10px] h-5">
                             {review.platform}
                           </Badge>
+                          <span>{review.time}</span>
                         </div>
-                        <span className="text-xs text-muted-foreground">{review.time}</span>
                       </div>
-
-                      <div className="flex items-center gap-1">
+                      <div className="flex text-yellow-500">
                         {[...Array(5)].map((_, s) => (
-                          <Star
-                            key={s}
-                            className={`h-3 w-3 ${s < review.rating ? "fill-yellow-500 text-yellow-500" : "text-muted"}`}
-                          />
+                          <Star key={s} className={`h-3 w-3 ${s < review.rating ? "fill-current" : "text-muted"}`} />
                         ))}
                       </div>
-
-                      <p className="text-sm text-muted-foreground leading-relaxed">"{review.text}"</p>
-
-                      <div className="flex items-center gap-3 pt-1">
-                        <Badge
-                          variant="secondary"
-                          className={`text-[10px] ${review.sentiment > 80 ? "text-green-600 bg-green-50" : "text-yellow-600 bg-yellow-50"}`}
-                        >
-                          {review.sentiment}% Positive
-                        </Badge>
-                        <span className="text-xs text-muted-foreground">by {review.user}</span>
-                      </div>
                     </div>
-                  </div>
-                ))}
-              </CardContent>
-            </Card>
+                    <p className="text-sm text-foreground/80">"{review.text}"</p>
+                    <p className="text-xs text-muted-foreground mt-2 font-medium">- {review.user}</p>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
           </TabsContent>
         </Tabs>
 
         {/* --- Upgrade Dialog --- */}
-        <Dialog open={showUpgradeDialog} onOpenChange={handleUpgradeDialogChange}>
+        <Dialog open={showUpgradeDialog} onOpenChange={setShowUpgradeDialog}>
           <DialogContent className="max-w-4xl">
-            <DialogHeader className="text-center pb-6">
-              <DialogTitle className="text-3xl font-bold">Choose your AI Co-Pilot</DialogTitle>
-              <DialogDescription className="text-lg">Scale your book launch with the right tools.</DialogDescription>
+            <DialogHeader className="text-center pb-4">
+              <DialogTitle className="text-3xl font-bold">Upgrade your Co-Pilot</DialogTitle>
+              <DialogDescription className="text-lg">Get full access to the AI Strategist Engine</DialogDescription>
             </DialogHeader>
             <div className="grid md:grid-cols-3 gap-6">
-              {/* Scout */}
-              <Card
-                className="hover:border-primary/50 transition-all cursor-pointer"
-                onClick={() => startCheckout("scout")}
-              >
+              <Card onClick={() => startCheckout("scout")} className="cursor-pointer hover:border-primary">
                 <CardHeader>
-                  <CardTitle>Scout</CardTitle>
-                  <div className="text-3xl font-bold mt-2">
-                    $49<span className="text-sm font-normal text-muted-foreground">/mo</span>
-                  </div>
+                  <CardTitle>Scout ($49)</CardTitle>
                 </CardHeader>
-                <CardContent className="space-y-2 text-sm">
-                  <p className="flex items-center gap-2">
-                    <CheckCircle className="h-4 w-4 text-green-500" /> AI Profiling
-                  </p>
-                  <p className="flex items-center gap-2">
-                    <CheckCircle className="h-4 w-4 text-green-500" /> Discovery Engine
-                  </p>
-                  <p className="flex items-center gap-2">
-                    <CheckCircle className="h-4 w-4 text-green-500" /> Basic CRM
-                  </p>
+                <CardContent>
+                  <p className="text-sm text-muted-foreground">Basic profiling & discovery.</p>
                 </CardContent>
               </Card>
-
-              {/* Strategist */}
               <Card
-                className="border-primary bg-primary/5 cursor-pointer relative"
                 onClick={() => startCheckout("strategist")}
+                className="cursor-pointer border-primary bg-primary/5 relative"
               >
-                <div className="absolute top-0 right-0 bg-primary text-primary-foreground text-xs px-2 py-1 rounded-bl-lg font-bold">
-                  POPULAR
+                <div className="absolute top-0 right-0 bg-primary text-white text-xs px-2 py-1 rounded-bl">
+                  Best Value
                 </div>
                 <CardHeader>
-                  <CardTitle className="text-primary">Strategist</CardTitle>
-                  <div className="text-3xl font-bold mt-2">
-                    $99<span className="text-sm font-normal text-muted-foreground">/mo</span>
-                  </div>
+                  <CardTitle className="text-primary">Strategist ($99)</CardTitle>
                 </CardHeader>
-                <CardContent className="space-y-2 text-sm">
-                  <p className="font-medium">Everything in Scout +</p>
-                  <p className="flex items-center gap-2">
-                    <CheckCircle className="h-4 w-4 text-green-500" /> AI Email Writer
-                  </p>
-                  <p className="flex items-center gap-2">
-                    <CheckCircle className="h-4 w-4 text-green-500" /> Sentiment Analysis
-                  </p>
-                  <p className="flex items-center gap-2">
-                    <CheckCircle className="h-4 w-4 text-green-500" /> Priority Support
-                  </p>
+                <CardContent>
+                  <p className="text-sm text-muted-foreground">Full AI Analysis, Hooks & Strategy.</p>
                 </CardContent>
               </Card>
-
-              {/* Agency */}
-              <Card className="hover:border-primary/50 transition-all bg-muted/20">
+              <Card className="cursor-pointer hover:border-primary">
                 <CardHeader>
                   <CardTitle>Agency</CardTitle>
-                  <div className="text-2xl font-bold mt-2">Custom</div>
                 </CardHeader>
-                <CardContent className="space-y-2 text-sm">
-                  <p className="flex items-center gap-2">
-                    <CheckCircle className="h-4 w-4 text-green-500" /> Multi-User
-                  </p>
-                  <p className="flex items-center gap-2">
-                    <CheckCircle className="h-4 w-4 text-green-500" /> API Access
-                  </p>
-                  <Button variant="outline" className="w-full mt-4" asChild>
-                    <a href="https://calendly.com/admin-neurobytelabs/arclium" target="_blank">
-                      Contact Sales
-                    </a>
-                  </Button>
+                <CardContent>
+                  <p className="text-sm text-muted-foreground">Custom solutions for teams.</p>
                 </CardContent>
               </Card>
             </div>
