@@ -2,7 +2,6 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import {
-  // ... keep your existing imports
   BookOpen,
   Users,
   ArrowRight,
@@ -31,9 +30,6 @@ import {
   Star,
   AlertCircle,
   Video,
-  Check,
-  Bot,
-  MessageSquare,
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import React from "react";
@@ -181,103 +177,57 @@ const Landing = () => {
   const companies = ["Amazon KDP", "Goodreads", "BookBub", "Reedsy", "Draft2Digital", "IngramSpark"];
 
   return (
-    <main>
-      <section className="relative overflow-hidden pt-16 pb-20 sm:pt-24 sm:pb-32 lg:pb-40">
-  
-  {/* Dynamic Background - Optimized for performance */}
-  <div className="absolute inset-0 -z-10 h-full w-full bg-background">
-    <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:24px_24px] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)]"></div>
-    {/* Glow Effects - Positioned for responsive balance */}
-    <div className="absolute left-0 right-0 top-0 -z-10 m-auto h-[300px] w-[300px] sm:h-[500px] sm:w-[500px] rounded-full bg-primary/20 opacity-20 blur-[80px] sm:blur-[120px]"></div>
-  </div>
-
-  <div className="container relative mx-auto px-4 sm:px-6 lg:px-8 text-center">
-    
-    {/* Badge - Animated & Responsive */}
-    <div className="animate-fade-in-up mx-auto mb-6 sm:mb-8 flex max-w-fit items-center justify-center space-x-2 overflow-hidden rounded-full border border-primary/20 bg-primary/5 px-4 sm:px-7 py-1.5 sm:py-2 backdrop-blur transition-all hover:bg-primary/10">
-      <Sparkles className="h-3.5 w-3.5 sm:h-5 sm:w-5 text-primary" />
-      <span className="text-xs sm:text-sm font-semibold text-primary">
-        The Future of Book Launching is Here
-      </span>
-    </div>
-
-    {/* Main Headline - Scaled Typography */}
-    <h1 className="animate-fade-in-up mx-auto max-w-4xl text-4xl font-extrabold tracking-tight text-foreground sm:text-5xl md:text-6xl lg:text-7xl leading-[1.15] sm:leading-tight mb-6 sm:mb-8">
-      Predictive Book Marketing. <br className="hidden sm:block" />
-      <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary via-purple-500 to-primary animate-gradient bg-300%">
-        Zero Guesswork.
-      </span>
-    </h1>
-
-    {/* Subheadline - Readability optimization */}
-    <p className="animate-fade-in-up mx-auto mb-8 sm:mb-10 max-w-2xl text-base sm:text-lg md:text-xl text-muted-foreground leading-relaxed px-2 sm:px-0">
-      Don't just send ARCs. <strong>Profile</strong> reviewer psychology, <strong>predict</strong> rating outcomes, and <strong>automate</strong> your outreach with the world's first AI Campaign Strategist.
-    </p>
-
-    {/* CTA Buttons - Stack on mobile, Row on Desktop */}
-    <div className="animate-fade-in-up flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6 mb-12 sm:mb-16">
-      <Button
-        asChild
-        size="lg"
-        className="w-full sm:w-auto h-12 sm:h-14 px-8 text-base sm:text-lg rounded-full shadow-lg shadow-primary/25 hover:shadow-primary/40 hover:scale-105 transition-all duration-300"
-      >
-        <Link to="./auth?mode=signup">
-          Start Free Campaign
-          <ArrowRight className="ml-2 h-4 w-4 sm:h-5 sm:w-5" />
-        </Link>
-      </Button>
-      
-      <Button
-        asChild
-        variant="outline"
-        size="lg"
-        className="w-full sm:w-auto h-12 sm:h-14 px-8 text-base sm:text-lg rounded-full border-primary/20 bg-background/50 hover:bg-primary/5 backdrop-blur-sm"
-      >
-        <a href="#how-it-works">
-          <PlayCircle className="mr-2 h-4 w-4 sm:h-5 sm:w-5" />
-          How It Works
-        </a>
-      </Button>
-    </div>
-
-    {/* Data Points / Social Proof Bar - Replaces the visual UI Card */}
-    <div className="animate-fade-in-up mx-auto grid max-w-5xl grid-cols-2 gap-4 sm:gap-8 md:grid-cols-4 border-t border-border/40 pt-8 sm:pt-12">
-      <div className="flex flex-col items-center justify-center gap-1">
-        <div className="flex items-center gap-2 text-2xl sm:text-3xl font-bold text-foreground">
-          50k+
+    <main className="min-h-screen bg-background">
+      {/* Hero Section */}
+      <section className="relative overflow-hidden py-12 sm:py-16 md:py-20 lg:py-32">
+        <div className="absolute inset-0 bg-gradient-hero opacity-50" />
+        <div className="absolute inset-0">
+          <div className="absolute inset-0 bg-gradient-to-b from-transparent via-primary/5 to-background"></div>
+          <div className="animate-glow-pulse absolute left-1/4 top-1/4 h-64 w-64 sm:h-96 sm:w-96 rounded-full bg-primary/20 blur-3xl"></div>
+          <div
+            className="animate-glow-pulse absolute bottom-1/4 right-1/4 h-64 w-64 sm:h-96 sm:w-96 rounded-full bg-accent/20 blur-3xl"
+            style={{ animationDelay: "1.5s" }}
+          ></div>
         </div>
-        <div className="text-xs sm:text-sm text-muted-foreground font-medium uppercase tracking-wide">
-          Reviewers Profiled
+        <div className="container relative mx-auto px-4">
+          <div className="mx-auto max-w-4xl text-center">
+            <Badge className="animate-slide-up mb-4 sm:mb-6 border-primary/50 bg-primary/10 px-4 sm:px-6 py-2 sm:py-3 text-xs sm:text-sm font-semibold backdrop-blur-sm">
+              <Sparkles className="mr-1 sm:mr-2 h-3 w-3 sm:h-4 sm:w-4" />
+              Your AI Campaign Strategist
+            </Badge>
+            <h1
+              className="animate-slide-up mb-4 sm:mb-6 text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold tracking-tight"
+              style={{ animationDelay: "0.1s" }}
+            >
+              Stop Guessing. Let AI Profile, Predict, and Optimize Your ARC Campaign.
+            </h1>
+            <p
+              className="animate-slide-up mb-6 sm:mb-8 text-base sm:text-lg md:text-xl lg:text-2xl leading-relaxed text-muted-foreground px-2"
+              style={{ animationDelay: "0.2s" }}
+            >
+              Stop wasting time on reviewers who ghost. Our AI profiles reviewers, predicts their ratings, and generates
+              a custom campaign strategy for your book. See their pet peeves and best approach before you send a single
+              email.
+            </p>
+            <div
+              className="animate-slide-up flex flex-col gap-4 sm:flex-row sm:justify-center"
+              style={{ animationDelay: "0.3s" }}
+            >
+              <Button
+                asChild
+                size="lg"
+                className="group relative overflow-hidden bg-gradient-brand px-6 sm:px-8 py-5 sm:py-6 text-base sm:text-lg shadow-glow transition-all hover:shadow-xl hover:scale-105"
+              >
+                <Link to="./auth?mode=signup">
+                  <span className="relative z-10">Try AI-Powered Demo (Free)</span>
+                  <ArrowRight className="relative z-10 ml-2 h-4 w-4 sm:h-5 sm:w-5 transition-transform group-hover:translate-x-1" />
+                  <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-1000"></div>
+                </Link>
+              </Button>
+            </div>
+          </div>
         </div>
-      </div>
-      <div className="flex flex-col items-center justify-center gap-1">
-        <div className="flex items-center gap-2 text-2xl sm:text-3xl font-bold text-foreground">
-          85%
-        </div>
-        <div className="text-xs sm:text-sm text-muted-foreground font-medium uppercase tracking-wide">
-          Prediction Accuracy
-        </div>
-      </div>
-      <div className="flex flex-col items-center justify-center gap-1">
-        <div className="flex items-center gap-2 text-2xl sm:text-3xl font-bold text-foreground">
-          2.5x
-        </div>
-        <div className="text-xs sm:text-sm text-muted-foreground font-medium uppercase tracking-wide">
-          Response Rate Lift
-        </div>
-      </div>
-      <div className="flex flex-col items-center justify-center gap-1">
-        <div className="flex items-center gap-2 text-2xl sm:text-3xl font-bold text-foreground">
-          24/7
-        </div>
-        <div className="text-xs sm:text-sm text-muted-foreground font-medium uppercase tracking-wide">
-          Campaign Monitoring
-        </div>
-      </div>
-    </div>
-
-  </div>
-</section>
+      </section>
 
       {/* Social Proof */}
       <section className="border-y border-border/50 bg-secondary/30 py-8 backdrop-blur-sm">
@@ -286,6 +236,7 @@ const Landing = () => {
           <CompanyCarousel companies={companies} className="opacity-60" />
         </div>
       </section>
+
 
       {/* How It Works */}
       <section className="py-8 sm:py-12 md:py-16 bg-background">
