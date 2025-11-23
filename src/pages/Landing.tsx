@@ -1,3 +1,5 @@
+--- START OF FILE Landing.tsx ---
+
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -30,6 +32,7 @@ import {
   Star,
   AlertCircle,
   Video,
+  ScanSearch,
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import React from "react";
@@ -177,53 +180,148 @@ const Landing = () => {
   const companies = ["Amazon KDP", "Goodreads", "BookBub", "Reedsy", "Draft2Digital", "IngramSpark"];
 
   return (
-    <main className="min-h-screen bg-background">
-      {/* Hero Section */}
-      <section className="relative overflow-hidden py-12 sm:py-16 md:py-20 lg:py-32">
-        <div className="absolute inset-0 bg-gradient-hero opacity-50" />
-        <div className="absolute inset-0">
-          <div className="absolute inset-0 bg-gradient-to-b from-transparent via-primary/5 to-background"></div>
-          <div className="animate-glow-pulse absolute left-1/4 top-1/4 h-64 w-64 sm:h-96 sm:w-96 rounded-full bg-primary/20 blur-3xl"></div>
-          <div
-            className="animate-glow-pulse absolute bottom-1/4 right-1/4 h-64 w-64 sm:h-96 sm:w-96 rounded-full bg-accent/20 blur-3xl"
-            style={{ animationDelay: "1.5s" }}
-          ></div>
+    <main className="min-h-screen bg-background selection:bg-primary/20">
+      {/* Enhanced Hero Section */}
+      <section className="relative overflow-hidden pt-20 pb-32 lg:pt-32 lg:pb-40">
+        {/* Abstract Tech Background Grid */}
+        <div className="absolute inset-0 -z-10 h-full w-full bg-background bg-[linear-gradient(to_right,#8080800a_1px,transparent_1px),linear-gradient(to_bottom,#8080800a_1px,transparent_1px)] bg-[size:14px_24px]"></div>
+        
+        {/* Gradient Orbs */}
+        <div className="absolute inset-0 -z-10 overflow-hidden">
+          <div className="animate-glow-pulse absolute left-[50%] top-0 h-[500px] w-[500px] -translate-x-1/2 rounded-full bg-primary/20 blur-[100px] opacity-40"></div>
+          <div className="absolute right-0 bottom-0 h-[300px] w-[300px] rounded-full bg-accent/10 blur-[80px]"></div>
         </div>
-        <div className="container relative mx-auto px-4">
-          <div className="mx-auto max-w-4xl text-center">
-            <Badge className="animate-slide-up mb-4 sm:mb-6 border-primary/50 bg-primary/10 px-4 sm:px-6 py-2 sm:py-3 text-xs sm:text-sm font-semibold backdrop-blur-sm">
-              <Sparkles className="mr-1 sm:mr-2 h-3 w-3 sm:h-4 sm:w-4" />
-              Your AI Campaign Strategist
+
+        <div className="container relative mx-auto px-4 text-center">
+          {/* Badge */}
+          <div className="animate-slide-up flex justify-center">
+            <Badge variant="outline" className="mb-6 border-primary/30 bg-primary/5 px-4 py-1.5 text-sm backdrop-blur-md">
+              <ScanSearch className="mr-2 h-4 w-4 text-primary animate-pulse" />
+              <span className="bg-gradient-to-r from-foreground to-foreground/70 bg-clip-text text-transparent font-medium">
+                New: Language AI Reviewer Discovery
+              </span>
             </Badge>
-            <h1
-              className="animate-slide-up mb-4 sm:mb-6 text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold tracking-tight"
-              style={{ animationDelay: "0.1s" }}
+          </div>
+
+          {/* Headline */}
+          <h1 className="animate-slide-up mx-auto max-w-5xl text-4xl font-bold tracking-tight sm:text-5xl md:text-6xl lg:text-7xl mb-6">
+            Find the Perfect Reviewers with{" "}
+            <span className="relative whitespace-nowrap">
+              <span className="relative z-10 bg-gradient-brand bg-clip-text text-transparent">
+                Language AI
+              </span>
+              <span className="absolute -bottom-2 left-0 right-0 h-3 bg-primary/20 skew-x-12 blur-sm"></span>
+            </span>
+          </h1>
+
+          {/* Subheadline */}
+          <p className="animate-slide-up mx-auto mb-10 max-w-2xl text-lg text-muted-foreground sm:text-xl leading-relaxed" style={{ animationDelay: "0.1s" }}>
+            Stop relying on cold lists. Our AI analyzes the <em>actual writing style</em> of thousands of reviewers to find influencers who match your specific genre, tropes, and tone.
+          </p>
+
+          {/* CTAs */}
+          <div className="animate-slide-up flex flex-col items-center justify-center gap-4 sm:flex-row mb-16" style={{ animationDelay: "0.2s" }}>
+            <Button
+              asChild
+              size="lg"
+              className="h-12 px-8 text-base shadow-lg shadow-primary/20 transition-all hover:scale-105 hover:shadow-primary/40 bg-primary text-primary-foreground"
             >
-              Stop Guessing. Let AI Profile, Predict, and Optimize Your ARC Campaign.
-            </h1>
-            <p
-              className="animate-slide-up mb-6 sm:mb-8 text-base sm:text-lg md:text-xl lg:text-2xl leading-relaxed text-muted-foreground px-2"
-              style={{ animationDelay: "0.2s" }}
+              <Link to="/auth?mode=signup">
+                <Search className="mr-2 h-4 w-4" />
+                Find My Reviewers (Free)
+              </Link>
+            </Button>
+            <Button
+              asChild
+              variant="outline"
+              size="lg"
+              className="h-12 px-8 text-base backdrop-blur-sm hover:bg-secondary/50"
             >
-              Stop wasting time on reviewers who ghost. Our AI profiles reviewers, predicts their ratings, and generates
-              a custom campaign strategy for your book. See their pet peeves and best approach before you send a single
-              email.
-            </p>
-            <div
-              className="animate-slide-up flex flex-col gap-4 sm:flex-row sm:justify-center"
-              style={{ animationDelay: "0.3s" }}
-            >
-              <Button
-                asChild
-                size="lg"
-                className="group relative overflow-hidden bg-gradient-brand px-6 sm:px-8 py-5 sm:py-6 text-base sm:text-lg shadow-glow transition-all hover:shadow-xl hover:scale-105"
-              >
-                <Link to="./auth?mode=signup">
-                  <span className="relative z-10">Try AI-Powered Demo (Free)</span>
-                  <ArrowRight className="relative z-10 ml-2 h-4 w-4 sm:h-5 sm:w-5 transition-transform group-hover:translate-x-1" />
-                  <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-1000"></div>
-                </Link>
-              </Button>
+              <Link to="/features">
+                View Sample AI Profile
+              </Link>
+            </Button>
+          </div>
+
+          {/* Hero Visual - Dashboard Preview */}
+          <div className="animate-slide-up relative mx-auto max-w-5xl perspective-1000" style={{ animationDelay: "0.3s" }}>
+            {/* Main Dashboard Card */}
+            <div className="relative rounded-xl border border-border/50 bg-background/50 p-2 shadow-2xl backdrop-blur-xl ring-1 ring-white/10 transition-transform duration-500 hover:rotate-x-2">
+              <div className="absolute -inset-0.5 rounded-xl bg-gradient-to-r from-primary/30 to-accent/30 opacity-30 blur group-hover:opacity-50 transition-opacity"></div>
+              <div className="relative overflow-hidden rounded-lg bg-card/80 shadow-inner">
+                {/* Mock UI Header */}
+                <div className="flex items-center justify-between border-b border-border/50 bg-muted/30 px-4 py-3">
+                  <div className="flex items-center gap-2">
+                    <div className="h-3 w-3 rounded-full bg-red-500/50"></div>
+                    <div className="h-3 w-3 rounded-full bg-yellow-500/50"></div>
+                    <div className="h-3 w-3 rounded-full bg-green-500/50"></div>
+                  </div>
+                  <div className="mx-auto flex w-1/2 items-center justify-center rounded-md bg-background/50 py-1 text-xs text-muted-foreground font-mono">
+                    ai_analysis_engine.exe — scanning booktube...
+                  </div>
+                </div>
+                
+                {/* Mock UI Body */}
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-6 p-6 md:p-8 text-left">
+                  {/* Left Column: Reviewer Profile */}
+                  <div className="col-span-1 space-y-4">
+                    <div className="flex items-center gap-3">
+                      <div className="h-12 w-12 rounded-full bg-gradient-to-br from-purple-500 to-pink-500"></div>
+                      <div>
+                        <div className="h-4 w-32 rounded bg-foreground/10 mb-1"></div>
+                        <div className="h-3 w-20 rounded bg-foreground/5"></div>
+                      </div>
+                    </div>
+                    <div className="space-y-2 pt-2">
+                      <div className="flex justify-between text-xs">
+                        <span className="text-muted-foreground">Match Score</span>
+                        <span className="font-bold text-green-500">94%</span>
+                      </div>
+                      <div className="h-2 w-full rounded-full bg-secondary">
+                        <div className="h-2 w-[94%] rounded-full bg-green-500"></div>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Middle/Right: AI Analysis */}
+                  <div className="col-span-2 space-y-3">
+                    <div className="rounded-lg bg-primary/5 border border-primary/10 p-3">
+                      <div className="flex items-start gap-2">
+                        <Sparkles className="h-4 w-4 text-primary mt-0.5" />
+                        <div className="space-y-1">
+                          <p className="text-sm font-semibold text-primary">AI Language Analysis</p>
+                          <p className="text-xs text-muted-foreground leading-relaxed">
+                            "This reviewer frequently praises <span className="text-foreground font-medium bg-primary/10 px-1 rounded">fast-paced pacing</span> and <span className="text-foreground font-medium bg-primary/10 px-1 rounded">morally grey characters</span>. Their writing style matches your book's tone (Dark Fantasy) with a 92% correlation."
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                    <div className="grid grid-cols-2 gap-3">
+                      <div className="rounded border border-border/50 p-2 bg-background/50">
+                        <p className="text-[10px] text-muted-foreground uppercase tracking-wider">Prediction</p>
+                        <p className="text-sm font-medium">4.5 Stars Expected</p>
+                      </div>
+                      <div className="rounded border border-border/50 p-2 bg-background/50">
+                        <p className="text-[10px] text-muted-foreground uppercase tracking-wider">Pet Peeve</p>
+                        <p className="text-sm font-medium text-destructive/80">Dislikes Insta-love</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            {/* Floating Decorative Elements */}
+            <div className="absolute -right-12 -top-12 h-24 w-24 animate-bounce rounded-xl bg-card p-4 shadow-xl border border-border/50 hidden lg:block delay-700">
+               <div className="h-full w-full rounded-full border-4 border-primary/20 flex items-center justify-center">
+                 <Target className="h-8 w-8 text-primary" />
+               </div>
+            </div>
+            <div className="absolute -left-8 -bottom-8 h-auto w-48 animate-pulse rounded-lg bg-card p-3 shadow-xl border border-border/50 hidden lg:block">
+               <div className="flex items-center gap-2">
+                 <CheckCircle className="h-4 w-4 text-green-500" />
+                 <span className="text-xs font-medium">Review Predicted</span>
+               </div>
             </div>
           </div>
         </div>
