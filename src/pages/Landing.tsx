@@ -627,7 +627,7 @@ const Landing = () => {
             <div className="flex justify-center">
               <Button
                 asChild
-                size="xl"
+                size="lg"
                 className="h-16 px-10 text-lg rounded-full bg-primary hover:bg-primary/90 shadow-xl shadow-primary/20 transition-all hover:scale-105"
               >
                 <Link to="/auth?mode=signup">
