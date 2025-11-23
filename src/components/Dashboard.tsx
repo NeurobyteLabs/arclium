@@ -6,6 +6,7 @@ import {
   MessageSquare,
   TrendingUp,
   Upload,
+  Star,
   Eye,
   BarChart3,
   Users,
@@ -30,8 +31,6 @@ import {
   Zap,
   ChevronRight,
   MoreHorizontal,
-  Award,
-  BookMarked,
 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
@@ -307,128 +306,98 @@ const Dashboard = () => {
           <TabsContent value="overview" className="space-y-6 animate-in fade-in duration-300">
             {/* Bento Grid Stats */}
             <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4" data-tour="stats-overview">
-              <Card className="group relative overflow-hidden border-0 bg-gradient-to-br from-blue-500/10 via-card to-card hover:shadow-lg transition-all duration-300">
-                <div className="absolute inset-0 bg-gradient-to-br from-blue-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
-                <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2 relative z-10">
+              <Card className="shadow-sm hover:shadow-md transition-all border-l-4 border-l-blue-500">
+                <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
                   <CardTitle className="text-sm font-medium text-muted-foreground">Reviewers Found</CardTitle>
-                  <div className="p-2 rounded-lg bg-blue-500/10">
-                    <Users className="h-4 w-4 text-blue-400" />
-                  </div>
+                  <Users className="h-4 w-4 text-blue-500" />
                 </CardHeader>
-                <CardContent className="relative z-10">
-                  <div className="text-3xl font-bold">1,847</div>
-                  <p className="text-xs text-muted-foreground mt-2 flex items-center gap-1">
-                    <TrendingUp className="h-3 w-3 text-emerald-500" />
-                    <span className="text-emerald-500 font-semibold">+156</span> this week
+                <CardContent>
+                  <div className="text-2xl font-bold">1,847</div>
+                  <p className="text-xs text-muted-foreground mt-1">
+                    <span className="text-green-600 font-medium">↑ 156</span> this week
                   </p>
                 </CardContent>
               </Card>
-              
-              <Card className="group relative overflow-hidden border-0 bg-gradient-to-br from-emerald-500/10 via-card to-card hover:shadow-lg transition-all duration-300">
-                <div className="absolute inset-0 bg-gradient-to-br from-emerald-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
-                <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2 relative z-10">
+              <Card className="shadow-sm hover:shadow-md transition-all border-l-4 border-l-green-500">
+                <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
                   <CardTitle className="text-sm font-medium text-muted-foreground">Response Rate</CardTitle>
-                  <div className="p-2 rounded-lg bg-emerald-500/10">
-                    <Send className="h-4 w-4 text-emerald-400" />
-                  </div>
+                  <Send className="h-4 w-4 text-green-500" />
                 </CardHeader>
-                <CardContent className="relative z-10">
-                  <div className="text-3xl font-bold">67%</div>
-                  <Progress value={67} className="h-2 mt-3" indicatorColor="bg-emerald-500" />
+                <CardContent>
+                  <div className="text-2xl font-bold">67%</div>
+                  <Progress value={67} className="h-1.5 mt-2 bg-green-100" />
                 </CardContent>
               </Card>
-              
-              <Card className="group relative overflow-hidden border-0 bg-gradient-to-br from-purple-500/10 via-card to-card hover:shadow-lg transition-all duration-300">
-                <div className="absolute inset-0 bg-gradient-to-br from-purple-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
-                <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2 relative z-10">
+              <Card className="shadow-sm hover:shadow-md transition-all border-l-4 border-l-purple-500">
+                <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
                   <CardTitle className="text-sm font-medium text-muted-foreground">Reviews Tracked</CardTitle>
-                  <div className="p-2 rounded-lg bg-purple-500/10">
-                    <BookMarked className="h-4 w-4 text-purple-400" />
-                  </div>
+                  <Star className="h-4 w-4 text-purple-500" />
                 </CardHeader>
-                <CardContent className="relative z-10">
-                  <div className="text-3xl font-bold">834</div>
-                  <p className="text-xs text-muted-foreground mt-2 flex items-center gap-1">
-                    <TrendingUp className="h-3 w-3 text-emerald-500" />
-                    <span className="text-emerald-500 font-semibold">+47</span> post-launch
+                <CardContent>
+                  <div className="text-2xl font-bold">834</div>
+                  <p className="text-xs text-muted-foreground mt-1">
+                    <span className="text-green-600 font-medium">↑ 47</span> post-launch
                   </p>
                 </CardContent>
               </Card>
-              
-              <Card className="group relative overflow-hidden border-0 bg-gradient-to-br from-amber-500/10 via-card to-card hover:shadow-lg transition-all duration-300">
-                <div className="absolute inset-0 bg-gradient-to-br from-amber-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
-                <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2 relative z-10">
+              <Card className="shadow-sm hover:shadow-md transition-all border-l-4 border-l-orange-500">
+                <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
                   <CardTitle className="text-sm font-medium text-muted-foreground">Avg Sentiment</CardTitle>
-                  <div className="p-2 rounded-lg bg-amber-500/10">
-                    <Activity className="h-4 w-4 text-amber-400" />
-                  </div>
+                  <Activity className="h-4 w-4 text-orange-500" />
                 </CardHeader>
-                <CardContent className="relative z-10">
-                  <div className="text-3xl font-bold">94%</div>
-                  <p className="text-xs text-muted-foreground mt-2">Positive Reception</p>
+                <CardContent>
+                  <div className="text-2xl font-bold">94%</div>
+                  <p className="text-xs text-muted-foreground mt-1">Positive Reception</p>
                 </CardContent>
               </Card>
             </div>
 
             <div className="grid gap-6 md:grid-cols-7">
               {/* Activity Feed */}
-              <Card className="md:col-span-4 lg:col-span-5 border-0 bg-gradient-to-br from-card via-card to-muted/20">
+              <Card className="md:col-span-4 lg:col-span-5 shadow-sm border-muted/60">
                 <CardHeader>
-                  <div className="flex items-center justify-between">
-                    <div>
-                      <CardTitle className="text-lg flex items-center gap-2">
-                        <Activity className="h-5 w-5 text-primary" />
-                        Recent Activity
-                      </CardTitle>
-                      <CardDescription className="mt-1">Real-time updates across your campaigns</CardDescription>
-                    </div>
-                    <Button variant="ghost" size="sm" className="text-xs">
-                      View All <ChevronRight className="h-3 w-3 ml-1" />
-                    </Button>
-                  </div>
+                  <CardTitle className="text-base">Recent Activity</CardTitle>
+                  <CardDescription>Real-time updates across your campaigns.</CardDescription>
                 </CardHeader>
                 <CardContent>
-                  <div className="space-y-4">
+                  <div className="space-y-6">
                     {[
                       {
-                        icon: Award,
-                        color: "text-amber-400",
-                        bg: "bg-gradient-to-br from-amber-500/10 to-amber-500/5",
-                        border: "border-amber-500/20",
-                        title: "Excellent Review Received",
+                        icon: Star,
+                        color: "text-yellow-500",
+                        bg: "bg-yellow-500/10",
+                        title: "New 5-Star Review",
                         desc: "The Digital Dawn received a top rating on Amazon",
                         time: "2h ago",
                       },
                       {
                         icon: Send,
-                        color: "text-blue-400",
-                        bg: "bg-gradient-to-br from-blue-500/10 to-blue-500/5",
-                        border: "border-blue-500/20",
+                        color: "text-blue-500",
+                        bg: "bg-blue-500/10",
                         title: "ARC Batch Sent",
                         desc: "12 new copies of Mystery Harbor distributed",
                         time: "5h ago",
                       },
                       {
                         icon: Rocket,
-                        color: "text-purple-400",
-                        bg: "bg-gradient-to-br from-purple-500/10 to-purple-500/5",
-                        border: "border-purple-500/20",
+                        color: "text-purple-500",
+                        bg: "bg-purple-500/10",
                         title: "Campaign Launched",
                         desc: "Romance Series #3 is now active",
                         time: "1d ago",
                       },
                     ].map((item, i) => (
-                      <div key={i} className={`flex items-start gap-4 p-4 rounded-lg border ${item.border} ${item.bg} group hover:scale-[1.02] transition-all duration-200`}>
-                        <div className={`mt-0.5 rounded-lg p-2.5 ${item.bg} border ${item.border}`}>
+                      <div key={i} className="flex items-start gap-4 group">
+                        <div className={`mt-1 rounded-full p-2 ${item.bg}`}>
                           <item.icon className={`h-4 w-4 ${item.color}`} />
                         </div>
                         <div className="flex-1 space-y-1">
-                          <p className="text-sm font-semibold leading-none group-hover:text-primary transition-colors">
+                          <p className="text-sm font-medium leading-none group-hover:text-primary transition-colors">
                             {item.title}
                           </p>
                           <p className="text-xs text-muted-foreground">{item.desc}</p>
                         </div>
-                        <span className="text-xs text-muted-foreground tabular-nums font-mono">{item.time}</span>
+                        <span className="text-xs text-muted-foreground tabular-nums">{item.time}</span>
                       </div>
                     ))}
                   </div>
@@ -436,21 +405,17 @@ const Dashboard = () => {
               </Card>
 
               {/* Quick Actions */}
-              <Card className="md:col-span-3 lg:col-span-2 border-0 bg-gradient-to-br from-primary/5 via-card to-card">
+              <Card className="md:col-span-3 lg:col-span-2 shadow-sm border-muted/60 bg-muted/20">
                 <CardHeader>
-                  <CardTitle className="text-lg flex items-center gap-2">
-                    <Zap className="h-5 w-5 text-primary" />
-                    Quick Actions
-                  </CardTitle>
+                  <CardTitle className="text-base">Quick Actions</CardTitle>
                 </CardHeader>
-                <CardContent className="space-y-2">
+                <CardContent className="space-y-3">
                   <Button
                     variant="outline"
-                    className="w-full justify-start bg-background/50 hover:bg-primary/10 hover:border-primary/50 transition-all group"
+                    className="w-full justify-start bg-background hover:bg-muted"
                     onClick={() => setActiveTab("reviewer-analysis")}
                   >
-                    <Search className="mr-2 h-4 w-4 text-primary group-hover:scale-110 transition-transform" /> 
-                    Discover Reviewers
+                    <Search className="mr-2 h-4 w-4 text-blue-500" /> Discover Reviewers
                   </Button>
                   <Button variant="outline" className="w-full justify-start bg-background hover:bg-muted">
                     <FileText className="mr-2 h-4 w-4 text-green-500" /> Compliance Templates
@@ -741,11 +706,12 @@ const Dashboard = () => {
                 <CardContent>
                   <div className="flex items-center gap-4">
                     <div className="text-4xl font-bold">4.6</div>
-                    <div className="flex items-center gap-1">
-                      {[1, 2, 3, 4, 5].map((i) => (
-                        <div key={i} className={`h-2 w-2 rounded-full ${i <= 4 ? "bg-amber-400" : "bg-muted"}`} />
-                      ))}
-                      <span className="text-xs text-muted-foreground ml-1">/ 5.0</span>
+                    <div className="flex text-yellow-500">
+                      <Star className="fill-current h-4 w-4" />
+                      <Star className="fill-current h-4 w-4" />
+                      <Star className="fill-current h-4 w-4" />
+                      <Star className="fill-current h-4 w-4" />
+                      <Star className="h-4 w-4" />
                     </div>
                   </div>
                 </CardContent>
@@ -825,12 +791,11 @@ const Dashboard = () => {
 
                       <div className="flex items-center gap-1">
                         {[...Array(5)].map((_, s) => (
-                          <div
+                          <Star
                             key={s}
-                            className={`h-1.5 w-1.5 rounded-full ${s < review.rating ? "bg-amber-400" : "bg-muted"}`}
+                            className={`h-3 w-3 ${s < review.rating ? "fill-yellow-500 text-yellow-500" : "text-muted"}`}
                           />
                         ))}
-                        <span className="text-xs text-muted-foreground ml-1">{review.rating}.0</span>
                       </div>
 
                       <p className="text-sm text-muted-foreground leading-relaxed">"{review.text}"</p>
