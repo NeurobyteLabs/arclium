@@ -1,5 +1,3 @@
---- START OF FILE Landing.tsx ---
-
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -151,18 +149,22 @@ const Landing = () => {
               <Sparkles className="mr-2 h-3.5 w-3.5" />
               Your AI Campaign Strategist is here
             </div>
-            
+
             <h1 className="animate-slide-up mb-6 text-4xl font-extrabold tracking-tight sm:text-5xl md:text-6xl lg:text-7xl">
               Stop Guessing. <br className="hidden md:block" />
-              Let AI <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary via-purple-500 to-blue-500">Profile, Predict, & Optimize</span> <br />
+              Let AI{" "}
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary via-purple-500 to-blue-500">
+                Profile, Predict, & Optimize
+              </span>{" "}
+              <br />
               Your ARC Campaign.
             </h1>
-            
+
             <p className="animate-slide-up mx-auto mb-8 max-w-2xl text-lg text-muted-foreground sm:text-xl leading-relaxed">
               Stop wasting time on reviewers who ghost. Our AI profiles reviewers, predicts their ratings, and generates
               a custom campaign strategy. See their pet peeves before you send a single email.
             </p>
-            
+
             <div className="animate-slide-up flex flex-col items-center justify-center gap-4 sm:flex-row">
               <Button
                 asChild
@@ -184,8 +186,13 @@ const Landing = () => {
       {/* Social Proof */}
       <section className="relative border-y border-white/5 bg-white/5 backdrop-blur-sm py-10 z-10">
         <div className="container mx-auto px-4">
-          <p className="mb-6 text-center text-sm font-medium uppercase tracking-widest text-muted-foreground/70">Trusted by authors publishing on</p>
-          <CompanyCarousel companies={companies} className="opacity-70 grayscale transition-all duration-500 hover:grayscale-0 hover:opacity-100" />
+          <p className="mb-6 text-center text-sm font-medium uppercase tracking-widest text-muted-foreground/70">
+            Trusted by authors publishing on
+          </p>
+          <CompanyCarousel
+            companies={companies}
+            className="opacity-70 grayscale transition-all duration-500 hover:grayscale-0 hover:opacity-100"
+          />
         </div>
       </section>
 
@@ -203,8 +210,11 @@ const Landing = () => {
 
           <div className="relative mx-auto max-w-6xl">
             {/* Connecting Line (Desktop) */}
-            <div className="absolute left-0 top-12 hidden h-0.5 w-full -translate-y-1/2 border-t-2 border-dashed border-border/60 lg:block" aria-hidden="true"></div>
-            
+            <div
+              className="absolute left-0 top-12 hidden h-0.5 w-full -translate-y-1/2 border-t-2 border-dashed border-border/60 lg:block"
+              aria-hidden="true"
+            ></div>
+
             <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-5">
               {howItWorksSteps.map((step, index) => (
                 <div key={index} className="group relative flex flex-col items-center text-center">
@@ -228,12 +238,13 @@ const Landing = () => {
       {/* Reviewer Sources Visual */}
       <section className="py-12 border-y border-border/50 bg-secondary/10 z-10">
         <div className="container mx-auto px-4 text-center">
-           <Badge variant="outline" className="mb-6 border-primary/30 bg-primary/5 text-primary hover:bg-primary/10 transition-colors px-4 py-1 text-sm">
-              Comprehensive Coverage
-            </Badge>
-          <h3 className="mb-8 text-xl font-semibold md:text-2xl">
-             AI profiles reviewers across all major platforms
-          </h3>
+          <Badge
+            variant="outline"
+            className="mb-6 border-primary/30 bg-primary/5 text-primary hover:bg-primary/10 transition-colors px-4 py-1 text-sm"
+          >
+            Comprehensive Coverage
+          </Badge>
+          <h3 className="mb-8 text-xl font-semibold md:text-2xl">AI profiles reviewers across all major platforms</h3>
           <div className="flex flex-wrap justify-center gap-4 md:gap-6">
             {reviewerSources.map((source, i) => (
               <div
@@ -268,21 +279,21 @@ const Landing = () => {
                   {/* Problem Section */}
                   <div className="bg-destructive/5 p-8 border-b border-border/50">
                     <div className="mb-4 flex items-center gap-3">
-                       <div className="flex h-10 w-10 items-center justify-center rounded-full bg-destructive/10 text-destructive">
-                          {React.cloneElement(point.icon as React.ReactElement, { className: "h-5 w-5" })}
-                       </div>
-                       <h3 className="font-bold text-destructive">The Struggle</h3>
+                      <div className="flex h-10 w-10 items-center justify-center rounded-full bg-destructive/10 text-destructive">
+                        {React.cloneElement(point.icon as React.ReactElement, { className: "h-5 w-5" })}
+                      </div>
+                      <h3 className="font-bold text-destructive">The Struggle</h3>
                     </div>
                     <p className="text-muted-foreground">{point.problem}</p>
                   </div>
-                  
+
                   {/* Solution Section */}
                   <div className="relative p-8 bg-gradient-to-br from-success/5 to-transparent">
                     <div className="mb-4 flex items-center gap-3">
-                       <div className="flex h-10 w-10 items-center justify-center rounded-full bg-success/10 text-success">
-                          <CheckCircle className="h-5 w-5" />
-                       </div>
-                       <h3 className="font-bold text-success">AI Solution</h3>
+                      <div className="flex h-10 w-10 items-center justify-center rounded-full bg-success/10 text-success">
+                        <CheckCircle className="h-5 w-5" />
+                      </div>
+                      <h3 className="font-bold text-success">AI Solution</h3>
                     </div>
                     <p className="text-foreground font-medium">{point.solution}</p>
                   </div>
@@ -297,7 +308,9 @@ const Landing = () => {
       <section id="features" className="py-20 lg:py-28 bg-background z-10">
         <div className="container mx-auto px-4">
           <div className="mx-auto max-w-3xl text-center mb-16">
-            <Badge className="mb-4 bg-primary/10 text-primary hover:bg-primary/20 border-primary/20">Power Features</Badge>
+            <Badge className="mb-4 bg-primary/10 text-primary hover:bg-primary/20 border-primary/20">
+              Power Features
+            </Badge>
             <h2 className="text-3xl font-bold tracking-tight sm:text-4xl md:text-5xl">
               Why an AI Strategist Beats Scoring
             </h2>
@@ -331,7 +344,7 @@ const Landing = () => {
         <div className="absolute inset-0 bg-primary/5"></div>
         <div className="absolute -left-40 top-0 h-[500px] w-[500px] rounded-full bg-primary/20 blur-[120px]"></div>
         <div className="absolute -right-40 bottom-0 h-[500px] w-[500px] rounded-full bg-purple-500/20 blur-[120px]"></div>
-        
+
         <div className="container relative mx-auto px-4 text-center">
           <div className="mx-auto max-w-4xl rounded-3xl border border-white/10 bg-background/30 p-8 backdrop-blur-xl md:p-12 shadow-2xl">
             <h2 className="mb-6 text-3xl font-bold tracking-tight sm:text-4xl md:text-5xl">
@@ -360,9 +373,7 @@ const Landing = () => {
         <div className="container relative mx-auto px-4">
           <div className="mb-12 text-center">
             <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">Simple, AI-First Pricing</h2>
-            <p className="mt-4 text-lg text-muted-foreground">
-              Choose your level of AI assistance.
-            </p>
+            <p className="mt-4 text-lg text-muted-foreground">Choose your level of AI assistance.</p>
           </div>
 
           <div className="mx-auto grid max-w-6xl gap-8 lg:grid-cols-3 lg:items-start">
@@ -382,7 +393,7 @@ const Landing = () => {
                     "AI Prediction Engine",
                     "Unlimited Discovery",
                     "Reviewer CRM",
-                    "Secure ARC Distribution"
+                    "Secure ARC Distribution",
                   ].map((item, i) => (
                     <li key={i} className="flex items-start gap-3">
                       <CheckCircle className="h-5 w-5 shrink-0 text-primary" />
@@ -390,7 +401,11 @@ const Landing = () => {
                     </li>
                   ))}
                 </ul>
-                <Button asChild variant="outline" className="mt-8 w-full border-primary/20 hover:bg-primary/5 hover:text-primary">
+                <Button
+                  asChild
+                  variant="outline"
+                  className="mt-8 w-full border-primary/20 hover:bg-primary/5 hover:text-primary"
+                >
                   <Link to="/auth?mode=signup&plan=scout">Start With Scout</Link>
                 </Button>
               </CardContent>
@@ -399,10 +414,12 @@ const Landing = () => {
             {/* Strategist Plan - Highlighted */}
             <Card className="relative z-10 overflow-hidden border-primary bg-background/80 shadow-2xl shadow-primary/10 scale-105 transform ring-1 ring-primary/20">
               <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-primary via-purple-500 to-primary"></div>
-              <div className="absolute top-0 right-0 bg-primary text-primary-foreground px-3 py-1 text-xs font-bold rounded-bl-lg">MOST POPULAR</div>
+              <div className="absolute top-0 right-0 bg-primary text-primary-foreground px-3 py-1 text-xs font-bold rounded-bl-lg">
+                MOST POPULAR
+              </div>
               <CardHeader className="pb-8 pt-10">
                 <CardTitle className="flex items-center gap-2 text-2xl text-primary">
-                   Strategist <Sparkles className="h-5 w-5" />
+                  Strategist <Sparkles className="h-5 w-5" />
                 </CardTitle>
                 <CardDescription>The complete AI Co-Pilot.</CardDescription>
                 <div className="mt-4 flex items-baseline text-5xl font-bold">
@@ -417,7 +434,7 @@ const Landing = () => {
                     "AI Email Optimization Engine",
                     "Campaign Intelligence Dashboard",
                     "Daily AI Recommendations",
-                    "Sentiment Analysis"
+                    "Sentiment Analysis",
                   ].map((item, i) => (
                     <li key={i} className="flex items-start gap-3">
                       <CheckCircle className="h-5 w-5 shrink-0 text-primary fill-primary/20" />
@@ -425,7 +442,10 @@ const Landing = () => {
                     </li>
                   ))}
                 </ul>
-                <Button asChild className="mt-8 w-full bg-primary text-lg hover:bg-primary/90 shadow-lg shadow-primary/25">
+                <Button
+                  asChild
+                  className="mt-8 w-full bg-primary text-lg hover:bg-primary/90 shadow-lg shadow-primary/25"
+                >
                   <Link to="/auth?mode=signup&plan=strategist">Get Your AI Strategist</Link>
                 </Button>
               </CardContent>
@@ -436,9 +456,7 @@ const Landing = () => {
               <CardHeader>
                 <CardTitle className="text-xl">Agency</CardTitle>
                 <CardDescription>For publishers & teams.</CardDescription>
-                <div className="mt-4 flex items-baseline text-4xl font-bold">
-                  Custom
-                </div>
+                <div className="mt-4 flex items-baseline text-4xl font-bold">Custom</div>
               </CardHeader>
               <CardContent>
                 <ul className="space-y-4 text-sm">
@@ -447,7 +465,7 @@ const Landing = () => {
                     "Multi-User Access",
                     "Centralized Dashboard",
                     "Custom Integrations",
-                    "Dedicated Account Manager"
+                    "Dedicated Account Manager",
                   ].map((item, i) => (
                     <li key={i} className="flex items-start gap-3">
                       <CheckCircle className="h-5 w-5 shrink-0 text-muted-foreground" />
@@ -456,11 +474,7 @@ const Landing = () => {
                   ))}
                 </ul>
                 <Button asChild variant="ghost" className="mt-8 w-full hover:bg-secondary">
-                  <a
-                    href="https://calendly.com/admin-neurobytelabs/arclium"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
+                  <a href="https://calendly.com/admin-neurobytelabs/arclium" target="_blank" rel="noopener noreferrer">
                     Contact Sales
                   </a>
                 </Button>
@@ -481,24 +495,32 @@ const Landing = () => {
 
             <Card className="overflow-hidden border-border/50 shadow-lg">
               <div className="grid md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-border/50">
-                 <div className="p-6 flex flex-col items-center text-center hover:bg-secondary/30 transition-colors">
-                    <div className="h-8 w-8 rounded-full bg-primary/10 text-primary font-bold flex items-center justify-center mb-4">1</div>
-                    <p className="font-semibold mb-2">Tired of ghosting?</p>
-                    <p className="text-sm text-muted-foreground">We filter out reviewers who don't reply.</p>
-                 </div>
-                 <div className="p-6 flex flex-col items-center text-center hover:bg-secondary/30 transition-colors">
-                    <div className="h-8 w-8 rounded-full bg-primary/10 text-primary font-bold flex items-center justify-center mb-4">2</div>
-                    <p className="font-semibold mb-2">Need clear data?</p>
-                    <p className="text-sm text-muted-foreground">We show you exactly what's working.</p>
-                 </div>
-                 <div className="p-6 flex flex-col items-center text-center hover:bg-secondary/30 transition-colors">
-                    <div className="h-8 w-8 rounded-full bg-primary/10 text-primary font-bold flex items-center justify-center mb-4">3</div>
-                    <p className="font-semibold mb-2">Fiction Author?</p>
-                    <p className="text-sm text-muted-foreground">Our AI specializes in main fiction genres.</p>
-                 </div>
+                <div className="p-6 flex flex-col items-center text-center hover:bg-secondary/30 transition-colors">
+                  <div className="h-8 w-8 rounded-full bg-primary/10 text-primary font-bold flex items-center justify-center mb-4">
+                    1
+                  </div>
+                  <p className="font-semibold mb-2">Tired of ghosting?</p>
+                  <p className="text-sm text-muted-foreground">We filter out reviewers who don't reply.</p>
+                </div>
+                <div className="p-6 flex flex-col items-center text-center hover:bg-secondary/30 transition-colors">
+                  <div className="h-8 w-8 rounded-full bg-primary/10 text-primary font-bold flex items-center justify-center mb-4">
+                    2
+                  </div>
+                  <p className="font-semibold mb-2">Need clear data?</p>
+                  <p className="text-sm text-muted-foreground">We show you exactly what's working.</p>
+                </div>
+                <div className="p-6 flex flex-col items-center text-center hover:bg-secondary/30 transition-colors">
+                  <div className="h-8 w-8 rounded-full bg-primary/10 text-primary font-bold flex items-center justify-center mb-4">
+                    3
+                  </div>
+                  <p className="font-semibold mb-2">Fiction Author?</p>
+                  <p className="text-sm text-muted-foreground">Our AI specializes in main fiction genres.</p>
+                </div>
               </div>
               <div className="bg-primary/5 p-6 text-center border-t border-primary/10">
-                <p className="text-sm font-medium text-primary mb-4">✓ Answered yes? An AI Co-Pilot will transform your campaigns.</p>
+                <p className="text-sm font-medium text-primary mb-4">
+                  ✓ Answered yes? An AI Co-Pilot will transform your campaigns.
+                </p>
                 <Button asChild>
                   <Link to="/auth?mode=signup&plan=strategist">Get Started Now</Link>
                 </Button>
@@ -518,9 +540,24 @@ const Landing = () => {
 
           <div className="grid gap-6 md:grid-cols-3 max-w-5xl mx-auto">
             {[
-              { icon: BookOpen, title: "Publishing Guides", desc: "KDP, IngramSpark, & more", link: "#publishing-guides" },
-              { icon: TrendingUp, title: "Marketing Strategies", desc: "Launch tactics & Amazon SEO", link: "#marketing-strategies" },
-              { icon: Users, title: "Review Acquisition", desc: "Ethical strategies & templates", link: "#review-strategies" }
+              {
+                icon: BookOpen,
+                title: "Publishing Guides",
+                desc: "KDP, IngramSpark, & more",
+                link: "#publishing-guides",
+              },
+              {
+                icon: TrendingUp,
+                title: "Marketing Strategies",
+                desc: "Launch tactics & Amazon SEO",
+                link: "#marketing-strategies",
+              },
+              {
+                icon: Users,
+                title: "Review Acquisition",
+                desc: "Ethical strategies & templates",
+                link: "#review-strategies",
+              },
             ].map((item, i) => (
               <Link to={`/resources${item.link}`} key={i} className="group">
                 <Card className="h-full border-border/50 bg-card hover:bg-secondary/50 transition-all hover:border-primary/30 hover:shadow-lg hover:-translate-y-1">
@@ -545,10 +582,22 @@ const Landing = () => {
 
           <div className="mx-auto grid max-w-4xl gap-8 md:grid-cols-2">
             {[
-              { q: "How accurate is AI profiling?", a: "Our AI analyzes public data points from past reviews to identify patterns with high accuracy, far exceeding manual guesswork." },
-              { q: "What does '85% Success' mean?", a: "Based on reviewer history and book match, AI predicts an 85% chance they will accept and review your book." },
-              { q: "What is an AI-Optimized Email?", a: "The AI rewrites your pitch for each specific reviewer, referencing their past likes to increase open rates." },
-              { q: "Does this work for all genres?", a: "Best for Romance, Fantasy, Thriller, Sci-Fi, Mystery, and YA. Profiling works for any genre." },
+              {
+                q: "How accurate is AI profiling?",
+                a: "Our AI analyzes public data points from past reviews to identify patterns with high accuracy, far exceeding manual guesswork.",
+              },
+              {
+                q: "What does '85% Success' mean?",
+                a: "Based on reviewer history and book match, AI predicts an 85% chance they will accept and review your book.",
+              },
+              {
+                q: "What is an AI-Optimized Email?",
+                a: "The AI rewrites your pitch for each specific reviewer, referencing their past likes to increase open rates.",
+              },
+              {
+                q: "Does this work for all genres?",
+                a: "Best for Romance, Fantasy, Thriller, Sci-Fi, Mystery, and YA. Profiling works for any genre.",
+              },
             ].map((faq, i) => (
               <div key={i} className="rounded-lg border border-border/50 bg-background p-6">
                 <h3 className="mb-2 font-bold text-foreground">{faq.q}</h3>
@@ -576,7 +625,11 @@ const Landing = () => {
               Launch with data, not hope. Join authors using AI to build their careers.
             </p>
             <div className="flex justify-center">
-               <Button asChild size="xl" className="h-16 px-10 text-lg rounded-full bg-primary hover:bg-primary/90 shadow-xl shadow-primary/20 transition-all hover:scale-105">
+              <Button
+                asChild
+                size="xl"
+                className="h-16 px-10 text-lg rounded-full bg-primary hover:bg-primary/90 shadow-xl shadow-primary/20 transition-all hover:scale-105"
+              >
                 <Link to="/auth?mode=signup">
                   Try AI Demo Free
                   <ArrowRight className="ml-2 h-6 w-6" />
