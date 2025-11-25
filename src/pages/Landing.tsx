@@ -363,7 +363,7 @@ const Landing = () => {
             >
               <Link to="/auth?mode=signup">
                 <Zap className="mr-2 h-4 w-4 text-yellow-400 fill-yellow-400" />
-                Start Profiling Now - Free
+                Start Profiling Now
               </Link>
             </Button>
           </div>
