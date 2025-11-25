@@ -630,8 +630,59 @@ const Dashboard = () => {
 
                       <div className="grid gap-6 lg:grid-cols-2">
                         <div className="space-y-4">
+                          {/* Primary Genres - Featured prominently */}
+                          {reviewerAnalysis.analysis?.primary_genres && (
+                            <div className="rounded-lg border p-4 bg-gradient-to-br from-primary/10 to-primary/5">
+                              <div className="text-sm font-semibold mb-3 text-primary flex items-center gap-2">
+                                <Target className="h-4 w-4" />
+                                Primary Genres
+                              </div>
+                              <div className="flex flex-wrap gap-2">
+                                {(Array.isArray(reviewerAnalysis.analysis.primary_genres)
+                                  ? reviewerAnalysis.analysis.primary_genres
+                                  : [reviewerAnalysis.analysis.primary_genres]
+                                ).map((genre: string, i: number) => (
+                                  <Badge key={i} variant="secondary" className="text-xs font-medium px-3 py-1">
+                                    {genre}
+                                  </Badge>
+                                ))}
+                              </div>
+                              {reviewerAnalysis.analysis?.genre_evidence && (
+                                <p className="text-xs text-muted-foreground mt-3 italic">
+                                  Evidence: {reviewerAnalysis.analysis.genre_evidence}
+                                </p>
+                              )}
+                            </div>
+                          )}
+
+                          {/* Activity Metrics */}
                           <div className="rounded-lg border p-4 bg-secondary/20">
-                            <div className="text-sm font-medium mb-3 text-muted-foreground">Key Metrics</div>
+                            <div className="text-sm font-medium mb-3 text-muted-foreground">Activity & Response</div>
+                            <div className="space-y-3">
+                              {reviewerAnalysis.analysis?.recent_activity && (
+                                <div className="flex items-start gap-3 p-2 rounded bg-background/50">
+                                  <Activity className="h-4 w-4 text-primary shrink-0 mt-0.5" />
+                                  <div className="flex-1">
+                                    <div className="text-xs font-medium text-muted-foreground mb-1">Recent Activity</div>
+                                    <div className="text-sm">{reviewerAnalysis.analysis.recent_activity}</div>
+                                  </div>
+                                </div>
+                              )}
+                              {reviewerAnalysis.analysis?.posting_frequency && (
+                                <div className="flex items-start gap-3 p-2 rounded bg-background/50">
+                                  <TrendingUp className="h-4 w-4 text-primary shrink-0 mt-0.5" />
+                                  <div className="flex-1">
+                                    <div className="text-xs font-medium text-muted-foreground mb-1">Posting Frequency</div>
+                                    <div className="text-sm">{reviewerAnalysis.analysis.posting_frequency}</div>
+                                  </div>
+                                </div>
+                              )}
+                            </div>
+                          </div>
+
+                          {/* Quick Stats */}
+                          <div className="rounded-lg border p-4 bg-secondary/20">
+                            <div className="text-sm font-medium mb-3 text-muted-foreground">Match Scores</div>
                             <div className="grid grid-cols-2 gap-4">
                               <div>
                                 <div className="text-2xl sm:text-3xl font-bold">

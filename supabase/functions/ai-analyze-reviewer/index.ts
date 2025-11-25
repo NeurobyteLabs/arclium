@@ -98,6 +98,7 @@ serve(async (req) => {
     - Look at the TITLES of the search results (e.g., "Top 10 Fantasy Books", "Reading Wrap Up").
     - Use these titles to infer their preferred genres. 
     - If they have a "DNR" (Did Not Finish) or "Anti-TBR" video, use that for 'Red Flags' or 'Pet Peeves'.
+    - Analyze posting FREQUENCY and RECENCY from the search results to determine activity level.
 
     WEB SEARCH DATA:
     ${uniqueResults.map((r: any) => `TITLE: "${r.title}"\nSNIPPET: ${r.snippet}\nURL: ${r.url}`).join("\n\n")}
@@ -107,6 +108,8 @@ serve(async (req) => {
     - genre_evidence (Quote the specific video/post title that proves this genre interest)
     - writing_style (Describe their reviewing vibe: e.g., "Chaotic vlogging", "Deep analytical essays", "Ranting/Humorous")
     - review_patterns (Do they do single reviews, monthly wrap-ups, or tier lists?)
+    - recent_activity (Describe their recent posting pattern: e.g., "Posted 3 reviews in last 2 weeks", "Last video 6 months ago", "Active daily")
+    - posting_frequency (e.g., "Weekly", "Monthly", "Sporadic", "Inactive")
     - pet_peeves (Infer from "Worst books" or "Disappointing" lists)
     - favorite_tropes
     - response_likelihood (0-100%. Infer from 'Review Policy' pages or activity level)
@@ -162,12 +165,19 @@ serve(async (req) => {
     
     AUTHOR GENRE: ${bookGenre}
 
-    Generate JSON with:
-    - hook: A highly specific email subject line or opening sentence that references ONE specific video or review found in the analysis (e.g., "Loved your thoughts on Fourth Wing...").
-    - do: Array of 5 specific actions. (e.g., "Check their 'About' tab for an email," "Watch their 'Favorites' video first").
-    - dont: Array of 5 specific warnings. (e.g., "Don't DM them on Instagram if they have an email listed").
+    CRITICAL INSTRUCTIONS FOR DO'S AND DONT'S:
+    - Every recommendation MUST cite a SPECIFIC data point from the analysis (video title, genre evidence, activity pattern, etc.)
+    - Reference actual content the reviewer has created (e.g., "Mention their 'Top 5 Dark Fantasy' video from March")
+    - Use their posting frequency data (e.g., "They post weekly, so expect response within 1-2 weeks")
+    - Reference their genre preferences explicitly (e.g., "They focus on ${aiAnalysis.primary_genres?.join(', ')}")
+    - If activity is low, warn about it specifically (e.g., "Last post was 6 months ago - may not be active")
 
-    Focus on being respectful of the reviewer's stated boundaries.`;
+    Generate JSON with:
+    - hook: A highly specific email subject line that references ONE specific video/post title found in genre_evidence or review_patterns (e.g., "Loved your 'Top 10 Fantasy Books of 2024' video...").
+    - do: Array of 6-8 specific actions that each cite actual data (e.g., "Watch their [specific video title] to understand their taste," "Mention they posted [X] times in [timeframe] showing active engagement").
+    - dont: Array of 5-6 specific warnings based on their red_flags, pet_peeves, or activity data (e.g., "Avoid mentioning romance if they stated 'not into romance' in [specific post]").
+
+    Every item must be actionable and reference real evidence from the profile analysis.`;
 
     const insightsResponse = await fetch(GEMINI_URL, {
       method: "POST",
