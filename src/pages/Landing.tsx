@@ -391,7 +391,7 @@ const Landing = () => {
             >
               <Link to="/auth?mode=signup">
                 <Zap className="mr-2 h-4 w-4 text-yellow-400 fill-yellow-400" />
-                Start Building Free
+                Start Building
               </Link>
             </Button>
           </div>
@@ -667,7 +667,7 @@ const Landing = () => {
               className="h-16 px-10 text-lg rounded-full bg-primary hover:bg-primary/90 shadow-xl shadow-primary/20 transition-all hover:scale-105"
             >
               <Link to="/auth?mode=signup">
-                Start for Free <ArrowRight className="ml-2 h-6 w-6" />
+                Start Building <ArrowRight className="ml-2 h-6 w-6" />
               </Link>
             </Button>
           </div>
