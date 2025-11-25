@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
-import { Loader2, CreditCard, Calendar, CheckCircle2, XCircle, Sparkles, Crown, Zap, RefreshCw, Brain, Rocket, Activity, BarChart3 } from "lucide-react";
+import { Loader2, CreditCard, Calendar, CheckCircle2, XCircle, Crown, Zap, RefreshCw, Brain, Rocket, Activity, BarChart3 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 
 export default function Subscription() {
@@ -119,7 +119,7 @@ export default function Subscription() {
                 <CardTitle className="flex items-center gap-2 text-xl">
                   {subscribed ? (
                     <>
-                      <Sparkles className="h-5 w-5 text-primary" />
+                      <Crown className="h-5 w-5 text-primary" />
                       {subscriptionTier === "scout" ? "Scout Plan" : subscriptionTier === "strategist" ? "Strategist Plan" : "Premium Plan"}
                     </>
                   ) : (
@@ -231,7 +231,7 @@ export default function Subscription() {
                     Get unlimited ARC campaigns, advanced analytics, and priority support to maximize your book launch success.
                   </p>
                   <Button onClick={handleUpgrade} size="lg" className="w-full sm:w-auto">
-                    <Sparkles className="mr-2 h-4 w-4" />
+                    <Crown className="mr-2 h-4 w-4" />
                     View Premium Plans
                   </Button>
                 </div>
@@ -244,8 +244,8 @@ export default function Subscription() {
         <Card className="border-border/50">
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
-              <Sparkles className="h-5 w-5 text-primary" />
-              {subscribed 
+              <Crown className="h-5 w-5 text-primary" />
+              {subscribed
                 ? (subscriptionTier === "scout" ? "Scout Benefits" : subscriptionTier === "strategist" ? "Strategist Benefits" : "Premium Benefits")
                 : "Available Premium Benefits"}
             </CardTitle>
@@ -279,7 +279,7 @@ export default function Subscription() {
                   </div>
                   <div className="flex items-start gap-3 rounded-lg bg-muted/30 p-4 transition-all hover:bg-muted/50">
                     <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary/10">
-                      <Sparkles className="h-5 w-5 text-primary" />
+                      <Brain className="h-5 w-5 text-primary" />
                     </div>
                     <div className="space-y-0.5">
                       <p className="font-medium text-foreground">AI-Powered Discovery</p>
@@ -310,7 +310,7 @@ export default function Subscription() {
                   </div>
                   <div className="flex items-start gap-3 rounded-lg bg-muted/30 p-4 transition-all hover:bg-muted/50">
                     <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary/10">
-                      <Sparkles className="h-5 w-5 text-primary" />
+                      <Zap className="h-5 w-5 text-primary" />
                     </div>
                     <div className="space-y-0.5">
                       <p className="font-medium text-foreground">AI Email Optimization Engine</p>
