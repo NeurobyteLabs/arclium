@@ -54,7 +54,7 @@ const Landing = () => {
         "Know them before you pitch. AI analyzes their past reviews to flag their 'Pet Peeves' and 'Instant Buys' so you never send a blind pitch.",
     },
     {
-      icon: <Sparkles className="h-6 w-6" />,
+      icon: <Send className="h-6 w-6" />,
       title: "Hyper-Personalized Outreach",
       description:
         "Generic emails get deleted. AI writes unique emails for every single reviewer, referencing their specific recent content to skyrocket open rates.",
