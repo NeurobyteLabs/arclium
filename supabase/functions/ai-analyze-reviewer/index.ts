@@ -1,6 +1,6 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 
-const LOVABLE_API_KEY = Deno.env.get("LOVABLE_API_KEY");
+const GEMINI_API_KEY = Deno.env.get("GEMINI_API_KEY");
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -15,8 +15,8 @@ serve(async (req) => {
   try {
     console.log("[AI-ANALYZE-REVIEWER] Function invoked");
 
-    if (!LOVABLE_API_KEY) {
-      throw new Error("LOVABLE_API_KEY not configured");
+    if (!GEMINI_API_KEY) {
+      throw new Error("GEMINI_API_KEY not configured");
     }
 
     const { reviewerUrl, platform, bookGenre } = await req.json();
@@ -62,36 +62,40 @@ Provide JSON with:
 
 CRITICAL: Search ALL results thoroughly for genre mentions in descriptions, titles, bios. List ALL genres, score match carefully. Base estimated_response_time and response_likelihood on actual recent activity patterns found in the sources. Cite sources using their actual titles in quotes.`;
 
-    const AI_URL = "https://ai.gateway.lovable.dev/v1/chat/completions";
+    const GEMINI_URL = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-pro:generateContent?key=${GEMINI_API_KEY}`;
 
-    const analysisResponse = await fetch(AI_URL, {
+    const analysisResponse = await fetch(GEMINI_URL, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
-        "Authorization": `Bearer ${LOVABLE_API_KEY}`,
       },
       body: JSON.stringify({
-        model: "google/gemini-2.5-pro",
-        messages: [
-          { role: "system", content: "You are a research assistant analyzing book reviewers. List ALL genres mentioned in sources. Always cite sources using their actual titles." },
-          { role: "user", content: analysisPrompt },
-        ],
-        temperature: 0.4,
+        contents: [{
+          parts: [{
+            text: `You are a research assistant analyzing book reviewers. List ALL genres mentioned in sources. Always cite sources using their actual titles.\n\n${analysisPrompt}`
+          }]
+        }],
+        generationConfig: {
+          temperature: 0.4,
+          responseMimeType: "application/json"
+        }
       }),
     });
 
     if (!analysisResponse.ok) {
+      const errorText = await analysisResponse.text();
+      console.error("[AI-ANALYZE-REVIEWER] Gemini API error:", errorText);
       if (analysisResponse.status === 429) {
         return new Response(JSON.stringify({ error: "Rate limits exceeded" }), {
           status: 429,
           headers: { ...corsHeaders, "Content-Type": "application/json" },
         });
       }
-      throw new Error(`AI gateway error: ${analysisResponse.status}`);
+      throw new Error(`Gemini API error: ${analysisResponse.status}`);
     }
 
     const analysisData = await analysisResponse.json();
-    const responseText = analysisData.choices?.[0]?.message?.content ?? "{}";
+    const responseText = analysisData.candidates?.[0]?.content?.parts?.[0]?.text ?? "{}";
     const cleanedResponse = responseText.replace(/```json\s*/g, '').replace(/```\s*/g, '').trim();
     const aiAnalysis = JSON.parse(cleanedResponse);
 
@@ -113,28 +117,32 @@ Generate JSON with:
 
 Each do/dont item must cite at least one source by its actual title. Be specific and reference actual content from the sources.`;
 
-    const insightsResponse = await fetch(AI_URL, {
+    const insightsResponse = await fetch(GEMINI_URL, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
-        "Authorization": `Bearer ${LOVABLE_API_KEY}`,
       },
       body: JSON.stringify({
-        model: "google/gemini-2.5-pro",
-        messages: [
-          { role: "system", content: "You are an expert literary outreach consultant. Create highly personalized, data-driven advice. Always cite sources by their actual titles." },
-          { role: "user", content: insightsPrompt },
-        ],
-        temperature: 0.8,
+        contents: [{
+          parts: [{
+            text: `You are an expert literary outreach consultant. Create highly personalized, data-driven advice. Always cite sources by their actual titles.\n\n${insightsPrompt}`
+          }]
+        }],
+        generationConfig: {
+          temperature: 0.8,
+          responseMimeType: "application/json"
+        }
       }),
     });
 
     if (!insightsResponse.ok) {
+      const errorText = await insightsResponse.text();
+      console.error("[AI-ANALYZE-REVIEWER] Gemini insights error:", errorText);
       throw new Error(`Insights generation error: ${insightsResponse.status}`);
     }
 
     const insightsData = await insightsResponse.json();
-    const insightsText = insightsData.choices?.[0]?.message?.content ?? "{}";
+    const insightsText = insightsData.candidates?.[0]?.content?.parts?.[0]?.text ?? "{}";
     const cleanedInsights = insightsText.replace(/```json\s*/g, '').replace(/```\s*/g, '').trim();
     const actionableInsights = JSON.parse(cleanedInsights);
 
