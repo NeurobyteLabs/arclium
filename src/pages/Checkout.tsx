@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
-import { CheckCircle, X, Loader2, Sparkles } from "lucide-react";
+import { CheckCircle, X, Loader2, Crown } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 
 export default function Checkout() {
@@ -168,7 +168,7 @@ export default function Checkout() {
         <Card className="group relative scale-105 overflow-visible border-2 border-primary bg-gradient-card shadow-glow shadow-primary/20 transition-all duration-500 hover:shadow-xl hover:shadow-primary/40 hover:border-primary">
           <Badge className="pointer-events-none absolute left-1/2 top-0 z-20 -translate-x-1/2 -translate-y-1/2 transform rounded-full border-2 border-primary bg-background px-4 py-1.5 text-xs font-semibold text-primary shadow-glow">
             <span className="inline-flex items-center gap-1">
-              <Sparkles className="h-3 w-3" />
+              <Crown className="h-3 w-3" />
               Most Popular
             </span>
           </Badge>

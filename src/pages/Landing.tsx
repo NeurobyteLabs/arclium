@@ -9,7 +9,8 @@ import {
   TrendingUp,
   Clock,
   Target,
-  Sparkles,
+  Lightbulb,
+  Crown,
   Shield,
   ShieldAlert, // Added
   Rocket,
@@ -57,7 +58,7 @@ const Landing = () => {
         "Get a day-by-day action plan. AI generates a complete campaign strategy, from timeline to reviewer mix, based on your specific book.",
     },
     {
-      icon: <Sparkles className="h-6 w-6" />,
+      icon: <Brain className="h-6 w-6" />,
       title: "AI Email Optimization",
       description:
         "Stop using generic templates. AI rewrites outreach emails to resonate with specific reviewers, referencing their known preferences.",
@@ -148,7 +149,7 @@ const Landing = () => {
         <div className="container relative mx-auto px-4">
           <div className="mx-auto max-w-5xl text-center">
             <div className="animate-slide-up inline-flex items-center rounded-full border border-primary/20 bg-secondary/50 px-3 py-1 text-sm font-medium text-primary backdrop-blur-md mb-6 hover:bg-secondary/80 transition-colors cursor-default">
-              <Sparkles className="mr-2 h-3.5 w-3.5" />
+              <Rocket className="mr-2 h-3.5 w-3.5" />
               Your AI Campaign Strategist is here
             </div>
 
@@ -328,7 +329,7 @@ const Landing = () => {
                     <div className="relative flex-1 p-5 sm:p-6 lg:p-8 pt-5 sm:pt-6 lg:pt-8 bg-gradient-to-br from-background to-primary/5 group-hover:to-primary/10 transition-colors">
                       <div className="mb-3 sm:mb-4 flex items-center gap-2 sm:gap-3">
                         <div className="flex h-8 w-8 sm:h-10 sm:w-10 items-center justify-center rounded-lg sm:rounded-xl bg-primary/10 text-primary ring-1 ring-primary/20 shadow-[0_0_15px_-3px_rgba(var(--primary),0.3)]">
-                          <Sparkles className="h-4 w-4 sm:h-5 sm:w-5" />
+                          <Lightbulb className="h-4 w-4 sm:h-5 sm:w-5" />
                         </div>
                         <span className="font-bold text-xs sm:text-sm uppercase tracking-wider text-primary">
                           The Breakthrough
@@ -478,7 +479,7 @@ const Landing = () => {
             <Card className="group relative scale-105 overflow-visible border-2 border-primary bg-gradient-card shadow-glow shadow-primary/20 transition-all duration-500 hover:shadow-xl hover:shadow-primary/40 hover:border-primary">
               <Badge className="pointer-events-none absolute left-1/2 top-0 z-20 -translate-x-1/2 -translate-y-1/2 transform rounded-full border-2 border-primary bg-background px-4 py-1.5 text-xs font-semibold text-primary shadow-glow">
                 <span className="inline-flex items-center gap-1">
-                  <Sparkles className="h-3 w-3" />
+                  <Crown className="h-3 w-3" />
                   Most Popular
                 </span>
               </Badge>
