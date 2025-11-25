@@ -262,7 +262,7 @@ const Landing = () => {
       </section>
 
       {/* UPDATED: Pain Points (Comparison / Transformation Flow) */}
-      <section className="relative py-24 overflow-hidden z-10">
+      <section className="relative py-12 sm:py-16 lg:py-24 overflow-hidden z-10">
         {/* Section Background */}
         <div className="absolute inset-0 bg-background z-0">
           <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:24px_24px]"></div>
@@ -271,13 +271,13 @@ const Landing = () => {
 
         <div className="container relative z-10 mx-auto px-4">
           {/* Header Section */}
-          <div className="mb-20 text-center max-w-3xl mx-auto">
-            <h2 className="text-4xl font-extrabold tracking-tight sm:text-5xl mb-6">
+          <div className="mb-12 sm:mb-16 lg:mb-20 text-center max-w-3xl mx-auto">
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight mb-4 sm:mb-6">
               Stop Guessing. Start{" "}
               <span className="text-primary relative inline-block">
                 Winning
                 <svg
-                  className="absolute w-full h-3 -bottom-1 left-0 text-primary/30"
+                  className="absolute w-full h-2 sm:h-3 -bottom-1 left-0 text-primary/30"
                   viewBox="0 0 100 10"
                   preserveAspectRatio="none"
                 >
@@ -286,52 +286,52 @@ const Landing = () => {
               </span>
               .
             </h2>
-            <p className="text-xl text-muted-foreground leading-relaxed">
+            <p className="text-base sm:text-lg lg:text-xl text-muted-foreground leading-relaxed">
               Move away from limitations. Discover what your launch is actually capable of when AI bridges the gap
               between your book and its readers.
             </p>
           </div>
 
           {/* Cards Grid */}
-          <div className="grid gap-8 md:grid-cols-3">
+          <div className="grid gap-6 sm:gap-8 md:grid-cols-2 lg:grid-cols-3 max-w-7xl mx-auto">
             {painPoints.map((point, index) => (
               <div key={index} className="group relative h-full">
                 {/* Hover Glow Effect behind card */}
-                <div className="absolute -inset-0.5 bg-gradient-to-b from-destructive/20 to-primary/40 rounded-3xl blur opacity-20 group-hover:opacity-60 transition duration-500"></div>
+                <div className="absolute -inset-0.5 bg-gradient-to-b from-destructive/20 to-primary/40 rounded-2xl sm:rounded-3xl blur opacity-20 group-hover:opacity-60 transition duration-500"></div>
 
-                <Card className="relative h-full border-border/50 bg-card/50 backdrop-blur-xl overflow-hidden rounded-2xl transition-all duration-300 hover:-translate-y-1">
+                <Card className="relative h-full border-border/50 bg-card/50 backdrop-blur-xl overflow-hidden rounded-xl sm:rounded-2xl transition-all duration-300 hover:-translate-y-1">
                   <CardContent className="flex flex-col h-full p-0">
                     {/* Top: The Pain (Muted/Darker) */}
-                    <div className="relative p-8 pb-12 bg-gradient-to-b from-muted/50 to-muted/10 border-b border-dashed border-border/60">
-                      <div className="mb-4 flex items-center gap-3 opacity-80 group-hover:opacity-100 transition-opacity">
-                        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-destructive/10 text-destructive ring-1 ring-destructive/20">
-                          {React.cloneElement(point.icon as React.ReactElement, { className: "h-5 w-5" })}
+                    <div className="relative p-5 sm:p-6 lg:p-8 pb-8 sm:pb-10 lg:pb-12 bg-gradient-to-b from-muted/50 to-muted/10 border-b border-dashed border-border/60">
+                      <div className="mb-3 sm:mb-4 flex items-center gap-2 sm:gap-3 opacity-80 group-hover:opacity-100 transition-opacity">
+                        <div className="flex h-8 w-8 sm:h-10 sm:w-10 items-center justify-center rounded-lg sm:rounded-xl bg-destructive/10 text-destructive ring-1 ring-destructive/20">
+                          {React.cloneElement(point.icon as React.ReactElement, { className: "h-4 w-4 sm:h-5 sm:w-5" })}
                         </div>
-                        <span className="font-semibold text-sm uppercase tracking-wider text-muted-foreground">
+                        <span className="font-semibold text-xs sm:text-sm uppercase tracking-wider text-muted-foreground">
                           The Bottleneck
                         </span>
                       </div>
-                      <p className="text-lg text-muted-foreground leading-snug font-medium">"{point.problem}"</p>
+                      <p className="text-base sm:text-lg text-muted-foreground leading-snug font-medium">"{point.problem}"</p>
                     </div>
 
                     {/* Visual Connector Arrow */}
-                    <div className="absolute left-1/2 top-[50%] -translate-x-1/2 -translate-y-1/2 z-20">
-                      <div className="flex h-10 w-10 items-center justify-center rounded-full bg-background border border-border shadow-sm group-hover:scale-110 group-hover:shadow-primary/25 group-hover:shadow-lg transition-all duration-300">
-                        <ArrowDown className="h-4 w-4 text-muted-foreground group-hover:text-primary transition-colors" />
+                    <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-20">
+                      <div className="flex h-8 w-8 sm:h-10 sm:w-10 items-center justify-center rounded-full bg-background border border-border shadow-sm group-hover:scale-110 group-hover:shadow-primary/25 group-hover:shadow-lg transition-all duration-300">
+                        <ArrowDown className="h-3 w-3 sm:h-4 sm:w-4 text-muted-foreground group-hover:text-primary transition-colors" />
                       </div>
                     </div>
 
                     {/* Bottom: The Potential (Vibrant/Light) */}
-                    <div className="relative flex-1 p-8 pt-12 bg-gradient-to-br from-background to-primary/5 group-hover:to-primary/10 transition-colors">
-                      <div className="mb-4 flex items-center gap-3">
-                        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10 text-primary ring-1 ring-primary/20 shadow-[0_0_15px_-3px_rgba(var(--primary),0.3)]">
-                          <Sparkles className="h-5 w-5" />
+                    <div className="relative flex-1 p-5 sm:p-6 lg:p-8 pt-8 sm:pt-10 lg:pt-12 bg-gradient-to-br from-background to-primary/5 group-hover:to-primary/10 transition-colors">
+                      <div className="mb-3 sm:mb-4 flex items-center gap-2 sm:gap-3">
+                        <div className="flex h-8 w-8 sm:h-10 sm:w-10 items-center justify-center rounded-lg sm:rounded-xl bg-primary/10 text-primary ring-1 ring-primary/20 shadow-[0_0_15px_-3px_rgba(var(--primary),0.3)]">
+                          <Sparkles className="h-4 w-4 sm:h-5 sm:w-5" />
                         </div>
-                        <span className="font-bold text-sm uppercase tracking-wider text-primary">
+                        <span className="font-bold text-xs sm:text-sm uppercase tracking-wider text-primary">
                           The Breakthrough
                         </span>
                       </div>
-                      <p className="text-xl text-foreground font-semibold leading-snug">{point.solution}</p>
+                      <p className="text-lg sm:text-xl text-foreground font-semibold leading-snug">{point.solution}</p>
                     </div>
                   </CardContent>
                 </Card>
