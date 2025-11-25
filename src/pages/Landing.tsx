@@ -302,7 +302,7 @@ const Landing = () => {
                 <Card className="relative h-full border-border/50 bg-card/50 backdrop-blur-xl overflow-hidden rounded-xl sm:rounded-2xl transition-all duration-300 hover:-translate-y-1">
                   <CardContent className="flex flex-col h-full p-0">
                     {/* Top: The Pain (Muted/Darker) */}
-                    <div className="relative p-5 sm:p-6 lg:p-8 pb-8 sm:pb-10 lg:pb-12 bg-gradient-to-b from-muted/50 to-muted/10 border-b border-dashed border-border/60">
+                    <div className="relative p-5 sm:p-6 lg:p-8 pb-10 sm:pb-12 lg:pb-14 bg-gradient-to-b from-muted/50 to-muted/10 border-b border-dashed border-border/60">
                       <div className="mb-3 sm:mb-4 flex items-center gap-2 sm:gap-3 opacity-80 group-hover:opacity-100 transition-opacity">
                         <div className="flex h-8 w-8 sm:h-10 sm:w-10 items-center justify-center rounded-lg sm:rounded-xl bg-destructive/10 text-destructive ring-1 ring-destructive/20">
                           {React.cloneElement(point.icon as React.ReactElement, { className: "h-4 w-4 sm:h-5 sm:w-5" })}
@@ -315,14 +315,14 @@ const Landing = () => {
                     </div>
 
                     {/* Visual Connector Arrow */}
-                    <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-20">
+                    <div className="absolute left-1/2 bottom-1/2 -translate-x-1/2 translate-y-1/2 z-20">
                       <div className="flex h-8 w-8 sm:h-10 sm:w-10 items-center justify-center rounded-full bg-background border border-border shadow-sm group-hover:scale-110 group-hover:shadow-primary/25 group-hover:shadow-lg transition-all duration-300">
                         <ArrowDown className="h-3 w-3 sm:h-4 sm:w-4 text-muted-foreground group-hover:text-primary transition-colors" />
                       </div>
                     </div>
 
                     {/* Bottom: The Potential (Vibrant/Light) */}
-                    <div className="relative flex-1 p-5 sm:p-6 lg:p-8 pt-8 sm:pt-10 lg:pt-12 bg-gradient-to-br from-background to-primary/5 group-hover:to-primary/10 transition-colors">
+                    <div className="relative flex-1 p-5 sm:p-6 lg:p-8 pt-10 sm:pt-12 lg:pt-14 bg-gradient-to-br from-background to-primary/5 group-hover:to-primary/10 transition-colors">
                       <div className="mb-3 sm:mb-4 flex items-center gap-2 sm:gap-3">
                         <div className="flex h-8 w-8 sm:h-10 sm:w-10 items-center justify-center rounded-lg sm:rounded-xl bg-primary/10 text-primary ring-1 ring-primary/20 shadow-[0_0_15px_-3px_rgba(var(--primary),0.3)]">
                           <Sparkles className="h-4 w-4 sm:h-5 sm:w-5" />
