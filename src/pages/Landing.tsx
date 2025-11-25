@@ -312,7 +312,9 @@ const Landing = () => {
                           The Bottleneck
                         </span>
                       </div>
-                      <p className="text-base sm:text-lg text-muted-foreground leading-snug font-medium">"{point.problem}"</p>
+                      <p className="text-base sm:text-lg text-muted-foreground leading-snug font-medium">
+                        "{point.problem}"
+                      </p>
                     </div>
 
                     {/* Gradient Transformation Divider */}
@@ -688,18 +690,6 @@ const Landing = () => {
             <p className="mx-auto mb-10 text-xl text-muted-foreground">
               Launch with data, not hope. Join authors using AI to build their careers.
             </p>
-            <div className="flex justify-center">
-              <Button
-                asChild
-                size="lg"
-                className="h-16 px-10 text-lg rounded-full bg-primary hover:bg-primary/90 shadow-xl shadow-primary/20 transition-all hover:scale-105"
-              >
-                <Link to="/auth?mode=signup">
-                  Try AI Demo Free
-                  <ArrowRight className="ml-2 h-6 w-6" />
-                </Link>
-              </Button>
-            </div>
           </div>
         </div>
       </section>
