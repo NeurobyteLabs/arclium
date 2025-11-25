@@ -124,8 +124,8 @@ serve(async (req) => {
 
     CRITICAL: If the user reads broadly, list "Multi-Genre". If you cannot find specific content, admit "Insufficient Data" rather than hallucinating.`;
 
-    // Using gemini-2.0-flash-exp which is available in the v1beta API
-    const GEMINI_URL = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash-exp:generateContent?key=${GEMINI_API_KEY}`;
+    // Using gemini-2.5-pro with the user's Gemini API key
+    const GEMINI_URL = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-pro:generateContent?key=${GEMINI_API_KEY}`;
 
     const analysisResponse = await fetch(GEMINI_URL, {
       method: "POST",
