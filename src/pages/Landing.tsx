@@ -11,6 +11,7 @@ import {
   Target,
   Sparkles,
   Shield,
+  ShieldAlert, // Added
   Rocket,
   Activity,
   Database,
@@ -19,7 +20,7 @@ import {
   Instagram,
   Mic,
   Globe,
-  XCircle, // Using XCircle for Twitter/X
+  XCircle,
   Search,
   MousePointerClick,
   Send,
@@ -29,6 +30,7 @@ import {
   AlertCircle,
   Video,
   Zap,
+  ArrowDown, // Added
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import React from "react";
@@ -74,24 +76,22 @@ const Landing = () => {
     },
   ];
 
+  // UPDATED: Focused on "Potential" and "Outcomes" rather than stats
   const painPoints = [
     {
-      icon: <AlertCircle className="h-6 w-6" />,
-      problem: "You send 50 ARCs. Only 5 actually review. You have no idea why.",
-      solution:
-        "AI predicts an 85% Success Probability for each reviewer. It flags risks like 'Hates info-dumping' so you avoid time-wasters.",
+      icon: <ShieldAlert />,
+      problem: "Sending endless ARCs into the void with zero feedback.",
+      solution: "Target the specific readers who are actively looking for stories exactly like yours.",
     },
     {
-      icon: <Target className="h-6 w-6" />,
-      problem: "You waste hours finding reviewers who never respond or ghost you.",
-      solution:
-        "AI finds and profiles reviewers across YouTube, Instagram, & blogs. See their best contact approach before you reach out.",
+      icon: <Zap />,
+      problem: "Wasting writing time vetting influencers who never reply.",
+      solution: "Automate the vetting process and reclaim your energy for high-leverage creative work.",
     },
     {
-      icon: <BarChart3 className="h-6 w-6" />,
-      problem: "Your campaign feels like a black box. No idea what is working.",
-      solution:
-        "A real-time AI analyst shows you: BookTube = 58% response. Instagram = 35%. Get daily todos to improve results.",
+      icon: <BarChart3 />,
+      problem: "Marketing strategies based on guesswork and gut feeling.",
+      solution: "Execute with the precision of a major publisher, backed by real-time predictive intelligence.",
     },
   ];
 
@@ -261,46 +261,81 @@ const Landing = () => {
         </div>
       </section>
 
-      {/* Pain Points (Comparison) */}
-      <section className="relative py-20 bg-gradient-to-b from-background to-secondary/20 z-10">
-        <div className="container mx-auto px-4">
-          <div className="mb-16 text-center">
-            <h2 className="text-3xl font-bold tracking-tight sm:text-4xl md:text-5xl">
-              Stop Guessing. Start <span className="text-primary">Winning</span>.
+      {/* UPDATED: Pain Points (Comparison / Transformation Flow) */}
+      <section className="relative py-24 overflow-hidden z-10">
+        {/* Section Background */}
+        <div className="absolute inset-0 bg-background z-0">
+          <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:24px_24px]"></div>
+          <div className="absolute left-0 right-0 top-0 -z-10 m-auto h-[310px] w-[310px] rounded-full bg-primary/20 opacity-20 blur-[100px]"></div>
+        </div>
+
+        <div className="container relative z-10 mx-auto px-4">
+          {/* Header Section */}
+          <div className="mb-20 text-center max-w-3xl mx-auto">
+            <h2 className="text-4xl font-extrabold tracking-tight sm:text-5xl mb-6">
+              Stop Guessing. Start{" "}
+              <span className="text-primary relative inline-block">
+                Winning
+                <svg
+                  className="absolute w-full h-3 -bottom-1 left-0 text-primary/30"
+                  viewBox="0 0 100 10"
+                  preserveAspectRatio="none"
+                >
+                  <path d="M0 5 Q 50 10 100 5" stroke="currentColor" strokeWidth="4" fill="none" />
+                </svg>
+              </span>
+              .
             </h2>
-            <p className="mt-4 text-lg text-muted-foreground">The problems AI strategy solves instantly.</p>
+            <p className="text-xl text-muted-foreground leading-relaxed">
+              Move away from limitations. Discover what your launch is actually capable of when AI bridges the gap
+              between your book and its readers.
+            </p>
           </div>
 
+          {/* Cards Grid */}
           <div className="grid gap-8 md:grid-cols-3">
             {painPoints.map((point, index) => (
-              <Card
-                key={index}
-                className="group relative overflow-hidden border-border/40 bg-background/60 backdrop-blur-xl transition-all duration-300 hover:border-primary/30 hover:shadow-2xl"
-              >
-                <CardContent className="p-0">
-                  {/* Problem Section */}
-                  <div className="bg-destructive/5 p-8 border-b border-border/50">
-                    <div className="mb-4 flex items-center gap-3">
-                      <div className="flex h-10 w-10 items-center justify-center rounded-full bg-destructive/10 text-destructive">
-                        {React.cloneElement(point.icon as React.ReactElement, { className: "h-5 w-5" })}
-                      </div>
-                      <h3 className="font-bold text-destructive">The Struggle</h3>
-                    </div>
-                    <p className="text-muted-foreground">{point.problem}</p>
-                  </div>
+              <div key={index} className="group relative h-full">
+                {/* Hover Glow Effect behind card */}
+                <div className="absolute -inset-0.5 bg-gradient-to-b from-destructive/20 to-primary/40 rounded-3xl blur opacity-20 group-hover:opacity-60 transition duration-500"></div>
 
-                  {/* Solution Section */}
-                  <div className="relative p-8 bg-gradient-to-br from-success/5 to-transparent">
-                    <div className="mb-4 flex items-center gap-3">
-                      <div className="flex h-10 w-10 items-center justify-center rounded-full bg-success/10 text-success">
-                        <CheckCircle className="h-5 w-5" />
+                <Card className="relative h-full border-border/50 bg-card/50 backdrop-blur-xl overflow-hidden rounded-2xl transition-all duration-300 hover:-translate-y-1">
+                  <CardContent className="flex flex-col h-full p-0">
+                    {/* Top: The Pain (Muted/Darker) */}
+                    <div className="relative p-8 pb-12 bg-gradient-to-b from-muted/50 to-muted/10 border-b border-dashed border-border/60">
+                      <div className="mb-4 flex items-center gap-3 opacity-80 group-hover:opacity-100 transition-opacity">
+                        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-destructive/10 text-destructive ring-1 ring-destructive/20">
+                          {React.cloneElement(point.icon as React.ReactElement, { className: "h-5 w-5" })}
+                        </div>
+                        <span className="font-semibold text-sm uppercase tracking-wider text-muted-foreground">
+                          The Bottleneck
+                        </span>
                       </div>
-                      <h3 className="font-bold text-success">AI Solution</h3>
+                      <p className="text-lg text-muted-foreground leading-snug font-medium">"{point.problem}"</p>
                     </div>
-                    <p className="text-foreground font-medium">{point.solution}</p>
-                  </div>
-                </CardContent>
-              </Card>
+
+                    {/* Visual Connector Arrow */}
+                    <div className="absolute left-1/2 top-[50%] -translate-x-1/2 -translate-y-1/2 z-20">
+                      <div className="flex h-10 w-10 items-center justify-center rounded-full bg-background border border-border shadow-sm group-hover:scale-110 group-hover:shadow-primary/25 group-hover:shadow-lg transition-all duration-300">
+                        <ArrowDown className="h-4 w-4 text-muted-foreground group-hover:text-primary transition-colors" />
+                      </div>
+                    </div>
+
+                    {/* Bottom: The Potential (Vibrant/Light) */}
+                    <div className="relative flex-1 p-8 pt-12 bg-gradient-to-br from-background to-primary/5 group-hover:to-primary/10 transition-colors">
+                      <div className="mb-4 flex items-center gap-3">
+                        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10 text-primary ring-1 ring-primary/20 shadow-[0_0_15px_-3px_rgba(var(--primary),0.3)]">
+                          <Sparkles className="h-5 w-5" />
+                        </div>
+                        <span className="font-bold text-sm uppercase tracking-wider text-primary">
+                          The Breakthrough
+                        </span>
+                      </div>
+                      <p className="text-xl text-foreground font-semibold leading-snug">{point.solution}</p>
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
             ))}
           </div>
         </div>
