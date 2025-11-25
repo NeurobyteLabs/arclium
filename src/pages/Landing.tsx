@@ -176,7 +176,7 @@ const Landing = () => {
               >
                 <Link to="./auth?mode=signup">
                   <span className="relative z-10 flex items-center gap-2">
-                    Try AI-Powered Demo (Free) <ArrowRight className="h-5 w-5" />
+                    Try AI-Powered Demo <ArrowRight className="h-5 w-5" />
                   </span>
                   <div className="absolute inset-0 bg-gradient-to-r from-primary via-purple-600 to-primary opacity-80 transition-opacity hover:opacity-100"></div>
                 </Link>
