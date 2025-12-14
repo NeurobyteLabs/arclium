@@ -28,25 +28,51 @@ const CompanyCarousel = ({ companies, className = "" }: CompanyCarouselProps) =>
     if (!container) return;
 
     let position = 0;
-    const speed = 0.2; // pixels per frame
+    const speed = 40; // pixels per second
+    let contentWidth = 0;
 
-    // Get the width of one company item (approximate)
-    const itemWidth = 200; // Approximate width per company including gap
-
-    const animate = () => {
-      position += speed;
-
-      // Use modulo to create infinite loop without reset
-      // This creates a continuous cycle that never resets
-      const normalizedPosition = position % (itemWidth * companies.length);
-
-      container.style.transform = `translateX(-${normalizedPosition}px)`;
-      animationRef.current = requestAnimationFrame(animate);
+    const measureWidth = () => {
+      // We render the list 3 times, so one full loop is one-third of total width
+      const totalWidth = container.scrollWidth;
+      contentWidth = totalWidth > 0 ? totalWidth / 3 : 0;
+      position = 0;
+      container.style.transform = "translateX(0)";
     };
 
-    animationRef.current = requestAnimationFrame(animate);
+    measureWidth();
+
+    const handleResize = () => {
+      measureWidth();
+    };
+
+    window.addEventListener("resize", handleResize);
+
+    let lastTime = performance.now();
+
+    const step = (time: number) => {
+      if (!contentWidth) {
+        animationRef.current = requestAnimationFrame(step);
+        return;
+      }
+
+      const delta = time - lastTime;
+      lastTime = time;
+
+      // Convert speed from px/second to px per frame based on time delta
+      position += (speed * delta) / 1000;
+
+      if (position >= contentWidth) {
+        position = 0;
+      }
+
+      container.style.transform = `translateX(-${position}px)`;
+      animationRef.current = requestAnimationFrame(step);
+    };
+
+    animationRef.current = requestAnimationFrame(step);
 
     return () => {
+      window.removeEventListener("resize", handleResize);
       if (animationRef.current) {
         cancelAnimationFrame(animationRef.current);
       }
