@@ -130,11 +130,10 @@ All colors MUST be HSL.
 }
 
 .company-logo {
-  transition: all 0.3s ease;
-  opacity: 0.7;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+  opacity: 1;
 }
 
 .company-logo:hover {
-  opacity: 1;
   transform: scale(1.05);
 }
