@@ -92,6 +92,13 @@ const CompanyCarousel = ({ companies, className = "" }: CompanyCarouselProps) =>
                 src={companyAssets[company]}
                 alt={company}
                 className="company-logo h-8 w-auto object-contain"
+                onError={(e) => {
+                  console.error("Carousel logo failed to load", {
+                    company,
+                    src: e.currentTarget.src,
+                  });
+                  e.currentTarget.style.display = "none";
+                }}
               />
             ) : (
               <span className="company-logo text-lg font-light tracking-wide text-foreground/70">
