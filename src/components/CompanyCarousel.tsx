@@ -1,4 +1,9 @@
 import React, { useEffect, useRef } from "react";
+import kdpLogo from "@/assets/kdp.png";
+import goodreadsLogo from "@/assets/goodreads.png";
+import bookbubLogo from "@/assets/bookbub.png";
+import d2dLogo from "@/assets/d2d.png";
+import ingramsparkLogo from "@/assets/ingramspark.png";
 
 interface CompanyCarouselProps {
   companies: string[];
@@ -10,12 +15,12 @@ const CompanyCarousel = ({ companies, className = "" }: CompanyCarouselProps) =>
   const animationRef = useRef<number>();
 
   const companyAssets: { [key: string]: string } = {
-    "Amazon KDP": "/src/assets/kdp.png",
-    Goodreads: "/src/assets/goodreads.png",
-    BookBub: "/src/assets/bookbub.png",
-    Reedsy: "Reedsy", // Keep as text
-    Draft2Digital: "/src/assets/d2d.png",
-    IngramSpark: "/src/assets/ingramspark.png",
+    "Amazon KDP": kdpLogo,
+    Goodreads: goodreadsLogo,
+    BookBub: bookbubLogo,
+    Reedsy: "Reedsy",
+    Draft2Digital: d2dLogo,
+    IngramSpark: ingramsparkLogo,
   };
 
   useEffect(() => {
