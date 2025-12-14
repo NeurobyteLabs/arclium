@@ -187,7 +187,10 @@ const Landing = () => {
           <p className="mb-6 text-center text-sm font-medium uppercase tracking-widest text-muted-foreground/70">
             Trusted by authors publishing on
           </p>
-          <CompanyCarousel companies={companies} className="transition-all duration-500" />
+          <CompanyCarousel
+            companies={companies}
+            className="opacity-70 grayscale transition-all duration-500 hover:grayscale-0 hover:opacity-100"
+          />
         </div>
       </section>
 
