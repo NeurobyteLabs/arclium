@@ -224,7 +224,14 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      update_subscription_status: {
+        Args: {
+          p_demo_mode?: boolean
+          p_selected_tier?: string
+          p_user_id: string
+        }
+        Returns: undefined
+      }
     }
     Enums: {
       [_ in never]: never
