@@ -2,16 +2,25 @@ import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import Stripe from "https://esm.sh/stripe@18.5.0";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.57.2";
 
-const corsHeaders = {
-  "Access-Control-Allow-Origin": "*",
+const allowedOrigins = [
+  "https://58b08afa-2a08-4382-975a-fc7806bfc15a.lovableproject.com",
+  "http://localhost:5173",
+  "http://localhost:3000",
+];
+
+const getCorsHeaders = (origin: string) => ({
+  "Access-Control-Allow-Origin": allowedOrigins.includes(origin) ? origin : allowedOrigins[0],
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
-};
+});
 
 const log = (step: string, details?: unknown) => {
   console.log(`[CHECK-SUBSCRIPTION] ${step}`, details ?? "");
 };
 
 serve(async (req) => {
+  const origin = req.headers.get("origin") || "";
+  const corsHeaders = getCorsHeaders(origin);
+
   if (req.method === "OPTIONS") {
     return new Response(null, { headers: corsHeaders });
   }
@@ -32,7 +41,7 @@ serve(async (req) => {
     if (userErr) throw new Error(`Authentication error: ${userErr.message}`);
     const user = userData.user;
     if (!user?.email) throw new Error("User not authenticated or email not available");
-    log("User authenticated", { userId: user.id, email: user.email });
+    log("User authenticated", { userId: user.id });
 
     // Check demo mode status from database
     const { data: profile, error: profileError } = await supabase
@@ -42,7 +51,7 @@ serve(async (req) => {
       .maybeSingle();
     
     if (profileError) {
-      log("Error fetching profile", { error: profileError.message });
+      log("Error fetching profile");
       throw new Error("Failed to verify user profile");
     }
     
@@ -92,7 +101,7 @@ serve(async (req) => {
         "price_1SDU51P4nj4yODCzl3F5cnZF": "strategist",
       };
       tier = PRICE_TO_TIER[priceId] || null;
-      log("Active subscription found", { priceId, tier, subscriptionEnd });
+      log("Active subscription found", { tier });
     }
     
     log("Subscription check complete", { hasActive, tier });

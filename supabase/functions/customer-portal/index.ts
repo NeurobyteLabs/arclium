@@ -2,16 +2,25 @@ import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import Stripe from "https://esm.sh/stripe@18.5.0";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.57.2";
 
-const corsHeaders = {
-  "Access-Control-Allow-Origin": "*",
+const allowedOrigins = [
+  "https://58b08afa-2a08-4382-975a-fc7806bfc15a.lovableproject.com",
+  "http://localhost:5173",
+  "http://localhost:3000",
+];
+
+const getCorsHeaders = (origin: string) => ({
+  "Access-Control-Allow-Origin": allowedOrigins.includes(origin) ? origin : allowedOrigins[0],
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
-};
+});
 
 const log = (step: string, details?: unknown) => {
   console.log(`[CUSTOMER-PORTAL] ${step}`, details ?? "");
 };
 
 serve(async (req) => {
+  const origin = req.headers.get("origin") || "";
+  const corsHeaders = getCorsHeaders(origin);
+
   if (req.method === "OPTIONS") {
     return new Response(null, { headers: corsHeaders });
   }
@@ -36,7 +45,7 @@ serve(async (req) => {
     if (userErr) throw new Error(`Authentication error: ${userErr.message}`);
     const user = userData.user;
     if (!user?.email) throw new Error("User not authenticated or email not available");
-    log("User authenticated", { userId: user.id, email: user.email });
+    log("User authenticated", { userId: user.id });
 
     // Validate demo mode status before allowing portal access
     const { data: profile, error: profileError } = await supabase
@@ -46,7 +55,7 @@ serve(async (req) => {
       .maybeSingle();
     
     if (profileError) {
-      log("Error fetching profile", { error: profileError.message });
+      log("Error fetching profile");
       throw new Error("Failed to verify user profile");
     }
     
@@ -72,14 +81,14 @@ serve(async (req) => {
     }
 
     const customerId = customers.data[0].id;
-    log("Found Stripe customer", { customerId });
+    log("Found Stripe customer");
 
-    const origin = req.headers.get("origin") || "http://localhost:3000";
+    const redirectOrigin = origin || "http://localhost:3000";
     const portalSession = await stripe.billingPortal.sessions.create({
       customer: customerId,
-      return_url: `${origin}/subscription`,
+      return_url: `${redirectOrigin}/subscription`,
     });
-    log("Customer portal session created", { sessionId: portalSession.id });
+    log("Customer portal session created");
 
     return new Response(JSON.stringify({ url: portalSession.url }), {
       headers: { ...corsHeaders, "Content-Type": "application/json" },

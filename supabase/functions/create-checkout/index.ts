@@ -2,12 +2,21 @@ import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import Stripe from "https://esm.sh/stripe@18.5.0";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.57.2";
 
-const corsHeaders = {
-  "Access-Control-Allow-Origin": "*",
+const allowedOrigins = [
+  "https://58b08afa-2a08-4382-975a-fc7806bfc15a.lovableproject.com",
+  "http://localhost:5173",
+  "http://localhost:3000",
+];
+
+const getCorsHeaders = (origin: string) => ({
+  "Access-Control-Allow-Origin": allowedOrigins.includes(origin) ? origin : allowedOrigins[0],
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
-};
+});
 
 serve(async (req) => {
+  const origin = req.headers.get("origin") || "";
+  const corsHeaders = getCorsHeaders(origin);
+
   console.log("[CREATE-CHECKOUT] Function invoked", { method: req.method });
   
   if (req.method === "OPTIONS") {
@@ -33,7 +42,7 @@ serve(async (req) => {
     const token = authHeader.replace("Bearer ", "");
     const { data: userData, error: userError } = await supabase.auth.getUser(token);
     if (userError || !userData.user?.email) {
-      console.log("[CREATE-CHECKOUT] ERROR: Authentication failed", userError?.message);
+      console.log("[CREATE-CHECKOUT] ERROR: Authentication failed");
       return new Response(JSON.stringify({ error: "Authentication failed" }), {
         headers: { ...corsHeaders, "Content-Type": "application/json" },
         status: 401,
@@ -41,7 +50,7 @@ serve(async (req) => {
     }
     const userEmail = userData.user.email!;
     const userId = userData.user.id;
-    console.log("[CREATE-CHECKOUT] User authenticated", { userId, email: userEmail });
+    console.log("[CREATE-CHECKOUT] User authenticated", { userId });
 
     // Validate demo mode status before allowing checkout
     const { data: profile, error: profileError } = await supabase
@@ -51,7 +60,7 @@ serve(async (req) => {
       .maybeSingle();
     
     if (profileError) {
-      console.log("Error fetching profile:", profileError.message);
+      console.log("[CREATE-CHECKOUT] Error fetching profile");
       return new Response(JSON.stringify({ error: "Failed to verify user profile" }), {
         headers: { ...corsHeaders, "Content-Type": "application/json" },
         status: 500,
@@ -59,7 +68,7 @@ serve(async (req) => {
     }
     
     if (profile?.demo_mode === true) {
-      console.log("Checkout blocked: user in demo mode");
+      console.log("[CREATE-CHECKOUT] Checkout blocked: user in demo mode");
       return new Response(
         JSON.stringify({ 
           error: "Cannot create checkout while in demo mode. Please disable demo mode to access paid features." 
@@ -77,8 +86,8 @@ serve(async (req) => {
     // Determine origin for redirects
     const originHeader = req.headers.get("origin") || "";
     const referer = req.headers.get("referer") || "";
-    const origin = originHeader || (referer ? new URL(referer).origin : "");
-    if (!origin) {
+    const redirectOrigin = originHeader || (referer ? new URL(referer).origin : "");
+    if (!redirectOrigin) {
       return new Response(JSON.stringify({ error: "Could not determine request origin" }), {
         headers: { ...corsHeaders, "Content-Type": "application/json" },
         status: 400,
@@ -109,7 +118,7 @@ serve(async (req) => {
     console.log("[CREATE-CHECKOUT] Finding Stripe customer");
     const customers = await stripe.customers.list({ email: userEmail, limit: 1 });
     const customerId = customers.data.length ? customers.data[0].id : undefined;
-    console.log("[CREATE-CHECKOUT] Customer", { customerId, found: !!customerId });
+    console.log("[CREATE-CHECKOUT] Customer lookup complete", { found: !!customerId });
 
     console.log("[CREATE-CHECKOUT] Creating checkout session");
     const session = await stripe.checkout.sessions.create({
@@ -120,17 +129,17 @@ serve(async (req) => {
       ],
       mode: "subscription",
       allow_promotion_codes: true,
-      success_url: `${origin}/dashboard?checkout=success`,
-      cancel_url: `${origin}/dashboard?checkout=cancelled`,
+      success_url: `${redirectOrigin}/dashboard?checkout=success`,
+      cancel_url: `${redirectOrigin}/dashboard?checkout=cancelled`,
     });
 
-    console.log("[CREATE-CHECKOUT] Checkout session created", { sessionId: session.id, url: session.url });
+    console.log("[CREATE-CHECKOUT] Checkout session created", { sessionId: session.id });
     return new Response(JSON.stringify({ url: session.url }), {
       headers: { ...corsHeaders, "Content-Type": "application/json" },
       status: 200,
     });
   } catch (error: any) {
-    console.log("[CREATE-CHECKOUT] ERROR:", error.message, error);
+    console.log("[CREATE-CHECKOUT] ERROR:", error.message);
     return new Response(JSON.stringify({ error: error.message ?? "Unknown error" }), {
       headers: { ...corsHeaders, "Content-Type": "application/json" },
       status: 500,
