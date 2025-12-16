@@ -4,10 +4,16 @@ const GEMINI_API_KEY = Deno.env.get("GEMINI_API_KEY");
 const GOOGLE_SEARCH_API_KEY = Deno.env.get("GOOGLE_SEARCH_API_KEY");
 const GOOGLE_SEARCH_ENGINE_ID = Deno.env.get("GOOGLE_SEARCH_ENGINE_ID");
 
-const corsHeaders = {
-  "Access-Control-Allow-Origin": "*",
+const allowedOrigins = [
+  "https://58b08afa-2a08-4382-975a-fc7806bfc15a.lovableproject.com",
+  "http://localhost:5173",
+  "http://localhost:3000",
+];
+
+const getCorsHeaders = (origin: string) => ({
+  "Access-Control-Allow-Origin": allowedOrigins.includes(origin) ? origin : allowedOrigins[0],
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
-};
+});
 
 // Helper to clean handles from URLs
 const extractIdentity = (url: string, platform: string) => {
@@ -32,6 +38,9 @@ const extractIdentity = (url: string, platform: string) => {
 };
 
 serve(async (req) => {
+  const origin = req.headers.get("origin") || "";
+  const corsHeaders = getCorsHeaders(origin);
+
   if (req.method === "OPTIONS") {
     return new Response(null, { headers: corsHeaders });
   }
@@ -217,7 +226,7 @@ serve(async (req) => {
     console.error("[AI-ANALYZE-REVIEWER] Error:", error);
     return new Response(JSON.stringify({ error: error instanceof Error ? error.message : "Error" }), {
       status: 500,
-      headers: { ...corsHeaders, "Content-Type": "application/json" },
+      headers: { ...getCorsHeaders(req.headers.get("origin") || ""), "Content-Type": "application/json" },
     });
   }
 });
