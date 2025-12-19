@@ -189,7 +189,7 @@ const Landing = () => {
           </p>
           <CompanyCarousel
             companies={companies}
-            className="opacity-70 grayscale transition-all duration-500 hover:grayscale-0 hover:opacity-100"
+            className="opacity-80 transition-all duration-500 hover:opacity-100"
           />
         </div>
       </section>
